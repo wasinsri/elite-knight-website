@@ -18,6 +18,7 @@ const insightResults = document.querySelector("[data-insight-results]");
 const insightSectionKicker = document.querySelector('section[aria-labelledby="article-list"] .section-kicker');
 
 const articleCategories = {
+  "cybersecurity-exception-management": ["cybersecurity"],
   "ai-pilot-scale-decision": ["data-ai", "governance"],
   "data-quality-issue-management": ["data-ai", "governance"],
   "strategic-pmo-portfolio-capacity": ["management-pmo"],
