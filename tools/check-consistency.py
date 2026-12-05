@@ -627,6 +627,37 @@ def check_card_reading_buttons() -> None:
                 err(page, f'article card {number}: reading button must link to the local-language article')
 
 
+def check_llms_txt() -> None:
+    """Verify llms.txt lists every published Thai/English article pair."""
+    llms_path = os.path.join(ROOT, "llms.txt")
+    if not os.path.exists(llms_path):
+        err("llms.txt", "missing llms.txt")
+        return
+    llms_text = open(llms_path, encoding="utf-8").read()
+    for page in PAGES:
+        if page.startswith("articles/") and page.endswith(".html"):
+            slug = os.path.basename(page)
+            if f"https://www.ek.co.th/articles/{slug}" not in llms_text:
+                err("llms.txt", f"missing Thai article link for {slug}")
+            if f"https://www.ek.co.th/en/articles/{slug}" not in llms_text:
+                err("llms.txt", f"missing English article link for {slug}")
+
+
+def check_og_image_dimensions() -> None:
+    """Verify Unsplash og:image query dimensions match og:image:width/height."""
+    for page, source in SOURCES.items():
+        og_img = re.search(r'<meta property="og:image" content="([^"]+)"', source)
+        og_w = re.search(r'<meta property="og:image:width" content="([^"]+)"', source)
+        og_h = re.search(r'<meta property="og:image:height" content="([^"]+)"', source)
+        if not (og_img and og_w and og_h):
+            continue
+        url = html.unescape(og_img.group(1))
+        mw = re.search(r'(?:^|[?&])w=(\d+)', url)
+        mh = re.search(r'(?:^|[?&])h=(\d+)', url)
+        if mw and mh and (mw.group(1), mh.group(1)) != (og_w.group(1), og_h.group(1)):
+            err(page, f"og:image URL dimensions ({mw.group(1)}x{mh.group(1)}) do not match og:image:width/height ({og_w.group(1)}x{og_h.group(1)})")
+
+
 def main() -> int:
     for check in (
         check_cache_version, check_shell, check_consent_gate, check_no_cdn,
@@ -634,6 +665,7 @@ def main() -> int:
         check_metadata, check_language_pairs, check_article_layout,
         check_article_metadata,
         check_article_pair, check_card_reading_buttons,
+        check_llms_txt, check_og_image_dimensions,
     ):
         check()
 
