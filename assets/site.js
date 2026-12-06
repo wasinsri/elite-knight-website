@@ -511,7 +511,8 @@ document.querySelectorAll("[data-clients-track]").forEach((track) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = srcLink.getAttribute("href");
-    a.textContent = `${idx + 1}. ${srcLink.textContent.trim()}`;
+    const label = srcLink.textContent.trim().replace(/^\d+[\.\)]\s*/, "");
+    a.textContent = `${idx + 1}. ${label}`;
     li.appendChild(a);
     list.appendChild(li);
     tocLinks.push(a);
