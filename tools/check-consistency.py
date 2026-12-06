@@ -358,11 +358,25 @@ def check_article_layout() -> None:
                 article,
                 re.S | re.I,
             )
-            related_links = re.findall(r'<a\b[^>]*href="([^"]+)"', related.group(1), re.I) if related else []
+            related_links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', related.group(1), re.S | re.I) if related else []
             if len(related_links) != 3:
                 err(page, f"related-articles section must contain exactly 3 links, found {len(related_links)}")
-            if any(href.startswith(("http://", "https://")) for href in related_links):
+            if any(href.startswith(("http://", "https://")) for href, _ in related_links):
                 err(page, "related-articles links must stay internal")
+            for href, inner in related_links:
+                if href.startswith(("http://", "https://")):
+                    continue
+                target_path = os.path.relpath(
+                    os.path.normpath(os.path.join(ROOT, os.path.dirname(page), href.split("#")[0])),
+                    ROOT,
+                )
+                if target_path in SOURCES:
+                    h1_m = re.search(r"<h1\b[^>]*>(.*?)</h1>", SOURCES[target_path], re.S | re.I)
+                    if h1_m:
+                        expected_title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h1_m.group(1)))).strip()
+                        actual_title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", inner))).strip()
+                        if actual_title != expected_title:
+                            err(page, f"ek-related link must use full article title for {href}: got {actual_title!r}")
 
         cta = re.search(
             r'<section\b[^>]*class="[^"]*\barticle-cta\b[^"]*"[^>]*>(.*?)</section>',
@@ -561,6 +575,10 @@ def check_article_page(page: str, language: str) -> None:
         panel = re.search(r'<nav\b[^>]*class="' + css_class + r'"[^>]*>(.*?)</nav>', source, re.S)
         if not panel or not re.search(r'<' + list_tag + r'\b', panel.group(1)) or '<li' not in panel.group(1):
             err(page, f'{css_class} must use the template {list_tag}/li structure')
+    if 'class="ek-diagram-card"' not in source or '<svg' not in source:
+        err(page, 'article must include an inline SVG visual diagram (.ek-diagram-card)')
+    if 'class="ek-callout"' not in source:
+        err(page, 'article must include an executive callout box (.ek-callout)')
     if 'class="ek-breadcrumb"' not in source:
         err(page, 'article hero must include the template breadcrumb')
     for detail in re.findall(r'<details\b.*?</details>', source, re.S):

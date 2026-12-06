@@ -1600,3 +1600,170 @@ body.ek-site *::after { box-sizing: border-box; }
 
 /* Sectors + client logos reused on inner pages (About) */
 .ek-site.ek-inner main > section.ek-sectors { padding-block: 44px; border-bottom: 1px solid var(--ek-line); }
+
+/* --- Article Reading UX: Sticky TOC, Visual Scannability & Print ---------- */
+.ek-article-main {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  body.ek-site.ek-article .ek-article-has-sidebar {
+    max-width: 68rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  body.ek-site.ek-article .ek-article-has-sidebar .ek-toc {
+    display: none;
+  }
+}
+
+.ek-article-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ek-article-sidebar {
+    display: block;
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.ek-sticky-toc {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  padding: 1.25rem;
+}
+
+.ek-sticky-toc-title {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ek-accent);
+  margin: 0 0 0.75rem;
+}
+
+.ek-sticky-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ek-sticky-toc a {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #475569;
+  padding: 0.4rem 0.65rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.ek-sticky-toc a:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.ek-sticky-toc a.is-active {
+  color: var(--ek-accent);
+  font-weight: 700;
+  border-left-color: var(--ek-accent);
+  background: #f0fdfa;
+}
+
+.ek-sidebar-actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ek-sidebar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.ek-sidebar-btn:hover {
+  border-color: var(--ek-accent);
+  color: var(--ek-accent);
+  background: #f0fdfa;
+}
+
+.ek-article .ek-article-main .article-prose {
+  max-width: none;
+}
+
+.ek-article .ek-article-main .article-prose > p {
+  max-width: 68ch;
+}
+
+/* Visual Scannability Components: SVG Process Diagram & Executive Callout */
+.ek-diagram-card {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid #d5e3df;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, #f8fcfb 0%, #ffffff 100%);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ek-diagram-caption {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ek-accent);
+  letter-spacing: 0.04em;
+  margin: 0 0 1rem;
+}
+
+.ek-diagram-card svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.ek-callout {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--ek-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #f0fdfa;
+}
+
+.ek-callout-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ek-accent);
+  margin: 0 0 0.4rem;
+}
+
+.ek-callout p:last-child,
+.ek-callout-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #134e4a;
+}

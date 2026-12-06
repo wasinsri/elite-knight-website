@@ -479,3 +479,90 @@ document.querySelectorAll("[data-clients-track]").forEach((track) => {
   window.addEventListener("resize", update);
   update();
 });
+
+/* Article Reading UX: Desktop Sticky TOC with active heading highlight (no progress bar). */
+(() => {
+  if (!document.body.classList.contains("ek-article")) return;
+  const wrapper = document.querySelector("article > .max-w-4xl");
+  const inlineToc = wrapper && wrapper.querySelector("nav.ek-toc");
+  if (!wrapper || !inlineToc || wrapper.classList.contains("ek-article-has-sidebar")) return;
+
+  const isEnglish = document.documentElement.lang === "en";
+  const mainCol = document.createElement("div");
+  mainCol.className = "ek-article-main";
+  while (wrapper.firstChild) mainCol.appendChild(wrapper.firstChild);
+
+  const sidebar = document.createElement("aside");
+  sidebar.className = "ek-article-sidebar";
+  sidebar.setAttribute("aria-label", isEnglish ? "On this page" : "สารบัญบทความ");
+
+  const card = document.createElement("div");
+  card.className = "ek-sticky-toc";
+
+  const title = document.createElement("span");
+  title.className = "ek-sticky-toc-title";
+  title.textContent = isEnglish ? "On this page" : "สารบัญบทความ";
+  card.appendChild(title);
+
+  const list = document.createElement("ol");
+  const tocLinks = [];
+  const sourceLinks = [...inlineToc.querySelectorAll("a[href^='#']")];
+  sourceLinks.forEach((srcLink, idx) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = srcLink.getAttribute("href");
+    a.textContent = `${idx + 1}. ${srcLink.textContent.trim()}`;
+    li.appendChild(a);
+    list.appendChild(li);
+    tocLinks.push(a);
+  });
+
+  const faqHeading = mainCol.querySelector("#article-faq-heading");
+  if (faqHeading) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#article-faq-heading";
+    a.textContent = isEnglish ? "Frequently asked questions" : "คำถามที่พบบ่อย (FAQ)";
+    li.appendChild(a);
+    list.appendChild(li);
+    tocLinks.push(a);
+  }
+  card.appendChild(list);
+
+  const actions = document.createElement("div");
+  actions.className = "ek-sidebar-actions";
+
+  const topLink = document.createElement("a");
+  topLink.href = "#main-content";
+  topLink.className = "ek-sidebar-btn";
+  topLink.textContent = isEnglish ? "Back to top ↑" : "กลับขึ้นด้านบน ↑";
+
+  actions.append(topLink);
+  card.appendChild(actions);
+  sidebar.appendChild(card);
+
+  wrapper.classList.add("ek-article-has-sidebar");
+  wrapper.append(mainCol, sidebar);
+
+  const headings = tocLinks
+    .map((a) => mainCol.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  if (!headings.length) return;
+
+  const setActive = (id) => {
+    tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+  };
+  setActive(headings[0].id);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-18% 0px -70% 0px" }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+})();
