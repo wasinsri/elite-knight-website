@@ -1570,7 +1570,7 @@ body.ek-site *::after { box-sizing: border-box; }
 /* --- Mobile call button (injected by site.js) ----------------------------- */
 .ek-call-fab { display: none; }
 @media (max-width: 767px) {
-  .ek-call-fab { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--ek-accent); color: #fff; font-size: .9375rem; font-weight: 600; box-shadow: 0 8px 24px #06202040; }
+  .ek-site .ek-call-fab { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--ek-accent); color: #fff; font-size: .9375rem; font-weight: 600; box-shadow: 0 8px 24px #06202040; }
   .ek-call-fab svg { width: 18px; height: 18px; }
   .ek-call-fab[hidden] { display: none; }
   .ek-call-fab:focus-visible { outline: 3px solid #a6dfce; outline-offset: 3px; }
