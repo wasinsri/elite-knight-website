@@ -74,3 +74,5 @@ Contact: Mobile +66 63 664 1555; email [info@ek.co.th](mailto:info@ek.co.th).
 - [XML sitemap](https://www.ek.co.th/sitemap.xml): Complete index of public HTML pages in Thai and English.
 - [Digital Transformation Handover](https://www.ek.co.th/articles/digital-transformation-service-handover.html): Service ownership, operational readiness, and acceptance evidence for digital transformation handover. Thai; English at https://www.ek.co.th/en/articles/digital-transformation-service-handover.html
 - [Shared Services Operating Model](https://www.ek.co.th/articles/shared-services-operating-model.html): Design shared services around ownership, service quality, transparent costs, and a controlled pilot for Thai enterprises. Thai; English at https://www.ek.co.th/en/articles/shared-services-operating-model.html
+
+- [Strategic PMO: Cross-Project Dependencies](https://www.ek.co.th/articles/strategic-pmo-project-dependencies.html): Agree deliverables, owners, acceptance evidence, and escalation decisions across connected projects in Thai enterprises. Thai; English at https://www.ek.co.th/en/articles/strategic-pmo-project-dependencies.html
