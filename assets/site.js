@@ -18,6 +18,7 @@ const insightResults = document.querySelector("[data-insight-results]");
 const insightSectionKicker = document.querySelector('section[aria-labelledby="article-list"] .section-kicker');
 
 const articleCategories = {
+  "business-glossary-metric-definitions": ["data-ai", "governance"],
   "strategic-pmo-project-dependencies": ["management-pmo"],
   "shared-services-operating-model": ["management-pmo"],
   "digital-transformation-service-handover": ["digital-excellence"],

@@ -76,3 +76,5 @@ Contact: Mobile +66 63 664 1555; email [info@ek.co.th](mailto:info@ek.co.th).
 - [Shared Services Operating Model](https://www.ek.co.th/articles/shared-services-operating-model.html): Design shared services around ownership, service quality, transparent costs, and a controlled pilot for Thai enterprises. Thai; English at https://www.ek.co.th/en/articles/shared-services-operating-model.html
 
 - [Strategic PMO: Cross-Project Dependencies](https://www.ek.co.th/articles/strategic-pmo-project-dependencies.html): Agree deliverables, owners, acceptance evidence, and escalation decisions across connected projects in Thai enterprises. Thai; English at https://www.ek.co.th/en/articles/strategic-pmo-project-dependencies.html
+
+- [Business Glossary and Metric Definitions](https://www.ek.co.th/articles/business-glossary-metric-definitions.html): Align business terms, metric rules, owners, and versions for consistent reporting and AI use in Thai enterprises. Thai; English at https://www.ek.co.th/en/articles/business-glossary-metric-definitions.html
