@@ -1,3 +1,27 @@
+function safeStorageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts.
+  }
+}
+
+function safeStorageRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts.
+  }
+}
+
 const translations = document.querySelectorAll("[data-th][data-en]");
 const ariaTranslations = document.querySelectorAll("[data-aria-th][data-aria-en]");
 const titleTranslations = document.querySelectorAll("[data-title-th][data-title-en]");
@@ -82,7 +106,7 @@ function initializeInsights() {
   if (!showAllButton) {
     showAllButton = document.createElement("button");
     showAllButton.type = "button";
-    showAllButton.className = "mt-10 inline-flex rounded bg-teal-700 px-5 py-3 font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-200";
+    showAllButton.className = "mt-10 inline-flex rounded bg-teal-700 px-5 py-3 font-bold text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-200";
     showAllButton.hidden = true;
     insightGrid.insertAdjacentElement("afterend", showAllButton);
   }
@@ -149,7 +173,9 @@ function applyLanguage(lang) {
   // Keep the in-place switch only for the standalone design preview.
   if (!usesLanguageUrls) {
     translations.forEach((node) => {
-      node.innerHTML = node.dataset[selected];
+      const value = node.dataset[selected] || "";
+      if (/<[a-z]/i.test(value)) node.innerHTML = value;
+      else node.textContent = value;
     });
     ariaTranslations.forEach((node) => {
       node.setAttribute("aria-label", node.dataset[`aria${selected === "th" ? "Th" : "En"}`]);
@@ -175,7 +201,7 @@ function applyLanguage(lang) {
       button.setAttribute("aria-pressed", String(isActive));
     }
   });
-  localStorage.setItem("ekLanguage", selected);
+  safeStorageSet("ekLanguage", selected);
 }
 
 langButtons.forEach((button) => {
@@ -227,18 +253,18 @@ accordionButtons.forEach((button) => {
 });
 
 if (cookieBanner && cookieAccept) {
-  const stored = localStorage.getItem("ekCookieConsent");
+  const stored = safeStorageGet("ekCookieConsent");
   const lastFocus = () => (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   cookieBanner.hidden = stored === "accepted" || stored === "declined";
   const closeBanner = (choice) => {
-    localStorage.setItem("ekCookieConsent", choice);
+    safeStorageSet("ekCookieConsent", choice);
     cookieBanner.hidden = true;
     if (choice === "accepted") window.dispatchEvent(new Event("ek:cookie-consent"));
   };
   cookieAccept.addEventListener("click", () => closeBanner("accepted"));
   document.querySelectorAll("[data-cookie-reset]").forEach((button) => {
     button.addEventListener("click", () => {
-      localStorage.removeItem("ekCookieConsent");
+      safeStorageRemove("ekCookieConsent");
       cookieBanner.hidden = false;
       cookieAccept.focus();
     });
@@ -253,7 +279,7 @@ if (cookieBanner && cookieAccept) {
   });
 }
 
-applyLanguage(usesLanguageUrls ? document.documentElement.lang : localStorage.getItem("ekLanguage") || "th");
+applyLanguage(usesLanguageUrls ? document.documentElement.lang : safeStorageGet("ekLanguage") || "th");
 initializeArticleCardActions();
 initializeInsights();
 
@@ -329,9 +355,22 @@ if (contactForm) {
 
   const setError = (field, message) => {
     const node = errorNodeFor(field);
-    if (node) node.textContent = message || "";
-    if (message) field.setAttribute("aria-invalid", "true");
-    else field.removeAttribute("aria-invalid");
+    const errorId = node ? (node.id || `${field.id}-error`) : "";
+    if (node) {
+      if (!node.id) node.id = errorId;
+      node.textContent = message || "";
+    }
+    const described = (field.getAttribute("aria-describedby") || "")
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (message) {
+      field.setAttribute("aria-invalid", "true");
+      if (errorId) described.push(errorId);
+    } else {
+      field.removeAttribute("aria-invalid");
+    }
+    if (described.length) field.setAttribute("aria-describedby", described.join(" "));
+    else field.removeAttribute("aria-describedby");
   };
 
   const validate = (field) => {
@@ -557,7 +596,12 @@ document.querySelectorAll("[data-clients-track]").forEach((track) => {
   if (!headings.length) return;
 
   const setActive = (id) => {
-    tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+    tocLinks.forEach((a) => {
+      const isCurrent = a.getAttribute("href") === `#${id}`;
+      a.classList.toggle("is-active", isCurrent);
+      if (isCurrent) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   };
   setActive(headings[0].id);
 

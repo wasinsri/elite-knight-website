@@ -6,3 +6,16 @@ exclude:
   - tools
   - "Claude outputs"
   - assets/favicon-master.png
+  - assets/favicon.png
+  - assets/favicon.svg
+  - assets/logo-mark-white.png
+  - assets/img/hero-cybersecurity.svg
+  - assets/img/hero-data-ai.svg
+  - assets/img/hero-digital-transformation.svg
+  - assets/img/hero-home.svg
+  - assets/img/hero-management.svg
+  - assets/img/hero-services.svg
+  - assets/img/hero-strategic-pmo.svg
+  - assets/img/hero-style-premium-guilloche.svg
+  - assets/img/hero-style-premium-lattice.svg
+  - assets/img/hero-style-premium-moire.svg

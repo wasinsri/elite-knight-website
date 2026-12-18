@@ -95,6 +95,8 @@ def check_consent_gate() -> None:
             continue
         if "let analyticsLoaded" not in src or "ekCookieConsent" not in src:
             err(page, "analytics is not behind the cookie-consent gate")
+        if "window.gtag" not in src:
+            err(page, "analytics loader must expose window.gtag so site.js tracking works")
         if re.search(r"<script[^>]+src=\"https://www\.googletagmanager\.com", src):
             err(page, "loads gtag.js directly instead of after consent")
 
@@ -123,9 +125,17 @@ def check_classes() -> None:
         for attr in re.findall(r'class="([^"]*)"', src):
             for token in attr.split():
                 used[token] += 1
+    for bad_var in re.findall(r"var\([^)]+\)[0-9a-fA-F]+", CSS):
+        err("assets/site.css", f'invalid CSS var() alpha concatenation: "{bad_var}"')
+    js_path = os.path.join(ROOT, "assets", "site.js")
+    if os.path.exists(js_path):
+        js_src = open(js_path, encoding="utf-8").read()
+        for attr in re.findall(r'(?:className\s*=\s*|classList\.(?:add|toggle|remove|contains)\()"([^"]+)"', js_src):
+            for token in attr.split():
+                used[token] += 1
     missing = sorted(c for c in used if c not in defined and not c.startswith(COMPONENT_PREFIXES))
     for c in missing:
-        err("assets/site.css", f'class "{c}" is used {used[c]}x in HTML but has no rule')
+        err("assets/site.css", f'class "{c}" is used {used[c]}x in HTML/JS but has no rule')
 
 
 # 6. structured data ----------------------------------------------------------
@@ -676,6 +686,144 @@ def check_og_image_dimensions() -> None:
             err(page, f"og:image URL dimensions ({mw.group(1)}x{mh.group(1)}) do not match og:image:width/height ({og_w.group(1)}x{og_h.group(1)})")
 
 
+class SiteStandardsParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.stack: list[str] = []
+        self.mismatches: list[str] = []
+        self.ids: Counter[str] = Counter()
+        self.inline_styles = 0
+        self.empty_classes = 0
+        self.navs_without_label = 0
+        self.svgs_without_a11y = 0
+        self.blank_rel_missing: list[str] = []
+        self.in_svg_depth = 0
+        self.svg_stack: list[bool] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = dict(attrs)
+        if ad.get("id"):
+            self.ids[ad["id"]] += 1
+        if "style" in ad:
+            self.inline_styles += 1
+        if "class" in ad and not (ad["class"] or "").strip():
+            self.empty_classes += 1
+        if tag == "nav" and not ad.get("aria-label") and not ad.get("aria-labelledby"):
+            self.navs_without_label += 1
+        if tag == "a" and ad.get("target") == "_blank":
+            rel = set((ad.get("rel") or "").split())
+            if not {"noopener", "noreferrer"}.issubset(rel):
+                self.blank_rel_missing.append(ad.get("href") or "")
+        if tag == "svg":
+            self.in_svg_depth += 1
+            ok = ad.get("aria-hidden") == "true" or bool(ad.get("aria-label") or ad.get("aria-labelledby"))
+            self.svg_stack.append(ok)
+        elif tag == "title" and self.in_svg_depth > 0 and self.svg_stack:
+            self.svg_stack[-1] = True
+        if tag not in ArticleTagBalanceParser.VOID_ELEMENTS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = dict(attrs)
+        if ad.get("id"):
+            self.ids[ad["id"]] += 1
+        if "style" in ad:
+            self.inline_styles += 1
+        if "class" in ad and not (ad["class"] or "").strip():
+            self.empty_classes += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "svg" and self.in_svg_depth > 0:
+            self.in_svg_depth -= 1
+            if self.svg_stack and not self.svg_stack.pop():
+                self.svgs_without_a11y += 1
+        if not self.stack or self.stack[-1] != tag:
+            expected = self.stack[-1] if self.stack else "no open tag"
+            self.mismatches.append(f"closed </{tag}> while expecting </{expected}>")
+            return
+        self.stack.pop()
+
+
+def check_site_standards() -> None:
+    """Enforce site-wide HTML, accessibility, SEO, shell, and bilingual standards."""
+    for page, src in SOURCES.items():
+        is_en = page.startswith("en/")
+        language = "en" if is_en else "th"
+
+        parser_obj = SiteStandardsParser()
+        parser_obj.feed(src)
+        if parser_obj.mismatches or parser_obj.stack:
+            detail = parser_obj.mismatches[0] if parser_obj.mismatches else f"unclosed <{parser_obj.stack[-1]}>"
+            err(page, f"unbalanced HTML tags: {detail}")
+        for dup_id, cnt in parser_obj.ids.items():
+            if cnt > 1:
+                err(page, f'duplicate id="{dup_id}" ({cnt}x)')
+        if parser_obj.inline_styles:
+            err(page, f"found {parser_obj.inline_styles} inline style attribute(s); move styles to assets/site.css")
+        if parser_obj.empty_classes:
+            err(page, f'found {parser_obj.empty_classes} empty class="" attribute(s)')
+        if parser_obj.navs_without_label:
+            err(page, f"found {parser_obj.navs_without_label} <nav> landmark(s) without aria-label")
+        if parser_obj.svgs_without_a11y:
+            err(page, f"found {parser_obj.svgs_without_a11y} <svg> element(s) without aria-hidden or accessible label")
+        if parser_obj.blank_rel_missing:
+            err(page, 'target="_blank" links must include rel="noopener noreferrer"')
+
+        body_no_script = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", src, flags=re.S | re.I)
+        if re.search(r"&(?![a-zA-Z]+;|#\d+;|#x[0-9a-fA-F]+;)", body_no_script):
+            err(page, "contains unescaped '&' in HTML; use '&amp;'")
+
+        header_m = re.search(r"<header\b[^>]*>(.*?)</header>", src, re.S | re.I)
+        if header_m:
+            hdr = header_m.group(1)
+            if "ความเชี่ยวชาญ" in hdr or ">Expertise<" in hdr:
+                err(page, "header navigation uses legacy About label (ความเชี่ยวชาญ/Expertise)")
+            if 'hreflang="th"' not in hdr or 'hreflang="en"' not in hdr:
+                err(page, "header language switcher is missing hreflang attributes")
+            if 'aria-label="Elite Knight home"' not in hdr:
+                err(page, 'header brand link is missing aria-label="Elite Knight home"')
+
+        footer_m = re.search(r"<footer\b[^>]*>(.*?)</footer>", src, re.S | re.I)
+        if footer_m:
+            footer_links = re.findall(r'<a\b[^>]*href="([^"]+)"', footer_m.group(1))
+            if len(footer_links) != 11:
+                err(page, f"standard footer must have 11 links (2 social, 7 site/policy, tel, mailto), found {len(footer_links)}")
+
+        body_only = re.sub(r"<head\b[^>]*>.*?</head>", "", src, flags=re.S | re.I)
+        if "images.unsplash.com" in body_only and 'rel="preconnect" href="https://images.unsplash.com"' not in src:
+            err(page, "uses images.unsplash.com without preconnect link in <head>")
+
+        if page not in ("404.html", "en/404.html"):
+            for meta in ("og:locale", "og:locale:alternate", "og:image:width", "og:image:height", "twitter:title", "twitter:description"):
+                if not re.search(rf'<meta (?:name|property)="{re.escape(meta)}" content="[^"]+"', src):
+                    err(page, f"missing {meta} metadata")
+
+        if is_en:
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S):
+                try:
+                    data = json.loads(block)
+                except json.JSONDecodeError:
+                    continue
+                nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+                for node in nodes:
+                    if isinstance(node, dict) and node.get("@type") == "BreadcrumbList":
+                        for item in node.get("itemListElement", []):
+                            u = item.get("item", "")
+                            if u in ("https://www.ek.co.th/", "https://www.ek.co.th/index.html"):
+                                err(page, f"English BreadcrumbList links to Thai root URL: {u}")
+
+        for match in re.finditer(
+            rf'<(?P<tag>[a-z][a-z0-9]*)\b(?P<attrs>[^>]*\bdata-{language}="(?P<value>[^"]*)"[^>]*)>'
+            rf'(?P<inner>[^<]*)</(?P=tag)>',
+            src,
+            re.S | re.I,
+        ):
+            expected = re.sub(r"\s+", " ", html.unescape(match.group("value"))).strip()
+            actual = re.sub(r"\s+", " ", html.unescape(match.group("inner"))).strip()
+            if actual != expected:
+                err(page, f"visible {language.upper()} text does not match its data-{language} value: {actual[:55]}")
+
+
 def main() -> int:
     for check in (
         check_cache_version, check_shell, check_consent_gate, check_no_cdn,
@@ -683,7 +831,7 @@ def main() -> int:
         check_metadata, check_language_pairs, check_article_layout,
         check_article_metadata,
         check_article_pair, check_card_reading_buttons,
-        check_llms_txt, check_og_image_dimensions,
+        check_llms_txt, check_og_image_dimensions, check_site_standards,
     ):
         check()
 
