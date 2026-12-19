@@ -19,5 +19,3 @@ exclude:
   - assets/img/hero-style-premium-guilloche.svg
   - assets/img/hero-style-premium-lattice.svg
   - assets/img/hero-style-premium-moire.svg
-  # Client logos are served as WebP; the PNG sources stay in the repo only.
-  - "assets/img/clients/*.png"

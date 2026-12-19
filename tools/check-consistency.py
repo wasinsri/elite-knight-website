@@ -1046,18 +1046,18 @@ SKIP_LINK = {
     "en": '<a class="skip-link" href="#main-content">Skip to main content</a>',
 }
 H1_CLASS = {
-    "article": "text-4xl font-black tracking-tight md:text-6xl",
-    "category": "mt-4 text-4xl font-black md:text-6xl",
-    "service": "max-w-5xl text-4xl font-black tracking-tight md:text-6xl",
-    "hub": "max-w-4xl text-4xl font-black tracking-tight md:text-6xl",
-    "404": "mt-4 max-w-3xl text-4xl font-black text-slate-950 md:text-6xl",
+    "article": "text-4xl font-bold tracking-tight md:text-6xl",
+    "category": "mt-4 text-4xl font-bold md:text-6xl",
+    "service": "max-w-5xl text-4xl font-bold tracking-tight md:text-6xl",
+    "hub": "max-w-4xl text-4xl font-bold tracking-tight md:text-6xl",
+    "404": "mt-4 max-w-3xl text-4xl font-bold ek-text-ink md:text-6xl",
     "home": None,
 }
 EMPTY_VALUE_ALLOWED = {"alt", "value"}
 PRIORITY_IMAGE_REQUIRED = {"home", "service", "services"}
 ARTICLE_KEYS = [
     "@type", "@id", "mainEntityOfPage", "headline", "description", "image", "datePublished", "dateModified",
-    "author", "publisher", "articleSection", "inLanguage", "wordCount", "timeRequired", "about", "mentions",
+    "author", "publisher", "articleSection", "inLanguage", "wordCount", "about", "mentions",
     "speakable", "isAccessibleForFree",
 ]
 ARTICLE_AUTHOR = {
@@ -1192,8 +1192,6 @@ def check_article_schema(page: str, src: str, language: str) -> None:
     url = canonical.group(1) if canonical else ""
     meta = {m.group(1): html.unescape(m.group(2))
             for m in re.finditer(r'<meta property="(article:[a-z_]+)" content="([^"]*)"', src)}
-    hero = re.search(r"page-hero.*?</section>", src, re.S)
-    minutes = re.search(r"(\d+)\s*(?:นาที|min)", hero.group(0)) if hero else None
     expected = {
         "@id": url + "#article",
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
@@ -1203,7 +1201,6 @@ def check_article_schema(page: str, src: str, language: str) -> None:
         "publisher": {"@id": "https://www.ek.co.th/#organization"},
         "articleSection": meta.get("article:section"),
         "inLanguage": "en" if language == "en" else "th-TH",
-        "timeRequired": f"PT{minutes.group(1)}M" if minutes else None,
         "speakable": ARTICLE_SPEAKABLE,
         "isAccessibleForFree": True,
     }
@@ -1231,7 +1228,7 @@ def check_article_schema(page: str, src: str, language: str) -> None:
             pair_node = json.loads(pair_block.group(1))["@graph"][1] if pair_block else {}
         except (json.JSONDecodeError, KeyError, IndexError, TypeError):
             pair_node = {}
-        for key in ("about", "mentions", "articleSection", "timeRequired", "datePublished"):
+        for key in ("about", "mentions", "articleSection", "datePublished"):
             if node.get(key) != pair_node.get(key):
                 err(page, f"BlogPosting {key} differs between the Thai and English versions")
 
@@ -1310,6 +1307,13 @@ def check_code_standards() -> None:
         if kind == "services" and len(re.findall(r'data-accordion-button[^>]*><span class="ek-service-icon" aria-hidden="true"><svg ', src)) != 5:
             err(page, "each service accordion button must contain its icon in the HTML")
 
+        # Reading time is not shown anywhere (decision 19 Dec 2026).
+        meta_lines = " ".join(re.findall(r'<p class="article-meta[^"]*">.*?</p>', src, re.S))
+        hero_block = re.search(r"<header\b[^>]*page-hero.*?</header>", src, re.S)
+        shown = re.sub(r"<[^>]+>", " ", meta_lines + " " + (hero_block.group(0) if hero_block else ""))
+        if re.search(r"\d+\s*(?:นาที|min(?:ute)?s?\b)", shown) or '"timeRequired"' in src:
+            err(page, "do not show a reading time (cards, article hero, or timeRequired in JSON-LD)")
+
         if kind == "article":
             if (src.count("ek-article-has-sidebar") != 1 or src.count('<div class="ek-article-main">') != 1
                     or len(re.findall(r'<aside class="ek-article-sidebar" aria-label="[^"]+"></aside>', src)) != 1):
@@ -1326,6 +1330,7 @@ def check_code_standards() -> None:
             err("assets/site.js", reason)
 
 
+FONT_SIZE_EXCEPTIONS = {"inherit", "100%", "1.2em", "8rem", "12rem"}  # 404 numerals, icon glyph
 ALLOWED_MEDIA_QUERIES = {
     "(min-width: 640px)", "(min-width: 768px)", "(min-width: 1024px)",
     "(max-width: 639.98px)", "(max-width: 767.98px)", "(max-width: 1023.98px)",
@@ -1355,6 +1360,43 @@ def check_css_standards() -> None:
         err(page, "write decimals with a leading zero (0.875rem, not .875rem)")
     if re.search(r"transition[^;{}]*?(?<![\w.])\d*\.?\d+s\b", rules):
         err(page, "write transition times in ms")
+    steps = set(re.findall(r"--ek-text-(\d+):", root.group(1)))
+    for value in sorted({v.strip() for v in re.findall(r"(?<![\w-])font-size\s*:\s*([^;}]+)", rules)}):
+        token = re.fullmatch(r"var\(--ek-text-(\d+)\)", value)
+        if token and token.group(1) in steps:
+            continue
+        if value.startswith("clamp(") or value in FONT_SIZE_EXCEPTIONS:
+            continue
+        err(page, f"font-size {value} is outside the type scale; use var(--ek-text-<px>) from :root")
+    if len({c for c in re.findall(r"font-size\s*:\s*(clamp\([^;}]+\))", rules)}) > 6:
+        err(page, "keep fluid heading sizes (clamp) to six or fewer")
+    for value in sorted({v.strip() for v in re.findall(r"(?<![\w-])border-radius\s*:\s*([^;}]+)", rules)}):
+        if value != "0" and not re.fullmatch(r"(?:0|var\(--ek-radius-(?:sm|md|lg|pill)\))(?: (?:0|var\(--ek-radius-(?:sm|md|lg|pill)\))){0,3}", value):
+            err(page, f"border-radius {value} is outside the radius scale; use var(--ek-radius-sm|md|lg|pill)")
+    for value in sorted({v.strip() for v in re.findall(r"(?<![\w-])box-shadow\s*:\s*([^;}]+)", rules)}):
+        if value != "none" and not re.fullmatch(r"var\(--ek-shadow-(?:sm|md|lg)\)", value) and not value.startswith("0 0 0 2px var(--ek-ring"):
+            err(page, f"box-shadow {value} is outside the shadow scale; use var(--ek-shadow-sm|md|lg)")
+    # Every colour has a name: no literal colours outside :root, except in utilities whose
+    # name carries the opacity (border-white/60) and the black used by mask-image.
+    for line in rules.split("\n"):
+        if line.lstrip().startswith(":where(.ek-site)") and re.search(r"\\/\d+", line):
+            continue
+        if "mask-image" in line:
+            continue
+        literal = re.search(r"rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b", line)
+        if literal:
+            err(page, f"colour {literal.group(0)} is written directly; define it in :root and use var(--ek-...)")
+    # Utilities mean what their names say: only their own :where(.ek-site) rule may style them.
+    utilities = set()
+    for selector in re.findall(r":where\(\.ek-site\)\s*(\.[^\s{,:>]+(?:\\:[^\s{,>]+)?)", css):
+        utilities.add(re.sub(r"\\(.)", r"\1", selector[1:]).split(":hover")[0].split(":focus")[0])
+    for selector in re.findall(r"(?:^|\})\s*([^{}@]+?)\s*\{", css):
+        if selector.lstrip().startswith(":where(.ek-site)") or selector.lstrip().startswith(":root"):
+            continue
+        for name in re.findall(r"\.((?:\\.|[\w-])+)", selector):
+            if re.sub(r"\\(.)", r"\1", name) in utilities:
+                err(page, f"rule '{re.sub(chr(92) + 's+', ' ', selector.strip())[:70]}' restyles utility .{name}; give the element a component class instead")
+                break
     for query in sorted({re.sub(r"\s+", " ", q).strip() for q in re.findall(r"@media([^{]+)\{", css)} - ALLOWED_MEDIA_QUERIES):
         err(page, f"media query outside the 640 / 768 / 1024 breakpoint set: {query}")
     for src_page, src in SOURCES.items():
