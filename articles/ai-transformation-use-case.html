@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="th" data-language-routing="true"><head>
+<!DOCTYPE html>
+<html lang="th" data-language-routing="true">
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AI Transformation: เริ่มจาก Use Case | Elite Knight</title>
@@ -20,221 +22,219 @@
     <meta name="twitter:description" content="แนวทางเริ่ม AI Transformation จาก business use case, data readiness, feasibility, AI governance และการนำ AI ไปใช้งานจริง">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
     <meta name="twitter:image:alt" content="ภาพอินเทอร์เฟซปัญญาประดิษฐ์ สื่อถึงการนำ AI มาใช้ในธุรกิจ">
-
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
     <script>
       let analyticsLoaded = false;
-      function loadAnalytics() {
-        if (analyticsLoaded) return;
+      function loadAnalytics(analyticsId) {
+        if (!hasAnalyticsConsent() || analyticsLoaded) return;
         analyticsLoaded = true;
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function gtag(){window.dataLayer.push(arguments);};
         const analytics = document.createElement("script");
         analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=G-N7QHVHER9F";
-        analytics.addEventListener("load", function () {
-          gtag("js", new Date());
-          gtag("config", "G-N7QHVHER9F");
+        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
+        analytics.addEventListener("load", () => {
+          if (!hasAnalyticsConsent()) {
+            analyticsLoaded = false;
+            return;
+          }
+          window.gtag = function gtag() { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", analyticsId);
         });
+        analytics.addEventListener("error", () => { analyticsLoaded = false; });
         document.head.appendChild(analytics);
       }
-      try {
-        if (localStorage.getItem("ekCookieConsent") === "accepted") {
-          window.addEventListener("load", loadAnalytics, { once: true });
-        }
-      } catch (e) {}
-      window.addEventListener("ek:cookie-consent", loadAnalytics, { once: true });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://www.ek.co.th/#organization",
-      "name": "Elite Knight Co., Ltd.",
-      "alternateName": "บริษัท เอลีท ไนท์ จำกัด",
-      "url": "https://www.ek.co.th/",
-      "logo": "https://www.ek.co.th/assets/logo.jpg",
-      "image": "https://www.ek.co.th/assets/logo.jpg",
-      "telephone": "+66-63-664-1555",
-      "email": "info@ek.co.th",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road",
-        "addressLocality": "Thawi Watthana",
-        "addressRegion": "Bangkok",
-        "postalCode": "10170",
-        "addressCountry": "TH"
-      },
-      "openingHours": "Mo-Fr 09:00-17:30",
-      "areaServed": [
-        "Thailand",
-        "Bangkok"
-      ],
-      "knowsAbout": [
-        "Data Strategy",
-        "Artificial Intelligence",
-        "AI Governance",
-        "Cybersecurity",
-        "Digital Transformation",
-        "Digital Excellence",
-        "Management Consulting",
-        "Strategic PMO",
-        "Data Governance",
-        "ISO/IEC 42001",
-        "ISO/IEC 27001",
-        "NIST Cybersecurity Framework",
-        "COBIT",
-        "ITIL"
-      ],
-      "slogan": "Engineering the Future with Data and AI",
-      "sameAs": [
-        "https://www.linkedin.com/company/elite-knight/",
-        "https://www.facebook.com/ek.co.th"
-      ]
-    },
-    {
-      "@type": "BlogPosting",
-      "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html#article",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html"
-      },
-      "headline": "AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI",
-      "description": "แนวทางเริ่ม AI Transformation จาก business use case, data readiness, feasibility, AI governance และการนำ AI ไปใช้งานจริง",
-      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80",
-      "datePublished": "2026-05-17",
-      "dateModified": "2026-10-18",
-      "author": {
-        "@type": "Person",
-        "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
-        "name": "Wasin Srisawat",
-        "jobTitle": "Consultant",
-        "worksFor": {
-          "@id": "https://www.ek.co.th/#organization"
-        }
-      },
-      "publisher": {
-        "@id": "https://www.ek.co.th/#organization"
-      },
-      "articleSection": "Data & AI",
-      "inLanguage": "th-TH",
-      "wordCount": 3277,
-      "timeRequired": "PT11M",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Artificial intelligence"
-        }
-      ],
-      "mentions": [
-        {
-          "@type": "Thing",
-          "name": "Data governance"
-        },
-        {
-          "@type": "Thing",
-          "name": "AI governance"
-        },
-        {
-          "@type": "Thing",
-          "name": "Generative artificial intelligence"
-        }
-      ],
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": [
-          "h1",
-          ".ek-takeaways"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.ek.co.th/#organization",
+            "name": "Elite Knight Co., Ltd.",
+            "alternateName": "บริษัท เอลีท ไนท์ จำกัด",
+            "url": "https://www.ek.co.th/",
+            "logo": "https://www.ek.co.th/assets/logo.jpg",
+            "image": "https://www.ek.co.th/assets/logo.jpg",
+            "telephone": "+66-63-664-1555",
+            "email": "info@ek.co.th",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road",
+              "addressLocality": "Thawi Watthana",
+              "addressRegion": "Bangkok",
+              "postalCode": "10170",
+              "addressCountry": "TH"
+            },
+            "openingHours": "Mo-Fr 09:00-17:30",
+            "areaServed": [
+              "Thailand",
+              "Bangkok"
+            ],
+            "knowsAbout": [
+              "Data Strategy",
+              "Artificial Intelligence",
+              "AI Governance",
+              "Cybersecurity",
+              "Digital Transformation",
+              "Digital Excellence",
+              "Management Consulting",
+              "Strategic PMO",
+              "Data Governance",
+              "ISO/IEC 42001",
+              "ISO/IEC 27001",
+              "NIST Cybersecurity Framework",
+              "COBIT",
+              "ITIL"
+            ],
+            "slogan": "Engineering the Future with Data and AI",
+            "sameAs": [
+              "https://www.linkedin.com/company/elite-knight/",
+              "https://www.facebook.com/ek.co.th"
+            ]
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html#article",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html"
+            },
+            "headline": "AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI",
+            "description": "แนวทางเริ่ม AI Transformation จาก business use case, data readiness, feasibility, AI governance และการนำ AI ไปใช้งานจริง",
+            "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80",
+            "datePublished": "2026-05-17",
+            "dateModified": "2026-10-18",
+            "author": {
+              "@type": "Person",
+              "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
+              "name": "Wasin Srisawat",
+              "jobTitle": "Consultant",
+              "worksFor": {
+                "@id": "https://www.ek.co.th/#organization"
+              }
+            },
+            "publisher": {
+              "@id": "https://www.ek.co.th/#organization"
+            },
+            "articleSection": "Data & AI",
+            "inLanguage": "th-TH",
+            "wordCount": 3277,
+            "timeRequired": "PT11M",
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "Artificial intelligence"
+              }
+            ],
+            "mentions": [
+              {
+                "@type": "Thing",
+                "name": "Data governance"
+              },
+              {
+                "@type": "Thing",
+                "name": "AI governance"
+              },
+              {
+                "@type": "Thing",
+                "name": "Generative artificial intelligence"
+              }
+            ],
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [
+                "h1",
+                ".ek-takeaways"
+              ]
+            },
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "AI Transformation ควรเริ่มจากอะไร",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ทำไม AI use case ต้องเชื่อมกับ governance",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Elite Knight ช่วยเรื่อง AI Transformation อย่างไร",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "องค์กรควรเริ่มจาก use case กี่รายการ",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "หน้าแรก",
+                "item": "https://www.ek.co.th/index.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "คลังความรู้",
+                "item": "https://www.ek.co.th/insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Data & AI",
+                "item": "https://www.ek.co.th/data-ai-insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI",
+                "item": "https://www.ek.co.th/articles/ai-transformation-use-case.html"
+              }
+            ]
+          }
         ]
-      },
-      "isAccessibleForFree": true
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "AI Transformation ควรเริ่มจากอะไร",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ทำไม AI use case ต้องเชื่อมกับ governance",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Elite Knight ช่วยเรื่อง AI Transformation อย่างไร",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "องค์กรควรเริ่มจาก use case กี่รายการ",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.ek.co.th/articles/ai-transformation-use-case.html#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "หน้าแรก",
-          "item": "https://www.ek.co.th/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "คลังความรู้",
-          "item": "https://www.ek.co.th/insights.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Data & AI",
-          "item": "https://www.ek.co.th/data-ai-insights.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI",
-          "item": "https://www.ek.co.th/articles/ai-transformation-use-case.html"
-        }
-      ]
-    }
-  ]
-}
+      }
     </script>
     <link rel="alternate" hreflang="th" href="https://www.ek.co.th/articles/ai-transformation-use-case.html">
     <link rel="alternate" hreflang="en" href="https://www.ek.co.th/en/articles/ai-transformation-use-case.html">
@@ -247,31 +247,102 @@
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button="" aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เปิดเมนูหลัก" data-aria-en="Open main menu" data-th="เมนู" data-en="Menu" aria-label="เปิดเมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 md:flex"><a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a><div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector"><a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-transformation-use-case.html" hreflang="th" lang="th" aria-current="page">TH</a><a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-transformation-use-case.html" hreflang="en" lang="en">EN</a></div></div>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button="" aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="hidden items-center gap-7 md:flex">
+          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-transformation-use-case.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-transformation-use-case.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu=""><div class="grid gap-3"><a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a><a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a><a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a><div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector"><a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-transformation-use-case.html" hreflang="th" lang="th" aria-current="page">TH</a><a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-transformation-use-case.html" hreflang="en" lang="en">EN</a></div></div></div>
+      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu="">
+        <div class="grid gap-3">
+          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
+          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
+          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a>
+          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-transformation-use-case.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-transformation-use-case.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
+      </div>
     </header>
     <main id="main-content" tabindex="-1">
       <article>
-        <header class="page-hero py-24 text-white"><div class="mx-auto max-w-4xl px-5 lg:px-8"><nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb"><ol><li><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li><li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a></li><li><a href="../data-ai-insights.html" data-th="Data &amp; AI" data-en="Data &amp; AI">Data &amp; AI</a></li><li><span aria-current="page" data-th="AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI" data-en="AI Transformation Starts with Use Cases, Not Just AI Tools">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</span></li></ol></nav><p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Data &amp; AI</p><h1 class="text-4xl font-black tracking-tight md:text-6xl">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</h1><p class="mt-6 text-lg leading-8 text-slate-100">AI ที่สร้างผลลัพธ์ได้จริงควรเริ่มจากปัญหาทางธุรกิจ ข้อมูลที่พร้อม และการนำไปใช้งานจริง ไม่ใช่เริ่มจากเครื่องมือเพียงอย่างเดียว</p><p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ 17 พฤษภาคม 2569 (ค.ศ. 2026) · 11 นาทีในการอ่าน</p></div></header>
+        <header class="page-hero py-24 text-white">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+              <ol>
+                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li>
+                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a></li>
+                <li><a href="../data-ai-insights.html" data-th="Data &amp; AI" data-en="Data &amp; AI">Data &amp; AI</a></li>
+                <li><span aria-current="page" data-th="AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI" data-en="AI Transformation Starts with Use Cases, Not Just AI Tools">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</span></li>
+              </ol>
+            </nav>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Data &amp; AI</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">AI ที่สร้างผลลัพธ์ได้จริงควรเริ่มจากปัญหาทางธุรกิจ ข้อมูลที่พร้อม และการนำไปใช้งานจริง ไม่ใช่เริ่มจากเครื่องมือเพียงอย่างเดียว</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ 17 พฤษภาคม 2569 (ค.ศ. 2026) · 11 นาทีในการอ่าน</p>
+          </div>
+        </header>
         <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" aria-label="Share this article"><a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-button" href="https://x.com/intent/post?text=AI%20Transformation%20Starts%20with%20Use%20Cases&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">X</a></div>
+          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="share-button" href="https://x.com/intent/post?text=AI%20Transformation%20Starts%20with%20Use%20Cases&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-transformation-use-case.html" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
           <div class="article-prose space-y-6">
             <p>ในช่วงไม่กี่ปีที่ผ่านมา AI กลายเป็นประเด็นสำคัญขององค์กรแทบทุกอุตสาหกรรม ผู้บริหารจำนวนมากเริ่มตั้งคำถามว่าองค์กรควรนำ AI มาใช้ตรงไหน ใช้อย่างไร และจะสร้างผลลัพธ์ทางธุรกิจได้จริงหรือไม่</p>
             <p>หลายองค์กรเริ่มต้นจากการทดลองใช้เครื่องมือ AI เช่น Chatbot, Generative AI, Analytics Platform หรือ Automation Tool แต่หลังจากทดลองไประยะหนึ่ง กลับพบว่า AI ยังไม่สามารถสร้างผลลัพธ์ที่ชัดเจน บางโครงการหยุดอยู่แค่ Proof of Concept บางโครงการมีเทคโนโลยีที่ดีแต่ไม่ถูกนำไปใช้จริง และบางโครงการไม่สามารถวัดผลลัพธ์ทางธุรกิจได้</p>
             <p>สาเหตุสำคัญคือ องค์กรจำนวนมากเริ่มต้น AI Transformation จากคำถามว่า “เราควรใช้เครื่องมือ AI อะไร” แทนที่จะเริ่มจากคำถามที่สำคัญกว่า คือ “AI ควรช่วยแก้ปัญหาทางธุรกิจเรื่องใด”</p>
-            <p>AI Transformation ที่สร้างผลลัพธ์ได้จริงจึงไม่ควรเริ่มจากเทคโนโลยี แต่ควรเริ่มจาก Use Case ที่ชัดเจน มีคุณค่าทางธุรกิจ ข้อมูลพร้อม และสามารถนำไปใช้งานจริงได้ในบริบทขององค์กร</p><aside class="ek-takeaways" aria-label="Key takeaways"><p data-th="สรุปสาระสำคัญ" data-en="Key takeaways">สรุปสาระสำคัญ</p><ul><li data-th="AI Transformation ที่ได้ผลเริ่มจากปัญหาธุรกิจที่วัดได้ ไม่ได้เริ่มจากการเลือกเครื่องมือ" data-en="Effective AI transformation starts from a measurable business problem, not from picking a tool.">AI Transformation ที่ได้ผลเริ่มจากปัญหาธุรกิจที่วัดได้ ไม่ได้เริ่มจากการเลือกเครื่องมือ</li><li data-th="ประเมิน use case ด้วยสามมิติคู่กันเสมอ ได้แก่ คุณค่าทางธุรกิจ ความพร้อมของข้อมูล และความเป็นไปได้ในการนำไปใช้จริง" data-en="Assess every use case on three dimensions together: business value, data readiness, and implementation feasibility.">ประเมิน use case ด้วยสามมิติคู่กันเสมอ ได้แก่ คุณค่าทางธุรกิจ ความพร้อมของข้อมูล และความเป็นไปได้ในการนำไปใช้จริง</li><li data-th="จุดที่โครงการมักสะดุดคือช่วงจาก PoC สู่ production ซึ่งต้องการ operating model, data pipeline และ governance ไม่ใช่โมเดลที่ดีกว่าเดิม" data-en="Projects usually stall between PoC and production, which needs an operating model, data pipelines, and governance rather than a better model.">จุดที่โครงการมักสะดุดคือช่วงจาก PoC สู่ production ซึ่งต้องการ operating model, data pipeline และ governance ไม่ใช่โมเดลที่ดีกว่าเดิม</li></ul></aside><nav class="ek-toc" aria-label="Table of contents"><p data-th="ในบทความนี้" data-en="In this article">ในบทความนี้</p><ol><li><a href="#why-starting-with-ai-tools-may-not-be-enough" data-th="ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?" data-en="Why is starting with AI tools not enough?">ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?</a></li><li><a href="#good-ai-use-cases-start-with-a-business-problem" data-th="AI Use Case ที่ดีเริ่มจากอะไร?" data-en="What does a good AI use case start from?">AI Use Case ที่ดีเริ่มจากอะไร?</a></li><li><a href="#assess-use-cases-across-three-dimensions-value-data-and-feas" data-th="ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility" data-en="How do you assess a use case? Value, data, and feasibility">ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility</a></li><li><a href="#moving-from-poc-to-production-is-where-many-organizations-st" data-th="ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?" data-en="Why do organizations stall moving from PoC to production?">ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?</a></li><li><a href="#generative-ai-needs-especially-clear-use-cases" data-th="Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?" data-en="How clear must a Generative AI use case be?">Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?</a></li><li><a href="#the-executive-role-in-ai-transformation" data-th="ผู้บริหารมีบทบาทอะไรใน AI Transformation?" data-en="What is the executive role in AI transformation?">ผู้บริหารมีบทบาทอะไรใน AI Transformation?</a></li><li><a href="#effective-ai-transformation-takes-a-whole-system-view" data-th="AI Transformation ที่ได้ผลต้องมององค์ประกอบใดบ้าง?" data-en="Which parts of the system must AI transformation cover?">AI Transformation ที่ได้ผลต้องมององค์ประกอบใดบ้าง?</a></li><li><a href="#conclusion-start-with-use-cases-then-choose-tools" data-th="สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ" data-en="Conclusion: Start with Use Cases, Then Choose Tools">สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ</a></li></ol></nav>
+            <p>AI Transformation ที่สร้างผลลัพธ์ได้จริงจึงไม่ควรเริ่มจากเทคโนโลยี แต่ควรเริ่มจาก Use Case ที่ชัดเจน มีคุณค่าทางธุรกิจ ข้อมูลพร้อม และสามารถนำไปใช้งานจริงได้ในบริบทขององค์กร</p>
+            <aside class="ek-takeaways" aria-label="Key takeaways">
+              <p data-th="สรุปสาระสำคัญ" data-en="Key takeaways">สรุปสาระสำคัญ</p>
+              <ul>
+                <li data-th="AI Transformation ที่ได้ผลเริ่มจากปัญหาธุรกิจที่วัดได้ ไม่ได้เริ่มจากการเลือกเครื่องมือ" data-en="Effective AI transformation starts from a measurable business problem, not from picking a tool.">AI Transformation ที่ได้ผลเริ่มจากปัญหาธุรกิจที่วัดได้ ไม่ได้เริ่มจากการเลือกเครื่องมือ</li>
+                <li data-th="ประเมิน use case ด้วยสามมิติคู่กันเสมอ ได้แก่ คุณค่าทางธุรกิจ ความพร้อมของข้อมูล และความเป็นไปได้ในการนำไปใช้จริง" data-en="Assess every use case on three dimensions together: business value, data readiness, and implementation feasibility.">ประเมิน use case ด้วยสามมิติคู่กันเสมอ ได้แก่ คุณค่าทางธุรกิจ ความพร้อมของข้อมูล และความเป็นไปได้ในการนำไปใช้จริง</li>
+                <li data-th="จุดที่โครงการมักสะดุดคือช่วงจาก PoC สู่ production ซึ่งต้องการ operating model, data pipeline และ governance ไม่ใช่โมเดลที่ดีกว่าเดิม" data-en="Projects usually stall between PoC and production, which needs an operating model, data pipelines, and governance rather than a better model.">จุดที่โครงการมักสะดุดคือช่วงจาก PoC สู่ production ซึ่งต้องการ operating model, data pipeline และ governance ไม่ใช่โมเดลที่ดีกว่าเดิม</li>
+              </ul>
+            </aside>
+            <nav class="ek-toc" aria-label="Table of contents">
+              <p data-th="ในบทความนี้" data-en="In this article">ในบทความนี้</p>
+              <ol>
+                <li><a href="#why-starting-with-ai-tools-may-not-be-enough" data-th="ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?" data-en="Why is starting with AI tools not enough?">ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?</a></li>
+                <li><a href="#good-ai-use-cases-start-with-a-business-problem" data-th="AI Use Case ที่ดีเริ่มจากอะไร?" data-en="What does a good AI use case start from?">AI Use Case ที่ดีเริ่มจากอะไร?</a></li>
+                <li><a href="#assess-use-cases-across-three-dimensions-value-data-and-feas" data-th="ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility" data-en="How do you assess a use case? Value, data, and feasibility">ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility</a></li>
+                <li><a href="#moving-from-poc-to-production-is-where-many-organizations-st" data-th="ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?" data-en="Why do organizations stall moving from PoC to production?">ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?</a></li>
+                <li><a href="#generative-ai-needs-especially-clear-use-cases" data-th="Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?" data-en="How clear must a Generative AI use case be?">Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?</a></li>
+                <li><a href="#the-executive-role-in-ai-transformation" data-th="ผู้บริหารมีบทบาทอะไรใน AI Transformation?" data-en="What is the executive role in AI transformation?">ผู้บริหารมีบทบาทอะไรใน AI Transformation?</a></li>
+                <li><a href="#effective-ai-transformation-takes-a-whole-system-view" data-th="AI Transformation ที่ได้ผลต้องมององค์ประกอบใดบ้าง?" data-en="Which parts of the system must AI transformation cover?">AI Transformation ที่ได้ผลต้องมององค์ประกอบใดบ้าง?</a></li>
+                <li><a href="#conclusion-start-with-use-cases-then-choose-tools" data-th="สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ" data-en="Conclusion: Start with Use Cases, Then Choose Tools">สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ</a></li>
+              </ol>
+            </nav>
             <h2 id="why-starting-with-ai-tools-may-not-be-enough" data-th="ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?" data-en="Why is starting with AI tools not enough?">ทำไมการเริ่มจากเครื่องมือ AI จึงไม่เพียงพอ?</h2>
             <p data-th="การเลือกเครื่องมือ AI เป็นเรื่องสำคัญ แต่ไม่ควรเป็นจุดเริ่มต้นของการเปลี่ยนผ่านองค์กรด้วย AI เพราะเครื่องมือเป็นเพียงส่วนหนึ่งของภาพรวมเท่านั้น" data-en="Selecting AI tools matters, but it should not be the starting point for organizational transformation. Tools are only one part of the overall picture.">การเลือกเครื่องมือ AI เป็นเรื่องสำคัญ แต่ไม่ควรเป็นจุดเริ่มต้นของการเปลี่ยนผ่านองค์กรด้วย AI เพราะเครื่องมือเป็นเพียงส่วนหนึ่งของภาพรวมเท่านั้น</p>
             <p data-th="องค์กรอาจมี AI Platform ที่ทันสมัย มี Generative AI Tool ที่มีความสามารถสูง หรือมีระบบ Machine Learning ที่ซับซ้อน แต่หากยังไม่ชัดเจนว่าเทคโนโลยีเหล่านั้นจะถูกนำไปใช้แก้ปัญหาอะไร ผลลัพธ์ที่ต้องการคืออะไร และใครจะเป็นผู้ใช้งานจริง โครงการ AI ก็มีโอกาสสูงที่จะไม่สร้างคุณค่าตามที่คาดหวัง" data-en="An organization may have a modern AI platform, a powerful Generative AI tool, or a sophisticated machine learning system. Yet if the problem, desired outcomes, and actual users remain unclear, the project is unlikely to deliver the expected value.">องค์กรอาจมี AI Platform ที่ทันสมัย มี Generative AI Tool ที่มีความสามารถสูง หรือมีระบบ Machine Learning ที่ซับซ้อน แต่หากยังไม่ชัดเจนว่าเทคโนโลยีเหล่านั้นจะถูกนำไปใช้แก้ปัญหาอะไร ผลลัพธ์ที่ต้องการคืออะไร และใครจะเป็นผู้ใช้งานจริง โครงการ AI ก็มีโอกาสสูงที่จะไม่สร้างคุณค่าตามที่คาดหวัง</p>
             <p data-th="ตัวอย่างเช่น องค์กรอาจเริ่มทำ Chatbot โดยหวังว่าจะช่วยลดภาระงานของ Call Center แต่หากไม่ได้วิเคราะห์ก่อนว่าคำถามประเภทใดควรถูกจัดการโดย Chatbot ข้อมูลความรู้ภายในพร้อมหรือไม่ กระบวนการส่งต่อไปยังเจ้าหน้าที่เป็นอย่างไร และจะวัดผลด้วยตัวชี้วัดใด Chatbot อาจกลายเป็นเพียงช่องทางใหม่ที่ลูกค้าไม่พึงพอใจ แทนที่จะช่วยเพิ่มประสิทธิภาพการให้บริการ" data-en="For example, an organization might develop a chatbot to reduce its call center workload. Without first identifying suitable question types, assessing its knowledge base, designing handoffs to staff, and defining success measures, the chatbot could become another frustrating channel for customers rather than improving service efficiency.">ตัวอย่างเช่น องค์กรอาจเริ่มทำ Chatbot โดยหวังว่าจะช่วยลดภาระงานของ Call Center แต่หากไม่ได้วิเคราะห์ก่อนว่าคำถามประเภทใดควรถูกจัดการโดย Chatbot ข้อมูลความรู้ภายในพร้อมหรือไม่ กระบวนการส่งต่อไปยังเจ้าหน้าที่เป็นอย่างไร และจะวัดผลด้วยตัวชี้วัดใด Chatbot อาจกลายเป็นเพียงช่องทางใหม่ที่ลูกค้าไม่พึงพอใจ แทนที่จะช่วยเพิ่มประสิทธิภาพการให้บริการ</p>
             <p data-th="เช่นเดียวกับการนำ Generative AI มาใช้ในงานเอกสาร หากองค์กรไม่ได้กำหนดชัดเจนว่างานเอกสารประเภทใดควรถูกปรับปรุง ข้อมูลใดสามารถใช้ได้ ข้อมูลใดเป็นความลับ ใครมีสิทธิ์เข้าถึง และผลลัพธ์ต้องผ่านการตรวจสอบอย่างไร การใช้ AI อาจเพิ่มความเสี่ยงด้านข้อมูล ความถูกต้อง และความน่าเชื่อถือขององค์กร" data-en="Similarly, using Generative AI for documents requires clarity about which tasks need improvement, which data may be used, what is confidential, who has access, and how outputs must be reviewed. Without this, AI can increase risks to information, accuracy, and organizational credibility.">เช่นเดียวกับการนำ Generative AI มาใช้ในงานเอกสาร หากองค์กรไม่ได้กำหนดชัดเจนว่างานเอกสารประเภทใดควรถูกปรับปรุง ข้อมูลใดสามารถใช้ได้ ข้อมูลใดเป็นความลับ ใครมีสิทธิ์เข้าถึง และผลลัพธ์ต้องผ่านการตรวจสอบอย่างไร การใช้ AI อาจเพิ่มความเสี่ยงด้านข้อมูล ความถูกต้อง และความน่าเชื่อถือขององค์กร</p>
             <p data-th="ดังนั้น คำถามสำคัญไม่ใช่เพียงว่า AI ทำอะไรได้บ้าง แต่คือ AI ควรถูกนำไปใช้ตรงไหน เพื่อสร้างผลลัพธ์ที่สำคัญต่อธุรกิจจริง" data-en="The essential question is therefore not only what AI can do, but where it should be applied to achieve outcomes that matter to the business.">ดังนั้น คำถามสำคัญไม่ใช่เพียงว่า AI ทำอะไรได้บ้าง แต่คือ AI ควรถูกนำไปใช้ตรงไหน เพื่อสร้างผลลัพธ์ที่สำคัญต่อธุรกิจจริง</p>
-            <figure class="ek-diagram-card"><figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption><svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">AI Use Case ที่ดีเริ่มจากอะไร?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ผู้บริหารมีบทบาทอะไรใน AI Transformation?</div></foreignObject></svg></figure><h2 id="good-ai-use-cases-start-with-a-business-problem" data-th="AI Use Case ที่ดีเริ่มจากอะไร?" data-en="What does a good AI use case start from?">AI Use Case ที่ดีเริ่มจากอะไร?</h2>
+            <figure class="ek-diagram-card">
+              <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
+              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">AI Use Case ที่ดีเริ่มจากอะไร?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ประเมิน Use Case ด้วยมิติใดบ้าง? Value, Data และ Feasibility</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Generative AI ต้องการ Use Case ที่ชัดเจนแค่ไหน?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ผู้บริหารมีบทบาทอะไรใน AI Transformation?</div></foreignObject></svg>
+            </figure>
+            <h2 id="good-ai-use-cases-start-with-a-business-problem" data-th="AI Use Case ที่ดีเริ่มจากอะไร?" data-en="What does a good AI use case start from?">AI Use Case ที่ดีเริ่มจากอะไร?</h2>
             <p data-th="Use Case ที่ดีควรเริ่มจากปัญหาหรือโอกาสทางธุรกิจ ไม่ใช่จากความสามารถของเทคโนโลยี" data-en="A good use case starts with a business problem or opportunity, rather than a technology's capabilities.">Use Case ที่ดีควรเริ่มจากปัญหาหรือโอกาสทางธุรกิจ ไม่ใช่จากความสามารถของเทคโนโลยี</p>
             <p data-th="องค์กรควรถามก่อนว่า ปัจจุบันมีจุดเจ็บปวดใดที่ส่งผลต่อประสิทธิภาพ ต้นทุน รายได้ ความเสี่ยง หรือประสบการณ์ของลูกค้าและพนักงาน เช่น" data-en="Organizations should first identify pain points affecting efficiency, cost, revenue, risk, or customer and employee experience. For example:">องค์กรควรถามก่อนว่า ปัจจุบันมีจุดเจ็บปวดใดที่ส่งผลต่อประสิทธิภาพ ต้นทุน รายได้ ความเสี่ยง หรือประสบการณ์ของลูกค้าและพนักงาน เช่น</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="กระบวนการใดใช้เวลานานและมีงานซ้ำจำนวนมาก" data-en="Which processes take too long and involve substantial repetitive work?">กระบวนการใดใช้เวลานานและมีงานซ้ำจำนวนมาก</li><li data-th="การตัดสินใจเรื่องใดต้องใช้ข้อมูลมาก แต่ปัจจุบันยังอาศัยประสบการณ์เป็นหลัก" data-en="Which decisions require extensive data but currently rely mainly on experience?">การตัดสินใจเรื่องใดต้องใช้ข้อมูลมาก แต่ปัจจุบันยังอาศัยประสบการณ์เป็นหลัก</li><li data-th="จุดใดของ customer journey ที่ทำให้ลูกค้าไม่พึงพอใจ" data-en="Where in the customer journey are customers dissatisfied?">จุดใดของ customer journey ที่ทำให้ลูกค้าไม่พึงพอใจ</li><li data-th="ความเสี่ยงใดที่องค์กรยังตรวจจับได้ช้า" data-en="Which risks does the organization detect too slowly?">ความเสี่ยงใดที่องค์กรยังตรวจจับได้ช้า</li><li data-th="งานใดที่พนักงานใช้เวลามาก แต่ไม่ได้สร้างคุณค่าโดยตรง" data-en="Which tasks consume employees' time without directly creating value?">งานใดที่พนักงานใช้เวลามาก แต่ไม่ได้สร้างคุณค่าโดยตรง</li><li data-th="โอกาสทางรายได้ใหม่ใดที่สามารถสร้างได้จากข้อมูลที่องค์กรมีอยู่" data-en="What new revenue opportunities could the organization's existing data support?">โอกาสทางรายได้ใหม่ใดที่สามารถสร้างได้จากข้อมูลที่องค์กรมีอยู่</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="กระบวนการใดใช้เวลานานและมีงานซ้ำจำนวนมาก" data-en="Which processes take too long and involve substantial repetitive work?">กระบวนการใดใช้เวลานานและมีงานซ้ำจำนวนมาก</li>
+              <li data-th="การตัดสินใจเรื่องใดต้องใช้ข้อมูลมาก แต่ปัจจุบันยังอาศัยประสบการณ์เป็นหลัก" data-en="Which decisions require extensive data but currently rely mainly on experience?">การตัดสินใจเรื่องใดต้องใช้ข้อมูลมาก แต่ปัจจุบันยังอาศัยประสบการณ์เป็นหลัก</li>
+              <li data-th="จุดใดของ customer journey ที่ทำให้ลูกค้าไม่พึงพอใจ" data-en="Where in the customer journey are customers dissatisfied?">จุดใดของ customer journey ที่ทำให้ลูกค้าไม่พึงพอใจ</li>
+              <li data-th="ความเสี่ยงใดที่องค์กรยังตรวจจับได้ช้า" data-en="Which risks does the organization detect too slowly?">ความเสี่ยงใดที่องค์กรยังตรวจจับได้ช้า</li>
+              <li data-th="งานใดที่พนักงานใช้เวลามาก แต่ไม่ได้สร้างคุณค่าโดยตรง" data-en="Which tasks consume employees' time without directly creating value?">งานใดที่พนักงานใช้เวลามาก แต่ไม่ได้สร้างคุณค่าโดยตรง</li>
+              <li data-th="โอกาสทางรายได้ใหม่ใดที่สามารถสร้างได้จากข้อมูลที่องค์กรมีอยู่" data-en="What new revenue opportunities could the organization's existing data support?">โอกาสทางรายได้ใหม่ใดที่สามารถสร้างได้จากข้อมูลที่องค์กรมีอยู่</li>
+            </ul>
             <p data-th="เมื่อเริ่มจากปัญหาทางธุรกิจ องค์กรจะสามารถออกแบบ AI Use Case ที่มีเป้าหมายชัดเจน เช่น ลดเวลาการทำงาน ลดต้นทุน เพิ่มอัตราการขาย เพิ่มความแม่นยำในการคาดการณ์ ลดความเสี่ยง หรือยกระดับประสบการณ์ผู้ใช้บริการ" data-en="Starting with business problems makes it possible to design use cases with clear goals: reducing time and cost, increasing sales conversion, improving forecasting accuracy, reducing risk, or improving the service experience.">เมื่อเริ่มจากปัญหาทางธุรกิจ องค์กรจะสามารถออกแบบ AI Use Case ที่มีเป้าหมายชัดเจน เช่น ลดเวลาการทำงาน ลดต้นทุน เพิ่มอัตราการขาย เพิ่มความแม่นยำในการคาดการณ์ ลดความเสี่ยง หรือยกระดับประสบการณ์ผู้ใช้บริการ</p>
             <p data-th="ตัวอย่าง AI Use Case ที่สร้างคุณค่าทางธุรกิจได้จริง ได้แก่" data-en="Examples of AI use cases that can create business value include:">ตัวอย่าง AI Use Case ที่สร้างคุณค่าทางธุรกิจได้จริง ได้แก่</p>
             <h3 id="demand-forecasting" data-th="Demand Forecasting" data-en="Demand Forecasting">Demand Forecasting</h3>
@@ -294,17 +365,38 @@
             <p data-th="Use Case นี้สร้างคุณค่าอะไรให้กับองค์กร" data-en="What value will this use case create for the organization?">Use Case นี้สร้างคุณค่าอะไรให้กับองค์กร</p>
             <p data-th="คุณค่าทางธุรกิจอาจอยู่ในรูปของการเพิ่มรายได้ ลดต้นทุน เพิ่ม productivity ลดความเสี่ยง เพิ่มคุณภาพบริการ หรือสร้างความได้เปรียบในการแข่งขัน" data-en="Business value may take the form of increased revenue, lower costs, higher productivity, reduced risk, better service quality, or competitive advantage.">คุณค่าทางธุรกิจอาจอยู่ในรูปของการเพิ่มรายได้ ลดต้นทุน เพิ่ม productivity ลดความเสี่ยง เพิ่มคุณภาพบริการ หรือสร้างความได้เปรียบในการแข่งขัน</p>
             <p data-th="คำถามสำคัญ ได้แก่" data-en="Key questions include:">คำถามสำคัญ ได้แก่</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="Use Case นี้เชื่อมโยงกับเป้าหมายเชิงกลยุทธ์ขององค์กรหรือไม่" data-en="Does this use case support the organization's strategic objectives?">Use Case นี้เชื่อมโยงกับเป้าหมายเชิงกลยุทธ์ขององค์กรหรือไม่</li><li data-th="ผลลัพธ์สามารถวัดได้ด้วย KPI ใด" data-en="Which KPIs can measure its results?">ผลลัพธ์สามารถวัดได้ด้วย KPI ใด</li><li data-th="หากทำสำเร็จ จะสร้างผลกระทบต่อธุรกิจมากน้อยเพียงใด" data-en="How significant would its business impact be if successful?">หากทำสำเร็จ จะสร้างผลกระทบต่อธุรกิจมากน้อยเพียงใด</li><li data-th="ใครคือเจ้าของผลลัพธ์ทางธุรกิจ" data-en="Who owns the business outcome?">ใครคือเจ้าของผลลัพธ์ทางธุรกิจ</li><li data-th="มีผู้ใช้งานจริงที่ต้องการโซลูชันนี้หรือไม่" data-en="Are there actual users who need this solution?">มีผู้ใช้งานจริงที่ต้องการโซลูชันนี้หรือไม่</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="Use Case นี้เชื่อมโยงกับเป้าหมายเชิงกลยุทธ์ขององค์กรหรือไม่" data-en="Does this use case support the organization's strategic objectives?">Use Case นี้เชื่อมโยงกับเป้าหมายเชิงกลยุทธ์ขององค์กรหรือไม่</li>
+              <li data-th="ผลลัพธ์สามารถวัดได้ด้วย KPI ใด" data-en="Which KPIs can measure its results?">ผลลัพธ์สามารถวัดได้ด้วย KPI ใด</li>
+              <li data-th="หากทำสำเร็จ จะสร้างผลกระทบต่อธุรกิจมากน้อยเพียงใด" data-en="How significant would its business impact be if successful?">หากทำสำเร็จ จะสร้างผลกระทบต่อธุรกิจมากน้อยเพียงใด</li>
+              <li data-th="ใครคือเจ้าของผลลัพธ์ทางธุรกิจ" data-en="Who owns the business outcome?">ใครคือเจ้าของผลลัพธ์ทางธุรกิจ</li>
+              <li data-th="มีผู้ใช้งานจริงที่ต้องการโซลูชันนี้หรือไม่" data-en="Are there actual users who need this solution?">มีผู้ใช้งานจริงที่ต้องการโซลูชันนี้หรือไม่</li>
+            </ul>
             <p data-th="AI Use Case ที่ดีควรมี business owner ที่ชัดเจน ไม่ใช่เป็นเพียงโครงการของฝ่าย IT หรือฝ่าย Data เท่านั้น" data-en="A good AI use case needs a clear business owner; it should not be solely an IT or data team project.">AI Use Case ที่ดีควรมี business owner ที่ชัดเจน ไม่ใช่เป็นเพียงโครงการของฝ่าย IT หรือฝ่าย Data เท่านั้น</p>
             <h3 id="2-data-readiness" data-th="2. Data Readiness" data-en="2. Data Readiness">2. Data Readiness</h3>
             <p data-th="AI ต้องอาศัยข้อมูลที่เพียงพอ ถูกต้อง และเข้าถึงได้อย่างเหมาะสม หากข้อมูลกระจัดกระจาย คุณภาพต่ำ ไม่มีเจ้าของข้อมูล หรือไม่มีมาตรฐานการใช้ข้อมูล Use Case ที่ดีบนกระดาษอาจไม่สามารถทำได้จริง" data-en="AI needs sufficient, accurate, and appropriately accessible data. If data is fragmented, poor in quality, lacks ownership, or has no usage standards, a promising use case may be impractical.">AI ต้องอาศัยข้อมูลที่เพียงพอ ถูกต้อง และเข้าถึงได้อย่างเหมาะสม หากข้อมูลกระจัดกระจาย คุณภาพต่ำ ไม่มีเจ้าของข้อมูล หรือไม่มีมาตรฐานการใช้ข้อมูล Use Case ที่ดีบนกระดาษอาจไม่สามารถทำได้จริง</p>
             <p data-th="คำถามสำคัญ ได้แก่" data-en="Key questions include:">คำถามสำคัญ ได้แก่</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="ข้อมูลที่จำเป็นมีอยู่แล้วหรือไม่" data-en="Does the required data already exist?">ข้อมูลที่จำเป็นมีอยู่แล้วหรือไม่</li><li data-th="ข้อมูลอยู่ในระบบใดบ้าง และสามารถเข้าถึงได้หรือไม่" data-en="Which systems hold the data, and is it accessible?">ข้อมูลอยู่ในระบบใดบ้าง และสามารถเข้าถึงได้หรือไม่</li><li data-th="คุณภาพข้อมูลเพียงพอต่อการใช้งาน AI หรือไม่" data-en="Is the data quality sufficient for AI use?">คุณภาพข้อมูลเพียงพอต่อการใช้งาน AI หรือไม่</li><li data-th="มีการกำหนด data owner และ data steward แล้วหรือยัง" data-en="Have data owners and data stewards been assigned?">มีการกำหนด data owner และ data steward แล้วหรือยัง</li><li data-th="มีข้อจำกัดด้านความเป็นส่วนตัว ความลับ หรือกฎหมายหรือไม่" data-en="Are there privacy, confidentiality, or legal constraints?">มีข้อจำกัดด้านความเป็นส่วนตัว ความลับ หรือกฎหมายหรือไม่</li><li data-th="ข้อมูลมีความทันสมัยและครอบคลุมเพียงพอหรือไม่" data-en="Is the data sufficiently current and comprehensive?">ข้อมูลมีความทันสมัยและครอบคลุมเพียงพอหรือไม่</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="ข้อมูลที่จำเป็นมีอยู่แล้วหรือไม่" data-en="Does the required data already exist?">ข้อมูลที่จำเป็นมีอยู่แล้วหรือไม่</li>
+              <li data-th="ข้อมูลอยู่ในระบบใดบ้าง และสามารถเข้าถึงได้หรือไม่" data-en="Which systems hold the data, and is it accessible?">ข้อมูลอยู่ในระบบใดบ้าง และสามารถเข้าถึงได้หรือไม่</li>
+              <li data-th="คุณภาพข้อมูลเพียงพอต่อการใช้งาน AI หรือไม่" data-en="Is the data quality sufficient for AI use?">คุณภาพข้อมูลเพียงพอต่อการใช้งาน AI หรือไม่</li>
+              <li data-th="มีการกำหนด data owner และ data steward แล้วหรือยัง" data-en="Have data owners and data stewards been assigned?">มีการกำหนด data owner และ data steward แล้วหรือยัง</li>
+              <li data-th="มีข้อจำกัดด้านความเป็นส่วนตัว ความลับ หรือกฎหมายหรือไม่" data-en="Are there privacy, confidentiality, or legal constraints?">มีข้อจำกัดด้านความเป็นส่วนตัว ความลับ หรือกฎหมายหรือไม่</li>
+              <li data-th="ข้อมูลมีความทันสมัยและครอบคลุมเพียงพอหรือไม่" data-en="Is the data sufficiently current and comprehensive?">ข้อมูลมีความทันสมัยและครอบคลุมเพียงพอหรือไม่</li>
+            </ul>
             <p data-th="นี่คือเหตุผลที่ Data Governance เป็นรากฐานสำคัญของ AI Transformation เพราะ AI ที่น่าเชื่อถือไม่สามารถเกิดขึ้นได้จากข้อมูลที่ไม่มีคุณภาพหรือไม่มีการกำกับดูแล" data-en="This is why Data Governance is a foundation of AI transformation: trustworthy AI cannot be built on poor-quality or ungoverned data.">นี่คือเหตุผลที่ Data Governance เป็นรากฐานสำคัญของ AI Transformation เพราะ AI ที่น่าเชื่อถือไม่สามารถเกิดขึ้นได้จากข้อมูลที่ไม่มีคุณภาพหรือไม่มีการกำกับดูแล</p>
             <h3 id="3-implementation-feasibility" data-th="3. Implementation Feasibility" data-en="3. Implementation Feasibility">3. Implementation Feasibility</h3>
             <p data-th="Use Case นี้สามารถนำไปใช้จริงได้หรือไม่ ภายใต้ข้อจำกัดด้านเทคโนโลยี บุคลากร งบประมาณ กระบวนการ และเวลา" data-en="Can the use case be implemented within the organization's technology, people, budget, process, and time constraints?">Use Case นี้สามารถนำไปใช้จริงได้หรือไม่ ภายใต้ข้อจำกัดด้านเทคโนโลยี บุคลากร งบประมาณ กระบวนการ และเวลา</p>
             <p data-th="คำถามสำคัญ ได้แก่" data-en="Key questions include:">คำถามสำคัญ ได้แก่</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="มีระบบหรือ infrastructure ที่รองรับหรือไม่" data-en="Are supporting systems and infrastructure available?">มีระบบหรือ infrastructure ที่รองรับหรือไม่</li><li data-th="ต้องเชื่อมต่อกับระบบใดบ้าง" data-en="Which systems need to be integrated?">ต้องเชื่อมต่อกับระบบใดบ้าง</li><li data-th="ทีมงานมีทักษะเพียงพอหรือไม่" data-en="Does the team have the necessary skills?">ทีมงานมีทักษะเพียงพอหรือไม่</li><li data-th="กระบวนการทำงานต้องเปลี่ยนมากน้อยเพียงใด" data-en="How much must existing processes change?">กระบวนการทำงานต้องเปลี่ยนมากน้อยเพียงใด</li><li data-th="ผู้ใช้งานพร้อมยอมรับการเปลี่ยนแปลงหรือไม่" data-en="Are users ready to accept the change?">ผู้ใช้งานพร้อมยอมรับการเปลี่ยนแปลงหรือไม่</li><li data-th="มีความเสี่ยงด้าน cybersecurity, privacy หรือ compliance หรือไม่" data-en="Are there cybersecurity, privacy, or compliance risks?">มีความเสี่ยงด้าน cybersecurity, privacy หรือ compliance หรือไม่</li><li data-th="สามารถเริ่มจาก MVP หรือ pilot ขนาดเล็กได้หรือไม่" data-en="Can the work begin with a small MVP or pilot?">สามารถเริ่มจาก MVP หรือ pilot ขนาดเล็กได้หรือไม่</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="มีระบบหรือ infrastructure ที่รองรับหรือไม่" data-en="Are supporting systems and infrastructure available?">มีระบบหรือ infrastructure ที่รองรับหรือไม่</li>
+              <li data-th="ต้องเชื่อมต่อกับระบบใดบ้าง" data-en="Which systems need to be integrated?">ต้องเชื่อมต่อกับระบบใดบ้าง</li>
+              <li data-th="ทีมงานมีทักษะเพียงพอหรือไม่" data-en="Does the team have the necessary skills?">ทีมงานมีทักษะเพียงพอหรือไม่</li>
+              <li data-th="กระบวนการทำงานต้องเปลี่ยนมากน้อยเพียงใด" data-en="How much must existing processes change?">กระบวนการทำงานต้องเปลี่ยนมากน้อยเพียงใด</li>
+              <li data-th="ผู้ใช้งานพร้อมยอมรับการเปลี่ยนแปลงหรือไม่" data-en="Are users ready to accept the change?">ผู้ใช้งานพร้อมยอมรับการเปลี่ยนแปลงหรือไม่</li>
+              <li data-th="มีความเสี่ยงด้าน cybersecurity, privacy หรือ compliance หรือไม่" data-en="Are there cybersecurity, privacy, or compliance risks?">มีความเสี่ยงด้าน cybersecurity, privacy หรือ compliance หรือไม่</li>
+              <li data-th="สามารถเริ่มจาก MVP หรือ pilot ขนาดเล็กได้หรือไม่" data-en="Can the work begin with a small MVP or pilot?">สามารถเริ่มจาก MVP หรือ pilot ขนาดเล็กได้หรือไม่</li>
+            </ul>
             <p data-th="Use Case ที่เหมาะสำหรับเริ่มต้นมักเป็น Use Case ที่มีคุณค่าทางธุรกิจชัดเจน ข้อมูลค่อนข้างพร้อม และสามารถทดลองใช้งานได้ภายในขอบเขตที่ควบคุมได้" data-en="Suitable starting points usually have clear business value, reasonably ready data, and scope that allows controlled experimentation.">Use Case ที่เหมาะสำหรับเริ่มต้นมักเป็น Use Case ที่มีคุณค่าทางธุรกิจชัดเจน ข้อมูลค่อนข้างพร้อม และสามารถทดลองใช้งานได้ภายในขอบเขตที่ควบคุมได้</p>
             <h2 id="moving-from-poc-to-production-is-where-many-organizations-st" data-th="ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?" data-en="Why do organizations stall moving from PoC to production?">ทำไมหลายองค์กรสะดุดตอนย้ายจาก PoC สู่ Production?</h2>
             <p data-th="หลายองค์กรสามารถทำ AI Proof of Concept ได้สำเร็จ แต่ไม่สามารถนำไปใช้จริงในระดับองค์กรได้" data-en="Many organizations successfully build an AI proof of concept but cannot deploy it across the enterprise.">หลายองค์กรสามารถทำ AI Proof of Concept ได้สำเร็จ แต่ไม่สามารถนำไปใช้จริงในระดับองค์กรได้</p>
@@ -325,7 +417,15 @@
             <p data-th="Generative AI ทำให้องค์กรจำนวนมากตื่นตัว เพราะสามารถสร้างข้อความ สรุปเอกสาร ตอบคำถาม เขียนโค้ด วิเคราะห์ข้อมูล และช่วยงานความรู้ได้หลากหลาย" data-en="Generative AI has attracted substantial interest because it can produce text, summarize documents, answer questions, write code, analyze data, and support many kinds of knowledge work.">Generative AI ทำให้องค์กรจำนวนมากตื่นตัว เพราะสามารถสร้างข้อความ สรุปเอกสาร ตอบคำถาม เขียนโค้ด วิเคราะห์ข้อมูล และช่วยงานความรู้ได้หลากหลาย</p>
             <p data-th="แต่ความยืดหยุ่นของ Generative AI ก็ทำให้องค์กรเสี่ยงต่อการใช้งานแบบกระจัดกระจาย หากไม่มีทิศทางและการกำกับดูแลที่ดี" data-en="Its flexibility also increases the risk of fragmented adoption when direction and governance are weak.">แต่ความยืดหยุ่นของ Generative AI ก็ทำให้องค์กรเสี่ยงต่อการใช้งานแบบกระจัดกระจาย หากไม่มีทิศทางและการกำกับดูแลที่ดี</p>
             <p data-th="การเริ่มต้น GenAI จึงควรตอบคำถามให้ชัดเจนว่า" data-en="Starting with GenAI therefore requires clear answers to the following questions:">การเริ่มต้น GenAI จึงควรตอบคำถามให้ชัดเจนว่า</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="จะใช้ GenAI กับงานประเภทใด" data-en="Which types of work will use GenAI?">จะใช้ GenAI กับงานประเภทใด</li><li data-th="ข้อมูลใดสามารถนำมาใช้ได้" data-en="Which data may be used?">ข้อมูลใดสามารถนำมาใช้ได้</li><li data-th="ข้อมูลใดห้ามใช้" data-en="Which data must not be used?">ข้อมูลใดห้ามใช้</li><li data-th="ผลลัพธ์จาก AI ต้องผ่านการตรวจสอบโดยมนุษย์หรือไม่" data-en="Do AI outputs require human review?">ผลลัพธ์จาก AI ต้องผ่านการตรวจสอบโดยมนุษย์หรือไม่</li><li data-th="จะป้องกันข้อมูลรั่วไหลอย่างไร" data-en="How will information leakage be prevented?">จะป้องกันข้อมูลรั่วไหลอย่างไร</li><li data-th="จะวัด productivity gain หรือ business impact อย่างไร" data-en="How will productivity gains or business impact be measured?">จะวัด productivity gain หรือ business impact อย่างไร</li><li data-th="จะบริหารความเสี่ยงจากคำตอบที่ผิดพลาดหรือไม่ครบถ้วนอย่างไร" data-en="How will risks from incorrect or incomplete answers be managed?">จะบริหารความเสี่ยงจากคำตอบที่ผิดพลาดหรือไม่ครบถ้วนอย่างไร</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="จะใช้ GenAI กับงานประเภทใด" data-en="Which types of work will use GenAI?">จะใช้ GenAI กับงานประเภทใด</li>
+              <li data-th="ข้อมูลใดสามารถนำมาใช้ได้" data-en="Which data may be used?">ข้อมูลใดสามารถนำมาใช้ได้</li>
+              <li data-th="ข้อมูลใดห้ามใช้" data-en="Which data must not be used?">ข้อมูลใดห้ามใช้</li>
+              <li data-th="ผลลัพธ์จาก AI ต้องผ่านการตรวจสอบโดยมนุษย์หรือไม่" data-en="Do AI outputs require human review?">ผลลัพธ์จาก AI ต้องผ่านการตรวจสอบโดยมนุษย์หรือไม่</li>
+              <li data-th="จะป้องกันข้อมูลรั่วไหลอย่างไร" data-en="How will information leakage be prevented?">จะป้องกันข้อมูลรั่วไหลอย่างไร</li>
+              <li data-th="จะวัด productivity gain หรือ business impact อย่างไร" data-en="How will productivity gains or business impact be measured?">จะวัด productivity gain หรือ business impact อย่างไร</li>
+              <li data-th="จะบริหารความเสี่ยงจากคำตอบที่ผิดพลาดหรือไม่ครบถ้วนอย่างไร" data-en="How will risks from incorrect or incomplete answers be managed?">จะบริหารความเสี่ยงจากคำตอบที่ผิดพลาดหรือไม่ครบถ้วนอย่างไร</li>
+            </ul>
             <p data-th="ตัวอย่าง GenAI Use Case ที่เหมาะกับองค์กร ได้แก่" data-en="Examples of enterprise GenAI use cases include:">ตัวอย่าง GenAI Use Case ที่เหมาะกับองค์กร ได้แก่</p>
             <h3 id="enterprise-knowledge-assistant" data-th="Enterprise Knowledge Assistant" data-en="Enterprise Knowledge Assistant">Enterprise Knowledge Assistant</h3>
             <p data-th="ช่วยพนักงานค้นหาคำตอบจากนโยบาย คู่มือ กระบวนการ รายงาน หรือเอกสารภายในองค์กร" data-en="Help employees find answers in organizational policies, manuals, processes, reports, and internal documents.">ช่วยพนักงานค้นหาคำตอบจากนโยบาย คู่มือ กระบวนการ รายงาน หรือเอกสารภายในองค์กร</p>
@@ -367,23 +467,102 @@
             <h3 id="people-change" data-th="People &amp; Change" data-en="People &amp; Change">People &amp; Change</h3>
             <p data-th="ต้องพัฒนาทักษะ สร้างการยอมรับ และปรับกระบวนการทำงานให้ AI ถูกใช้จริง" data-en="Skills, user acceptance, and processes must develop so AI is used in practice.">ต้องพัฒนาทักษะ สร้างการยอมรับ และปรับกระบวนการทำงานให้ AI ถูกใช้จริง</p>
             <p data-th="เมื่อทั้ง 6 มิตินี้ทำงานร่วมกัน AI จะไม่ใช่เพียงเทคโนโลยีใหม่ แต่จะกลายเป็นความสามารถหลักขององค์กร" data-en="When these six dimensions work together, AI becomes a core organizational capability rather than simply another technology.">เมื่อทั้ง 6 มิตินี้ทำงานร่วมกัน AI จะไม่ใช่เพียงเทคโนโลยีใหม่ แต่จะกลายเป็นความสามารถหลักขององค์กร</p>
-            <aside class="ek-callout" aria-label="ประเด็นสำคัญสำหรับผู้บริหาร"><div class="ek-callout-title">ประเด็นสำคัญสำหรับผู้บริหาร</div><div class="ek-callout-body">คุณค่าทางธุรกิจอาจอยู่ในรูปของการเพิ่มรายได้ ลดต้นทุน เพิ่ม productivity ลดความเสี่ยง เพิ่มคุณภาพบริการ หรือสร้างความได้เปรียบในการแข่งขัน</div></aside><h2 id="conclusion-start-with-use-cases-then-choose-tools" data-th="สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ" data-en="Conclusion: Start with Use Cases, Then Choose Tools">สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ</h2>
+            <aside class="ek-callout" aria-label="ประเด็นสำคัญสำหรับผู้บริหาร">
+              <div class="ek-callout-title">ประเด็นสำคัญสำหรับผู้บริหาร</div>
+              <div class="ek-callout-body">คุณค่าทางธุรกิจอาจอยู่ในรูปของการเพิ่มรายได้ ลดต้นทุน เพิ่ม productivity ลดความเสี่ยง เพิ่มคุณภาพบริการ หรือสร้างความได้เปรียบในการแข่งขัน</div>
+            </aside>
+            <h2 id="conclusion-start-with-use-cases-then-choose-tools" data-th="สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ" data-en="Conclusion: Start with Use Cases, Then Choose Tools">สรุป: เริ่มจาก Use Case ก่อน แล้วค่อยเลือกเครื่องมือ</h2>
             <p data-th="AI มีศักยภาพสูงในการเปลี่ยนแปลงองค์กร แต่ศักยภาพนั้นจะเกิดขึ้นจริงได้ก็ต่อเมื่อองค์กรเริ่มต้นอย่างถูกจุด" data-en="AI has substantial potential to transform organizations, but that potential becomes real only when the starting point is right.">AI มีศักยภาพสูงในการเปลี่ยนแปลงองค์กร แต่ศักยภาพนั้นจะเกิดขึ้นจริงได้ก็ต่อเมื่อองค์กรเริ่มต้นอย่างถูกจุด</p>
             <p data-th="การเริ่มจากเครื่องมืออาจทำให้องค์กรได้ทดลองเทคโนโลยีใหม่ แต่การเริ่มจาก Use Case จะช่วยให้องค์กรเห็นชัดว่า AI ควรสร้างคุณค่าเรื่องใด วัดผลอย่างไร ต้องใช้ข้อมูลอะไร มีความเสี่ยงอะไร และควรนำไปใช้จริงอย่างไร" data-en="Starting with tools enables technology experimentation. Starting with use cases clarifies the value AI should create, how to measure it, which data is needed, what risks exist, and how to put it into practice.">การเริ่มจากเครื่องมืออาจทำให้องค์กรได้ทดลองเทคโนโลยีใหม่ แต่การเริ่มจาก Use Case จะช่วยให้องค์กรเห็นชัดว่า AI ควรสร้างคุณค่าเรื่องใด วัดผลอย่างไร ต้องใช้ข้อมูลอะไร มีความเสี่ยงอะไร และควรนำไปใช้จริงอย่างไร</p>
             <p data-th="AI Transformation ที่ประสบความสำเร็จจึงควรเริ่มจากคำถามสำคัญ 3 ข้อ" data-en="Successful AI transformation therefore begins with three essential questions.">AI Transformation ที่ประสบความสำเร็จจึงควรเริ่มจากคำถามสำคัญ 3 ข้อ</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="หนึ่ง AI จะช่วยแก้ปัญหาทางธุรกิจเรื่องใด" data-en="First, which business problem will AI help solve?">หนึ่ง AI จะช่วยแก้ปัญหาทางธุรกิจเรื่องใด</li><li data-th="สอง ข้อมูลและองค์กรพร้อมแค่ไหน" data-en="Second, how ready are the data and the organization?">สอง ข้อมูลและองค์กรพร้อมแค่ไหน</li><li data-th="สาม จะนำ AI ไปใช้งานจริงและวัดผลลัพธ์ได้อย่างไร" data-en="Third, how will AI be put into practice and its results measured?">สาม จะนำ AI ไปใช้งานจริงและวัดผลลัพธ์ได้อย่างไร</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="หนึ่ง AI จะช่วยแก้ปัญหาทางธุรกิจเรื่องใด" data-en="First, which business problem will AI help solve?">หนึ่ง AI จะช่วยแก้ปัญหาทางธุรกิจเรื่องใด</li>
+              <li data-th="สอง ข้อมูลและองค์กรพร้อมแค่ไหน" data-en="Second, how ready are the data and the organization?">สอง ข้อมูลและองค์กรพร้อมแค่ไหน</li>
+              <li data-th="สาม จะนำ AI ไปใช้งานจริงและวัดผลลัพธ์ได้อย่างไร" data-en="Third, how will AI be put into practice and its results measured?">สาม จะนำ AI ไปใช้งานจริงและวัดผลลัพธ์ได้อย่างไร</li>
+            </ul>
             <p data-th="เมื่อองค์กรตอบคำถามเหล่านี้ได้ชัดเจน การเลือกเครื่องมือ AI จะไม่ใช่การตามกระแส แต่จะเป็นการลงทุนที่มีทิศทาง มีความรับผิดชอบ และสร้างผลลัพธ์ทางธุรกิจได้จริง" data-en="When these questions have clear answers, selecting AI tools becomes a directed, responsible investment in business outcomes rather than an exercise in following trends.">เมื่อองค์กรตอบคำถามเหล่านี้ได้ชัดเจน การเลือกเครื่องมือ AI จะไม่ใช่การตามกระแส แต่จะเป็นการลงทุนที่มีทิศทาง มีความรับผิดชอบ และสร้างผลลัพธ์ทางธุรกิจได้จริง</p>
             <p data-th="สำหรับองค์กรที่ต้องการเริ่มต้น AI อย่างเป็นระบบ การวาง AI Use Case Portfolio, การประเมิน Data Readiness, การออกแบบ AI Governance และการสร้าง Roadmap สำหรับการนำไปใช้จริง คือจุดเริ่มต้นสำคัญของการเปลี่ยน AI จากการทดลองให้กลายเป็นความสามารถใหม่ขององค์กรในระยะยาว" data-en="For organizations seeking a structured start, an AI use case portfolio, data readiness assessment, AI governance design, and implementation roadmap are important foundations for turning AI experiments into a lasting organizational capability.">สำหรับองค์กรที่ต้องการเริ่มต้น AI อย่างเป็นระบบ การวาง AI Use Case Portfolio, การประเมิน Data Readiness, การออกแบบ AI Governance และการสร้าง Roadmap สำหรับการนำไปใช้จริง คือจุดเริ่มต้นสำคัญของการเปลี่ยน AI จากการทดลองให้กลายเป็นความสามารถใหม่ขององค์กรในระยะยาว</p>
-
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading"><h2 id="article-cta-heading" class="text-2xl font-black text-white">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2><a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</a></section><section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading"><h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">คำถามที่พบบ่อย</h2><div class="mt-6 grid gap-4"><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="AI Transformation ควรเริ่มจากอะไร" data-en="Where Should AI Transformation Begin?">AI Transformation ควรเริ่มจากอะไร</summary><p class="mt-3 leading-7 text-slate-700" data-th="ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ" data-en="Start with a business use case that has clear value, then assess data readiness, feasibility, governance, and adoption before selecting tools.">ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="ทำไม AI use case ต้องเชื่อมกับ governance" data-en="Why Must AI Use Cases Connect to Governance?">ทำไม AI use case ต้องเชื่อมกับ governance</summary><p class="mt-3 leading-7 text-slate-700" data-th="เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้" data-en="AI in production must support control over data, risk, fairness, security, and accountability.">เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="Elite Knight ช่วยเรื่อง AI Transformation อย่างไร" data-en="How Does Elite Knight Support AI Transformation?">Elite Knight ช่วยเรื่อง AI Transformation อย่างไร</summary><p class="mt-3 leading-7 text-slate-700" data-th="เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production" data-en="We help prioritize use cases, establish data foundations, design AI governance, and drive adoption into production.">เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="องค์กรควรเริ่มจาก use case กี่รายการ" data-en="How many use cases should an organization start with?">องค์กรควรเริ่มจาก use case กี่รายการ</summary><p class="mt-3 leading-7 text-slate-700" data-th="เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production" data-en="Start with two or three use cases of different shapes — a forecasting task, a document task, and a knowledge assistant — so the team learns different constraints and builds reusable capability. Starting more than five at once usually spreads data resources so thin that none reaches production.">เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production" data-en="How do you know a use case is ready for production?">จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production</summary><p class="mt-3 leading-7 text-slate-700" data-th="ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว" data-en="Use four criteria together: output quality materially beats the baseline on real data, a process owner is accountable for the outcome in day-to-day work, the data pipeline runs automatically and can be inspected, and a monitoring plan with stop conditions exists. Missing any one usually turns the production launch into a long-term burden on the technical team.">ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว</p></details></div></section>
-<nav class="ek-related" aria-label="Related articles"><p data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">บทความที่เกี่ยวข้อง</p><ul><li><a href="data-governance-ai.html" data-th="Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้" data-en="Good Data Governance Is the Starting Point for Trustworthy AI">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a></li><li><a href="ai-governance-thailand-getting-started.html" data-th="AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร" data-en="What Is AI Governance and How Should Thai Organizations Get Started?">AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร</a></li><li><a href="operating-model-strategy-execution.html" data-th="Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร" data-en="What Is an Operating Model and How Does It Help Execute Strategy?">Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร</a></li></ul></nav>
+            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+              <h2 id="article-cta-heading" class="text-2xl font-black text-white">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2>
+              <a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</a>
+            </section>
+            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">คำถามที่พบบ่อย</h2>
+              <div class="mt-6 grid gap-4">
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="AI Transformation ควรเริ่มจากอะไร" data-en="Where Should AI Transformation Begin?">AI Transformation ควรเริ่มจากอะไร</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ" data-en="Start with a business use case that has clear value, then assess data readiness, feasibility, governance, and adoption before selecting tools.">ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ทำไม AI use case ต้องเชื่อมกับ governance" data-en="Why Must AI Use Cases Connect to Governance?">ทำไม AI use case ต้องเชื่อมกับ governance</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้" data-en="AI in production must support control over data, risk, fairness, security, and accountability.">เพราะ AI ที่ใช้จริงต้องควบคุมข้อมูล ความเสี่ยง ความเป็นธรรม ความปลอดภัย และ accountability ได้</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Elite Knight ช่วยเรื่อง AI Transformation อย่างไร" data-en="How Does Elite Knight Support AI Transformation?">Elite Knight ช่วยเรื่อง AI Transformation อย่างไร</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production" data-en="We help prioritize use cases, establish data foundations, design AI governance, and drive adoption into production.">เราช่วยจัดลำดับ use case วาง data foundation ออกแบบ AI governance และขับเคลื่อน adoption ไปสู่ production</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="องค์กรควรเริ่มจาก use case กี่รายการ" data-en="How many use cases should an organization start with?">องค์กรควรเริ่มจาก use case กี่รายการ</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production" data-en="Start with two or three use cases of different shapes — a forecasting task, a document task, and a knowledge assistant — so the team learns different constraints and builds reusable capability. Starting more than five at once usually spreads data resources so thin that none reaches production.">เริ่มจากสองถึงสาม use case ที่ครอบคลุมลักษณะงานต่างกัน เช่น งานพยากรณ์ งานเอกสาร และงานผู้ช่วยความรู้ เพื่อให้ทีมเรียนรู้ข้อจำกัดคนละแบบและสร้างขีดความสามารถที่นำไปใช้ซ้ำได้ การเริ่มพร้อมกันเกินห้ารายการมักทำให้ทรัพยากรด้านข้อมูลกระจายจนไม่มีรายการใดไปถึง production</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production" data-en="How do you know a use case is ready for production?">จะรู้ได้อย่างไรว่า use case พร้อมขึ้น production</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว" data-en="Use four criteria together: output quality materially beats the baseline on real data, a process owner is accountable for the outcome in day-to-day work, the data pipeline runs automatically and can be inspected, and a monitoring plan with stop conditions exists. Missing any one usually turns the production launch into a long-term burden on the technical team.">ใช้เกณฑ์สี่ข้อร่วมกัน ได้แก่ คุณภาพผลลัพธ์ดีกว่า baseline อย่างมีนัยสำคัญเมื่อทดสอบกับข้อมูลจริง มีเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ในงานประจำ มี data pipeline ที่ทำงานอัตโนมัติและตรวจสอบได้ และมีแผนติดตามพร้อมเงื่อนไขหยุดใช้ หากขาดข้อใดข้อหนึ่ง การขึ้น production มักกลายเป็นภาระของทีมเทคนิคในระยะยาว</p>
+                </details>
+              </div>
+            </section>
+            <nav class="ek-related" aria-label="Related articles">
+              <p data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">บทความที่เกี่ยวข้อง</p>
+              <ul>
+                <li><a href="data-governance-ai.html" data-th="Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้" data-en="Good Data Governance Is the Starting Point for Trustworthy AI">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a></li>
+                <li><a href="ai-governance-thailand-getting-started.html" data-th="AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร" data-en="What Is AI Governance and How Should Thai Organizations Get Started?">AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร</a></li>
+                <li><a href="operating-model-strategy-execution.html" data-th="Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร" data-en="What Is an Operating Model and How Does It Help Execute Strategy?">Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร</a></li>
+              </ul>
+            </nav>
           </div>
         </div>
       </article>
     </main>
-    <footer class="bg-slate-950 py-12 text-slate-300"><div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8"><div><div class="flex items-center gap-3"><img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async"><p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p></div><p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p><div class="mt-2 flex gap-3"><a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a><a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a></div></div><div class="grid gap-2 text-sm"><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a><a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a><a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a><a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a></div><div class="text-sm leading-7"><p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p><p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p><p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p><p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p></div></div></footer>
-    <section class="cookie-banner" data-cookie-banner="" role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden=""><div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p><div class="flex shrink-0 gap-3"><a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a><button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button><button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept="" data-th="ยอมรับ" data-en="Accept">ยอมรับ</button></div></div></section>
-    <script src="../assets/site.js?v=20261219-standards-1" defer></script>
-
-
-</body></html>
+    <footer class="bg-slate-950 py-12 text-slate-300">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
+            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p>
+          </div>
+          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
+          <div class="mt-2 flex gap-3">
+            <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
+            <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
+          </div>
+        </div>
+        <div class="grid gap-2 text-sm">
+          <a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
+          <a href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
+          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a>
+          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
+          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a>
+          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+        </div>
+        <div class="text-sm leading-7">
+          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
+          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
+          <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
+          <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
+        </div>
+      </div>
+    </footer>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="flex shrink-0 gap-3">
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">ยอมรับ</button>
+        </div>
+      </div>
+    </section>
+    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+  </body>
+</html>

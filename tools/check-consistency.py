@@ -13,10 +13,13 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
+from datetime import date
+from pathlib import Path
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "node_modules", "tools", ".github"}
@@ -63,7 +66,10 @@ CSS = open(CSS_PATH, encoding="utf-8").read()
 def check_cache_version() -> None:
     versions = defaultdict(list)
     for page, src in SOURCES.items():
-        for asset, version in re.findall(r"(site\.css|site\.js)\?v=([^\"']+)", src):
+        refs = re.findall(r"(site\.css|site\.js)\?v=([^\"']+)", src)
+        if sorted(asset for asset, _ in refs) != ["site.css", "site.js"]:
+            err(page, "expected one versioned reference each to site.css and site.js")
+        for asset, version in refs:
             versions[version].append(f"{page} ({asset})")
     if len(versions) > 1:
         summary = "; ".join(f"{v} in {len(f)} refs" for v, f in versions.items())
@@ -75,6 +81,9 @@ def check_shell() -> None:
     for page, src in SOURCES.items():
         if src.count("data-cookie-banner") != 1:
             err(page, f"expected exactly 1 cookie banner, found {src.count('data-cookie-banner')}")
+        for action in ("data-cookie-accept", "data-cookie-decline"):
+            if src.count(action) != 1:
+                err(page, f"expected exactly one {action} control")
         if src.count("data-mobile-menu-button") != 1:
             err(page, f"expected exactly 1 mobile menu button, found {src.count('data-mobile-menu-button')}")
         icons = len(re.findall(r'<link rel="(?:icon|apple-touch-icon)"', src))
@@ -90,10 +99,14 @@ def check_shell() -> None:
 
 # 3. analytics must stay behind cookie consent -------------------------------
 def check_consent_gate() -> None:
+    js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
+    if "ekCookieConsent" not in js or "function hasAnalyticsConsent()" not in js:
+        err("assets/site.js", "missing shared consent check")
     for page, src in SOURCES.items():
-        if "googletagmanager" not in src:
-            continue
-        if "let analyticsLoaded" not in src or "ekCookieConsent" not in src:
+        loader = re.search(r"<script>.*?</script>", src, re.S)
+        if not loader or loader[0] not in SOURCES["index.html"] or "hasAnalyticsConsent()" not in loader[0]:
+            err(page, "expected the shared consent-gated analytics loader")
+        if "let analyticsLoaded" not in src:
             err(page, "analytics is not behind the cookie-consent gate")
         if "window.gtag" not in src:
             err(page, "analytics loader must expose window.gtag so site.js tracking works")
@@ -143,9 +156,24 @@ def check_jsonld() -> None:
     for page, src in SOURCES.items():
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S):
             try:
-                json.loads(block)
-            except Exception as exc:  # noqa: BLE001
+                data = json.loads(block)
+            except json.JSONDecodeError as exc:
                 err(page, f"invalid JSON-LD: {exc}")
+                continue
+            nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+            for node in nodes:
+                if node.get("@type") != "FAQPage":
+                    continue
+                items = node.get("mainEntity", [])
+                details = re.findall(r"<details\b[^>]*>(.*?)</details>", src, re.S)
+                if not items or len(items) != len(details):
+                    err(page, "FAQPage count differs from visible FAQ")
+                for i, (item, body) in enumerate(zip(items, details), 1):
+                    question, _, answer = body.partition("</summary>")
+                    if strip_tags(item.get("name", "")) != strip_tags(question):
+                        err(page, f"FAQ {i} question differs from JSON-LD")
+                    if strip_tags(item.get("acceptedAnswer", {}).get("text", "")) != strip_tags(answer):
+                        err(page, f"FAQ {i} answer differs from JSON-LD")
 
 
 # 7. relative links and asset paths resolve -----------------------------------
@@ -510,8 +538,9 @@ def check_article_metadata() -> None:
         if not article_schema:
             err(page, "missing Article or BlogPosting JSON-LD")
             continue
-        if not article_schema.get("image"):
-            err(page, "Article JSON-LD is missing image")
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', src)
+        if not image or article_schema.get("image") != html.unescape(image[1]):
+            err(page, "article JSON-LD image must match og:image")
         if article_schema.get("author", {}).get("@id") != expected_author:
             err(page, "Article JSON-LD author must identify Wasin Srisawat")
         if article_schema.get("publisher", {}).get("@id") != expected_publisher:
@@ -627,18 +656,75 @@ def check_article_pair() -> None:
 
 
 def check_card_reading_buttons() -> None:
-    """Reject cards whose reading link cannot use the shared button styling."""
+    """Check article coverage, featured order, thumbnails, actions and share links."""
+    js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
+    match = re.search(r"const articleCategories = (\{.*?\});", js, re.S)
+    if not match:
+        err("assets/site.js", "missing articleCategories mapping")
+        return
+    try:
+        mapping = json.loads(match[1])
+    except json.JSONDecodeError as exc:
+        err("assets/site.js", f"keep articleCategories in JSON format: {exc}")
+        return
+    categories = {category for values in mapping.values() for category in values}
+    photos = {}
+    for page in PAGES:
+        if not page.startswith("articles/"):
+            continue
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', SOURCES[page])
+        if image:
+            path = urlparse(image[1]).path
+            if path in photos:
+                err(page, f"thumbnail also used by {photos[path]}")
+            photos[path] = page
+    for prefix in ("", "en/"):
+        articles = {Path(p).stem for p in PAGES if p.startswith(prefix + "articles/")}
+        if articles != set(mapping) or not all(mapping.values()):
+            err("assets/site.js", f"check category coverage for {prefix}articles/")
+        for category in categories:
+            if prefix + category + "-insights.html" not in SOURCES:
+                err("assets/site.js", f"missing {prefix}{category} overview")
     for page, source in SOURCES.items():
+        if not page.endswith("insights.html"):
+            continue
+        targets = []
         for number, card in enumerate(re.findall(r'<article\b[^>]*class="[^"]*\barticle-card\b[^"]*"[^>]*>(.*?)</article>', source, re.S), 1):
             links = []
             for attrs, label in re.findall(r'<a\b([^>]*)>(.*?)</a>', card, re.S):
                 values = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
                 links.append((values, strip_tags(label)))
-            titles = [a for a, _ in links if 'article-title-link' in a.get('class', '').split()]
-            if not titles:
-                err(page, f'article card {number}: missing article title link')
+            titles = [(a, label) for a, label in links if 'article-title-link' in a.get('class', '').split()]
+            if len(titles) != 1:
+                err(page, f'article card {number}: expected one title link')
                 continue
-            target = titles[0].get('href')
+            title, title_label = titles[0]
+            target = title.get("href") or ""
+            targets.append(Path(target).stem)
+            article = ("en/" if page.startswith("en/") else "") + target
+            if article not in SOURCES:
+                err(page, f"missing article {article}")
+                continue
+            shares = [urlparse(html.unescape(a.get("href", ""))) for a, _ in links
+                      if "share-button" in a.get("class", "").split()]
+            networks = {"www.linkedin.com": "url", "www.facebook.com": "u", "x.com": "url"}
+            if len(shares) != 3 or {u.netloc for u in shares} != set(networks):
+                err(page, f"expected LinkedIn, Facebook and X links for {target}")
+            elif any(parse_qs(u.query).get(networks[u.netloc]) != [public_url(article)] for u in shares):
+                err(page, f"incorrect localized share link for {target}")
+            if card.count('class="article-card-actions"') != 1:
+                err(page, f"missing shared actions row for {target}")
+            image = re.search(r"<img\b[^>]*>", card)
+            social = re.search(r'<meta property="og:image" content="([^"]+)"', SOURCES[article])
+            thumbnail = attribute_value(image[0], "src") if image else None
+            if not thumbnail or not social or urlparse(thumbnail).path != urlparse(social[1]).path:
+                err(page, f"thumbnail differs from article image for {target}")
+            alt = re.search(r'<meta property="og:image:alt" content="([^"]+)"', SOURCES[article])
+            if not alt or not image or attribute_value(image[0], "alt") != html.unescape(alt[1]):
+                err(page, f"check image description for {target}")
+            heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", SOURCES[article], re.S)
+            if not heading or strip_tags(heading[1]) != title_label:
+                err(page, f"title differs from article heading for {target}")
             buttons = [(a, text) for a, text in links if a.get('href') == target and 'article-title-link' not in a.get('class', '').split() and 'share-button' not in a.get('class', '').split()]
             if len(buttons) != 1:
                 err(page, f'article card {number}: expected exactly one reading button for {target}')
@@ -647,12 +733,25 @@ def check_card_reading_buttons() -> None:
             expected_label = 'Readarticle' if page.startswith('en/') else 'อ่านบทความ'
             if re.sub(r'\s+', '', label) != expected_label:
                 err(page, f'article card {number}: reading label must be อ่านบทความ / Read article')
+            if attrs.get('data-th') != 'อ่านบทความ' or attrs.get('data-en') != 'Read article':
+                err(page, f'article card {number}: missing localized reading labels')
             classes = attrs.get('class', '').split()
-            if not label or 'hidden' in attrs or 'hidden' in classes or not ({'inline-flex', 'bg-teal-700'} & set(classes)):
+            if not label or 'hidden' in attrs or 'hidden' in classes or 'inline-flex' not in classes:
                 err(page, f'article card {number}: reading link needs visible standard button styling for {target}')
             expected_prefix = 'articles/'
             if not target or not target.startswith(expected_prefix):
                 err(page, f'article card {number}: reading button must link to the local-language article')
+
+        if Path(page).name == "insights.html":
+            if len(targets) < 2 or targets[0] != targets[-1] or 'aria-labelledby="featured-insight"' not in source:
+                err(page, "featured article must match the last source card")
+            targets = targets[1:]
+            expected = list(mapping)
+        else:
+            category = Path(page).name.removesuffix("-insights.html")
+            expected = [slug for slug, values in mapping.items() if category in values]
+        if Counter(expected) != Counter(targets):
+            err(page, "article card coverage differs from articleCategories")
 
 
 def check_llms_txt() -> None:
@@ -692,6 +791,7 @@ class SiteStandardsParser(HTMLParser):
         self.stack: list[str] = []
         self.mismatches: list[str] = []
         self.ids: Counter[str] = Counter()
+        self.tags = defaultdict(list)
         self.inline_styles = 0
         self.empty_classes = 0
         self.navs_without_label = 0
@@ -702,6 +802,7 @@ class SiteStandardsParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = dict(attrs)
+        self.tags[tag].append(ad)
         if ad.get("id"):
             self.ids[ad["id"]] += 1
         if "style" in ad:
@@ -725,6 +826,7 @@ class SiteStandardsParser(HTMLParser):
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = dict(attrs)
+        self.tags[tag].append(ad)
         if ad.get("id"):
             self.ids[ad["id"]] += 1
         if "style" in ad:
@@ -744,6 +846,99 @@ class SiteStandardsParser(HTMLParser):
         self.stack.pop()
 
 
+SITE_URL = "https://www.ek.co.th/"
+
+
+def public_url(page: str) -> str:
+    return SITE_URL + (page.removesuffix("index.html") if Path(page).name == "index.html" else page)
+
+
+def check_sitemap() -> None:
+    expected = {public_url(page) for page in PAGES if Path(page).name != "404.html"}
+    try:
+        tree = ET.parse(os.path.join(ROOT, "sitemap.xml"))
+    except (OSError, ET.ParseError) as exc:
+        err("sitemap.xml", str(exc))
+        return
+    seen = set()
+    for entry in tree.getroot().findall("{*}url"):
+        url = entry.findtext("{*}loc", "")
+        if url in seen or url not in expected:
+            err("sitemap.xml", f"duplicate or unexpected URL {url}")
+        seen.add(url)
+        try:
+            date.fromisoformat(entry.findtext("{*}lastmod", ""))
+        except ValueError:
+            err("sitemap.xml", f"missing or invalid lastmod for {url}")
+    for missing in sorted(expected - seen):
+        err("sitemap.xml", f"missing {missing}")
+
+
+def check_localization(page: str, parsed: SiteStandardsParser, language: str) -> None:
+    tags = parsed.tags
+    name = page.removeprefix("en/")
+    targets = {"th": name, "en": "en/" + name}
+    current = public_url(page)
+    if not tags["html"] or tags["html"][0].get("lang") != language or tags["html"][0].get("data-language-routing") != "true":
+        err(page, "check html lang and language routing")
+    controls = [a for a in tags["a"] if "data-lang-button" in a]
+    if Counter(a["data-lang-button"] for a in controls) != {"th": 2, "en": 2}:
+        err(page, "expected desktop and mobile TH/EN controls")
+    for a in controls:
+        lang = a["data-lang-button"]
+        if a.get("hreflang") != lang or urljoin(current, a.get("href")) != SITE_URL + targets.get(lang, ""):
+            err(page, f"incorrect {lang} language switch target")
+    banner = SOURCES[page].partition("data-cookie-banner")[2].partition("</section>")[0]
+    policy = re.search(r'<a\b[^>]*href="([^"]+)"', banner)
+    policy_url = public_url("en/cookie-policy.html" if language == "en" else "cookie-policy.html")
+    if not policy or urljoin(current, policy[1]) != policy_url:
+        err(page, "cookie notice needs the local-language policy link")
+    for a in tags["a"]:
+        url = urlparse(urljoin(current, a.get("href")))
+        if url.netloc != "www.ek.co.th" or "data-lang-button" in a:
+            continue
+        path = url.path.lstrip("/") + ("index.html" if url.path.endswith("/") else "")
+        if path.startswith("en/") != (language == "en"):
+            err(page, f"unexpected language change in {a.get('href')}")
+        if path not in SOURCES or (url.fragment and f'id="{unquote(url.fragment)}"' not in SOURCES[path]):
+            err(page, f"missing link target {a.get('href')}")
+    if name != "404.html":
+        links = {a.get("hreflang", a.get("rel")): a.get("href") for a in tags["link"]}
+        expected = {"canonical": current, "x-default": public_url(name),
+                    "th": public_url(name), "en": public_url("en/" + name)}
+        for key, value in expected.items():
+            if links.get(key) != value:
+                err(page, f"invalid {key} link, expected {value}")
+        meta = {a.get("property", a.get("name")): a.get("content") for a in tags["meta"]}
+        if meta.get("og:url") != current or not meta.get("og:image:alt") or meta.get("twitter:image") != meta.get("og:image"):
+            err(page, "check social URL, thumbnail and image description")
+    for elements in tags.values():
+        for attrs in elements:
+            for key in ("aria-controls", "aria-labelledby", "aria-describedby", "for"):
+                for ref in attrs.get(key, "").split():
+                    if ref not in parsed.ids:
+                        err(page, f"{key} refers to missing id {ref}")
+            for key in ("", "aria-", "title-", "placeholder-", "alt-"):
+                prefix = "data-" + key
+                if (prefix + "th" in attrs) != (prefix + "en" in attrs):
+                    err(page, f"missing {prefix}th/en pair on one element")
+                native = "aria-label" if key == "aria-" else key.rstrip("-")
+                if key and prefix + language in attrs and attrs[prefix + language] != attrs.get(native):
+                    err(page, f"{native} differs from {prefix}{language}")
+    for img in tags["img"]:
+        if not img.get("width") or not img.get("height"):
+            err(page, "image is missing intrinsic dimensions")
+    for img in tags["img"] + tags["source"]:
+        if "srcset" not in img:
+            continue
+        if not img.get("sizes"):
+            err(page, "responsive image is missing sizes")
+        for candidate in img["srcset"].split(","):
+            path = candidate.strip().partition(" ")[0]
+            if not urlparse(path).netloc and not (Path(ROOT) / page).parent.joinpath(path).is_file():
+                err(page, f"missing responsive image {path}")
+
+
 def check_site_standards() -> None:
     """Enforce site-wide HTML, accessibility, SEO, shell, and bilingual standards."""
     for page, src in SOURCES.items():
@@ -752,6 +947,7 @@ def check_site_standards() -> None:
 
         parser_obj = SiteStandardsParser()
         parser_obj.feed(src)
+        check_localization(page, parser_obj, language)
         if parser_obj.mismatches or parser_obj.stack:
             detail = parser_obj.mismatches[0] if parser_obj.mismatches else f"unclosed <{parser_obj.stack[-1]}>"
             err(page, f"unbalanced HTML tags: {detail}")
@@ -831,7 +1027,7 @@ def main() -> int:
         check_metadata, check_language_pairs, check_article_layout,
         check_article_metadata,
         check_article_pair, check_card_reading_buttons,
-        check_llms_txt, check_og_image_dimensions, check_site_standards,
+        check_llms_txt, check_og_image_dimensions, check_site_standards, check_sitemap,
     ):
         check()
 

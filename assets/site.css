@@ -524,6 +524,9 @@ section[aria-labelledby="services-heading"] .accordion-panel p {
 }
 
 .article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid rgba(148, 163, 184, 0.28);
   background: #ffffff;
   border-radius: 0.5rem;
@@ -687,6 +690,7 @@ section[aria-labelledby="services-heading"] .accordion-panel p {
  .ek-site .ek-contact-band .ek-wrap { flex-direction: column; align-items: flex-start; }
  .ek-site .cookie-banner { width: calc(100% - 24px); bottom: max(12px, env(safe-area-inset-bottom)); padding: 16px; }
  .ek-site .cookie-banner > div { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+ .ek-site .cookie-banner > div > div { flex-wrap: wrap; }
 }
 
 /* Site-wide application of the approved design. */
@@ -910,13 +914,6 @@ body.ek-site *::after { box-sizing: border-box; }
   margin: 0;
   font-size: 1rem;
   line-height: 1.9;
-}
-
-/* Keep insight cards aligned even when their copy and optional share controls differ. */
-.article-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
 }
 
 .article-card > div {
@@ -1418,9 +1415,7 @@ body.ek-site *::after { box-sizing: border-box; }
   .ek-contact-grid { align-items: start; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }
 
-/* The hidden attribute must beat any component display rule.
-   The insights filter and search set card.hidden; .article-card { display: flex }
-   appears later in this file and was winning, so filtered-out cards stayed visible. */
+/* Hidden search results must override the card display rules. */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* Service cards: one quiet line mark each, so the five are told apart at a glance. */
@@ -1482,14 +1477,12 @@ body.ek-site *::after { box-sizing: border-box; }
 }
 
 /* --- Service page visuals (hero graphic + approach flow diagram) --------- */
-.ek-hero-grid { display: grid; gap: 40px; align-items: center; }
 .ek-hero-figure { margin: 0; }
 .ek-hero-figure img { display: block; width: 100%; height: auto; max-width: 420px; margin-inline: auto; }
 .ek-flow-figure { margin: 40px 0 0; }
 .ek-flow-figure img { display: block; width: 100%; height: auto; }
 
 @media (min-width: 1024px) {
-  .ek-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; }
   .ek-hero-figure img { max-width: 100%; }
 }
 @media (max-width: 767px) {
@@ -1695,11 +1688,11 @@ body.ek-site *::after { box-sizing: border-box; }
   background: #f0fdfa;
 }
 
-.ek-article .ek-article-main .article-prose {
+.ek-article .article-prose {
   max-width: none;
 }
 
-.ek-article .ek-article-main .article-prose > p {
+.ek-article .article-prose > p {
   max-width: 68ch;
 }
 

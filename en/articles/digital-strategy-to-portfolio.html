@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en" data-language-routing="true"><head>
+<!DOCTYPE html>
+<html lang="en" data-language-routing="true">
+  <head>
     <meta charset="utf-8" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digital Strategy to Portfolio | Elite Knight</title>
@@ -20,218 +22,216 @@
     <meta name="twitter:description" content="How to turn Digital Strategy into a Digital Portfolio with clear priorities, resource management, and measurable business outcomes.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
     <meta name="twitter:image:alt" content="Team planning digital portfolio roadmap">
-
     <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=20260922-ux-3">
     <script>
       let analyticsLoaded = false;
-      function loadAnalytics() {
-        if (analyticsLoaded) return;
+      function loadAnalytics(analyticsId) {
+        if (!hasAnalyticsConsent() || analyticsLoaded) return;
         analyticsLoaded = true;
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function gtag(){window.dataLayer.push(arguments);};
         const analytics = document.createElement("script");
         analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=G-N7QHVHER9F";
-        analytics.addEventListener("load", function () {
-          gtag("js", new Date());
-          gtag("config", "G-N7QHVHER9F");
+        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
+        analytics.addEventListener("load", () => {
+          if (!hasAnalyticsConsent()) {
+            analyticsLoaded = false;
+            return;
+          }
+          window.gtag = function gtag() { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", analyticsId);
         });
+        analytics.addEventListener("error", () => { analyticsLoaded = false; });
         document.head.appendChild(analytics);
       }
-      try {
-        if (localStorage.getItem("ekCookieConsent") === "accepted") {
-          window.addEventListener("load", loadAnalytics, { once: true });
-        }
-      } catch (e) {}
-      window.addEventListener("ek:cookie-consent", loadAnalytics, { once: true });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-2">
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://www.ek.co.th/#organization",
-      "name": "Elite Knight Co., Ltd.",
-      "alternateName": "บริษัท เอลีท ไนท์ จำกัด",
-      "url": "https://www.ek.co.th/",
-      "logo": "https://www.ek.co.th/assets/logo.jpg",
-      "image": "https://www.ek.co.th/assets/logo.jpg",
-      "telephone": "+66-63-664-1555",
-      "email": "info@ek.co.th",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road",
-        "addressLocality": "Thawi Watthana",
-        "addressRegion": "Bangkok",
-        "postalCode": "10170",
-        "addressCountry": "TH"
-      },
-      "openingHours": "Mo-Fr 09:00-17:30",
-      "areaServed": [
-        "Thailand",
-        "Bangkok"
-      ],
-      "knowsAbout": [
-        "Data Strategy",
-        "Artificial Intelligence",
-        "AI Governance",
-        "Cybersecurity",
-        "Digital Transformation",
-        "Digital Excellence",
-        "Management Consulting",
-        "Strategic PMO",
-        "Data Governance",
-        "ISO/IEC 42001",
-        "ISO/IEC 27001",
-        "NIST Cybersecurity Framework",
-        "COBIT",
-        "ITIL"
-      ],
-      "slogan": "Engineering the Future with Data and AI",
-      "sameAs": [
-        "https://www.linkedin.com/company/elite-knight/",
-        "https://www.facebook.com/ek.co.th"
-      ]
-    },
-    {
-      "@type": "BlogPosting",
-      "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html#article",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html"
-      },
-      "headline": "From Digital Strategy to an Executable Portfolio",
-      "description": "How to turn Digital Strategy into a Digital Portfolio with clear priorities, resource management, and measurable business outcomes.",
-      "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&h=630&q=80",
-      "datePublished": "2026-05-09",
-      "dateModified": "2026-10-18",
-      "author": {
-        "@type": "Person",
-        "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
-        "name": "Wasin Srisawat",
-        "jobTitle": "Consultant",
-        "worksFor": {
-          "@id": "https://www.ek.co.th/#organization"
-        }
-      },
-      "publisher": {
-        "@id": "https://www.ek.co.th/#organization"
-      },
-      "articleSection": "Strategy & PMO",
-      "inLanguage": "en",
-      "wordCount": 1057,
-      "timeRequired": "PT5M",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Project portfolio management"
-        }
-      ],
-      "mentions": [
-        {
-          "@type": "Thing",
-          "name": "Project management office"
-        },
-        {
-          "@type": "Thing",
-          "name": "Operating model"
-        }
-      ],
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": [
-          "h1",
-          ".ek-takeaways"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.ek.co.th/#organization",
+            "name": "Elite Knight Co., Ltd.",
+            "alternateName": "บริษัท เอลีท ไนท์ จำกัด",
+            "url": "https://www.ek.co.th/",
+            "logo": "https://www.ek.co.th/assets/logo.jpg",
+            "image": "https://www.ek.co.th/assets/logo.jpg",
+            "telephone": "+66-63-664-1555",
+            "email": "info@ek.co.th",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road",
+              "addressLocality": "Thawi Watthana",
+              "addressRegion": "Bangkok",
+              "postalCode": "10170",
+              "addressCountry": "TH"
+            },
+            "openingHours": "Mo-Fr 09:00-17:30",
+            "areaServed": [
+              "Thailand",
+              "Bangkok"
+            ],
+            "knowsAbout": [
+              "Data Strategy",
+              "Artificial Intelligence",
+              "AI Governance",
+              "Cybersecurity",
+              "Digital Transformation",
+              "Digital Excellence",
+              "Management Consulting",
+              "Strategic PMO",
+              "Data Governance",
+              "ISO/IEC 42001",
+              "ISO/IEC 27001",
+              "NIST Cybersecurity Framework",
+              "COBIT",
+              "ITIL"
+            ],
+            "slogan": "Engineering the Future with Data and AI",
+            "sameAs": [
+              "https://www.linkedin.com/company/elite-knight/",
+              "https://www.facebook.com/ek.co.th"
+            ]
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html#article",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html"
+            },
+            "headline": "From Digital Strategy to an Executable Portfolio",
+            "description": "How to turn Digital Strategy into a Digital Portfolio with clear priorities, resource management, and measurable business outcomes.",
+            "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&h=630&q=80",
+            "datePublished": "2026-05-09",
+            "dateModified": "2026-10-18",
+            "author": {
+              "@type": "Person",
+              "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
+              "name": "Wasin Srisawat",
+              "jobTitle": "Consultant",
+              "worksFor": {
+                "@id": "https://www.ek.co.th/#organization"
+              }
+            },
+            "publisher": {
+              "@id": "https://www.ek.co.th/#organization"
+            },
+            "articleSection": "Strategy & PMO",
+            "inLanguage": "en",
+            "wordCount": 1057,
+            "timeRequired": "PT5M",
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "Project portfolio management"
+              }
+            ],
+            "mentions": [
+              {
+                "@type": "Thing",
+                "name": "Project management office"
+              },
+              {
+                "@type": "Thing",
+                "name": "Operating model"
+              }
+            ],
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [
+                "h1",
+                ".ek-takeaways"
+              ]
+            },
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What Is a Digital Portfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why Do Digital Plans Often Fail to Deliver Results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How Does Strategic PMO Support a Digital Portfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often should the portfolio be reviewed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Review resource allocation and priorities quarterly, and progress and blockers monthly. An annual review alone is too slow for digital work, because assumptions about technology and customer demand shift faster than the budget cycle."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should portfolio success be measured?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Measure three layers together: the share of spend going to the highest-priority themes, the delivery rate against committed cycles, and benefits actually realised against what was promised at approval. The last matters most and is most often skipped, because it means measuring six to twelve months after the project closed."
+                }
+              }
+            ],
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.ek.co.th/en/index.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Insights",
+                "item": "https://www.ek.co.th/en/insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Digital Excellence",
+                "item": "https://www.ek.co.th/en/digital-excellence-insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "From Digital Strategy to an Executable Portfolio",
+                "item": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html"
+              }
+            ]
+          }
         ]
-      },
-      "isAccessibleForFree": true
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What Is a Digital Portfolio?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why Do Digital Plans Often Fail to Deliver Results?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How Does Strategic PMO Support a Digital Portfolio?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How often should the portfolio be reviewed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Review resource allocation and priorities quarterly, and progress and blockers monthly. An annual review alone is too slow for digital work, because assumptions about technology and customer demand shift faster than the budget cycle."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How should portfolio success be measured?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Measure three layers together: the share of spend going to the highest-priority themes, the delivery rate against committed cycles, and benefits actually realised against what was promised at approval. The last matters most and is most often skipped, because it means measuring six to twelve months after the project closed."
-          }
-        }
-      ],
-      "inLanguage": "en"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.ek.co.th/en/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Insights",
-          "item": "https://www.ek.co.th/en/insights.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Digital Excellence",
-          "item": "https://www.ek.co.th/en/digital-excellence-insights.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "From Digital Strategy to an Executable Portfolio",
-          "item": "https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html"
-        }
-      ]
-    }
-  ]
-}
+      }
     </script>
     <link rel="alternate" hreflang="th" href="https://www.ek.co.th/articles/digital-strategy-to-portfolio.html">
     <link rel="alternate" hreflang="en" href="https://www.ek.co.th/en/articles/digital-strategy-to-portfolio.html">
@@ -244,29 +244,104 @@
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button="" aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เปิดเมนูหลัก" data-aria-en="Open main menu" data-th="เมนู" data-en="Menu" aria-label="Open main menu">Menu</button>
-        <div class="hidden items-center gap-7 md:flex"><a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a><div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector"><a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-strategy-to-portfolio.html" hreflang="th" lang="th">TH</a><a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="digital-strategy-to-portfolio.html" hreflang="en" lang="en" aria-current="page">EN</a></div></div>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button="" aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <div class="hidden items-center gap-7 md:flex">
+          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-strategy-to-portfolio.html" hreflang="th" lang="th">TH</a>
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="digital-strategy-to-portfolio.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          </div>
+        </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu=""><div class="grid gap-3"><a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a><a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a><a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a><div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector"><a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-strategy-to-portfolio.html" hreflang="th" lang="th">TH</a><a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="digital-strategy-to-portfolio.html" hreflang="en" lang="en" aria-current="page">EN</a></div></div></div>
+      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu="">
+        <div class="grid gap-3">
+          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
+          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
+          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a>
+          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-strategy-to-portfolio.html" hreflang="th" lang="th">TH</a>
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="digital-strategy-to-portfolio.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          </div>
+        </div>
+      </div>
     </header>
     <main id="main-content" tabindex="-1">
       <article>
-        <header class="page-hero py-24 text-white"><div class="mx-auto max-w-4xl px-5 lg:px-8"><nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb"><ol><li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li><li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li><li><a href="../digital-excellence-insights.html" data-th="Digital Excellence" data-en="Digital Excellence">Digital Excellence</a></li><li><span aria-current="page" data-th="จากแผนดิจิทัลสู่ Portfolio ที่ทำได้จริง" data-en="From Digital Strategy to an Executable Portfolio">From Digital Strategy to an Executable Portfolio</span></li></ol></nav><p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Strategy &amp; PMO</p><h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="จากแผนดิจิทัลสู่ Portfolio ที่ทำได้จริง" data-en="From Digital Strategy to an Executable Portfolio">From Digital Strategy to an Executable Portfolio</h1><p class="mt-6 text-lg leading-8 text-slate-100" data-th="แปลง Digital Strategy ให้เป็น Portfolio ที่บริหารได้จริงและสร้างผลลัพธ์ทางธุรกิจ" data-en="Turn digital strategy into a manageable portfolio that delivers business outcomes.">Turn digital strategy into a manageable portfolio that delivers business outcomes.</p><p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 9 พฤษภาคม 2569 (ค.ศ. 2026) · 5 นาทีในการอ่าน" data-en="Published 9 May 2026 · 5 min read">Published 9 May 2026 · 5 min read</p></div></header>
+        <header class="page-hero py-24 text-white">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+            <nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+              <ol>
+                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li>
+                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li>
+                <li><a href="../digital-excellence-insights.html" data-th="Digital Excellence" data-en="Digital Excellence">Digital Excellence</a></li>
+                <li><span aria-current="page" data-th="จากแผนดิจิทัลสู่ Portfolio ที่ทำได้จริง" data-en="From Digital Strategy to an Executable Portfolio">From Digital Strategy to an Executable Portfolio</span></li>
+              </ol>
+            </nav>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Strategy &amp; PMO</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="จากแผนดิจิทัลสู่ Portfolio ที่ทำได้จริง" data-en="From Digital Strategy to an Executable Portfolio">From Digital Strategy to an Executable Portfolio</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="แปลง Digital Strategy ให้เป็น Portfolio ที่บริหารได้จริงและสร้างผลลัพธ์ทางธุรกิจ" data-en="Turn digital strategy into a manageable portfolio that delivers business outcomes.">Turn digital strategy into a manageable portfolio that delivers business outcomes.</p>
+            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 9 พฤษภาคม 2569 (ค.ศ. 2026) · 5 นาทีในการอ่าน" data-en="Published 9 May 2026 · 5 min read">Published 9 May 2026 · 5 min read</p>
+          </div>
+        </header>
         <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3"><a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-button" href="https://x.com/intent/post?text=From+Digital+Strategy+to+Executable+Portfolio&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">X</a></div>
+          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="share-button" href="https://x.com/intent/post?text=From+Digital+Strategy+to+Executable+Portfolio&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-strategy-to-portfolio.html" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
           <div class="article-prose space-y-6">
             <p data-th="หลายองค์กรมี Digital Strategy หรือแผนดิจิทัลที่ดี มีเป้าหมายชัดเจน และมีโครงการจำนวนมากที่ดูน่าสนใจ แต่เมื่อถึงขั้นตอนการลงมือทำ กลับพบว่าโครงการล่าช้า งบประมาณบานปลาย ทรัพยากรไม่เพียงพอ หรือผลลัพธ์ไม่เชื่อมโยงกับเป้าหมายทางธุรกิจ" data-en="Many organizations have a sound digital strategy, clear objectives, and numerous promising projects. Execution nevertheless brings delays, budget overruns, insufficient resources, or outcomes disconnected from business goals.">Many organizations have a sound digital strategy, clear objectives, and numerous promising projects. Execution nevertheless brings delays, budget overruns, insufficient resources, or outcomes disconnected from business goals.</p>
             <p data-th="ปัญหาไม่ได้อยู่ที่องค์กรไม่มีไอเดีย แต่เกิดจากการแปลงแผนดิจิทัลให้เป็น Portfolio ที่บริหารได้จริงยังไม่ชัดเจน" data-en="The problem is not a lack of ideas, but insufficient clarity in turning the digital plan into a manageable portfolio.">The problem is not a lack of ideas, but insufficient clarity in turning the digital plan into a manageable portfolio.</p>
-            <p data-th="Digital Portfolio Management จึงเป็นกลไกสำคัญที่ช่วยให้องค์กรเลือก จัดลำดับ และขับเคลื่อนโครงการดิจิทัลให้เกิดผลลัพธ์อย่างเป็นรูปธรรม" data-en="Digital Portfolio Management helps organizations select, prioritize, and drive digital projects toward tangible outcomes.">Digital Portfolio Management helps organizations select, prioritize, and drive digital projects toward tangible outcomes.</p><aside class="ek-takeaways" aria-label="Key takeaways"><p>Key takeaways</p><ul><li>A digital plan becomes an outcome when it turns into a portfolio with priorities, owners, and stop criteria.</li><li>Group work by strategic theme before ranking it. Ranking individual projects tends to produce a directionless list.</li><li>The real constraint is usually scarce skills rather than budget, so dependency planning must sit alongside prioritisation.</li></ul></aside><nav class="ek-toc" aria-label="Table of contents"><p>In this article</p><ol><li><a href="#why-digital-plans-often-fail-to-deliver-results" data-th="ทำไมแผนดิจิทัลมักไปไม่ถึงผลลัพธ์?" data-en="Why do digital plans often fail to deliver results?">Why do digital plans often fail to deliver results?</a></li><li><a href="#a-good-portfolio-starts-with-strategic-priorities" data-th="Portfolio ที่ดีเริ่มจากอะไร?" data-en="What does a good portfolio start from?">What does a good portfolio start from?</a></li><li><a href="#principles-for-turning-digital-strategy-into-an-executable-p" data-th="จะแปลงแผนดิจิทัลเป็น Portfolio ที่ทำได้จริงอย่างไร?" data-en="How do you turn a digital strategy into an executable portfolio?">How do you turn a digital strategy into an executable portfolio?</a></li><li><a href="#the-role-of-strategic-pmo" data-th="Strategic PMO มีบทบาทอะไรต่อ Portfolio?" data-en="What role does the strategic PMO play in the portfolio?">What role does the strategic PMO play in the portfolio?</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <p data-th="Digital Portfolio Management จึงเป็นกลไกสำคัญที่ช่วยให้องค์กรเลือก จัดลำดับ และขับเคลื่อนโครงการดิจิทัลให้เกิดผลลัพธ์อย่างเป็นรูปธรรม" data-en="Digital Portfolio Management helps organizations select, prioritize, and drive digital projects toward tangible outcomes.">Digital Portfolio Management helps organizations select, prioritize, and drive digital projects toward tangible outcomes.</p>
+            <aside class="ek-takeaways" aria-label="Key takeaways">
+              <p>Key takeaways</p>
+              <ul>
+                <li>A digital plan becomes an outcome when it turns into a portfolio with priorities, owners, and stop criteria.</li>
+                <li>Group work by strategic theme before ranking it. Ranking individual projects tends to produce a directionless list.</li>
+                <li>The real constraint is usually scarce skills rather than budget, so dependency planning must sit alongside prioritisation.</li>
+              </ul>
+            </aside>
+            <nav class="ek-toc" aria-label="Table of contents">
+              <p>In this article</p>
+              <ol>
+                <li><a href="#why-digital-plans-often-fail-to-deliver-results" data-th="ทำไมแผนดิจิทัลมักไปไม่ถึงผลลัพธ์?" data-en="Why do digital plans often fail to deliver results?">Why do digital plans often fail to deliver results?</a></li>
+                <li><a href="#a-good-portfolio-starts-with-strategic-priorities" data-th="Portfolio ที่ดีเริ่มจากอะไร?" data-en="What does a good portfolio start from?">What does a good portfolio start from?</a></li>
+                <li><a href="#principles-for-turning-digital-strategy-into-an-executable-p" data-th="จะแปลงแผนดิจิทัลเป็น Portfolio ที่ทำได้จริงอย่างไร?" data-en="How do you turn a digital strategy into an executable portfolio?">How do you turn a digital strategy into an executable portfolio?</a></li>
+                <li><a href="#the-role-of-strategic-pmo" data-th="Strategic PMO มีบทบาทอะไรต่อ Portfolio?" data-en="What role does the strategic PMO play in the portfolio?">What role does the strategic PMO play in the portfolio?</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+              </ol>
+            </nav>
             <h2 id="why-digital-plans-often-fail-to-deliver-results" data-th="ทำไมแผนดิจิทัลมักไปไม่ถึงผลลัพธ์?" data-en="Why do digital plans often fail to deliver results?">Why do digital plans often fail to deliver results?</h2>
             <p data-th="องค์กรจำนวนมากเริ่มต้นจากการรวบรวมโครงการดิจิทัลจากหลายหน่วยงาน เช่น ระบบใหม่ Dashboard, Automation, AI, Cloud, CRM, Mobile App หรือ Process Improvement" data-en="Many organizations begin by collecting digital project proposals from different departments: new systems, dashboards, automation, AI, cloud services, CRM, mobile applications, or process improvements.">Many organizations begin by collecting digital project proposals from different departments: new systems, dashboards, automation, AI, cloud services, CRM, mobile applications, or process improvements.</p>
             <p data-th="แต่เมื่อรวมกันแล้วมักเกิดปัญหา เช่น" data-en="When combined, these proposals often reveal problems such as:">When combined, these proposals often reveal problems such as:</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="มีโครงการมากเกินไปเมื่อเทียบกับทรัพยากรที่มี" data-en="Too many projects for the available resources.">Too many projects for the available resources.</li><li data-th="แต่ละโครงการสำคัญหมด แต่ไม่มีเกณฑ์จัดลำดับความสำคัญ" data-en="Every project is considered important, but no prioritization criteria exist.">Every project is considered important, but no prioritization criteria exist.</li><li data-th="โครงการซ้ำซ้อนกันระหว่างหน่วยงาน" data-en="Projects duplicate work across departments.">Projects duplicate work across departments.</li><li data-th="ไม่มีความชัดเจนว่าโครงการใดสร้างผลลัพธ์ทางธุรกิจมากที่สุด" data-en="It is unclear which projects deliver the greatest business value.">It is unclear which projects deliver the greatest business value.</li><li data-th="ขาดเจ้าของผลลัพธ์ ไม่ใช่เพียงเจ้าของระบบ" data-en="Outcome ownership is missing, even where system owners are assigned.">Outcome ownership is missing, even where system owners are assigned.</li><li data-th="ผู้บริหารเห็นรายงานความคืบหน้า แต่ไม่เห็นภาพรวมของคุณค่าที่ได้รับ" data-en="Executives receive progress reports without a clear view of overall value.">Executives receive progress reports without a clear view of overall value.</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="มีโครงการมากเกินไปเมื่อเทียบกับทรัพยากรที่มี" data-en="Too many projects for the available resources.">Too many projects for the available resources.</li>
+              <li data-th="แต่ละโครงการสำคัญหมด แต่ไม่มีเกณฑ์จัดลำดับความสำคัญ" data-en="Every project is considered important, but no prioritization criteria exist.">Every project is considered important, but no prioritization criteria exist.</li>
+              <li data-th="โครงการซ้ำซ้อนกันระหว่างหน่วยงาน" data-en="Projects duplicate work across departments.">Projects duplicate work across departments.</li>
+              <li data-th="ไม่มีความชัดเจนว่าโครงการใดสร้างผลลัพธ์ทางธุรกิจมากที่สุด" data-en="It is unclear which projects deliver the greatest business value.">It is unclear which projects deliver the greatest business value.</li>
+              <li data-th="ขาดเจ้าของผลลัพธ์ ไม่ใช่เพียงเจ้าของระบบ" data-en="Outcome ownership is missing, even where system owners are assigned.">Outcome ownership is missing, even where system owners are assigned.</li>
+              <li data-th="ผู้บริหารเห็นรายงานความคืบหน้า แต่ไม่เห็นภาพรวมของคุณค่าที่ได้รับ" data-en="Executives receive progress reports without a clear view of overall value.">Executives receive progress reports without a clear view of overall value.</li>
+            </ul>
             <p data-th="หากไม่มี Portfolio Management ที่ดี แผนดิจิทัลจะกลายเป็นรายการโครงการจำนวนมาก แทนที่จะเป็นเครื่องมือขับเคลื่อนกลยุทธ์" data-en="Without effective Portfolio Management, the digital plan becomes a long project list rather than a mechanism for executing strategy.">Without effective Portfolio Management, the digital plan becomes a long project list rather than a mechanism for executing strategy.</p>
-            <figure class="ek-diagram-card"><figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption><svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="From Digital Strategy to an Executable Portfolio"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Why do digital plans often fail to deliver results?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What does a good portfolio start from?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you turn a digital strategy into an executable portfolio?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What role does the strategic PMO play in the portfolio?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Conclusion</div></foreignObject></svg></figure><h2 id="a-good-portfolio-starts-with-strategic-priorities" data-th="Portfolio ที่ดีเริ่มจากอะไร?" data-en="What does a good portfolio start from?">What does a good portfolio start from?</h2>
+            <figure class="ek-diagram-card">
+              <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
+              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="From Digital Strategy to an Executable Portfolio"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Why do digital plans often fail to deliver results?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What does a good portfolio start from?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you turn a digital strategy into an executable portfolio?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What role does the strategic PMO play in the portfolio?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Conclusion</div></foreignObject></svg>
+            </figure>
+            <h2 id="a-good-portfolio-starts-with-strategic-priorities" data-th="Portfolio ที่ดีเริ่มจากอะไร?" data-en="What does a good portfolio start from?">What does a good portfolio start from?</h2>
             <p data-th="การสร้าง Portfolio ที่ทำได้จริงไม่ควรเริ่มจากคำถามว่า “อยากทำโครงการอะไร” แต่ควรเริ่มจากคำถามว่า “องค์กรต้องการบรรลุเป้าหมายเชิงกลยุทธ์อะไร”" data-en="Building an executable portfolio should begin with the strategic objectives the organization needs to achieve, rather than a wish list of projects.">Building an executable portfolio should begin with the strategic objectives the organization needs to achieve, rather than a wish list of projects.</p>
             <p data-th="ตัวอย่าง Strategic Priorities อาจเป็น" data-en="Examples of strategic priorities include:">Examples of strategic priorities include:</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="เพิ่มรายได้จากช่องทางดิจิทัล" data-en="Increase revenue from digital channels.">Increase revenue from digital channels.</li><li data-th="ลดต้นทุนการดำเนินงาน" data-en="Reduce operating costs.">Reduce operating costs.</li><li data-th="ยกระดับประสบการณ์ลูกค้า" data-en="Improve customer experience.">Improve customer experience.</li><li data-th="เพิ่มประสิทธิภาพพนักงาน" data-en="Increase employee productivity.">Increase employee productivity.</li><li data-th="ลดความเสี่ยงด้านข้อมูลและไซเบอร์" data-en="Reduce data and cyber risks.">Reduce data and cyber risks.</li><li data-th="สร้างขีดความสามารถด้าน AI และ Data" data-en="Build AI and data capabilities.">Build AI and data capabilities.</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="เพิ่มรายได้จากช่องทางดิจิทัล" data-en="Increase revenue from digital channels.">Increase revenue from digital channels.</li>
+              <li data-th="ลดต้นทุนการดำเนินงาน" data-en="Reduce operating costs.">Reduce operating costs.</li>
+              <li data-th="ยกระดับประสบการณ์ลูกค้า" data-en="Improve customer experience.">Improve customer experience.</li>
+              <li data-th="เพิ่มประสิทธิภาพพนักงาน" data-en="Increase employee productivity.">Increase employee productivity.</li>
+              <li data-th="ลดความเสี่ยงด้านข้อมูลและไซเบอร์" data-en="Reduce data and cyber risks.">Reduce data and cyber risks.</li>
+              <li data-th="สร้างขีดความสามารถด้าน AI และ Data" data-en="Build AI and data capabilities.">Build AI and data capabilities.</li>
+            </ul>
             <p data-th="เมื่อเป้าหมายชัดเจน โครงการดิจิทัลแต่ละโครงการควรถูกเชื่อมโยงกับผลลัพธ์เหล่านี้ เพื่อให้ผู้บริหารเห็นว่าโครงการใดสนับสนุนกลยุทธ์ใด และสร้างคุณค่าอย่างไร" data-en="Once goals are clear, each digital project should connect to these outcomes so executives can see which strategic priority it supports and how it creates value.">Once goals are clear, each digital project should connect to these outcomes so executives can see which strategic priority it supports and how it creates value.</p>
             <h2 id="principles-for-turning-digital-strategy-into-an-executable-p" data-th="จะแปลงแผนดิจิทัลเป็น Portfolio ที่ทำได้จริงอย่างไร?" data-en="How do you turn a digital strategy into an executable portfolio?">How do you turn a digital strategy into an executable portfolio?</h2>
             <h3 id="1-group-projects-by-theme" data-th="1. จัดกลุ่มโครงการตาม Theme" data-en="1. Group Projects by Theme">1. Group Projects by Theme</h3>
@@ -287,26 +362,116 @@
             <p data-th="นอกจากนี้ องค์กรต้องบริหารทรัพยากรอย่างเป็นระบบ ไม่ใช่อนุมัติโครงการมากกว่าความสามารถในการส่งมอบ เพราะสุดท้ายจะทำให้ทุกโครงการช้าไปพร้อมกัน" data-en="Resources must also be managed systematically. Approving more projects than the organization can deliver ultimately delays them all.">Resources must also be managed systematically. Approving more projects than the organization can deliver ultimately delays them all.</p>
             <h3 id="5-connect-the-portfolio-to-benefits-realization" data-th="5. เชื่อมโยง Portfolio กับ Benefits Realization" data-en="5. Connect the Portfolio to Benefits Realization">5. Connect the Portfolio to Benefits Realization</h3>
             <p data-th="การบริหาร Portfolio ไม่ควรจบที่การส่งมอบระบบหรือโครงการเสร็จตามแผน แต่ต้องติดตามว่าโครงการสร้างผลลัพธ์ตามที่คาดหวังหรือไม่" data-en="Portfolio management should continue beyond system delivery or on-time completion to assess whether projects produce their intended outcomes.">Portfolio management should continue beyond system delivery or on-time completion to assess whether projects produce their intended outcomes.</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="รายได้ที่เพิ่มขึ้น" data-en="Increased revenue.">Increased revenue.</li><li data-th="ต้นทุนที่ลดลง" data-en="Reduced costs.">Reduced costs.</li><li data-th="เวลาทำงานที่ลดลง" data-en="Reduced working time.">Reduced working time.</li><li data-th="ความพึงพอใจของลูกค้าที่ดีขึ้น" data-en="Improved customer satisfaction.">Improved customer satisfaction.</li><li data-th="จำนวนกระบวนการที่ถูก Automate" data-en="Number of processes automated.">Number of processes automated.</li><li data-th="ความเสี่ยงที่ลดลง" data-en="Reduced risk.">Reduced risk.</li><li data-th="ระดับ Adoption ของผู้ใช้งาน" data-en="User adoption levels.">User adoption levels.</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="รายได้ที่เพิ่มขึ้น" data-en="Increased revenue.">Increased revenue.</li>
+              <li data-th="ต้นทุนที่ลดลง" data-en="Reduced costs.">Reduced costs.</li>
+              <li data-th="เวลาทำงานที่ลดลง" data-en="Reduced working time.">Reduced working time.</li>
+              <li data-th="ความพึงพอใจของลูกค้าที่ดีขึ้น" data-en="Improved customer satisfaction.">Improved customer satisfaction.</li>
+              <li data-th="จำนวนกระบวนการที่ถูก Automate" data-en="Number of processes automated.">Number of processes automated.</li>
+              <li data-th="ความเสี่ยงที่ลดลง" data-en="Reduced risk.">Reduced risk.</li>
+              <li data-th="ระดับ Adoption ของผู้ใช้งาน" data-en="User adoption levels.">User adoption levels.</li>
+            </ul>
             <p data-th="เมื่อองค์กรติดตาม Benefits อย่างจริงจัง Digital Portfolio จะกลายเป็นเครื่องมือบริหารผลลัพธ์ ไม่ใช่เพียงเครื่องมือติดตามสถานะโครงการ" data-en="When benefits are actively tracked, the digital portfolio becomes a tool for managing outcomes rather than merely tracking project status.">When benefits are actively tracked, the digital portfolio becomes a tool for managing outcomes rather than merely tracking project status.</p>
             <h2 id="the-role-of-strategic-pmo" data-th="Strategic PMO มีบทบาทอะไรต่อ Portfolio?" data-en="What role does the strategic PMO play in the portfolio?">What role does the strategic PMO play in the portfolio?</h2>
             <p data-th="การแปลงแผนดิจิทัลให้เป็น Portfolio ที่ทำได้จริงต้องมีโครงสร้างกำกับดูแลที่ชัดเจน Strategic PMO จึงมีบทบาทสำคัญในการเชื่อมกลยุทธ์เข้ากับการลงมือทำ" data-en="Turning digital strategy into an executable portfolio requires clear governance. Strategic PMO plays an important role in connecting strategy with implementation.">Turning digital strategy into an executable portfolio requires clear governance. Strategic PMO plays an important role in connecting strategy with implementation.</p>
-            <ul class="list-disc space-y-2 pl-6"><li data-th="จัดลำดับความสำคัญของโครงการตามกลยุทธ์" data-en="Prioritize projects according to strategy.">Prioritize projects according to strategy.</li><li data-th="บริหารภาพรวมงบประมาณ ทรัพยากร ความเสี่ยง และ dependency" data-en="Manage the overall view of budgets, resources, risks, and dependencies.">Manage the overall view of budgets, resources, risks, and dependencies.</li><li data-th="ออกแบบ Governance และ Decision Cadence" data-en="Design governance and a decision-making cadence.">Design governance and a decision-making cadence.</li><li data-th="จัดทำ Executive Dashboard ที่เน้นการตัดสินใจ" data-en="Develop executive dashboards focused on decisions.">Develop executive dashboards focused on decisions.</li><li data-th="ติดตาม Benefits Realization" data-en="Track benefits realization.">Track benefits realization.</li><li data-th="ยกระดับมาตรฐานการบริหารโครงการและการส่งมอบงาน" data-en="Improve project management and delivery standards.">Improve project management and delivery standards.</li></ul>
+            <ul class="list-disc space-y-2 pl-6">
+              <li data-th="จัดลำดับความสำคัญของโครงการตามกลยุทธ์" data-en="Prioritize projects according to strategy.">Prioritize projects according to strategy.</li>
+              <li data-th="บริหารภาพรวมงบประมาณ ทรัพยากร ความเสี่ยง และ dependency" data-en="Manage the overall view of budgets, resources, risks, and dependencies.">Manage the overall view of budgets, resources, risks, and dependencies.</li>
+              <li data-th="ออกแบบ Governance และ Decision Cadence" data-en="Design governance and a decision-making cadence.">Design governance and a decision-making cadence.</li>
+              <li data-th="จัดทำ Executive Dashboard ที่เน้นการตัดสินใจ" data-en="Develop executive dashboards focused on decisions.">Develop executive dashboards focused on decisions.</li>
+              <li data-th="ติดตาม Benefits Realization" data-en="Track benefits realization.">Track benefits realization.</li>
+              <li data-th="ยกระดับมาตรฐานการบริหารโครงการและการส่งมอบงาน" data-en="Improve project management and delivery standards.">Improve project management and delivery standards.</li>
+            </ul>
             <p data-th="เมื่อ Strategic PMO ทำงานร่วมกับผู้บริหารและหน่วยธุรกิจอย่างใกล้ชิด องค์กรจะสามารถขับเคลื่อนแผนดิจิทัลได้อย่างมีวินัยและเห็นผลลัพธ์ชัดเจนขึ้น" data-en="Close collaboration between Strategic PMO, executives, and business units enables more disciplined execution and clearer outcomes from digital plans.">Close collaboration between Strategic PMO, executives, and business units enables more disciplined execution and clearer outcomes from digital plans.</p>
-            <aside class="ek-callout" aria-label="Executive note"><div class="ek-callout-title">Executive note</div><div class="ek-callout-body">For example, AI adoption may require data foundations, Data Governance, and a data platform before progressing to AI use cases and automation.</div></aside><h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">Conclusion</h2>
+            <aside class="ek-callout" aria-label="Executive note">
+              <div class="ek-callout-title">Executive note</div>
+              <div class="ek-callout-body">For example, AI adoption may require data foundations, Data Governance, and a data platform before progressing to AI use cases and automation.</div>
+            </aside>
+            <h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">Conclusion</h2>
             <p data-th="แผนดิจิทัลที่ดีจะสร้างผลลัพธ์ได้จริงก็ต่อเมื่อถูกแปลงเป็น Portfolio ที่มีลำดับความสำคัญชัดเจน มี Roadmap ที่เหมาะสม มีการบริหารทรัพยากรและ dependency และมีการติดตามผลลัพธ์ทางธุรกิจอย่างต่อเนื่อง" data-en="A sound digital plan produces results when translated into a clearly prioritized portfolio, an appropriate roadmap, active resource and dependency management, and ongoing tracking of business outcomes.">A sound digital plan produces results when translated into a clearly prioritized portfolio, an appropriate roadmap, active resource and dependency management, and ongoing tracking of business outcomes.</p>
             <p data-th="องค์กรไม่จำเป็นต้องทำทุกโครงการพร้อมกัน แต่ต้องเลือกทำโครงการที่สำคัญที่สุด ในลำดับที่ถูกต้อง และด้วยกลไกการบริหารที่เหมาะสม" data-en="Organizations do not need to undertake every project simultaneously. They need to select the most important projects, sequence them correctly, and manage them appropriately.">Organizations do not need to undertake every project simultaneously. They need to select the most important projects, sequence them correctly, and manage them appropriately.</p>
             <p data-th="จากแผนดิจิทัลสู่ Portfolio ที่ทำได้จริง จึงไม่ใช่เพียงเรื่องของ Project Management แต่เป็นเรื่องของการขับเคลื่อนกลยุทธ์ให้เกิดผลลัพธ์อย่างเป็นรูปธรรมในองค์กรจริง ๆ" data-en="Moving from digital strategy to an executable portfolio is therefore about turning strategy into tangible organizational outcomes, not project management alone.">Moving from digital strategy to an executable portfolio is therefore about turning strategy into tangible organizational outcomes, not project management alone.</p>
-
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading"><h2 id="article-cta-heading" class="text-2xl font-black text-white">Connect strategy, portfolios, and measurable business outcomes</h2><a href="../strategic-pmo-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a></section><section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading"><h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">Frequently Asked Questions</h2><div class="mt-6 grid gap-4"><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="Digital Portfolio คืออะไร" data-en="What Is a Digital Portfolio?">What Is a Digital Portfolio?</summary><p class="mt-3 leading-7 text-slate-700" data-th="Digital Portfolio คือชุดโครงการดิจิทัลที่ถูกจัดกลุ่ม จัดลำดับ และบริหารทรัพยากรให้เชื่อมกับ strategic priorities" data-en="A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities.">A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities.</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="ทำไมแผนดิจิทัลมักไม่เกิดผลลัพธ์" data-en="Why Do Digital Plans Often Fail to Deliver Results?">Why Do Digital Plans Often Fail to Deliver Results?</summary><p class="mt-3 leading-7 text-slate-700" data-th="เพราะหลายองค์กรมี roadmap แต่ขาด portfolio governance, ownership, resource visibility และ benefits tracking" data-en="Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking.">Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking.</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950" data-th="Strategic PMO ช่วย Digital Portfolio อย่างไร" data-en="How Does Strategic PMO Support a Digital Portfolio?">How Does Strategic PMO Support a Digital Portfolio?</summary><p class="mt-3 leading-7 text-slate-700" data-th="ช่วยจัดลำดับโครงการ บริหาร dependency, budget, risk และติดตาม benefits realization" data-en="It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization.">It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization.</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950">How often should the portfolio be reviewed?</summary><p class="mt-3 leading-7 text-slate-700">Review resource allocation and priorities quarterly, and progress and blockers monthly. An annual review alone is too slow for digital work, because assumptions about technology and customer demand shift faster than the budget cycle.</p></details><details class="rounded border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-extrabold text-slate-950">How should portfolio success be measured?</summary><p class="mt-3 leading-7 text-slate-700">Measure three layers together: the share of spend going to the highest-priority themes, the delivery rate against committed cycles, and benefits actually realised against what was promised at approval. The last matters most and is most often skipped, because it means measuring six to twelve months after the project closed.</p></details></div></section>
-<nav class="ek-related" aria-label="Related articles"><p>Related articles</p><ul><li><a href="strategic-pmo-vs-traditional-pmo.html">How Strategic PMO Differs from a Traditional PMO</a></li><li><a href="operating-model-strategy-execution.html">What Is an Operating Model and How Does It Help Execute Strategy?</a></li><li><a href="ai-transformation-use-case.html">AI Transformation Starts with Use Cases, Not Just AI Tools</a></li></ul></nav>
+            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+              <h2 id="article-cta-heading" class="text-2xl font-black text-white">Connect strategy, portfolios, and measurable business outcomes</h2>
+              <a href="../strategic-pmo-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a>
+            </section>
+            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">Frequently Asked Questions</h2>
+              <div class="mt-6 grid gap-4">
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Digital Portfolio คืออะไร" data-en="What Is a Digital Portfolio?">What Is a Digital Portfolio?</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="Digital Portfolio คือชุดโครงการดิจิทัลที่ถูกจัดกลุ่ม จัดลำดับ และบริหารทรัพยากรให้เชื่อมกับ strategic priorities" data-en="A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities.">A digital portfolio is a set of digital projects grouped, prioritized, and resourced in alignment with strategic priorities.</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ทำไมแผนดิจิทัลมักไม่เกิดผลลัพธ์" data-en="Why Do Digital Plans Often Fail to Deliver Results?">Why Do Digital Plans Often Fail to Deliver Results?</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="เพราะหลายองค์กรมี roadmap แต่ขาด portfolio governance, ownership, resource visibility และ benefits tracking" data-en="Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking.">Many organizations have roadmaps but lack portfolio governance, ownership, resource visibility, and benefits tracking.</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Strategic PMO ช่วย Digital Portfolio อย่างไร" data-en="How Does Strategic PMO Support a Digital Portfolio?">How Does Strategic PMO Support a Digital Portfolio?</summary>
+                  <p class="mt-3 leading-7 text-slate-700" data-th="ช่วยจัดลำดับโครงการ บริหาร dependency, budget, risk และติดตาม benefits realization" data-en="It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization.">It helps prioritize projects, manage dependencies, budgets, and risks, and track benefits realization.</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950">How often should the portfolio be reviewed?</summary>
+                  <p class="mt-3 leading-7 text-slate-700">Review resource allocation and priorities quarterly, and progress and blockers monthly. An annual review alone is too slow for digital work, because assumptions about technology and customer demand shift faster than the budget cycle.</p>
+                </details>
+                <details class="rounded border border-slate-200 bg-white p-5">
+                  <summary class="cursor-pointer font-extrabold text-slate-950">How should portfolio success be measured?</summary>
+                  <p class="mt-3 leading-7 text-slate-700">Measure three layers together: the share of spend going to the highest-priority themes, the delivery rate against committed cycles, and benefits actually realised against what was promised at approval. The last matters most and is most often skipped, because it means measuring six to twelve months after the project closed.</p>
+                </details>
+              </div>
+            </section>
+            <nav class="ek-related" aria-label="Related articles">
+              <p>Related articles</p>
+              <ul>
+                <li><a href="strategic-pmo-vs-traditional-pmo.html">How Strategic PMO Differs from a Traditional PMO</a></li>
+                <li><a href="operating-model-strategy-execution.html">What Is an Operating Model and How Does It Help Execute Strategy?</a></li>
+                <li><a href="ai-transformation-use-case.html">AI Transformation Starts with Use Cases, Not Just AI Tools</a></li>
+              </ul>
+            </nav>
           </div>
         </div>
       </article>
     </main>
-    <footer class="bg-slate-950 py-12 text-slate-300"><div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8"><div><div class="flex items-center gap-3"><img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async"><p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p></div><p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p><div class="mt-2 flex gap-3"><a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a><a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a></div></div><div class="grid gap-2 text-sm"><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a href="../services.html" data-th="บริการ" data-en="Services">Services</a><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a><a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a><a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a><a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a></div><div class="text-sm leading-7"><p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p><p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p><p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p><p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p></div></div></footer>
-    <section class="cookie-banner" data-cookie-banner="" role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden=""><div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p><div class="flex shrink-0 gap-3"><a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a><button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button><button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept="" data-th="ยอมรับ" data-en="Accept">Accept</button></div></div></section>
-    <script src="../../assets/site.js?v=20261219-standards-1" defer></script>
-
-
-</body></html>
+    <footer class="bg-slate-950 py-12 text-slate-300">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
+            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+          </div>
+          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
+          <div class="mt-2 flex gap-3">
+            <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
+            <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
+          </div>
+        </div>
+        <div class="grid gap-2 text-sm">
+          <a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
+          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
+          <a href="../services.html" data-th="บริการ" data-en="Services">Services</a>
+          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
+          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
+          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
+          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+        </div>
+        <div class="text-sm leading-7">
+          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
+          <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
+        </div>
+      </div>
+    </footer>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <div class="flex shrink-0 gap-3">
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+        </div>
+      </div>
+    </section>
+    <script src="../../assets/site.js?v=20261219-standards-2" defer></script>
+  </body>
+</html>

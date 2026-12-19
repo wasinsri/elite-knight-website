@@ -16,3 +16,10 @@ jobs:
           python-version: "3.12"
       - name: Run pre-publish consistency checks
         run: python3 tools/check-consistency.py
+      - name: Test layout rules and article links
+        run: |
+          for test in tools/test-*.py; do python3 "$test"; done
+      - name: Test shared browser behavior
+        run: |
+          node --check assets/site.js
+          node --test tools/test-site.cjs

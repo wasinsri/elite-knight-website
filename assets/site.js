@@ -22,11 +22,6 @@ function safeStorageRemove(key) {
   }
 }
 
-const translations = document.querySelectorAll("[data-th][data-en]");
-const ariaTranslations = document.querySelectorAll("[data-aria-th][data-aria-en]");
-const titleTranslations = document.querySelectorAll("[data-title-th][data-title-en]");
-const placeholderTranslations = document.querySelectorAll("[data-placeholder-th][data-placeholder-en]");
-const altTranslations = document.querySelectorAll("[data-alt-th][data-alt-en]");
 const langButtons = document.querySelectorAll("[data-lang-button]");
 const usesLanguageUrls = document.documentElement.dataset.languageRouting === "true";
 const mobileMenuButton = document.querySelector("[data-mobile-menu-button]");
@@ -42,8 +37,8 @@ const insightResults = document.querySelector("[data-insight-results]");
 const insightSectionKicker = document.querySelector('section[aria-labelledby="article-list"] .section-kicker');
 
 const articleCategories = {
- "digital-transformation-automation-readiness": ["digital-excellence"],
- "cybersecurity-asset-inventory-ownership": ["cybersecurity"],
+  "digital-transformation-automation-readiness": ["digital-excellence"],
+  "cybersecurity-asset-inventory-ownership": ["cybersecurity"],
   "ai-human-oversight-design": ["data-ai", "governance"],
   "business-glossary-metric-definitions": ["data-ai", "governance"],
   "strategic-pmo-project-dependencies": ["management-pmo"],
@@ -55,15 +50,31 @@ const articleCategories = {
   "strategic-pmo-portfolio-capacity": ["management-pmo"],
   "digital-transformation-adoption-measurement": ["digital-excellence"],
   "cyber-recovery-business-acceptance": ["cybersecurity"],
-  "ai-transformation-use-case": ["data-ai"], "data-governance-ai": ["data-ai", "governance"],
-  "generative-ai-enterprise-safety-checklist": ["data-ai", "governance"], "pdpa-generative-ai-enterprise": ["data-ai", "governance"],
-  "ai-risk-assessment-use-case": ["data-ai", "governance"], "ai-governance-thailand-getting-started": ["data-ai", "governance"], "ai-model-governance-monitoring": ["data-ai", "governance"], "ai-governance-assurance-metrics": ["data-ai", "governance"], "iso-iec-42001-ai-management-system": ["data-ai", "governance"],
-  "third-party-cyber-risk-90-day-plan": ["cybersecurity"], "iso-27001-gap-assessment": ["cybersecurity", "governance"], "cyber-resilience-executive-metrics": ["cybersecurity"],
-  "digital-trust-enterprise-services": ["cybersecurity", "digital-excellence"], "digital-strategy-to-portfolio": ["digital-excellence", "management-pmo"],
-  "operating-model-strategy-execution": ["management-pmo"], "strategic-pmo-vs-traditional-pmo": ["management-pmo"]
-  , "ai-operating-model-thailand": ["data-ai", "governance"], "cybersecurity-tabletop-exercise": ["cybersecurity"], "data-quality-ai-readiness-90-day-plan": ["data-ai", "governance"]
-  , "digital-transformation-consultant": ["digital-excellence", "management-pmo"], "ai-consultant-business-outcomes": ["data-ai", "governance"], "cybersecurity-consulting-executive-priorities": ["cybersecurity", "governance"]
-  , "benefits-realization-pmo": ["management-pmo"], "digital-service-reliability": ["digital-excellence"], "customer-journey-operating-model": ["digital-excellence"],
+  "ai-transformation-use-case": ["data-ai"],
+  "data-governance-ai": ["data-ai", "governance"],
+  "generative-ai-enterprise-safety-checklist": ["data-ai", "governance"],
+  "pdpa-generative-ai-enterprise": ["data-ai", "governance"],
+  "ai-risk-assessment-use-case": ["data-ai", "governance"],
+  "ai-governance-thailand-getting-started": ["data-ai", "governance"],
+  "ai-model-governance-monitoring": ["data-ai", "governance"],
+  "ai-governance-assurance-metrics": ["data-ai", "governance"],
+  "iso-iec-42001-ai-management-system": ["data-ai", "governance"],
+  "third-party-cyber-risk-90-day-plan": ["cybersecurity"],
+  "iso-27001-gap-assessment": ["cybersecurity", "governance"],
+  "cyber-resilience-executive-metrics": ["cybersecurity"],
+  "digital-trust-enterprise-services": ["cybersecurity", "digital-excellence"],
+  "digital-strategy-to-portfolio": ["digital-excellence", "management-pmo"],
+  "operating-model-strategy-execution": ["management-pmo"],
+  "strategic-pmo-vs-traditional-pmo": ["management-pmo"],
+  "ai-operating-model-thailand": ["data-ai", "governance"],
+  "cybersecurity-tabletop-exercise": ["cybersecurity"],
+  "data-quality-ai-readiness-90-day-plan": ["data-ai", "governance"],
+  "digital-transformation-consultant": ["digital-excellence", "management-pmo"],
+  "ai-consultant-business-outcomes": ["data-ai", "governance"],
+  "cybersecurity-consulting-executive-priorities": ["cybersecurity", "governance"],
+  "benefits-realization-pmo": ["management-pmo"],
+  "digital-service-reliability": ["digital-excellence"],
+  "customer-journey-operating-model": ["digital-excellence"],
   "data-stewardship-operating-model": ["data-ai", "governance"],
   "ai-vendor-due-diligence-thailand": ["data-ai", "governance"],
   "data-contracts-thailand": ["data-ai", "governance"],
@@ -76,14 +87,9 @@ const articleCategories = {
   "digital-product-operating-model": ["digital-excellence"]
 };
 
-function setInsightCategoryFromLink(card) {
-  const link = card.querySelector(".article-title-link");
-  const slug = link?.getAttribute("href")?.split("/").pop()?.replace(".html", "");
-  return articleCategories[slug] || [];
-}
-
 function initializeArticleCardActions() {
   document.querySelectorAll(".article-card").forEach((card) => {
+    if (card.querySelector(".article-card-actions")) return;
     const cardBody = card.querySelector(".article-title-link")?.closest("h3")?.parentElement;
     const readLink = cardBody?.querySelector(":scope > a.inline-flex");
     const shareLinks = readLink?.nextElementSibling;
@@ -99,7 +105,15 @@ function initializeArticleCardActions() {
 function initializeInsights() {
   if (!insightGrid || !insightSearch || !insightResults) return;
   const cards = [...insightGrid.querySelectorAll(".article-card")].reverse();
-  cards.forEach((card) => insightGrid.appendChild(card));
+  const articles = cards.map((card) => {
+    const title = card.querySelector(".article-title-link");
+    const slug = title.getAttribute("href").split("/").pop().replace(/\.html$/, "");
+    const summary = card.querySelector("h3 + p")?.textContent || "";
+    const text = [title.textContent, summary, card.querySelector(".article-meta")?.textContent]
+      .join(" ").toLocaleLowerCase();
+    return { card, text, categories: articleCategories[slug] || [] };
+  });
+  insightGrid.append(...cards);
   const latestLimit = 15;
   let showAllLatest = false;
   let showAllButton = document.querySelector("[data-insights-show-all]");
@@ -122,17 +136,19 @@ function initializeInsights() {
   overviewLink.hidden = true;
   insightResults.insertAdjacentElement("afterend", overviewLink);
   let selectedCategory = new URLSearchParams(window.location.search).get("category") || "all";
-  if (!articleCategories || !["all", ...Object.values(articleCategories).flat()].includes(selectedCategory)) selectedCategory = "all";
+  if (selectedCategory !== "all" && !Object.prototype.hasOwnProperty.call(categoryPages, selectedCategory)) {
+    selectedCategory = "all";
+  }
   const language = document.documentElement.lang === "en" ? "en" : "th";
   const update = () => {
     const term = insightSearch.value.trim().toLocaleLowerCase();
     const isLatestView = selectedCategory === "all" && !term;
     let count = 0;
-    cards.forEach((card, index) => {
-      const matchesCategory = selectedCategory === "all" || setInsightCategoryFromLink(card).includes(selectedCategory);
-      const matchesSearch = !term || card.textContent.toLocaleLowerCase().includes(term);
+    articles.forEach(({ card, categories, text }, index) => {
+      const matchesCategory = selectedCategory === "all" || categories.includes(selectedCategory);
+      const matchesSearch = !term || text.includes(term);
       const visible = matchesCategory && matchesSearch && (!isLatestView || showAllLatest || index < latestLimit);
-      card.hidden = !visible;
+      if (card.hidden === visible) card.hidden = !visible;
       if (visible) count += 1;
     });
     if (insightSectionKicker) {
@@ -146,8 +162,11 @@ function initializeInsights() {
     insightFilterButtons.forEach((button) => {
       const active = button.dataset.insightFilter === selectedCategory;
       button.setAttribute("aria-pressed", String(active));
-      button.classList.toggle("bg-teal-700", active); button.classList.toggle("text-white", active);
-      button.classList.toggle("border", !active); button.classList.toggle("border-slate-300", !active); button.classList.toggle("bg-white", !active); button.classList.toggle("text-slate-700", !active);
+      button.classList.toggle("bg-teal-700", active);
+      button.classList.toggle("text-white", active);
+      for (const name of ["border", "border-slate-300", "bg-white", "text-slate-700"]) {
+        button.classList.toggle(name, !active);
+      }
     });
     const categoryPage = categoryPages[selectedCategory];
     overviewLink.hidden = !categoryPage;
@@ -163,15 +182,31 @@ function initializeInsights() {
     const navHeight = document.querySelector(".ek-nav")?.getBoundingClientRect().height || 0;
     window.scrollTo({ top: insightGrid.getBoundingClientRect().top + window.scrollY - navHeight - 16, behavior: "instant" });
   });
-  insightFilterButtons.forEach((button) => button.addEventListener("click", () => { selectedCategory = button.dataset.insightFilter; showAllLatest = false; const url = new URL(window.location); selectedCategory === "all" ? url.searchParams.delete("category") : url.searchParams.set("category", selectedCategory); window.history.replaceState({}, "", url); update(); }));
+  insightFilterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.insightFilter;
+      showAllLatest = false;
+      const url = new URL(window.location);
+      if (selectedCategory === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", selectedCategory);
+      window.history.replaceState({}, "", url);
+      update();
+    });
+  });
   update();
 }
+
 function applyLanguage(lang) {
   const selected = lang === "en" ? "en" : "th";
   document.documentElement.lang = selected;
   // Localized pages already contain their language in HTML, including local links.
   // Keep the in-place switch only for the standalone design preview.
   if (!usesLanguageUrls) {
+    const translations = document.querySelectorAll("[data-th][data-en]");
+    const ariaTranslations = document.querySelectorAll("[data-aria-th][data-aria-en]");
+    const titleTranslations = document.querySelectorAll("[data-title-th][data-title-en]");
+    const placeholderTranslations = document.querySelectorAll("[data-placeholder-th][data-placeholder-en]");
+    const altTranslations = document.querySelectorAll("[data-alt-th][data-alt-en]");
     translations.forEach((node) => {
       const value = node.dataset[selected] || "";
       if (/<[a-z]/i.test(value)) node.innerHTML = value;
@@ -217,6 +252,7 @@ if (mobileMenuButton && mobileMenu) {
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+      event.preventDefault();
       mobileMenu.classList.add("hidden");
       mobileMenuButton.setAttribute("aria-expanded", "false");
       mobileMenuButton.focus();
@@ -252,29 +288,55 @@ accordionButtons.forEach((button) => {
   });
 });
 
-if (cookieBanner && cookieAccept) {
-  const stored = safeStorageGet("ekCookieConsent");
-  const lastFocus = () => (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-  cookieBanner.hidden = stored === "accepted" || stored === "declined";
-  const closeBanner = (choice) => {
-    safeStorageSet("ekCookieConsent", choice);
-    cookieBanner.hidden = true;
-    if (choice === "accepted") window.dispatchEvent(new Event("ek:cookie-consent"));
+// Consent is checked again at load time and before each event, including after a tab restore.
+const consentKey = "ekCookieConsent";
+const analyticsId = "G-N7QHVHER9F";
+const disableKey = "ga-disable-" + analyticsId;
+
+function startAnalytics() {
+  if (typeof loadAnalytics === "function" && hasAnalyticsConsent()) loadAnalytics(analyticsId);
+}
+
+function hasAnalyticsConsent() {
+  return !window[disableKey] && safeStorageGet(consentKey) === "accepted";
+}
+
+if (cookieBanner && cookieAccept && cookieDecline) {
+  let returnFocus = null;
+  const syncConsent = (choice) => {
+    window[disableKey] = choice !== "accepted";
+    cookieBanner.hidden = choice === "accepted" || choice === "declined";
+    if (choice === "accepted" && document.readyState === "complete") startAnalytics();
   };
-  cookieAccept.addEventListener("click", () => closeBanner("accepted"));
+  const restoreConsent = () => syncConsent(safeStorageGet(consentKey));
+  const choose = (choice) => {
+    safeStorageSet(consentKey, choice);
+    syncConsent(choice);
+    if (returnFocus) returnFocus.focus();
+    returnFocus = null;
+  };
+
+  restoreConsent();
+  window.addEventListener("load", startAnalytics, { once: true });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreConsent();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === consentKey || event.key === null) restoreConsent();
+  });
+  cookieAccept.addEventListener("click", () => choose("accepted"));
+  cookieDecline.addEventListener("click", () => choose("declined"));
   document.querySelectorAll("[data-cookie-reset]").forEach((button) => {
     button.addEventListener("click", () => {
-      safeStorageRemove("ekCookieConsent");
-      cookieBanner.hidden = false;
+      returnFocus = button;
+      safeStorageRemove(consentKey);
+      syncConsent(null);
       cookieAccept.focus();
     });
   });
-  if (cookieDecline) cookieDecline.addEventListener("click", () => closeBanner("declined"));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !cookieBanner.hidden) {
-      const focused = lastFocus();
-      closeBanner("declined");
-      if (focused && cookieBanner.contains(focused)) document.body.focus();
+    if (event.key === "Escape" && !event.defaultPrevented && !cookieBanner.hidden) {
+      choose("declined");
     }
   });
 }
@@ -283,10 +345,9 @@ applyLanguage(usesLanguageUrls ? document.documentElement.lang : safeStorageGet(
 initializeArticleCardActions();
 initializeInsights();
 
-/* Conversion tracking. Events only reach GA4 after the visitor accepts cookies,
-   because window.gtag is created by the consent-gated loader in each page head. */
+/* Conversion tracking. A loaded tag may outlive the visitor’s consent. */
 function ekTrack(name, params) {
-  if (typeof window.gtag !== "function") return;
+  if (!hasAnalyticsConsent() || typeof window.gtag !== "function") return;
   window.gtag("event", name, params || {});
 }
 
@@ -528,6 +589,13 @@ document.querySelectorAll("[data-clients-track]").forEach((track) => {
 /* Article Reading UX: Desktop Sticky TOC with active heading highlight (no progress bar). */
 (() => {
   if (!document.body.classList.contains("ek-article")) return;
+  if (!window.matchMedia) return;
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  if (desktop.matches) initializeArticleSidebar();
+  else desktop.addEventListener?.("change", initializeArticleSidebar, { once: true });
+})();
+
+function initializeArticleSidebar() {
   const wrapper = document.querySelector("article > .max-w-4xl");
   const inlineToc = wrapper && wrapper.querySelector("nav.ek-toc");
   if (!wrapper || !inlineToc || wrapper.classList.contains("ek-article-has-sidebar")) return;
@@ -616,4 +684,4 @@ document.querySelectorAll("[data-clients-track]").forEach((track) => {
     );
     headings.forEach((h) => observer.observe(h));
   }
-})();
+}
