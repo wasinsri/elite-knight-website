@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -230,29 +208,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/iso-27001-gap-assessment.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="iso-27001-gap-assessment.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">Home</a>
+          <a class="nav-link font-semibold" href="../about.html">About</a>
+          <a class="nav-link font-semibold" href="../services.html">Services</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="../contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/iso-27001-gap-assessment.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="iso-27001-gap-assessment.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -263,209 +241,212 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li>
-                <li><a href="../cybersecurity-insights.html" data-th="Cybersecurity" data-en="Cybersecurity">Cybersecurity</a></li>
-                <li><span aria-current="page" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</span></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../insights.html">Insights</a></li>
+                <li><a href="../cybersecurity-insights.html">Cybersecurity</a></li>
+                <li><span aria-current="page">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</span></li>
               </ol>
             </nav>
             <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Cybersecurity</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="แนวทางเปลี่ยนการตรวจช่องว่างให้เป็นแผนยกระดับความมั่นคงปลอดภัยที่เชื่อมกับความเสี่ยง ธุรกิจ และการตัดสินใจของผู้บริหาร" data-en="Turn a compliance gap review into a practical security roadmap connected to risk, business priorities, and executive decisions.">Turn a compliance gap review into a practical security roadmap connected to risk, business priorities, and executive decisions.</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 28 สิงหาคม 2569 (ค.ศ. 2026) · 7 นาทีในการอ่าน" data-en="Published 28 August 2026 · 7 min read">Published 28 August 2026 · 7 min read</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">Turn a compliance gap review into a practical security roadmap connected to risk, business priorities, and executive decisions.</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">Published <time datetime="2026-08-28">28 August 2026</time> · 7 min read</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+27001+Gap+Assessment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p data-th="เมื่อคู่ค้า ลูกค้า หรือผู้กำกับดูแลถามว่าองค์กรปกป้องข้อมูลสำคัญอย่างไร คำตอบที่น่าเชื่อถือไม่ควรหยุดอยู่ที่รายชื่อเครื่องมือ Cybersecurity แต่ต้องแสดงให้เห็นว่ามีระบบบริหารความเสี่ยง เจ้าของงาน กระบวนการควบคุม หลักฐาน และการปรับปรุงอย่างต่อเนื่อง ISO/IEC 27001 ช่วยวางโครงสร้างดังกล่าวผ่านระบบบริหารจัดการความมั่นคงปลอดภัยสารสนเทศ หรือ ISMS" data-en="When customers, partners, or regulators ask how critical information is protected, a credible answer cannot stop at a list of cybersecurity tools. It must show risk management, accountable owners, operating controls, evidence, and continual improvement. ISO/IEC 27001 provides that structure through an information security management system, or ISMS.">When customers, partners, or regulators ask how critical information is protected, a credible answer cannot stop at a list of cybersecurity tools. It must show risk management, accountable owners, operating controls, evidence, and continual improvement. ISO/IEC 27001 provides that structure through an information security management system, or ISMS.</p>
-            <p data-th="Gap Assessment เป็นขั้นตอนที่ช่วยให้องค์กรเห็นระยะห่างระหว่างสิ่งที่ทำอยู่กับสิ่งที่มาตรฐานคาดหวัง ก่อนลงทุนแก้ไขหรือเข้าสู่การตรวจรับรอง จุดสำคัญคือไม่ประเมินเพื่อให้ได้คะแนนสวย แต่เพื่อรู้ว่าช่องว่างใดสร้างความเสี่ยงจริงและควรจัดการก่อน" data-en="A gap assessment shows the distance between current practices and the standard's expectations before the organization invests in remediation or seeks certification. The purpose is not to produce an attractive score; it is to identify which gaps create real risk and deserve priority.">A gap assessment shows the distance between current practices and the standard's expectations before the organization invests in remediation or seeks certification. The purpose is not to produce an attractive score; it is to identify which gaps create real risk and deserve priority.</p>
-            <aside class="ek-takeaways" aria-label="Key takeaways">
-              <p>Key takeaways</p>
-              <ul>
-                <li>A badly drawn scope is the top reason a gap assessment wastes time and fails to answer executive questions.</li>
-                <li>Assess clauses 4 to 10 as well as all four Annex A themes. Annex A alone is not an assessment.</li>
-                <li>Rate against evidence actually seen, not against questionnaire answers.</li>
-              </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p>In this article</p>
-              <ol>
-                <li><a href="#what-is-an-iso-iec-27001-gap-assessment" data-th="ISO/IEC 27001 Gap Assessment คืออะไร?" data-en="What is an ISO/IEC 27001 gap assessment?">What is an ISO/IEC 27001 gap assessment?</a></li>
-                <li><a href="#who-should-conduct-a-gap-assessment" data-th="ใครควรทำ Gap Assessment?" data-en="Who should conduct a gap assessment?">Who should conduct a gap assessment?</a></li>
-                <li><a href="#six-practical-assessment-steps" data-th="การประเมินมีกี่ขั้นตอน และทำอะไรบ้าง?" data-en="What are the six practical assessment steps?">What are the six practical assessment steps?</a></li>
-                <li><a href="#gaps-commonly-found" data-th="ช่องว่างที่มักพบมีอะไรบ้าง?" data-en="Which gaps are most commonly found?">Which gaps are most commonly found?</a></li>
-                <li><a href="#what-executives-should-receive" data-th="ผู้บริหารควรได้รับผลลัพธ์อะไรจากการประเมิน?" data-en="What should executives receive from the assessment?">What should executives receive from the assessment?</a></li>
-                <li><a href="#mistakes-to-avoid" data-th="ข้อผิดพลาดที่ควรหลีกเลี่ยงมีอะไรบ้าง?" data-en="Which mistakes should be avoided?">Which mistakes should be avoided?</a></li>
-                <li><a href="#a-thai-scenario-a-scope-too-broad-to-finish">A Thai scenario: a scope too broad to finish</a></li>
-                <li><a href="#conclusion">Conclusion</a></li>
-              </ol>
-            </nav>
-            <h2 id="what-is-an-iso-iec-27001-gap-assessment" data-th="ISO/IEC 27001 Gap Assessment คืออะไร?" data-en="What is an ISO/IEC 27001 gap assessment?">What is an ISO/IEC 27001 gap assessment?</h2>
-            <p data-th="Gap Assessment คือการเปรียบเทียบบริบท ขอบเขต นโยบาย กระบวนการ การประเมินความเสี่ยง มาตรการควบคุม การติดตามผล และหลักฐานขององค์กร กับข้อกำหนดของ ISO/IEC 27001:2022 รวมถึงการเลือกมาตรการควบคุมใน Annex A ให้เหมาะกับความเสี่ยง ผลลัพธ์ควรบอกได้ทั้งสิ่งที่มีอยู่ สิ่งที่ทำแต่ยังไม่มีหลักฐาน สิ่งที่ยังขาด และผลกระทบหากไม่แก้ไข" data-en="A gap assessment compares the organization's context, scope, policies, processes, risk assessment, controls, monitoring, and evidence against ISO/IEC 27001:2022 requirements, including the risk-based selection of Annex A controls. The result should distinguish what exists, what operates without sufficient evidence, what is missing, and the impact of leaving each gap unresolved.">A gap assessment compares the organization's context, scope, policies, processes, risk assessment, controls, monitoring, and evidence against ISO/IEC 27001:2022 requirements, including the risk-based selection of Annex A controls. The result should distinguish what exists, what operates without sufficient evidence, what is missing, and the impact of leaving each gap unresolved.</p>
-            <div class="table-wrap">
-              <table>
-                <caption>What to examine in each part of ISO/IEC 27001:2022</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Part of the standard</th>
-                    <th scope="col">What to examine</th>
-                    <th scope="col">Evidence most often missing</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Clause 4 Context</th>
-                    <td>ISMS scope, interested parties, and interfaces with services outside the scope.</td>
-                    <td>A scope document that names which cloud services and suppliers are in and out.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Clause 5 Leadership</th>
-                    <td>Policy, roles, and evidence that management actually decides on risk.</td>
-                    <td>Minutes with decisions on risk and resources, not information-only agenda items.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Clause 6 Planning</th>
-                    <td>Risk assessment method, acceptance criteria, the Statement of Applicability, and the risk treatment plan.</td>
-                    <td>Justifications for controls excluded in the Statement of Applicability.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Clauses 9 to 10 Evaluation and improvement</th>
-                    <td>Measurement, internal audit, management review, and nonconformity handling.</td>
-                    <td>Closure records for nonconformities with root cause analysis.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">All four Annex A themes</th>
-                    <td>Organizational, people, physical, and technological controls selected on risk.</td>
-                    <td>Effectiveness evidence such as access review results and recovery test outcomes.</td>
-                  </tr>
-                </tbody>
-              </table>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+27001+Gap+Assessment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Who should conduct a gap assessment?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the six practical assessment steps?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Which gaps are most commonly found?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What should executives receive from the assessment?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Which mistakes should be avoided?</div></foreignObject></svg>
-            </figure>
-            <h2 id="who-should-conduct-a-gap-assessment" data-th="ใครควรทำ Gap Assessment?" data-en="Who should conduct a gap assessment?">Who should conduct a gap assessment?</h2>
-            <p data-th="การประเมินเหมาะกับองค์กรที่เตรียมขอการรับรอง ต้องตอบข้อกำหนดลูกค้าหรือคู่ค้า กำลังขยายบริการดิจิทัล ต้องการรวมการควบคุมที่กระจัดกระจาย หรืออยากยกระดับ Cybersecurity Governance โดยยังไม่ตัดสินใจเรื่องการรับรอง ทีมที่เกี่ยวข้องควรมีผู้บริหาร เจ้าของกระบวนการ IT และ Security, Risk, Legal, HR, Procurement, Facilities และ Internal Audit ตามขอบเขต" data-en="The assessment is useful for organizations preparing for certification, responding to customer requirements, scaling digital services, consolidating fragmented controls, or strengthening cybersecurity governance before deciding on certification. Participants typically include executives, process owners, IT and security, risk, legal, HR, procurement, facilities, and internal audit as relevant to scope.">The assessment is useful for organizations preparing for certification, responding to customer requirements, scaling digital services, consolidating fragmented controls, or strengthening cybersecurity governance before deciding on certification. Participants typically include executives, process owners, IT and security, risk, legal, HR, procurement, facilities, and internal audit as relevant to scope.</p>
-            <h2 id="six-practical-assessment-steps" data-th="การประเมินมีกี่ขั้นตอน และทำอะไรบ้าง?" data-en="What are the six practical assessment steps?">What are the six practical assessment steps?</h2>
-            <h3 id="step-1-scope" data-th="ขั้นที่ 1 กำหนดวัตถุประสงค์และขอบเขต" data-en="Step 1: Define the objective and scope">Step 1: Define the objective and scope</h3>
-            <p data-th="ระบุบริการ กระบวนการ ข้อมูล สถานที่ ระบบคลาวด์ คู่ค้า และส่วนเชื่อมต่อที่อยู่ใน ISMS พร้อมเหตุผลของการรวมหรือไม่รวมแต่ละส่วน ขอบเขตที่แคบแต่ตรงกับสิ่งที่ลูกค้าซื้อจริงมีค่ามากกว่าขอบเขตกว้างที่ทำไม่เสร็จ" data-en="State which services, processes, data, sites, cloud systems, suppliers, and interfaces sit inside the ISMS, with the reason for each inclusion or exclusion. A narrow scope that matches what customers actually buy is worth more than a broad one that never finishes.">State which services, processes, data, sites, cloud systems, suppliers, and interfaces sit inside the ISMS, with the reason for each inclusion or exclusion. A narrow scope that matches what customers actually buy is worth more than a broad one that never finishes.</p>
-            <h3 id="step-2-collect-evidence" data-th="ขั้นที่ 2 รวบรวมเอกสารและหลักฐาน" data-en="Step 2: Collect documents and evidence">Step 2: Collect documents and evidence</h3>
-            <p data-th="รวบรวมนโยบาย risk register, asset inventory, access review, incident record, backup test, vendor review, training record และรายงาน monitoring เพื่อให้เห็นว่ามีอะไรอยู่แล้วบ้างก่อนเริ่มสัมภาษณ์ ขั้นนี้มักเผยว่าหลายมาตรการมีเอกสารแต่ไม่มีบันทึกการปฏิบัติ" data-en="Gather policies, the risk register, asset inventory, access reviews, incident records, backup tests, vendor reviews, training records, and monitoring reports before any interview. This step usually reveals controls that exist on paper with no record of being performed.">Gather policies, the risk register, asset inventory, access reviews, incident records, backup tests, vendor reviews, training records, and monitoring reports before any interview. This step usually reveals controls that exist on paper with no record of being performed.</p>
-            <h3 id="step-3-interview-and-observe" data-th="ขั้นที่ 3 สัมภาษณ์และสังเกตการทำงานจริง" data-en="Step 3: Interview and observe actual work">Step 3: Interview and observe actual work</h3>
-            <p data-th="ตรวจว่าสิ่งที่เขียนไว้เกิดขึ้นจริงหรือไม่ ใครเป็นผู้ตัดสินใจ ทำบ่อยแค่ไหน และเก็บหลักฐานไว้ที่ใด คำถามที่ได้ผลที่สุดคือขอให้แสดงตัวอย่างล่าสุดของการปฏิบัติ ไม่ใช่ถามว่ามีขั้นตอนหรือไม่" data-en="Verify that what is written actually happens: who decides, how often, and where the evidence is kept. The most effective question is to ask for the most recent example of the control being performed, not whether a procedure exists.">Verify that what is written actually happens: who decides, how often, and where the evidence is kept. The most effective question is to ask for the most recent example of the control being performed, not whether a procedure exists.</p>
-            <h3 id="step-4-rate-against-requirements" data-th="ขั้นที่ 4 ประเมินข้อกำหนดและมาตรการควบคุม" data-en="Step 4: Rate requirements and controls">Step 4: Rate requirements and controls</h3>
-            <p data-th="แยกผลเป็นพร้อมแล้ว ทำบางส่วน ยังไม่มี และไม่เกี่ยวข้องพร้อมเหตุผลกำกับทุกข้อ ให้คะแนนตามหลักฐานที่ตรวจเห็นจริง ไม่ใช่ตามคำตอบในแบบสอบถาม เพราะคะแนนที่สูงเกินจริงจะไปปรากฏเป็นข้อบกพร่องในการตรวจรับรอง" data-en="Classify each item as in place, partial, absent, or not applicable with a stated reason. Rate against evidence actually seen rather than questionnaire answers, because inflated ratings resurface as findings in the certification audit.">Classify each item as in place, partial, absent, or not applicable with a stated reason. Rate against evidence actually seen rather than questionnaire answers, because inflated ratings resurface as findings in the certification audit.</p>
-            <h3 id="step-5-prioritize-by-risk" data-th="ขั้นที่ 5 จัดลำดับตามความเสี่ยงและ dependency" data-en="Step 5: Prioritize by risk and dependency">Step 5: Prioritize by risk and dependency</h3>
-            <p data-th="ให้ความสำคัญกับช่องว่างที่กระทบข้อมูลสำคัญ ข้อผูกพันทางกฎหมาย ลูกค้า และความต่อเนื่องทางธุรกิจก่อน พร้อมระบุว่าช่องว่างใดต้องแก้ก่อนจึงจะแก้ช่องว่างอื่นได้ เพื่อไม่ให้ทีมทำงานคู่ขนานที่ติดขัดกันเอง" data-en="Put gaps affecting critical data, legal obligations, customers, and business continuity first, and note which gaps must be closed before others can be, so teams do not run parallel work that blocks itself.">Put gaps affecting critical data, legal obligations, customers, and business continuity first, and note which gaps must be closed before others can be, so teams do not run parallel work that blocks itself.</p>
-            <h3 id="step-6-remediation-roadmap" data-th="ขั้นที่ 6 สร้าง Remediation Roadmap" data-en="Step 6: Build the remediation roadmap">Step 6: Build the remediation roadmap</h3>
-            <p data-th="ระบุเจ้าของ เป้าหมาย หลักฐานที่ต้องได้ งบประมาณ ระยะเวลา quick wins และการตัดสินใจที่ต้องยกระดับให้ผู้บริหาร roadmap ที่ดีต้องบอกได้ว่าเมื่อทำครบแล้วองค์กรพร้อมเข้าสู่การตรวจรับรองเมื่อใด" data-en="Name owners, targets, the evidence required, budget, timeline, quick wins, and the decisions that need executive escalation. A good roadmap states when, once completed, the organization will be ready for certification.">Name owners, targets, the evidence required, budget, timeline, quick wins, and the decisions that need executive escalation. A good roadmap states when, once completed, the organization will be ready for certification.</p>
-            <div class="table-wrap">
-              <table>
-                <caption>An evidence-based rating scale rather than an impression-based one</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Level</th>
-                    <th scope="col">Meaning</th>
-                    <th scope="col">What must be seen to award it</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">0 Absent</th>
-                    <td>No process or control exists.</td>
-                    <td>No document and no owner.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">1 Documented</th>
-                    <td>Written but not consistently applied.</td>
-                    <td>A policy or procedure exists but no execution records.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">2 Operating</th>
-                    <td>In use with records.</td>
-                    <td>Execution records covering at least one full cycle.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">3 Measured</th>
-                    <td>Metrics and periodic review exist.</td>
-                    <td>Metric reports and review evidence from the process owner.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <h2 id="gaps-commonly-found" data-th="ช่องว่างที่มักพบมีอะไรบ้าง?" data-en="Which gaps are most commonly found?">Which gaps are most commonly found?</h2>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="ขอบเขต ISMS ไม่ชัด หรือไม่ครอบคลุม dependency สำคัญ" data-en="An unclear ISMS scope or missing critical dependencies.">An unclear ISMS scope or missing critical dependencies.</li>
-              <li data-th="Risk assessment แยกจากความเสี่ยงธุรกิจและไม่มีเกณฑ์ยอมรับความเสี่ยง" data-en="A risk assessment disconnected from business risk and without acceptance criteria.">A risk assessment disconnected from business risk and without acceptance criteria.</li>
-              <li data-th="Asset inventory ไม่สะท้อนเจ้าของข้อมูล Cloud service และ supplier" data-en="Asset inventories that omit information owners, cloud services, or suppliers.">Asset inventories that omit information owners, cloud services, or suppliers.</li>
-              <li data-th="มีเครื่องมือป้องกันแต่ขาดรอบทบทวน การทดสอบ และหลักฐานประสิทธิผล" data-en="Security tools exist, but reviews, testing, and evidence of effectiveness are missing.">Security tools exist, but reviews, testing, and evidence of effectiveness are missing.</li>
-              <li data-th="Incident response, backup และ business continuity มีเอกสารแต่ไม่เคยซ้อมร่วมกัน" data-en="Incident response, backup, and continuity plans exist but have never been exercised together.">Incident response, backup, and continuity plans exist but have never been exercised together.</li>
-              <li data-th="Supplier security ถูกตรวจเฉพาะก่อนเซ็นสัญญาแต่ไม่ติดตามตลอดอายุบริการ" data-en="Supplier security is checked before contracting but not monitored through the service lifecycle.">Supplier security is checked before contracting but not monitored through the service lifecycle.</li>
-            </ul>
-            <h2 id="what-executives-should-receive" data-th="ผู้บริหารควรได้รับผลลัพธ์อะไรจากการประเมิน?" data-en="What should executives receive from the assessment?">What should executives receive from the assessment?</h2>
-            <p data-th="รายงานที่ดีไม่ควรเป็น checklist หลายร้อยบรรทัดเพียงอย่างเดียว ผู้บริหารควรเห็น executive summary, heatmap ตามความเสี่ยง, ประเด็นตัดสินใจ, quick wins, โครงการระยะกลาง, dependency, งบประมาณโดยประมาณ และความพร้อมสู่การตรวจรับรอง ส่วนทีมปฏิบัติการควรได้รับรายการข้อค้นพบที่อ้างอิงข้อกำหนด หลักฐานที่ตรวจ เจ้าของงาน และเกณฑ์ปิดประเด็นอย่างชัดเจน" data-en="A useful report should be more than a checklist with hundreds of rows. Executives need an executive summary, risk heatmap, decision points, quick wins, medium-term initiatives, dependencies, indicative investment, and certification readiness. Operating teams need findings linked to requirements, reviewed evidence, accountable owners, and clear closure criteria.">A useful report should be more than a checklist with hundreds of rows. Executives need an executive summary, risk heatmap, decision points, quick wins, medium-term initiatives, dependencies, indicative investment, and certification readiness. Operating teams need findings linked to requirements, reviewed evidence, accountable owners, and clear closure criteria.</p>
-            <h2 id="mistakes-to-avoid" data-th="ข้อผิดพลาดที่ควรหลีกเลี่ยงมีอะไรบ้าง?" data-en="Which mistakes should be avoided?">Which mistakes should be avoided?</h2>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="คัดลอกนโยบายหรือ Statement of Applicability จากองค์กรอื่นโดยไม่เชื่อมกับความเสี่ยงจริง" data-en="Copying policies or a Statement of Applicability from another organization without linking controls to actual risks.">Copying policies or a Statement of Applicability from another organization without linking controls to actual risks.</li>
-              <li data-th="มอบหมายให้ฝ่าย IT ทำฝ่ายเดียวจนขาดเจ้าของข้อมูลและเจ้าของกระบวนการธุรกิจ" data-en="Leaving the work entirely to IT without information and business process owners.">Leaving the work entirely to IT without information and business process owners.</li>
-              <li data-th="วัดจากการมีเอกสารแทนการตรวจว่ามาตรการควบคุมทำงานและให้ผลตามที่ตั้งใจ" data-en="Measuring document existence instead of whether controls operate and achieve intended outcomes.">Measuring document existence instead of whether controls operate and achieve intended outcomes.</li>
-              <li data-th="แก้ทุกช่องว่างพร้อมกันโดยไม่คำนึงถึงความเสี่ยง ทรัพยากร และลำดับ dependency" data-en="Trying to close every gap at once without considering risk, resources, or dependencies.">Trying to close every gap at once without considering risk, resources, or dependencies.</li>
-            </ul>
-            <h2 id="a-thai-scenario-a-scope-too-broad-to-finish">A Thai scenario: a scope too broad to finish</h2>
-            <p>A Thai software vendor was asked by an enterprise customer for ISO/IEC 27001 certification within a year. The team scoped the whole company, thinking it looked more credible. The gap assessment returned 180 findings, well beyond what a team of twelve could handle.</p>
-            <p>The second pass narrowed the scope to the SaaS product the customer used, the engineering and operations teams behind it, and the cloud region serving it. Findings fell to 64 while still satisfying the customer, because the scope covered what they actually bought. A narrow, accurate scope beats a broad one you cannot finish.</p>
-            <aside class="ek-callout" aria-label="Executive note">
-              <div class="ek-callout-title">Executive note</div>
-              <div class="ek-callout-body">Classify each item as in place, partial, absent, or not applicable with a stated reason. Rate against evidence actually seen rather than questionnaire answers, because inflated ratings resurface as findings in the certification audit.</div>
-            </aside>
-            <h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">Conclusion</h2>
-            <p data-th="ISO/IEC 27001 Gap Assessment ที่มีคุณค่าไม่ใช่การไล่ตอบว่าผ่านหรือไม่ผ่าน แต่คือการทำให้ผู้บริหารเห็นว่าข้อมูลและบริการใดสำคัญ ความเสี่ยงอยู่ตรงไหน มาตรการใดทำงานจริง และต้องลงทุนอะไรต่อ การกำหนดขอบเขตที่ชัด ตรวจจากหลักฐาน และจัดลำดับตามความเสี่ยง จะเปลี่ยนมาตรฐานจากโครงการเอกสารให้เป็นระบบบริหาร Digital Trust ที่ยั่งยืน" data-en="A valuable ISO/IEC 27001 gap assessment is not a pass-or-fail exercise. It helps leaders see which information and services matter, where risks sit, which controls work, and what investment comes next. Clear scope, evidence-based review, and risk-based prioritization turn the standard from a documentation project into a sustainable digital trust management system.">A valuable ISO/IEC 27001 gap assessment is not a pass-or-fail exercise. It helps leaders see which information and services matter, where risks sit, which controls work, and what investment comes next. Clear scope, evidence-based review, and risk-based prioritization turn the standard from a documentation project into a sustainable digital trust management system.</p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white">Strengthen enterprise Cybersecurity and Digital Trust</h2>
-              <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently asked questions">Frequently asked questions</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ISO/IEC 27001 Gap Assessment คืออะไร" data-en="What is an ISO/IEC 27001 gap assessment?">What is an ISO/IEC 27001 gap assessment?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="การเปรียบเทียบ ISMS ปัจจุบันกับข้อกำหนดของมาตรฐาน เพื่อระบุช่องว่าง ความเสี่ยง หลักฐานที่ขาด และลำดับการปรับปรุง" data-en="It compares the current ISMS with the standard to identify gaps, risks, missing evidence, and remediation priorities.">It compares the current ISMS with the standard to identify gaps, risks, missing evidence, and remediation priorities.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ต่างจาก Certification Audit อย่างไร" data-en="How is it different from a certification audit?">How is it different from a certification audit?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="Gap Assessment เป็นการเตรียมความพร้อมและวางแผนแก้ไข ส่วน Certification Audit เป็นการตรวจอย่างเป็นทางการโดยหน่วยรับรองอิสระ" data-en="A gap assessment prepares and guides remediation; a certification audit is a formal assessment by an independent certification body.">A gap assessment prepares and guides remediation; a certification audit is a formal assessment by an independent certification body.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ต้องประเมินครบทุกระบบหรือไม่" data-en="Must every system be assessed?">Must every system be assessed?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่จำเป็น แต่ขอบเขตต้องสอดคล้องกับบริการ กระบวนการ ข้อมูล และความเสี่ยงที่องค์กรต้องการบริหาร พร้อมอธิบายส่วนเชื่อมต่ออย่างสมเหตุสมผล" data-en="Not necessarily, but the scope must align with the services, processes, information, and risks being managed, with interfaces clearly justified.">Not necessarily, but the scope must align with the services, processes, information, and risks being managed, with interfaces clearly justified.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ผลลัพธ์ควรมีอะไร" data-en="What should the deliverables include?">What should the deliverables include?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ระดับความพร้อม รายการช่องว่างพร้อมหลักฐาน ความเสี่ยง เจ้าของงาน quick wins และ roadmap ที่ผู้บริหารใช้ตัดสินใจได้" data-en="Readiness levels, evidence-based findings, risks, owners, quick wins, and a decision-ready remediation roadmap.">Readiness levels, evidence-based findings, risks, owners, quick wins, and a decision-ready remediation roadmap.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950">How long does a gap assessment take?</summary>
-                  <p class="mt-3 leading-7 text-slate-700">For a mid-sized organization with a clear scope, four to eight weeks is typical: about two weeks for scoping and document collection, two to four weeks for interviews and evidence review, and one to two weeks for the report and roadmap. An over-broad scope is the main reason it stretches into months.</p>
-                </details>
+            <div class="article-prose space-y-6">
+              <p>When customers, partners, or regulators ask how critical information is protected, a credible answer cannot stop at a list of cybersecurity tools. It must show risk management, accountable owners, operating controls, evidence, and continual improvement. ISO/IEC 27001 provides that structure through an information security management system, or ISMS.</p>
+              <p>A gap assessment shows the distance between current practices and the standard's expectations before the organization invests in remediation or seeks certification. The purpose is not to produce an attractive score; it is to identify which gaps create real risk and deserve priority.</p>
+              <aside class="ek-takeaways" aria-label="Key takeaways">
+                <p>Key takeaways</p>
+                <ul>
+                  <li>A badly drawn scope is the top reason a gap assessment wastes time and fails to answer executive questions.</li>
+                  <li>Assess clauses 4 to 10 as well as all four Annex A themes. Annex A alone is not an assessment.</li>
+                  <li>Rate against evidence actually seen, not against questionnaire answers.</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>In this article</p>
+                <ol>
+                  <li><a href="#what-is-an-iso-iec-27001-gap-assessment">What is an ISO/IEC 27001 gap assessment?</a></li>
+                  <li><a href="#who-should-conduct-a-gap-assessment">Who should conduct a gap assessment?</a></li>
+                  <li><a href="#six-practical-assessment-steps">What are the six practical assessment steps?</a></li>
+                  <li><a href="#gaps-commonly-found">Which gaps are most commonly found?</a></li>
+                  <li><a href="#what-executives-should-receive">What should executives receive from the assessment?</a></li>
+                  <li><a href="#mistakes-to-avoid">Which mistakes should be avoided?</a></li>
+                  <li><a href="#a-thai-scenario-a-scope-too-broad-to-finish">A Thai scenario: a scope too broad to finish</a></li>
+                  <li><a href="#conclusion">Conclusion</a></li>
+                </ol>
+              </nav>
+              <h2 id="what-is-an-iso-iec-27001-gap-assessment">What is an ISO/IEC 27001 gap assessment?</h2>
+              <p>A gap assessment compares the organization's context, scope, policies, processes, risk assessment, controls, monitoring, and evidence against ISO/IEC 27001:2022 requirements, including the risk-based selection of Annex A controls. The result should distinguish what exists, what operates without sufficient evidence, what is missing, and the impact of leaving each gap unresolved.</p>
+              <div class="table-wrap">
+                <table>
+                  <caption>What to examine in each part of ISO/IEC 27001:2022</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Part of the standard</th>
+                      <th scope="col">What to examine</th>
+                      <th scope="col">Evidence most often missing</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Clause 4 Context</th>
+                      <td>ISMS scope, interested parties, and interfaces with services outside the scope.</td>
+                      <td>A scope document that names which cloud services and suppliers are in and out.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Clause 5 Leadership</th>
+                      <td>Policy, roles, and evidence that management actually decides on risk.</td>
+                      <td>Minutes with decisions on risk and resources, not information-only agenda items.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Clause 6 Planning</th>
+                      <td>Risk assessment method, acceptance criteria, the Statement of Applicability, and the risk treatment plan.</td>
+                      <td>Justifications for controls excluded in the Statement of Applicability.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Clauses 9 to 10 Evaluation and improvement</th>
+                      <td>Measurement, internal audit, management review, and nonconformity handling.</td>
+                      <td>Closure records for nonconformities with root cause analysis.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">All four Annex A themes</th>
+                      <td>Organizational, people, physical, and technological controls selected on risk.</td>
+                      <td>Effectiveness evidence such as access review results and recovery test outcomes.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p>Related articles</p>
-              <ul>
-                <li><a href="third-party-cyber-risk-90-day-plan.html">Third-Party Cyber Risk: A 90-Day Plan for Thai Organizations</a></li>
-                <li><a href="cyber-resilience-executive-metrics.html">Measuring Cyber Resilience in Terms Executives Understand</a></li>
-                <li><a href="digital-trust-enterprise-services.html">What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust</a></li>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Who should conduct a gap assessment?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the six practical assessment steps?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Which gaps are most commonly found?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What should executives receive from the assessment?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Which mistakes should be avoided?</div></foreignObject></svg>
+              </figure>
+              <h2 id="who-should-conduct-a-gap-assessment">Who should conduct a gap assessment?</h2>
+              <p>The assessment is useful for organizations preparing for certification, responding to customer requirements, scaling digital services, consolidating fragmented controls, or strengthening cybersecurity governance before deciding on certification. Participants typically include executives, process owners, IT and security, risk, legal, HR, procurement, facilities, and internal audit as relevant to scope.</p>
+              <h2 id="six-practical-assessment-steps">What are the six practical assessment steps?</h2>
+              <h3 id="step-1-scope">Step 1: Define the objective and scope</h3>
+              <p>State which services, processes, data, sites, cloud systems, suppliers, and interfaces sit inside the ISMS, with the reason for each inclusion or exclusion. A narrow scope that matches what customers actually buy is worth more than a broad one that never finishes.</p>
+              <h3 id="step-2-collect-evidence">Step 2: Collect documents and evidence</h3>
+              <p>Gather policies, the risk register, asset inventory, access reviews, incident records, backup tests, vendor reviews, training records, and monitoring reports before any interview. This step usually reveals controls that exist on paper with no record of being performed.</p>
+              <h3 id="step-3-interview-and-observe">Step 3: Interview and observe actual work</h3>
+              <p>Verify that what is written actually happens: who decides, how often, and where the evidence is kept. The most effective question is to ask for the most recent example of the control being performed, not whether a procedure exists.</p>
+              <h3 id="step-4-rate-against-requirements">Step 4: Rate requirements and controls</h3>
+              <p>Classify each item as in place, partial, absent, or not applicable with a stated reason. Rate against evidence actually seen rather than questionnaire answers, because inflated ratings resurface as findings in the certification audit.</p>
+              <h3 id="step-5-prioritize-by-risk">Step 5: Prioritize by risk and dependency</h3>
+              <p>Put gaps affecting critical data, legal obligations, customers, and business continuity first, and note which gaps must be closed before others can be, so teams do not run parallel work that blocks itself.</p>
+              <h3 id="step-6-remediation-roadmap">Step 6: Build the remediation roadmap</h3>
+              <p>Name owners, targets, the evidence required, budget, timeline, quick wins, and the decisions that need executive escalation. A good roadmap states when, once completed, the organization will be ready for certification.</p>
+              <div class="table-wrap">
+                <table>
+                  <caption>An evidence-based rating scale rather than an impression-based one</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Level</th>
+                      <th scope="col">Meaning</th>
+                      <th scope="col">What must be seen to award it</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">0 Absent</th>
+                      <td>No process or control exists.</td>
+                      <td>No document and no owner.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">1 Documented</th>
+                      <td>Written but not consistently applied.</td>
+                      <td>A policy or procedure exists but no execution records.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">2 Operating</th>
+                      <td>In use with records.</td>
+                      <td>Execution records covering at least one full cycle.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">3 Measured</th>
+                      <td>Metrics and periodic review exist.</td>
+                      <td>Metric reports and review evidence from the process owner.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2 id="gaps-commonly-found">Which gaps are most commonly found?</h2>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>An unclear ISMS scope or missing critical dependencies.</li>
+                <li>A risk assessment disconnected from business risk and without acceptance criteria.</li>
+                <li>Asset inventories that omit information owners, cloud services, or suppliers.</li>
+                <li>Security tools exist, but reviews, testing, and evidence of effectiveness are missing.</li>
+                <li>Incident response, backup, and continuity plans exist but have never been exercised together.</li>
+                <li>Supplier security is checked before contracting but not monitored through the service lifecycle.</li>
               </ul>
-            </nav>
+              <h2 id="what-executives-should-receive">What should executives receive from the assessment?</h2>
+              <p>A useful report should be more than a checklist with hundreds of rows. Executives need an executive summary, risk heatmap, decision points, quick wins, medium-term initiatives, dependencies, indicative investment, and certification readiness. Operating teams need findings linked to requirements, reviewed evidence, accountable owners, and clear closure criteria.</p>
+              <h2 id="mistakes-to-avoid">Which mistakes should be avoided?</h2>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>Copying policies or a Statement of Applicability from another organization without linking controls to actual risks.</li>
+                <li>Leaving the work entirely to IT without information and business process owners.</li>
+                <li>Measuring document existence instead of whether controls operate and achieve intended outcomes.</li>
+                <li>Trying to close every gap at once without considering risk, resources, or dependencies.</li>
+              </ul>
+              <h2 id="a-thai-scenario-a-scope-too-broad-to-finish">A Thai scenario: a scope too broad to finish</h2>
+              <p>A Thai software vendor was asked by an enterprise customer for ISO/IEC 27001 certification within a year. The team scoped the whole company, thinking it looked more credible. The gap assessment returned 180 findings, well beyond what a team of twelve could handle.</p>
+              <p>The second pass narrowed the scope to the SaaS product the customer used, the engineering and operations teams behind it, and the cloud region serving it. Findings fell to 64 while still satisfying the customer, because the scope covered what they actually bought. A narrow, accurate scope beats a broad one you cannot finish.</p>
+              <aside class="ek-callout" aria-label="Executive note">
+                <div class="ek-callout-title">Executive note</div>
+                <div class="ek-callout-body">Classify each item as in place, partial, absent, or not applicable with a stated reason. Rate against evidence actually seen rather than questionnaire answers, because inflated ratings resurface as findings in the certification audit.</div>
+              </aside>
+              <h2 id="conclusion">Conclusion</h2>
+              <p>A valuable ISO/IEC 27001 gap assessment is not a pass-or-fail exercise. It helps leaders see which information and services matter, where risks sit, which controls work, and what investment comes next. Clear scope, evidence-based review, and risk-based prioritization turn the standard from a documentation project into a sustainable digital trust management system.</p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">Strengthen enterprise Cybersecurity and Digital Trust</h2>
+                <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Contact us</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">Frequently asked questions</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">What is an ISO/IEC 27001 gap assessment?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">It compares the current ISMS with the standard to identify gaps, risks, missing evidence, and remediation priorities.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How is it different from a certification audit?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">A gap assessment prepares and guides remediation; a certification audit is a formal assessment by an independent certification body.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">Must every system be assessed?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Not necessarily, but the scope must align with the services, processes, information, and risks being managed, with interfaces clearly justified.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">What should the deliverables include?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Readiness levels, evidence-based findings, risks, owners, quick wins, and a decision-ready remediation roadmap.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How long does a gap assessment take?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">For a mid-sized organization with a clear scope, four to eight weeks is typical: about two weeks for scoping and document collection, two to four weeks for interviews and evidence review, and one to two weeks for the report and roadmap. An over-broad scope is the main reason it stretches into months.</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>Related articles</p>
+                <ul>
+                  <li><a href="third-party-cyber-risk-90-day-plan.html">Third-Party Cyber Risk: A 90-Day Plan for Thai Organizations</a></li>
+                  <li><a href="cyber-resilience-executive-metrics.html">Measuring Cyber Resilience in Terms Executives Understand</a></li>
+                  <li><a href="digital-trust-enterprise-services.html">What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
@@ -474,7 +455,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -483,32 +464,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../services.html">Services</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../cookie-policy.html">Cookie Policy</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

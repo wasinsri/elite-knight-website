@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -219,29 +197,29 @@
     <meta property="og:locale:alternate" content="en_US">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-asset-inventory-ownership.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/cybersecurity-asset-inventory-ownership.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
+          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาโจทย์ธุรกิจ</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-asset-inventory-ownership.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/cybersecurity-asset-inventory-ownership.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -252,127 +230,131 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a></li>
-                <li><a href="../cybersecurity-insights.html" data-th="Cybersecurity" data-en="Cybersecurity">Cybersecurity</a></li>
-                <li><span aria-current="page" data-th="Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง" data-en="Cybersecurity Asset Inventory: Turn Discovery into Ownership">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</span></li>
+                <li><a href="../index.html">หน้าแรก</a></li>
+                <li><a href="../insights.html">คลังความรู้</a></li>
+                <li><a href="../cybersecurity-insights.html">Cybersecurity</a></li>
+                <li><span aria-current="page">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="Cybersecurity" data-en="Cybersecurity">Cybersecurity</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง" data-en="Cybersecurity Asset Inventory: Turn Discovery into Ownership">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง" data-en="Build a decision-ready cybersecurity asset inventory for Thai enterprises by connecting discovered devices to owners, critical services, and security control coverage.">แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 16 ธันวาคม 2569 (ค.ศ. 2026) · 8 นาทีในการอ่าน" data-en="Published 16 December 2026 · 8 min read">เผยแพร่ 16 ธันวาคม 2569 (ค.ศ. 2026) · 8 นาทีในการอ่าน</p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Cybersecurity</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ <time datetime="2026-12-16">16 ธันวาคม 2569 (ค.ศ. 2026)</time> · 8 นาทีในการอ่าน</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">LinkedIn</a>
-            <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">Facebook</a>
-            <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <aside class="ek-takeaways">
-              <p  data-th="สาระสำคัญ" data-en="Key takeaways">สาระสำคัญ</p>
-              <ul>
-                <li  data-th="เชื่อมสินทรัพย์กับบริการ เจ้าของ และหลักฐานการควบคุม แล้วติดตามช่องว่างจนปิดได้จริง" data-en="Connect assets to services, owners, and control evidence; track exceptions through verified closure.">เชื่อมสินทรัพย์กับบริการ เจ้าของ และหลักฐานการควบคุม แล้วติดตามช่องว่างจนปิดได้จริง</li>
-              </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="ในบทความนี้">
-              <p  data-th="ในบทความนี้" data-en="In this article">ในบทความนี้</p>
-              <ol>
-                <li><a href="#part-0" data-th="เริ่มจากบริการที่ธุรกิจหยุดไม่ได้" data-en="Start with important business services">เริ่มจากบริการที่ธุรกิจหยุดไม่ได้</a></li>
-                <li><a href="#part-1" data-th="รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต" data-en="Reconcile evidence from several sources">รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต</a></li>
-                <li><a href="#part-2" data-th="กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้" data-en="Define the minimum actionable asset record">กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้</a></li>
-                <li><a href="#part-3" data-th="เชื่อมทะเบียนกับหลักฐานการควบคุม" data-en="Connect assets to control coverage evidence">เชื่อมทะเบียนกับหลักฐานการควบคุม</a></li>
-                <li><a href="#part-4" data-th="เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ" data-en="Turn inventory exceptions into owned actions">เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ</a></li>
-                <li><a href="#part-5" data-th="รักษาทะเบียนตลอดวงจรชีวิต" data-en="Maintain the inventory throughout the lifecycle">รักษาทะเบียนตลอดวงจรชีวิต</a></li>
-              </ol>
-            </nav>
-            <figure class="ek-diagram-card">
-              <figcaption  data-th="วงจรทะเบียนที่นำไปสู่การแก้ไข" data-en="From discovery to corrective action">วงจรทะเบียนที่นำไปสู่การแก้ไข</figcaption>
-              <svg viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="ค้นพบ ยืนยันเจ้าของ แก้ไข"><rect x="5" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="110" y="70" text-anchor="middle" fill="#0f172a" font-size="16" data-th="ค้นพบ" data-en="Discover">ค้นพบ</text><path d="M 217 63 L 240 63 L 234 57 M 240 63 L 234 69" fill="none" stroke="#0f766e"/><rect x="245" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="350" y="70" text-anchor="middle" fill="#0f172a" font-size="16" data-th="ยืนยันเจ้าของ" data-en="Confirm owner">ยืนยันเจ้าของ</text><path d="M 457 63 L 480 63 L 474 57 M 480 63 L 474 69" fill="none" stroke="#0f766e"/><rect x="485" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="590" y="70" text-anchor="middle" fill="#0f172a" font-size="16" data-th="แก้ไขและทบทวน" data-en="Remediate and review">แก้ไขและทบทวน</text></svg>
-            </figure>
-            <h2 id="part-0" data-th="1. เริ่มจากบริการที่ธุรกิจหยุดไม่ได้" data-en="1. Start with important business services">1. เริ่มจากบริการที่ธุรกิจหยุดไม่ได้</h2>
-            <p  data-th="ทะเบียนสินทรัพย์ด้านความปลอดภัยไม่ควรจบที่จำนวนเครื่องหรือมูลค่าทางบัญชี ผู้บริหารต้องรู้ว่าอุปกรณ์ใดรองรับบริการสำคัญ ใครดูแล และหากหยุดทำงานจะกระทบใคร เริ่มจากบริการหนึ่งรายการ เช่น การรับคำสั่งซื้อหรือระบบสาขา แล้วไล่หาคอมพิวเตอร์ อุปกรณ์เครือข่าย และทรัพยากรคลาวด์ที่เกี่ยวข้อง กำหนดขอบเขตให้ชัดว่ารวมสถานที่และหน่วยงานใด พร้อมบันทึกสิ่งที่ยังตรวจไม่ถึง สำหรับองค์กรไทยที่มีผู้ให้บริการหลายราย ต้องแยกความรับผิดชอบขององค์กรกับผู้ขาย ไม่ถือว่าสิ่งที่ฝากผู้อื่นดูแลไม่จำเป็นต้องมีในภาพรวมทะเบียน การเริ่มจากบริการช่วยจัดลำดับความสำคัญโดยไม่ต้องรอให้รู้จักทุกเครื่องก่อน" data-en="A cybersecurity inventory should support decisions beyond device counts and accounting value. Leaders need to know which assets support an important service, who operates them, and who would be affected by an outage. Start with one service such as order processing or branch operations, then map its endpoints, network equipment, and cloud resources. Record the locations and entities in scope and any visibility gaps. Thai organisations using several providers should distinguish internal and supplier responsibilities. Outsourcing operation does not remove the need for an enterprise view. A service-based starting point enables prioritisation before every device has been discovered.">ทะเบียนสินทรัพย์ด้านความปลอดภัยไม่ควรจบที่จำนวนเครื่องหรือมูลค่าทางบัญชี ผู้บริหารต้องรู้ว่าอุปกรณ์ใดรองรับบริการสำคัญ ใครดูแล และหากหยุดทำงานจะกระทบใคร เริ่มจากบริการหนึ่งรายการ เช่น การรับคำสั่งซื้อหรือระบบสาขา แล้วไล่หาคอมพิวเตอร์ อุปกรณ์เครือข่าย และทรัพยากรคลาวด์ที่เกี่ยวข้อง กำหนดขอบเขตให้ชัดว่ารวมสถานที่และหน่วยงานใด พร้อมบันทึกสิ่งที่ยังตรวจไม่ถึง สำหรับองค์กรไทยที่มีผู้ให้บริการหลายราย ต้องแยกความรับผิดชอบขององค์กรกับผู้ขาย ไม่ถือว่าสิ่งที่ฝากผู้อื่นดูแลไม่จำเป็นต้องมีในภาพรวมทะเบียน การเริ่มจากบริการช่วยจัดลำดับความสำคัญโดยไม่ต้องรอให้รู้จักทุกเครื่องก่อน</p>
-            <h2 id="part-1" data-th="2. รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต" data-en="2. Reconcile evidence from several sources">2. รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต</h2>
-            <p  data-th="เปรียบเทียบข้อมูลจากทะเบียนจัดซื้อ ระบบจัดการเครื่อง บันทึกเครือข่าย และบัญชีคลาวด์ตามสิทธิ์ที่ได้รับ แต่ละแหล่งเห็นทรัพย์สินต่างมุมกัน เครื่องที่อยู่ในบัญชีซื้ออาจเลิกใช้แล้ว ขณะที่เครื่องที่ต่อเครือข่ายอาจไม่มีรายการจัดซื้อ ใช้รหัสที่เหมาะกับประเภทสินทรัพย์เพื่อลดรายการซ้ำ ไม่พึ่งที่อยู่เครือข่ายเพียงอย่างเดียว เพราะเปลี่ยนได้ บันทึกแหล่งที่มาและเวลาที่พบล่าสุดไว้เสมอ การค้นหาเชิงรุกควรได้รับอนุญาตและประเมินผลกระทบก่อน โดยเฉพาะอุปกรณ์เก่าหรือระบบที่มีข้อจำกัดด้านความพร้อมใช้งาน ช่องว่างที่ยังตรวจไม่ได้ควรมีผู้รับผิดชอบและแผนปิดช่องว่าง แทนการนับว่าไม่มีสินทรัพย์ในส่วนนั้น" data-en="Reconcile procurement records, endpoint management, network observations, and authorised cloud accounts. Each source has a different view: a purchased device may be retired while an observed device has no purchasing record. Use identifiers appropriate to the asset type rather than relying only on an address that can change. Retain the evidence source and last-seen time. Active discovery requires authorisation and an assessment of possible operational effects, especially for older or availability-sensitive systems. Assign an owner and remediation plan to blind spots rather than interpreting an inability to observe assets as proof that none exist.">เปรียบเทียบข้อมูลจากทะเบียนจัดซื้อ ระบบจัดการเครื่อง บันทึกเครือข่าย และบัญชีคลาวด์ตามสิทธิ์ที่ได้รับ แต่ละแหล่งเห็นทรัพย์สินต่างมุมกัน เครื่องที่อยู่ในบัญชีซื้ออาจเลิกใช้แล้ว ขณะที่เครื่องที่ต่อเครือข่ายอาจไม่มีรายการจัดซื้อ ใช้รหัสที่เหมาะกับประเภทสินทรัพย์เพื่อลดรายการซ้ำ ไม่พึ่งที่อยู่เครือข่ายเพียงอย่างเดียว เพราะเปลี่ยนได้ บันทึกแหล่งที่มาและเวลาที่พบล่าสุดไว้เสมอ การค้นหาเชิงรุกควรได้รับอนุญาตและประเมินผลกระทบก่อน โดยเฉพาะอุปกรณ์เก่าหรือระบบที่มีข้อจำกัดด้านความพร้อมใช้งาน ช่องว่างที่ยังตรวจไม่ได้ควรมีผู้รับผิดชอบและแผนปิดช่องว่าง แทนการนับว่าไม่มีสินทรัพย์ในส่วนนั้น</p>
-            <h2 id="part-2" data-th="3. กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้" data-en="3. Define the minimum actionable asset record">3. กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้</h2>
-            <p  data-th="สำหรับแต่ละรายการ ให้มีรหัสสินทรัพย์ ประเภท สภาพแวดล้อม เจ้าของบริการ ผู้ดูแลทางเทคนิค สถานะวงจรชีวิต และวันที่ยืนยันข้อมูลล่าสุด เพิ่มความสำคัญต่อธุรกิจและข้อมูลการเปิดรับจากภายนอกเมื่อเกี่ยวข้อง แยกเจ้าของที่ตัดสินใจยอมรับความเสี่ยงออกจากผู้ลงมือแก้ไข และกำหนดผู้รับช่วงเมื่อคนเดิมย้ายงาน หากยังไม่ทราบเจ้าของ ให้เก็บสถานะไม่ทราบและมอบหมายผู้ค้นหาคำตอบ ไม่ใช้ชื่อฝ่ายไอทีแทนทุกรายการ กำหนดว่าแต่ละช่องอ้างอิงแหล่งใดและใครแก้ไขได้ เพื่อลดการเขียนทับข้อมูลกันเอง ทะเบียนที่มีข้อมูลน้อยแต่เชื่อถือและส่งงานต่อได้มีคุณค่ากว่าตารางยาวที่ไม่มีใครรับรอง" data-en="For each item, record an identifier, type, environment, business service owner, technical custodian, lifecycle status, and last verification date. Add business importance and external exposure where relevant. Distinguish the person accepting risk from the person implementing a fix, and provide succession when staff move roles. Unknown ownership should remain an explicit exception with someone assigned to resolve it; do not label every asset as simply owned by IT. Define authoritative sources and editing responsibility for key fields. A smaller trusted record that routes work correctly is more useful than a large unendorsed spreadsheet.">สำหรับแต่ละรายการ ให้มีรหัสสินทรัพย์ ประเภท สภาพแวดล้อม เจ้าของบริการ ผู้ดูแลทางเทคนิค สถานะวงจรชีวิต และวันที่ยืนยันข้อมูลล่าสุด เพิ่มความสำคัญต่อธุรกิจและข้อมูลการเปิดรับจากภายนอกเมื่อเกี่ยวข้อง แยกเจ้าของที่ตัดสินใจยอมรับความเสี่ยงออกจากผู้ลงมือแก้ไข และกำหนดผู้รับช่วงเมื่อคนเดิมย้ายงาน หากยังไม่ทราบเจ้าของ ให้เก็บสถานะไม่ทราบและมอบหมายผู้ค้นหาคำตอบ ไม่ใช้ชื่อฝ่ายไอทีแทนทุกรายการ กำหนดว่าแต่ละช่องอ้างอิงแหล่งใดและใครแก้ไขได้ เพื่อลดการเขียนทับข้อมูลกันเอง ทะเบียนที่มีข้อมูลน้อยแต่เชื่อถือและส่งงานต่อได้มีคุณค่ากว่าตารางยาวที่ไม่มีใครรับรอง</p>
-            <h2 id="part-3" data-th="4. เชื่อมทะเบียนกับหลักฐานการควบคุม" data-en="4. Connect assets to control coverage evidence">4. เชื่อมทะเบียนกับหลักฐานการควบคุม</h2>
-            <p  data-th="เมื่อรู้ว่ามีสินทรัพย์ใดแล้ว ให้เทียบกับระบบติดตามการอัปเดต การป้องกันอุปกรณ์ การสำรองข้อมูล และการบริหารสิทธิ์ตามความเหมาะสมของประเภทสินทรัพย์ คำว่าอยู่ในเครื่องมือไม่เท่ากับควบคุมได้ ต้องดูว่าข้อมูลล่าสุดเมื่อไรและมีข้อผิดพลาดในการทำงานหรือไม่ ตัวอย่างเช่น เครื่องที่ลงซอฟต์แวร์ป้องกันไว้แต่ไม่ส่งสถานะมานานอาจต้องตรวจเพิ่มเติม เลือกช่องว่างที่เกี่ยวกับบริการสำคัญหรือเปิดรับจากภายนอกมาตรวจหลักฐานก่อน อย่าตีความว่าทุกมาตรการต้องใช้กับทุกอุปกรณ์เหมือนกัน หากมีข้อจำกัด ให้บันทึกมาตรการทดแทน ผู้อนุมัติ และวันทบทวน เพื่อให้ทะเบียนนำไปสู่การจัดการความเสี่ยงอย่างมีบริบท" data-en="Compare the inventory with patching, endpoint protection, backup, and access-management evidence appropriate to each asset class. Presence in a tool is not proof of effective control: examine reporting freshness and operating failures. A device with protection software installed but no recent status may need investigation. Prioritise evidence checks for important services and externally exposed assets. Do not assume that every measure applies identically to all equipment. Where a limitation requires a different safeguard, record the alternative, accountable approval, and review date. The inventory should lead to contextual risk decisions rather than a misleading uniform coverage percentage.">เมื่อรู้ว่ามีสินทรัพย์ใดแล้ว ให้เทียบกับระบบติดตามการอัปเดต การป้องกันอุปกรณ์ การสำรองข้อมูล และการบริหารสิทธิ์ตามความเหมาะสมของประเภทสินทรัพย์ คำว่าอยู่ในเครื่องมือไม่เท่ากับควบคุมได้ ต้องดูว่าข้อมูลล่าสุดเมื่อไรและมีข้อผิดพลาดในการทำงานหรือไม่ ตัวอย่างเช่น เครื่องที่ลงซอฟต์แวร์ป้องกันไว้แต่ไม่ส่งสถานะมานานอาจต้องตรวจเพิ่มเติม เลือกช่องว่างที่เกี่ยวกับบริการสำคัญหรือเปิดรับจากภายนอกมาตรวจหลักฐานก่อน อย่าตีความว่าทุกมาตรการต้องใช้กับทุกอุปกรณ์เหมือนกัน หากมีข้อจำกัด ให้บันทึกมาตรการทดแทน ผู้อนุมัติ และวันทบทวน เพื่อให้ทะเบียนนำไปสู่การจัดการความเสี่ยงอย่างมีบริบท</p>
-            <h2 id="part-4" data-th="5. เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ" data-en="5. Turn inventory exceptions into owned actions">5. เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ</h2>
-            <p  data-th="เมื่อพบสินทรัพย์ไม่ทราบเจ้าของ รายการซ้ำ หรือเครื่องที่ขาดการควบคุม ให้เปิดงานที่มีผลกระทบ ผู้รับผิดชอบ วันที่ติดตาม และหลักฐานปิดงาน การพบอุปกรณ์ไม่คุ้นเคยไม่ใช่เหตุให้ตัดออกจากเครือข่ายทันทีโดยไม่ตรวจบริบท เพราะอาจรองรับบริการสำคัญ ให้ดำเนินการตามกระบวนการรับเหตุและการเปลี่ยนแปลงที่องค์กรกำหนด กำหนดเส้นทางยกระดับเมื่อทีมไม่สามารถยืนยันเจ้าของหรือแก้ไขได้ตามเวลา ผู้บริหารควรเห็นงานค้างตามความสำคัญและอายุ ไม่ใช่เพียงจำนวนรายการที่ทีมเพิ่มลงทะเบียน การปิดงานต้องยืนยันจากหลักฐานล่าสุด ไม่ใช่แค่แก้ช่องสถานะในตารางให้ดูครบ" data-en="Create actions for unknown ownership, duplicate records, and missing controls, recording impact, responsibility, follow-up dates, and closure evidence. An unfamiliar device is not sufficient reason to disconnect it immediately without context; it may support an important service. Follow the organisation&#x27;s incident and change procedures. Provide escalation when a team cannot establish ownership or resolve a gap within agreed times. Show leaders the importance and age of outstanding exceptions rather than only the number of records added. Closure should depend on current evidence, not on editing a spreadsheet status to make the inventory look complete.">เมื่อพบสินทรัพย์ไม่ทราบเจ้าของ รายการซ้ำ หรือเครื่องที่ขาดการควบคุม ให้เปิดงานที่มีผลกระทบ ผู้รับผิดชอบ วันที่ติดตาม และหลักฐานปิดงาน การพบอุปกรณ์ไม่คุ้นเคยไม่ใช่เหตุให้ตัดออกจากเครือข่ายทันทีโดยไม่ตรวจบริบท เพราะอาจรองรับบริการสำคัญ ให้ดำเนินการตามกระบวนการรับเหตุและการเปลี่ยนแปลงที่องค์กรกำหนด กำหนดเส้นทางยกระดับเมื่อทีมไม่สามารถยืนยันเจ้าของหรือแก้ไขได้ตามเวลา ผู้บริหารควรเห็นงานค้างตามความสำคัญและอายุ ไม่ใช่เพียงจำนวนรายการที่ทีมเพิ่มลงทะเบียน การปิดงานต้องยืนยันจากหลักฐานล่าสุด ไม่ใช่แค่แก้ช่องสถานะในตารางให้ดูครบ</p>
-            <h2 id="part-5" data-th="6. รักษาทะเบียนตลอดวงจรชีวิต" data-en="6. Maintain the inventory throughout the lifecycle">6. รักษาทะเบียนตลอดวงจรชีวิต</h2>
-            <p  data-th="เชื่อมการปรับทะเบียนกับการรับเครื่องใหม่ ย้ายผู้ใช้ เปิดทรัพยากรคลาวด์ เปลี่ยนผู้ขาย และยุติการใช้งาน พร้อมกระทบยอดตามความเสี่ยงและความเร็วที่สภาพแวดล้อมเปลี่ยน วัดรายการสำคัญที่ยังไม่มีเจ้าของ ข้อมูลที่เก่าเกินเกณฑ์ และข้อยกเว้นที่เปิดซ้ำ โดยระบุตัวหารและขอบเขตของรายงานให้ชัด ที่ปรึกษา Cybersecurity ช่วยวางขอบเขต แหล่งข้อมูล และกติกาจัดการช่องว่างได้ แต่เจ้าของบริการต้องยืนยันความสำคัญและจัดคนรับผิดชอบ เริ่มกับบริการสำคัญหนึ่งรายการ ทดสอบว่าทะเบียนช่วยส่งงานแก้ไขถึงคนที่ถูกต้องได้ แล้วขยายเป็นกระบวนการประจำแทนการทำสำรวจครั้งเดียวก่อนตรวจประเมิน" data-en="Update records when equipment is received, users change, cloud resources are created, suppliers change, or assets are retired. Reconcile according to risk and the speed of environmental change. Useful measures include important assets without owners, records beyond freshness thresholds, and repeatedly reopened exceptions, with explicit scope and denominators. Cybersecurity consultants can design boundaries, sources, and exception rules, while service owners confirm importance and provide accountable staff. Start with one important service, demonstrate that inventory evidence routes corrective work to the right people, and expand into a continuing operating process instead of a one-time pre-audit survey.">เชื่อมการปรับทะเบียนกับการรับเครื่องใหม่ ย้ายผู้ใช้ เปิดทรัพยากรคลาวด์ เปลี่ยนผู้ขาย และยุติการใช้งาน พร้อมกระทบยอดตามความเสี่ยงและความเร็วที่สภาพแวดล้อมเปลี่ยน วัดรายการสำคัญที่ยังไม่มีเจ้าของ ข้อมูลที่เก่าเกินเกณฑ์ และข้อยกเว้นที่เปิดซ้ำ โดยระบุตัวหารและขอบเขตของรายงานให้ชัด ที่ปรึกษา Cybersecurity ช่วยวางขอบเขต แหล่งข้อมูล และกติกาจัดการช่องว่างได้ แต่เจ้าของบริการต้องยืนยันความสำคัญและจัดคนรับผิดชอบ เริ่มกับบริการสำคัญหนึ่งรายการ ทดสอบว่าทะเบียนช่วยส่งงานแก้ไขถึงคนที่ถูกต้องได้ แล้วขยายเป็นกระบวนการประจำแทนการทำสำรวจครั้งเดียวก่อนตรวจประเมิน</p>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col" data-th="หลักฐาน" data-en="Evidence">หลักฐาน</th>
-                    <th scope="col" data-th="ใช้ตอบคำถาม" data-en="Decision supported">ใช้ตอบคำถาม</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td  data-th="พบล่าสุด" data-en="Last seen">พบล่าสุด</td>
-                    <td  data-th="ยังใช้งานอยู่หรือไม่" data-en="Is it still active?">ยังใช้งานอยู่หรือไม่</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="เจ้าของบริการ" data-en="Service owner">เจ้าของบริการ</td>
-                    <td  data-th="ส่งงานแก้ไขถึงใคร" data-en="Who owns corrective action?">ส่งงานแก้ไขถึงใคร</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="สถานะควบคุม" data-en="Control status">สถานะควบคุม</td>
-                    <td  data-th="มีช่องว่างใดต้องตรวจ" data-en="Which gaps need investigation?">มีช่องว่างใดต้องตรวจ</td>
-                  </tr>
-                </tbody>
-              </table>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">X</a>
             </div>
-            <aside class="ek-callout">
-              <p class="ek-callout-title" data-th="ข้อคิดสำหรับผู้บริหาร" data-en="Executive note">ข้อคิดสำหรับผู้บริหาร</p>
-              <p  data-th="จำนวนรายการมากขึ้นไม่ได้แปลว่าควบคุมดีขึ้น ต้องรู้ว่ารายการสำคัญมีเจ้าของและส่งงานแก้ไขได้จริง" data-en="A larger inventory does not establish stronger control. Important assets need accountable owners and actionable exceptions.">จำนวนรายการมากขึ้นไม่ได้แปลว่าควบคุมดีขึ้น ต้องรู้ว่ารายการสำคัญมีเจ้าของและส่งงานแก้ไขได้จริง</p>
-            </aside>
-            <p><a href="https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets" data-th="อ้างอิงแนวคิดทะเบียนสินทรัพย์: CIS Control 1" data-en="Reference: CIS Control 1 on enterprise asset inventory">อ้างอิงแนวคิดทะเบียนสินทรัพย์: CIS Control 1</a></p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white" data-th="วางทะเบียนสินทรัพย์เพื่อจัดการความเสี่ยง" data-en="Build an actionable security inventory">วางทะเบียนสินทรัพย์เพื่อจัดการความเสี่ยง</h2>
-              <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../cybersecurity-consulting.html" data-th="ดูบริการ Cybersecurity" data-en="Explore Cybersecurity">ดูบริการ Cybersecurity</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently asked questions">คำถามที่พบบ่อย</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ทะเบียนบัญชีใช้แทนทะเบียนความปลอดภัยได้หรือไม่" data-en="Can accounting records replace a security inventory?">ทะเบียนบัญชีใช้แทนทะเบียนความปลอดภัยได้หรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ใช้เป็นแหล่งข้อมูลหนึ่งได้ แต่ควรเพิ่มเจ้าของบริการ สถานะใช้งาน การพบล่าสุด และหลักฐานควบคุม เพราะบัญชีอาจไม่ครอบคลุมทุกสิ่งที่เชื่อมต่อจริง" data-en="They are one useful source, but add service ownership, operating status, last observation, and control evidence. Financial records may not cover everything currently connected.">ใช้เป็นแหล่งข้อมูลหนึ่งได้ แต่ควรเพิ่มเจ้าของบริการ สถานะใช้งาน การพบล่าสุด และหลักฐานควบคุม เพราะบัญชีอาจไม่ครอบคลุมทุกสิ่งที่เชื่อมต่อจริง</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ต้องซื้อเครื่องมือก่อนเริ่มหรือไม่" data-en="Is a new tool required before starting?">ต้องซื้อเครื่องมือก่อนเริ่มหรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่จำเป็น เริ่มจากข้อมูลที่มีและทะเบียนที่ควบคุมสิทธิ์ได้ กำหนดเจ้าของข้อมูลกับการกระทบยอดก่อน แล้วเลือกเครื่องมือเมื่อภาระงานและขอบเขตชัดเจน" data-en="No. Start with existing evidence and an access-controlled register. Establish ownership and reconciliation before selecting tools based on demonstrated scale and workload.">ไม่จำเป็น เริ่มจากข้อมูลที่มีและทะเบียนที่ควบคุมสิทธิ์ได้ กำหนดเจ้าของข้อมูลกับการกระทบยอดก่อน แล้วเลือกเครื่องมือเมื่อภาระงานและขอบเขตชัดเจน</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="พบอุปกรณ์ไม่รู้จักควรตัดออกทันทีหรือไม่" data-en="Should an unknown device be disconnected immediately?">พบอุปกรณ์ไม่รู้จักควรตัดออกทันทีหรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ให้ตรวจบริบทและผลกระทบตามกระบวนการรับเหตุก่อน การแยกอุปกรณ์ต้องมีผู้มีอำนาจและแผนรองรับเมื่อเกี่ยวข้องกับบริการสำคัญ" data-en="Investigate context and impact through the incident process. Isolation needs appropriate authority and continuity arrangements when important services may be affected.">ให้ตรวจบริบทและผลกระทบตามกระบวนการรับเหตุก่อน การแยกอุปกรณ์ต้องมีผู้มีอำนาจและแผนรองรับเมื่อเกี่ยวข้องกับบริการสำคัญ</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ใครรับผิดชอบความถูกต้องของทะเบียน" data-en="Who is accountable for inventory accuracy?">ใครรับผิดชอบความถูกต้องของทะเบียน</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="กำหนดเจ้าของข้อมูลทะเบียนและให้เจ้าของบริการกับผู้ดูแลเทคนิคยืนยันส่วนที่ตนรับผิดชอบ ทีมความปลอดภัยช่วยตรวจช่องว่าง ไม่ควรต้องเดาเจ้าของแทนทุกฝ่าย" data-en="Assign an inventory data owner, with service owners and technical custodians verifying their responsibilities. Security teams identify gaps rather than guessing ownership for everyone.">กำหนดเจ้าของข้อมูลทะเบียนและให้เจ้าของบริการกับผู้ดูแลเทคนิคยืนยันส่วนที่ตนรับผิดชอบ ทีมความปลอดภัยช่วยตรวจช่องว่าง ไม่ควรต้องเดาเจ้าของแทนทุกฝ่าย</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ควรปรับข้อมูลบ่อยเพียงใด" data-en="How often should inventory information be updated?">ควรปรับข้อมูลบ่อยเพียงใด</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ปรับเมื่อมีเหตุการณ์เปลี่ยนสินทรัพย์และกระทบยอดตามความเสี่ยง สภาพแวดล้อมที่เปลี่ยนเร็วต้องตรวจถี่กว่า พร้อมกำหนดเกณฑ์ข้อมูลเก่าให้เหมาะกับการใช้งาน" data-en="Update on asset lifecycle events and reconcile according to risk. Faster-changing environments need more frequent checks and freshness thresholds suited to the decisions being made.">ปรับเมื่อมีเหตุการณ์เปลี่ยนสินทรัพย์และกระทบยอดตามความเสี่ยง สภาพแวดล้อมที่เปลี่ยนเร็วต้องตรวจถี่กว่า พร้อมกำหนดเกณฑ์ข้อมูลเก่าให้เหมาะกับการใช้งาน</p>
-                </details>
+            <div class="article-prose space-y-6">
+              <aside class="ek-takeaways">
+                <p>สาระสำคัญ</p>
+                <ul>
+                  <li>เชื่อมสินทรัพย์กับบริการ เจ้าของ และหลักฐานการควบคุม แล้วติดตามช่องว่างจนปิดได้จริง</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="ในบทความนี้">
+                <p>ในบทความนี้</p>
+                <ol>
+                  <li><a href="#part-0">เริ่มจากบริการที่ธุรกิจหยุดไม่ได้</a></li>
+                  <li><a href="#part-1">รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต</a></li>
+                  <li><a href="#part-2">กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้</a></li>
+                  <li><a href="#part-3">เชื่อมทะเบียนกับหลักฐานการควบคุม</a></li>
+                  <li><a href="#part-4">เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ</a></li>
+                  <li><a href="#part-5">รักษาทะเบียนตลอดวงจรชีวิต</a></li>
+                </ol>
+              </nav>
+              <figure class="ek-diagram-card">
+                <figcaption>วงจรทะเบียนที่นำไปสู่การแก้ไข</figcaption>
+                <svg viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="ค้นพบ ยืนยันเจ้าของ แก้ไข"><rect x="5" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="110" y="70" text-anchor="middle" fill="#0f172a" font-size="16">ค้นพบ</text><path d="M 217 63 L 240 63 L 234 57 M 240 63 L 234 69" fill="none" stroke="#0f766e"/><rect x="245" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="350" y="70" text-anchor="middle" fill="#0f172a" font-size="16">ยืนยันเจ้าของ</text><path d="M 457 63 L 480 63 L 474 57 M 480 63 L 474 69" fill="none" stroke="#0f766e"/><rect x="485" y="20" width="210" height="85" rx="8" fill="#f0fdfa" stroke="#0f766e"/><text x="590" y="70" text-anchor="middle" fill="#0f172a" font-size="16">แก้ไขและทบทวน</text></svg>
+              </figure>
+              <h2 id="part-0">1. เริ่มจากบริการที่ธุรกิจหยุดไม่ได้</h2>
+              <p>ทะเบียนสินทรัพย์ด้านความปลอดภัยไม่ควรจบที่จำนวนเครื่องหรือมูลค่าทางบัญชี ผู้บริหารต้องรู้ว่าอุปกรณ์ใดรองรับบริการสำคัญ ใครดูแล และหากหยุดทำงานจะกระทบใคร เริ่มจากบริการหนึ่งรายการ เช่น การรับคำสั่งซื้อหรือระบบสาขา แล้วไล่หาคอมพิวเตอร์ อุปกรณ์เครือข่าย และทรัพยากรคลาวด์ที่เกี่ยวข้อง กำหนดขอบเขตให้ชัดว่ารวมสถานที่และหน่วยงานใด พร้อมบันทึกสิ่งที่ยังตรวจไม่ถึง สำหรับองค์กรไทยที่มีผู้ให้บริการหลายราย ต้องแยกความรับผิดชอบขององค์กรกับผู้ขาย ไม่ถือว่าสิ่งที่ฝากผู้อื่นดูแลไม่จำเป็นต้องมีในภาพรวมทะเบียน การเริ่มจากบริการช่วยจัดลำดับความสำคัญโดยไม่ต้องรอให้รู้จักทุกเครื่องก่อน</p>
+              <h2 id="part-1">2. รวมหลักฐานจากหลายแหล่งอย่างมีขอบเขต</h2>
+              <p>เปรียบเทียบข้อมูลจากทะเบียนจัดซื้อ ระบบจัดการเครื่อง บันทึกเครือข่าย และบัญชีคลาวด์ตามสิทธิ์ที่ได้รับ แต่ละแหล่งเห็นทรัพย์สินต่างมุมกัน เครื่องที่อยู่ในบัญชีซื้ออาจเลิกใช้แล้ว ขณะที่เครื่องที่ต่อเครือข่ายอาจไม่มีรายการจัดซื้อ ใช้รหัสที่เหมาะกับประเภทสินทรัพย์เพื่อลดรายการซ้ำ ไม่พึ่งที่อยู่เครือข่ายเพียงอย่างเดียว เพราะเปลี่ยนได้ บันทึกแหล่งที่มาและเวลาที่พบล่าสุดไว้เสมอ การค้นหาเชิงรุกควรได้รับอนุญาตและประเมินผลกระทบก่อน โดยเฉพาะอุปกรณ์เก่าหรือระบบที่มีข้อจำกัดด้านความพร้อมใช้งาน ช่องว่างที่ยังตรวจไม่ได้ควรมีผู้รับผิดชอบและแผนปิดช่องว่าง แทนการนับว่าไม่มีสินทรัพย์ในส่วนนั้น</p>
+              <h2 id="part-2">3. กำหนดข้อมูลขั้นต่ำที่ใช้ติดตามงานได้</h2>
+              <p>สำหรับแต่ละรายการ ให้มีรหัสสินทรัพย์ ประเภท สภาพแวดล้อม เจ้าของบริการ ผู้ดูแลทางเทคนิค สถานะวงจรชีวิต และวันที่ยืนยันข้อมูลล่าสุด เพิ่มความสำคัญต่อธุรกิจและข้อมูลการเปิดรับจากภายนอกเมื่อเกี่ยวข้อง แยกเจ้าของที่ตัดสินใจยอมรับความเสี่ยงออกจากผู้ลงมือแก้ไข และกำหนดผู้รับช่วงเมื่อคนเดิมย้ายงาน หากยังไม่ทราบเจ้าของ ให้เก็บสถานะไม่ทราบและมอบหมายผู้ค้นหาคำตอบ ไม่ใช้ชื่อฝ่ายไอทีแทนทุกรายการ กำหนดว่าแต่ละช่องอ้างอิงแหล่งใดและใครแก้ไขได้ เพื่อลดการเขียนทับข้อมูลกันเอง ทะเบียนที่มีข้อมูลน้อยแต่เชื่อถือและส่งงานต่อได้มีคุณค่ากว่าตารางยาวที่ไม่มีใครรับรอง</p>
+              <h2 id="part-3">4. เชื่อมทะเบียนกับหลักฐานการควบคุม</h2>
+              <p>เมื่อรู้ว่ามีสินทรัพย์ใดแล้ว ให้เทียบกับระบบติดตามการอัปเดต การป้องกันอุปกรณ์ การสำรองข้อมูล และการบริหารสิทธิ์ตามความเหมาะสมของประเภทสินทรัพย์ คำว่าอยู่ในเครื่องมือไม่เท่ากับควบคุมได้ ต้องดูว่าข้อมูลล่าสุดเมื่อไรและมีข้อผิดพลาดในการทำงานหรือไม่ ตัวอย่างเช่น เครื่องที่ลงซอฟต์แวร์ป้องกันไว้แต่ไม่ส่งสถานะมานานอาจต้องตรวจเพิ่มเติม เลือกช่องว่างที่เกี่ยวกับบริการสำคัญหรือเปิดรับจากภายนอกมาตรวจหลักฐานก่อน อย่าตีความว่าทุกมาตรการต้องใช้กับทุกอุปกรณ์เหมือนกัน หากมีข้อจำกัด ให้บันทึกมาตรการทดแทน ผู้อนุมัติ และวันทบทวน เพื่อให้ทะเบียนนำไปสู่การจัดการความเสี่ยงอย่างมีบริบท</p>
+              <h2 id="part-4">5. เปลี่ยนรายการที่พบเป็นงานที่มีเจ้าของ</h2>
+              <p>เมื่อพบสินทรัพย์ไม่ทราบเจ้าของ รายการซ้ำ หรือเครื่องที่ขาดการควบคุม ให้เปิดงานที่มีผลกระทบ ผู้รับผิดชอบ วันที่ติดตาม และหลักฐานปิดงาน การพบอุปกรณ์ไม่คุ้นเคยไม่ใช่เหตุให้ตัดออกจากเครือข่ายทันทีโดยไม่ตรวจบริบท เพราะอาจรองรับบริการสำคัญ ให้ดำเนินการตามกระบวนการรับเหตุและการเปลี่ยนแปลงที่องค์กรกำหนด กำหนดเส้นทางยกระดับเมื่อทีมไม่สามารถยืนยันเจ้าของหรือแก้ไขได้ตามเวลา ผู้บริหารควรเห็นงานค้างตามความสำคัญและอายุ ไม่ใช่เพียงจำนวนรายการที่ทีมเพิ่มลงทะเบียน การปิดงานต้องยืนยันจากหลักฐานล่าสุด ไม่ใช่แค่แก้ช่องสถานะในตารางให้ดูครบ</p>
+              <h2 id="part-5">6. รักษาทะเบียนตลอดวงจรชีวิต</h2>
+              <p>เชื่อมการปรับทะเบียนกับการรับเครื่องใหม่ ย้ายผู้ใช้ เปิดทรัพยากรคลาวด์ เปลี่ยนผู้ขาย และยุติการใช้งาน พร้อมกระทบยอดตามความเสี่ยงและความเร็วที่สภาพแวดล้อมเปลี่ยน วัดรายการสำคัญที่ยังไม่มีเจ้าของ ข้อมูลที่เก่าเกินเกณฑ์ และข้อยกเว้นที่เปิดซ้ำ โดยระบุตัวหารและขอบเขตของรายงานให้ชัด ที่ปรึกษา Cybersecurity ช่วยวางขอบเขต แหล่งข้อมูล และกติกาจัดการช่องว่างได้ แต่เจ้าของบริการต้องยืนยันความสำคัญและจัดคนรับผิดชอบ เริ่มกับบริการสำคัญหนึ่งรายการ ทดสอบว่าทะเบียนช่วยส่งงานแก้ไขถึงคนที่ถูกต้องได้ แล้วขยายเป็นกระบวนการประจำแทนการทำสำรวจครั้งเดียวก่อนตรวจประเมิน</p>
+              <div class="table-wrap">
+                <table>
+                  <caption>หลักฐานของทะเบียนสินทรัพย์และคำถามที่ใช้ตอบ</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">หลักฐาน</th>
+                      <th scope="col">ใช้ตอบคำถาม</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>พบล่าสุด</td>
+                      <td>ยังใช้งานอยู่หรือไม่</td>
+                    </tr>
+                    <tr>
+                      <td>เจ้าของบริการ</td>
+                      <td>ส่งงานแก้ไขถึงใคร</td>
+                    </tr>
+                    <tr>
+                      <td>สถานะควบคุม</td>
+                      <td>มีช่องว่างใดต้องตรวจ</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </section>
-            <nav class="ek-related" aria-label="บทความที่เกี่ยวข้อง">
-              <p  data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">บทความที่เกี่ยวข้อง</p>
-              <ul>
-                <li><a href="cybersecurity-exception-management.html" data-th="จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ" data-en="Cybersecurity Exceptions with an Exit Plan">จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ</a></li>
-                <li><a href="iso-27001-gap-assessment.html" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></li>
-                <li><a href="identity-access-management-enterprise.html" data-th="Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย" data-en="Identity and Access Management: A Practical Roadmap for Thai Enterprises">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</a></li>
-              </ul>
-            </nav>
+              <aside class="ek-callout">
+                <p class="ek-callout-title">ข้อคิดสำหรับผู้บริหาร</p>
+                <p>จำนวนรายการมากขึ้นไม่ได้แปลว่าควบคุมดีขึ้น ต้องรู้ว่ารายการสำคัญมีเจ้าของและส่งงานแก้ไขได้จริง</p>
+              </aside>
+              <p><a href="https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets">อ้างอิงแนวคิดทะเบียนสินทรัพย์: CIS Control 1</a></p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">วางทะเบียนสินทรัพย์เพื่อจัดการความเสี่ยง</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../cybersecurity-consulting.html">ดูบริการ Cybersecurity</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ติดต่อเรา</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ทะเบียนบัญชีใช้แทนทะเบียนความปลอดภัยได้หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ใช้เป็นแหล่งข้อมูลหนึ่งได้ แต่ควรเพิ่มเจ้าของบริการ สถานะใช้งาน การพบล่าสุด และหลักฐานควบคุม เพราะบัญชีอาจไม่ครอบคลุมทุกสิ่งที่เชื่อมต่อจริง</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ต้องซื้อเครื่องมือก่อนเริ่มหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น เริ่มจากข้อมูลที่มีและทะเบียนที่ควบคุมสิทธิ์ได้ กำหนดเจ้าของข้อมูลกับการกระทบยอดก่อน แล้วเลือกเครื่องมือเมื่อภาระงานและขอบเขตชัดเจน</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">พบอุปกรณ์ไม่รู้จักควรตัดออกทันทีหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ให้ตรวจบริบทและผลกระทบตามกระบวนการรับเหตุก่อน การแยกอุปกรณ์ต้องมีผู้มีอำนาจและแผนรองรับเมื่อเกี่ยวข้องกับบริการสำคัญ</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ใครรับผิดชอบความถูกต้องของทะเบียน</summary>
+                    <p class="mt-3 leading-7 text-slate-700">กำหนดเจ้าของข้อมูลทะเบียนและให้เจ้าของบริการกับผู้ดูแลเทคนิคยืนยันส่วนที่ตนรับผิดชอบ ทีมความปลอดภัยช่วยตรวจช่องว่าง ไม่ควรต้องเดาเจ้าของแทนทุกฝ่าย</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ควรปรับข้อมูลบ่อยเพียงใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ปรับเมื่อมีเหตุการณ์เปลี่ยนสินทรัพย์และกระทบยอดตามความเสี่ยง สภาพแวดล้อมที่เปลี่ยนเร็วต้องตรวจถี่กว่า พร้อมกำหนดเกณฑ์ข้อมูลเก่าให้เหมาะกับการใช้งาน</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="บทความที่เกี่ยวข้อง">
+                <p>บทความที่เกี่ยวข้อง</p>
+                <ul>
+                  <li><a href="cybersecurity-exception-management.html">จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ</a></li>
+                  <li><a href="iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></li>
+                  <li><a href="identity-access-management-enterprise.html">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
@@ -381,7 +363,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="text-lg font-black text-white">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -390,32 +372,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+          <a href="../index.html">หน้าแรก</a>
+          <a href="../about.html">เกี่ยวกับเรา</a>
+          <a href="../services.html">บริการ</a>
+          <a href="../insights.html">คลังความรู้</a>
+          <a href="../contact.html">ติดต่อเรา</a>
+          <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
+          <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
+          <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
+          <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">ยอมรับ</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

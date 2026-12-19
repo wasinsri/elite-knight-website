@@ -102,16 +102,14 @@ def check_consent_gate() -> None:
     js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
     if "ekCookieConsent" not in js or "function hasAnalyticsConsent()" not in js:
         err("assets/site.js", "missing shared consent check")
+    loader = re.search(r"function loadAnalytics\(\) \{(.*?)\n  \}\n", js, re.S)
+    if not loader or "if (!hasAnalyticsConsent() || analyticsLoaded) return;" not in loader[1]:
+        err("assets/site.js", "the analytics loader must check consent before requesting gtag.js")
+    if js.count("googletagmanager.com") != 1:
+        err("assets/site.js", "gtag.js must be requested from exactly one place, the consent-gated loader")
     for page, src in SOURCES.items():
-        loader = re.search(r"<script>.*?</script>", src, re.S)
-        if not loader or loader[0] not in SOURCES["index.html"] or "hasAnalyticsConsent()" not in loader[0]:
-            err(page, "expected the shared consent-gated analytics loader")
-        if "let analyticsLoaded" not in src:
-            err(page, "analytics is not behind the cookie-consent gate")
-        if "window.gtag" not in src:
-            err(page, "analytics loader must expose window.gtag so site.js tracking works")
-        if re.search(r"<script[^>]+src=\"https://www\.googletagmanager\.com", src):
-            err(page, "loads gtag.js directly instead of after consent")
+        if "googletagmanager.com" in src or "gtag(" in src:
+            err(page, "pages must not load or call analytics themselves; assets/site.js does it after consent")
 
 
 # 4. no runtime Tailwind compiler --------------------------------------------
@@ -225,11 +223,48 @@ def check_metadata() -> None:
 
 
 # 10. bilingual pairing -------------------------------------------------------
+class MainTagCounter(HTMLParser):
+    """Counts the elements inside <main>, to compare a page with its translation."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.inside = False
+        self.counts: Counter[str] = Counter()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "main":
+            self.inside = True
+        if self.inside:
+            self.counts[tag] += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "main":
+            self.inside = False
+
+
+TRANSLATION_ATTRIBUTE = re.compile(r'\sdata-(?:aria-|alt-|title-|placeholder-)?(?:th|en)=')
+PARITY_IGNORED_TAGS = {"ul", "ol", "li", "br", "strong", "em", "span"}
+
+
 def check_language_pairs() -> None:
+    """Each page holds one language; its translation must have the same structure."""
     for page, src in SOURCES.items():
-        th_only = len(re.findall(r'data-th="[^"]*"', src)) - len(re.findall(r'data-en="[^"]*"', src))
-        if th_only:
-            err(page, f"data-th / data-en are unbalanced by {th_only}")
+        if TRANSLATION_ATTRIBUTE.search(src):
+            err(page, "remove data-th/data-en style translation attributes; each language has its own page")
+        if page.startswith("en/"):
+            if page.removeprefix("en/") not in SOURCES:
+                err(page, "English page has no Thai counterpart")
+            continue
+        pair = SOURCES.get("en/" + page)
+        if pair is None:
+            err(page, "Thai page has no English counterpart")
+            continue
+        thai, english = MainTagCounter(), MainTagCounter()
+        thai.feed(src)
+        english.feed(pair)
+        for tag in sorted((set(thai.counts) | set(english.counts)) - PARITY_IGNORED_TAGS):
+            if thai.counts[tag] != english.counts[tag]:
+                err(page, f"Thai and English versions differ in structure: {thai.counts[tag]} vs {english.counts[tag]} <{tag}> elements in <main>")
 
 
 # 11. article layout ---------------------------------------------------------
@@ -434,12 +469,6 @@ def check_article_layout() -> None:
         footer_match = re.search(r'<footer\b[^>]*>(.*?)</footer>', src, re.S | re.I)
         footer = footer_match.group(1) if footer_match else ""
         footer_markers = (
-            'data-th="บริษัท เอลีท ไนท์ จำกัด"',
-            'data-en="Elite Knight Co., Ltd."',
-            'data-th="เกี่ยวกับเรา"',
-            'data-en="About"',
-            'data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น."',
-            'data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM"',
             'https://www.linkedin.com/company/elite-knight/',
             'https://www.facebook.com/ek.co.th',
             'tel:+66636641555',
@@ -463,16 +492,6 @@ def check_article_layout() -> None:
                 err(page, "article share button URL does not match the canonical URL")
                 break
 
-        for match in re.finditer(
-            rf'<(?P<tag>[a-z][a-z0-9]*)\b(?P<attrs>[^>]*\bdata-{language}="(?P<value>[^"]*)"[^>]*)>'
-            rf'(?P<inner>[^<]*)</(?P=tag)>',
-            src,
-            re.S | re.I,
-        ):
-            expected = re.sub(r"\s+", " ", html.unescape(match.group("value"))).strip()
-            actual = re.sub(r"\s+", " ", html.unescape(match.group("inner"))).strip()
-            if actual != expected:
-                err(page, f"visible {language.upper()} text does not match its data-{language} value: {actual[:55]}")
 
         if language == "en":
             for href in re.findall(r'<a\b[^>]*href="([^"]+\.html(?:#[^"]*)?)"', article, re.I):
@@ -657,16 +676,18 @@ def check_article_pair() -> None:
 
 def check_card_reading_buttons() -> None:
     """Check article coverage, featured order, thumbnails, actions and share links."""
-    js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
-    match = re.search(r"const articleCategories = (\{.*?\});", js, re.S)
-    if not match:
-        err("assets/site.js", "missing articleCategories mapping")
+    # Categories live on the Insights cards (data-categories), newest card first.
+    card_pattern = r'<article class="article-card" data-categories="([^"]*)">.*?class="article-title-link" href="articles/([^"]+)\.html"'
+    mappings = {}
+    for listing in ("insights.html", "en/insights.html"):
+        grid = SOURCES.get(listing, "").partition("data-insights-grid")[2]
+        mappings[listing] = {slug: values.split() for values, slug in re.findall(card_pattern, grid, re.S)}
+    mapping = mappings["insights.html"]
+    if not mapping:
+        err("insights.html", "every card in the Insights grid needs data-categories")
         return
-    try:
-        mapping = json.loads(match[1])
-    except json.JSONDecodeError as exc:
-        err("assets/site.js", f"keep articleCategories in JSON format: {exc}")
-        return
+    if mappings["en/insights.html"] != mapping or list(mappings["en/insights.html"]) != list(mapping):
+        err("en/insights.html", "Insights cards must have the same order and data-categories as the Thai page")
     categories = {category for values in mapping.values() for category in values}
     photos = {}
     for page in PAGES:
@@ -681,10 +702,10 @@ def check_card_reading_buttons() -> None:
     for prefix in ("", "en/"):
         articles = {Path(p).stem for p in PAGES if p.startswith(prefix + "articles/")}
         if articles != set(mapping) or not all(mapping.values()):
-            err("assets/site.js", f"check category coverage for {prefix}articles/")
+            err(prefix + "insights.html", f"check data-categories coverage for {prefix}articles/")
         for category in categories:
             if prefix + category + "-insights.html" not in SOURCES:
-                err("assets/site.js", f"missing {prefix}{category} overview")
+                err(prefix + "insights.html", f"missing {prefix}{category} overview")
     for page, source in SOURCES.items():
         if not page.endswith("insights.html"):
             continue
@@ -733,8 +754,6 @@ def check_card_reading_buttons() -> None:
             expected_label = 'Readarticle' if page.startswith('en/') else 'อ่านบทความ'
             if re.sub(r'\s+', '', label) != expected_label:
                 err(page, f'article card {number}: reading label must be อ่านบทความ / Read article')
-            if attrs.get('data-th') != 'อ่านบทความ' or attrs.get('data-en') != 'Read article':
-                err(page, f'article card {number}: missing localized reading labels')
             classes = attrs.get('class', '').split()
             if not label or 'hidden' in attrs or 'hidden' in classes or 'inline-flex' not in classes:
                 err(page, f'article card {number}: reading link needs visible standard button styling for {target}')
@@ -743,15 +762,15 @@ def check_card_reading_buttons() -> None:
                 err(page, f'article card {number}: reading button must link to the local-language article')
 
         if Path(page).name == "insights.html":
-            if len(targets) < 2 or targets[0] != targets[-1] or 'aria-labelledby="featured-insight"' not in source:
-                err(page, "featured article must match the last source card")
+            if len(targets) < 2 or targets[0] != targets[1] or 'aria-labelledby="featured-insight"' not in source:
+                err(page, "featured article must match the first card in the grid (cards are written newest first)")
             targets = targets[1:]
             expected = list(mapping)
         else:
             category = Path(page).name.removesuffix("-insights.html")
             expected = [slug for slug, values in mapping.items() if category in values]
         if Counter(expected) != Counter(targets):
-            err(page, "article card coverage differs from articleCategories")
+            err(page, "article card coverage differs from the data-categories on the Insights cards")
 
 
 def check_llms_txt() -> None:
@@ -918,13 +937,6 @@ def check_localization(page: str, parsed: SiteStandardsParser, language: str) ->
                 for ref in attrs.get(key, "").split():
                     if ref not in parsed.ids:
                         err(page, f"{key} refers to missing id {ref}")
-            for key in ("", "aria-", "title-", "placeholder-", "alt-"):
-                prefix = "data-" + key
-                if (prefix + "th" in attrs) != (prefix + "en" in attrs):
-                    err(page, f"missing {prefix}th/en pair on one element")
-                native = "aria-label" if key == "aria-" else key.rstrip("-")
-                if key and prefix + language in attrs and attrs[prefix + language] != attrs.get(native):
-                    err(page, f"{native} differs from {prefix}{language}")
     for img in tags["img"]:
         if not img.get("width") or not img.get("height"):
             err(page, "image is missing intrinsic dimensions")
@@ -1008,16 +1020,6 @@ def check_site_standards() -> None:
                             if u in ("https://www.ek.co.th/", "https://www.ek.co.th/index.html"):
                                 err(page, f"English BreadcrumbList links to Thai root URL: {u}")
 
-        for match in re.finditer(
-            rf'<(?P<tag>[a-z][a-z0-9]*)\b(?P<attrs>[^>]*\bdata-{language}="(?P<value>[^"]*)"[^>]*)>'
-            rf'(?P<inner>[^<]*)</(?P=tag)>',
-            src,
-            re.S | re.I,
-        ):
-            expected = re.sub(r"\s+", " ", html.unescape(match.group("value"))).strip()
-            actual = re.sub(r"\s+", " ", html.unescape(match.group("inner"))).strip()
-            if actual != expected:
-                err(page, f"visible {language.upper()} text does not match its data-{language} value: {actual[:55]}")
 
 
 # code standards ----------------------------------------------------------------
@@ -1030,7 +1032,7 @@ HEAD_ORDER = [
     "meta:article:published_time", "meta:article:modified_time", "meta:article:section",
     "meta:twitter:card", "meta:twitter:title", "meta:twitter:description", "meta:twitter:image",
     "meta:twitter:image:alt",
-    "link:icon:192x192", "link:icon:32x32", "link:apple-touch-icon", "script:inline",
+    "link:icon:192x192", "link:icon:32x32", "link:apple-touch-icon",
     "link:preconnect:images.unsplash.com", "link:preconnect:fonts.googleapis.com",
     "link:preconnect:fonts.gstatic.com", "link:preload", "noscript", "link:stylesheet", "script:ld+json",
     "link:alternate:th", "link:alternate:en", "link:alternate:x-default",
@@ -1040,8 +1042,8 @@ HEAD_RANK = {name: index for index, name in enumerate(HEAD_ORDER)}
 FONT_URL = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700"
             "&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap")
 SKIP_LINK = {
-    "th": '<a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>',
-    "en": '<a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>',
+    "th": '<a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>',
+    "en": '<a class="skip-link" href="#main-content">Skip to main content</a>',
 }
 H1_CLASS = {
     "article": "text-4xl font-black tracking-tight md:text-6xl",
@@ -1276,7 +1278,7 @@ def check_code_standards() -> None:
 
         # shell
         if SKIP_LINK[language] not in src:
-            err(page, "skip link must match the standard markup, including data-th/data-en")
+            err(page, "skip link must match the standard markup")
         if normalized_footer(src) != reference_footer[language]:
             err(page, f"footer differs from the standard footer in {'en/index.html' if language == 'en' else 'index.html'}")
         if kind in H1_CLASS and H1_CLASS[kind] is not None and parsed.h1_class != H1_CLASS[kind]:
@@ -1295,8 +1297,76 @@ def check_code_standards() -> None:
             if high and kind != "article" and urlparse(img.get("src") or "").netloc:
                 err(page, "the hero image must be served from assets/img, not a third-party host")
 
+        # behaviour lives in assets/site.js; state is carried by attributes
+        if re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", src):
+            err(page, "no inline scripts: only JSON-LD and the deferred assets/site.js are allowed")
+        handlers = [m for m in re.findall(r"<[a-z][^>]*\son[a-z]+=\"[^>]*>", src)
+                    if not m.startswith('<link rel="preload" as="style" href="https://fonts.googleapis.com/')]
+        if handlers:
+            err(page, f"no inline event handlers (the Google Fonts preload is the only exception): {handlers[0][:60]}")
+        menu = re.search(r"<div\b[^>]*\bdata-mobile-menu\b[^>]*>", src)
+        if not menu or not re.search(r"\shidden(?=[\s>])", menu[0]) or re.search(r'class="(?:[^"]* )?hidden[ "]', menu[0]):
+            err(page, "the mobile menu starts closed with the hidden attribute, not a hidden class")
+        if kind == "services" and len(re.findall(r'data-accordion-button[^>]*><span class="ek-service-icon" aria-hidden="true"><svg ', src)) != 5:
+            err(page, "each service accordion button must contain its icon in the HTML")
+
         if kind == "article":
+            if (src.count("ek-article-has-sidebar") != 1 or src.count('<div class="ek-article-main">') != 1
+                    or len(re.findall(r'<aside class="ek-article-sidebar" aria-label="[^"]+"></aside>', src)) != 1):
+                err(page, "article needs the static sidebar column: ek-article-has-sidebar wrapper, one ek-article-main, one empty ek-article-sidebar aside")
             check_article_schema(page, src, language)
+
+    js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
+    if not js.startswith('(() => {\n  "use strict";\n') or not js.rstrip().endswith("})();"):
+        err("assets/site.js", 'keep the whole script inside one (() => { "use strict"; ... })(); scope')
+    for banned, reason in ((".reverse()", "write Insights cards newest first instead of reordering them"),
+                           ('classList.toggle("hidden"', "toggle the hidden attribute, not a class"),
+                           ("articleCategories", "categories belong in data-categories on the cards")):
+        if banned in js:
+            err("assets/site.js", reason)
+
+
+ALLOWED_MEDIA_QUERIES = {
+    "(min-width: 640px)", "(min-width: 768px)", "(min-width: 1024px)",
+    "(max-width: 639.98px)", "(max-width: 767.98px)", "(max-width: 1023.98px)",
+    "(min-width: 768px) and (max-width: 1023.98px)", "(min-width: 1024px) and (scripting: none)",
+    "(prefers-reduced-motion: reduce)",
+}
+
+
+def check_css_standards() -> None:
+    """Enforce the palette tokens, breakpoints and number format in assets/site.css."""
+    page = "assets/site.css"
+    css = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
+    root = re.search(r":root \{(.*?)\}", css, re.S)
+    if not root:
+        err(page, "missing :root token block")
+        return
+    tokens = dict(re.findall(r"(--ek-[\w-]+):\s*(#[0-9a-fA-F]{3,8})\s*;", root.group(1)))
+    rules = re.sub(r'url\("data:[^"]*"\)', "", css.replace(root.group(0), ""))
+    for name, value in tokens.items():
+        if re.search(re.escape(value) + r"(?![0-9a-fA-F])", rules, re.I):
+            err(page, f"write {value} as var({name}); palette colours are defined once in :root")
+    for value in sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b", css))):
+        short = re.fullmatch(r"#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3", value)
+        if value != value.lower() or short:
+            err(page, f"write hex colours in lower case and short form: {value}")
+    if re.search(r"(?<![\w.#\\%)])-?\.\d", rules):
+        err(page, "write decimals with a leading zero (0.875rem, not .875rem)")
+    if re.search(r"transition[^;{}]*?(?<![\w.])\d*\.?\d+s\b", rules):
+        err(page, "write transition times in ms")
+    for query in sorted({re.sub(r"\s+", " ", q).strip() for q in re.findall(r"@media([^{]+)\{", css)} - ALLOWED_MEDIA_QUERIES):
+        err(page, f"media query outside the 640 / 768 / 1024 breakpoint set: {query}")
+    for src_page, src in SOURCES.items():
+        if re.search(r"img/clients/[\w-]+\.png", src):
+            err(src_page, "client logos are served as WebP (assets/img/clients/<name>.webp)")
+        if len(re.findall(r"<table\b", src)) != src.count("<caption>"):
+            err(src_page, "every table needs a <caption> as its first child")
+        if "articles/" in src_page:
+            published = re.search(r'article:published_time" content="([^"]*)"', src)
+            hero = re.search(r"<header\b[^>]*page-hero.*?</header>", src, re.S)
+            if not published or not hero or f'<time datetime="{published.group(1)}">' not in hero.group(0):
+                err(src_page, "the publication date in the hero must be a <time datetime> equal to article:published_time")
 
 
 def main() -> int:
@@ -1307,7 +1377,7 @@ def main() -> int:
         check_article_metadata,
         check_article_pair, check_card_reading_buttons,
         check_llms_txt, check_og_image_dimensions, check_site_standards, check_sitemap,
-        check_code_standards,
+        check_code_standards, check_css_standards,
     ):
         check()
 

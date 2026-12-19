@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -243,29 +221,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/operating-model-strategy-execution.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="operating-model-strategy-execution.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">Home</a>
+          <a class="nav-link font-semibold" href="../about.html">About</a>
+          <a class="nav-link font-semibold" href="../services.html">Services</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="../contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/operating-model-strategy-execution.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="operating-model-strategy-execution.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -276,163 +254,166 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li>
-                <li><a href="../management-pmo-insights.html" data-th="Management &amp; PMO" data-en="Management &amp; PMO">Management &amp; PMO</a></li>
-                <li><span aria-current="page" data-th="Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร" data-en="What Is an Operating Model and How Does It Help Execute Strategy?">What Is an Operating Model and How Does It Help Execute Strategy?</span></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../insights.html">Insights</a></li>
+                <li><a href="../management-pmo-insights.html">Management &amp; PMO</a></li>
+                <li><span aria-current="page">What Is an Operating Model and How Does It Help Execute Strategy?</span></li>
               </ol>
             </nav>
             <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Management Consulting</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร" data-en="What Is an Operating Model and How Does It Help Execute Strategy?">What Is an Operating Model and How Does It Help Execute Strategy?</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="กลยุทธ์ที่ดีจะสร้างผลลัพธ์ได้จริงเมื่อองค์กรมีวิธีทำงาน โครงสร้าง การตัดสินใจ ตัวชี้วัด และเทคโนโลยีที่รองรับอย่างเป็นระบบ" data-en="A sound strategy delivers results when an organization has the ways of working, structures, decisions, metrics, and technology to support it systematically.">A sound strategy delivers results when an organization has the ways of working, structures, decisions, metrics, and technology to support it systematically.</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 2 สิงหาคม 2569 (ค.ศ. 2026) · 7 นาทีในการอ่าน" data-en="Published 2 August 2026 · 7 min read">Published 2 August 2026 · 7 min read</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">What Is an Operating Model and How Does It Help Execute Strategy?</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">A sound strategy delivers results when an organization has the ways of working, structures, decisions, metrics, and technology to support it systematically.</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">Published <time datetime="2026-08-02">2 August 2026</time> · 7 min read</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?text=Operating+Model+for+Strategy+Execution&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p data-th="หลายองค์กรมีแผนกลยุทธ์ที่ชัดเจน มีเป้าหมายด้านการเติบโต การลดต้นทุน การยกระดับประสบการณ์ลูกค้า การใช้ Data &amp;amp; AI หรือการทำ Digital Transformation แต่เมื่อถึงขั้นลงมือทำจริง ผลลัพธ์กลับไม่เกิดขึ้นเร็วเท่าที่คาดหวัง" data-en="Many organizations have a clear strategy with goals for growth, cost reduction, customer experience, Data &amp;amp; AI, or Digital Transformation. Yet when implementation begins, results often arrive more slowly than expected.">Many organizations have a clear strategy with goals for growth, cost reduction, customer experience, Data &amp;amp; AI, or Digital Transformation. Yet when implementation begins, results often arrive more slowly than expected.</p>
-            <p data-th="สาเหตุสำคัญมักไม่ใช่เพราะกลยุทธ์ผิดเสมอไป แต่เพราะองค์กรยังไม่มี Operating Model ที่รองรับกลยุทธ์นั้นอย่างเพียงพอ" data-en="The underlying issue is not always the strategy itself. Often, the organization lacks an Operating Model that adequately supports it.">The underlying issue is not always the strategy itself. Often, the organization lacks an Operating Model that adequately supports it.</p>
-            <p data-th="Operating Model จึงเป็นหัวข้อสำคัญของ Management Consulting เพราะเป็นตัวเชื่อมระหว่าง “เราจะไปทางไหน” กับ “เราจะทำงานอย่างไรให้ไปถึงจุดนั้นได้จริง”" data-en="This makes Operating Model design a central topic in Management Consulting: it connects where an organization wants to go with how it will work to get there.">This makes Operating Model design a central topic in Management Consulting: it connects where an organization wants to go with how it will work to get there.</p>
-            <aside class="ek-takeaways" aria-label="Key takeaways">
-              <p>Key takeaways</p>
-              <ul>
-                <li>An operating model answers how the organization will work so the strategy actually happens. It is not just an org chart.</li>
-                <li>The signals that it is time to revisit are slow decisions, duplicated work across units, and KPIs that pull against each other.</li>
-                <li>Change decision cadence and decision rights first: they show results faster than restructuring.</li>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=Operating+Model+for+Strategy+Execution&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Foperating-model-strategy-execution.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+            <div class="article-prose space-y-6">
+              <p>Many organizations have a clear strategy with goals for growth, cost reduction, customer experience, Data &amp;amp; AI, or Digital Transformation. Yet when implementation begins, results often arrive more slowly than expected.</p>
+              <p>The underlying issue is not always the strategy itself. Often, the organization lacks an Operating Model that adequately supports it.</p>
+              <p>This makes Operating Model design a central topic in Management Consulting: it connects where an organization wants to go with how it will work to get there.</p>
+              <aside class="ek-takeaways" aria-label="Key takeaways">
+                <p>Key takeaways</p>
+                <ul>
+                  <li>An operating model answers how the organization will work so the strategy actually happens. It is not just an org chart.</li>
+                  <li>The signals that it is time to revisit are slow decisions, duplicated work across units, and KPIs that pull against each other.</li>
+                  <li>Change decision cadence and decision rights first: they show results faster than restructuring.</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>In this article</p>
+                <ol>
+                  <li><a href="#what-is-an-operating-model">What is an operating model?</a></li>
+                  <li><a href="#why-a-sound-strategy-may-fail-to-deliver-results">Why does a sound strategy fail to deliver results?</a></li>
+                  <li><a href="#key-components-of-an-operating-model">What are the key components of an operating model?</a></li>
+                  <li><a href="#when-to-review-your-operating-model">When should you review your operating model?</a></li>
+                  <li><a href="#how-to-design-a-practical-operating-model">How do you design a practical operating model?</a></li>
+                  <li><a href="#how-an-operating-model-connects-to-data-ai-and-digital-trans">How does an operating model connect to data, AI, and digital transformation?</a></li>
+                  <li><a href="#conclusion">Conclusion</a></li>
+                </ol>
+              </nav>
+              <h2 id="what-is-an-operating-model">What is an operating model?</h2>
+              <p>An Operating Model describes how an organization arranges its people, processes, decision structures, data, technology, partners, and metrics to deliver customer value and achieve its strategic objectives.</p>
+              <p>An Operating Model goes beyond an organization chart or job structure. It explains how teams collaborate, who can make which decisions, how work flows through processes, which data and systems support it, and how success is measured.</p>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="What Is an Operating Model and How Does It Help Execute Strategy?"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Why does a sound strategy fail to deliver results?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the key components of an operating model?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">When should you review your operating model?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you design a practical operating model?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">How does an operating model connect to data, AI, and digital transformation?</div></foreignObject></svg>
+              </figure>
+              <h2 id="why-a-sound-strategy-may-fail-to-deliver-results">Why does a sound strategy fail to deliver results?</h2>
+              <p>Strategy sets a direction, but results depend on a working system that helps people make decisions and act toward shared goals. Without a clear Operating Model, organizations often face these problems:</p>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>Business units interpret the strategy differently.</li>
+                <li>Roles and responsibilities overlap or leave gaps.</li>
+                <li>Decisions are delayed because decision rights are unclear.</li>
+                <li>Critical processes involve too many handoffs.</li>
+                <li>Departmental KPIs do not connect to overall organizational outcomes.</li>
+                <li>Technology and data do not support the intended ways of working.</li>
+                <li>Transformation initiatives run separately, creating dependencies and resource conflicts.</li>
               </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p>In this article</p>
-              <ol>
-                <li><a href="#what-is-an-operating-model" data-th="Operating Model คืออะไร?" data-en="What is an operating model?">What is an operating model?</a></li>
-                <li><a href="#why-a-sound-strategy-may-fail-to-deliver-results" data-th="ทำไมกลยุทธ์ที่ดีจึงไม่เกิดผลลัพธ์?" data-en="Why does a sound strategy fail to deliver results?">Why does a sound strategy fail to deliver results?</a></li>
-                <li><a href="#key-components-of-an-operating-model" data-th="Operating Model ประกอบด้วยอะไรบ้าง?" data-en="What are the key components of an operating model?">What are the key components of an operating model?</a></li>
-                <li><a href="#when-to-review-your-operating-model" data-th="ควรทบทวน Operating Model เมื่อใด?" data-en="When should you review your operating model?">When should you review your operating model?</a></li>
-                <li><a href="#how-to-design-a-practical-operating-model" data-th="จะออกแบบ Operating Model ให้ใช้ได้จริงอย่างไร?" data-en="How do you design a practical operating model?">How do you design a practical operating model?</a></li>
-                <li><a href="#how-an-operating-model-connects-to-data-ai-and-digital-trans" data-th="Operating Model เชื่อมกับ Data, AI และ Digital Transformation อย่างไร?" data-en="How does an operating model connect to data, AI, and digital transformation?">How does an operating model connect to data, AI, and digital transformation?</a></li>
-                <li><a href="#conclusion">Conclusion</a></li>
-              </ol>
-            </nav>
-            <h2 id="what-is-an-operating-model" data-th="Operating Model คืออะไร?" data-en="What is an operating model?">What is an operating model?</h2>
-            <p data-th="Operating Model คือแบบจำลองวิธีดำเนินงานขององค์กรที่อธิบายว่าองค์กรจะจัดวางคน กระบวนการ โครงสร้างการตัดสินใจ ข้อมูล เทคโนโลยี พันธมิตร และตัวชี้วัดอย่างไร เพื่อส่งมอบคุณค่าให้ลูกค้าและสร้างผลลัพธ์ตามกลยุทธ์" data-en="An Operating Model describes how an organization arranges its people, processes, decision structures, data, technology, partners, and metrics to deliver customer value and achieve its strategic objectives.">An Operating Model describes how an organization arranges its people, processes, decision structures, data, technology, partners, and metrics to deliver customer value and achieve its strategic objectives.</p>
-            <p data-th="พูดให้ง่ายขึ้น Operating Model ไม่ใช่แค่โครงสร้างองค์กรหรือแผนผังตำแหน่งงาน แต่เป็นคำตอบว่าองค์กรจะทำงานร่วมกันอย่างไร ใครมีอำนาจตัดสินใจเรื่องใด งานไหลผ่านกระบวนการใด ใช้ข้อมูลและระบบใด และวัดความสำเร็จจากอะไร" data-en="An Operating Model goes beyond an organization chart or job structure. It explains how teams collaborate, who can make which decisions, how work flows through processes, which data and systems support it, and how success is measured.">An Operating Model goes beyond an organization chart or job structure. It explains how teams collaborate, who can make which decisions, how work flows through processes, which data and systems support it, and how success is measured.</p>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="What Is an Operating Model and How Does It Help Execute Strategy?"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Why does a sound strategy fail to deliver results?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the key components of an operating model?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">When should you review your operating model?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you design a practical operating model?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">How does an operating model connect to data, AI, and digital transformation?</div></foreignObject></svg>
-            </figure>
-            <h2 id="why-a-sound-strategy-may-fail-to-deliver-results" data-th="ทำไมกลยุทธ์ที่ดีจึงไม่เกิดผลลัพธ์?" data-en="Why does a sound strategy fail to deliver results?">Why does a sound strategy fail to deliver results?</h2>
-            <p data-th="กลยุทธ์เป็นการเลือกทิศทาง แต่ผลลัพธ์เกิดจากระบบการทำงานที่ทำให้คนในองค์กรตัดสินใจและลงมือทำไปในทิศทางเดียวกัน หาก Operating Model ไม่ชัด องค์กรมักเจอปัญหาเหล่านี้" data-en="Strategy sets a direction, but results depend on a working system that helps people make decisions and act toward shared goals. Without a clear Operating Model, organizations often face these problems:">Strategy sets a direction, but results depend on a working system that helps people make decisions and act toward shared goals. Without a clear Operating Model, organizations often face these problems:</p>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="แต่ละหน่วยงานตีความกลยุทธ์ไม่เหมือนกัน" data-en="Business units interpret the strategy differently.">Business units interpret the strategy differently.</li>
-              <li data-th="บทบาทและความรับผิดชอบซ้ำซ้อนหรือมีช่องว่าง" data-en="Roles and responsibilities overlap or leave gaps.">Roles and responsibilities overlap or leave gaps.</li>
-              <li data-th="การตัดสินใจล่าช้าเพราะ decision rights ไม่ชัดเจน" data-en="Decisions are delayed because decision rights are unclear.">Decisions are delayed because decision rights are unclear.</li>
-              <li data-th="กระบวนการสำคัญต้องส่งต่องานหลายขั้นตอนเกินจำเป็น" data-en="Critical processes involve too many handoffs.">Critical processes involve too many handoffs.</li>
-              <li data-th="KPI ของแต่ละฝ่ายไม่เชื่อมกับผลลัพธ์รวมขององค์กร" data-en="Departmental KPIs do not connect to overall organizational outcomes.">Departmental KPIs do not connect to overall organizational outcomes.</li>
-              <li data-th="เทคโนโลยีและข้อมูลไม่รองรับวิธีทำงานที่ต้องการ" data-en="Technology and data do not support the intended ways of working.">Technology and data do not support the intended ways of working.</li>
-              <li data-th="โครงการ transformation ทำแยกกันจนเกิด dependency และ resource conflict" data-en="Transformation initiatives run separately, creating dependencies and resource conflicts.">Transformation initiatives run separately, creating dependencies and resource conflicts.</li>
-            </ul>
-            <p data-th="เมื่อสิ่งเหล่านี้เกิดขึ้น องค์กรอาจมี roadmap ที่ดูดี แต่การขับเคลื่อนจริงเต็มไปด้วย friction และการแก้ปัญหาเฉพาะหน้า" data-en="When these issues arise, an organization may have a convincing roadmap while day-to-day execution remains full of friction and reactive problem-solving.">When these issues arise, an organization may have a convincing roadmap while day-to-day execution remains full of friction and reactive problem-solving.</p>
-            <h2 id="key-components-of-an-operating-model" data-th="Operating Model ประกอบด้วยอะไรบ้าง?" data-en="What are the key components of an operating model?">What are the key components of an operating model?</h2>
-            <p data-th="Operating Model ที่ดีควรครอบคลุมหลายมิติ ไม่ใช่ปรับเพียงโครงสร้างองค์กรหรือเพิ่มเครื่องมือใหม่ โดยองค์ประกอบสำคัญมีดังนี้" data-en="An effective Operating Model covers multiple dimensions, rather than only changing the organization chart or introducing tools. Its key components include:">An effective Operating Model covers multiple dimensions, rather than only changing the organization chart or introducing tools. Its key components include:</p>
-            <h3 id="1-strategic-priorities-and-value-proposition" data-th="1. Strategic Priorities และ Value Proposition" data-en="1. Strategic Priorities and Value Proposition">1. Strategic Priorities and Value Proposition</h3>
-            <p data-th="Operating Model ต้องเริ่มจากความชัดเจนว่าองค์กรต้องการสร้างคุณค่าอะไรให้ลูกค้าและผู้มีส่วนได้ส่วนเสีย กลยุทธ์ใดคือเรื่องสำคัญที่สุด และ trade-off ใดที่ผู้บริหารต้องยอมรับ" data-en="Operating Model design starts with clarity about the value the organization wants to create for customers and stakeholders, its most important strategic priorities, and the trade-offs leaders must accept.">Operating Model design starts with clarity about the value the organization wants to create for customers and stakeholders, its most important strategic priorities, and the trade-offs leaders must accept.</p>
-            <p data-th="หาก strategic priorities ไม่ชัด การออกแบบโครงสร้าง กระบวนการ และตัวชี้วัดจะกลายเป็นการปรับรายละเอียดโดยไม่มีทิศทางร่วม" data-en="Without clear strategic priorities, changes to structures, processes, and metrics become adjustments without a shared direction.">Without clear strategic priorities, changes to structures, processes, and metrics become adjustments without a shared direction.</p>
-            <h3 id="2-organization-structure-and-role-clarity" data-th="2. Organization Structure และ Role Clarity" data-en="2. Organization Structure and Role Clarity">2. Organization Structure and Role Clarity</h3>
-            <p data-th="โครงสร้างองค์กรควรสะท้อนวิธีสร้างคุณค่าของธุรกิจ ไม่ใช่เพียงแบ่งตามความคุ้นเคยเดิม องค์กรต้องระบุบทบาท ความรับผิดชอบ และความสัมพันธ์ระหว่างทีมให้ชัด เช่น Business Owner, Product Owner, Data Owner, Process Owner, Risk Owner และ Governance Body" data-en="The organization structure should reflect how the business creates value, rather than simply following familiar boundaries. Roles, responsibilities, and relationships between teams must be explicit, including Business Owners, Product Owners, Data Owners, Process Owners, Risk Owners, and Governance Bodies.">The organization structure should reflect how the business creates value, rather than simply following familiar boundaries. Roles, responsibilities, and relationships between teams must be explicit, including Business Owners, Product Owners, Data Owners, Process Owners, Risk Owners, and Governance Bodies.</p>
-            <p data-th="เครื่องมืออย่าง RACI หรือ decision-rights matrix ช่วยลดความคลุมเครือว่าใครเป็นผู้ตัดสินใจ ใครเป็นผู้ให้ข้อมูล และใครต้องรับผิดชอบผลลัพธ์สุดท้าย" data-en="Tools such as RACI and decision-rights matrices clarify who decides, who provides input, and who is accountable for the final outcome.">Tools such as RACI and decision-rights matrices clarify who decides, who provides input, and who is accountable for the final outcome.</p>
-            <h3 id="3-governance-and-decision-cadence" data-th="3. Governance และ Decision Cadence" data-en="3. Governance and Decision Cadence">3. Governance and Decision Cadence</h3>
-            <p data-th="หลายองค์กรมีประชุมจำนวนมาก แต่ยังตัดสินใจช้า เพราะการประชุมไม่ได้ถูกออกแบบให้ตอบคำถามสำคัญ เช่น เรื่องใดควรอนุมัติ เรื่องใดควร escalate เรื่องใดต้องหยุด เรื่องใดต้องเปลี่ยนลำดับความสำคัญ" data-en="Many organizations hold numerous meetings but still make decisions slowly. Their meetings are not designed to answer key questions: what needs approval, what must be escalated, what should stop, and what needs reprioritization.">Many organizations hold numerous meetings but still make decisions slowly. Their meetings are not designed to answer key questions: what needs approval, what must be escalated, what should stop, and what needs reprioritization.</p>
-            <p data-th="Operating Model ที่ดีต้องกำหนด governance cadence ให้ชัด ตั้งแต่ระดับผู้บริหาร หน่วยธุรกิจ ไปจนถึงทีมส่งมอบ พร้อมข้อมูลที่จำเป็นต่อการตัดสินใจแต่ละระดับ" data-en="An effective Operating Model establishes a clear governance cadence from executives and business units to delivery teams, with the information each level needs to make decisions.">An effective Operating Model establishes a clear governance cadence from executives and business units to delivery teams, with the information each level needs to make decisions.</p>
-            <h3 id="4-core-processes-and-ways-of-working" data-th="4. Core Processes และ Ways of Working" data-en="4. Core Processes and Ways of Working">4. Core Processes and Ways of Working</h3>
-            <p data-th="กลยุทธ์จะเกิดผลผ่านกระบวนการทำงานจริง เช่น กระบวนการขาย การให้บริการลูกค้า การพัฒนาผลิตภัณฑ์ การบริหารโครงการ การจัดการข้อมูล หรือการบริหารความเสี่ยง" data-en="Strategy takes effect through everyday processes such as sales, customer service, product development, project management, data management, and risk management.">Strategy takes effect through everyday processes such as sales, customer service, product development, project management, data management, and risk management.</p>
-            <p data-th="องค์กรควรออกแบบ process ให้ลดขั้นตอนที่ไม่สร้างคุณค่า ลด handoff ที่ไม่จำเป็น และทำให้ทีมทำงานข้ามสายงานได้ดีขึ้น โดยเฉพาะในงาน Digital Transformation, Data &amp;amp; AI และ Cybersecurity ที่ต้องใช้ความร่วมมือหลายฝ่าย" data-en="Processes should reduce steps that add no value, remove unnecessary handoffs, and improve collaboration across functions. This is particularly relevant to Digital Transformation, Data &amp;amp; AI, and Cybersecurity, which require several teams to work together.">Processes should reduce steps that add no value, remove unnecessary handoffs, and improve collaboration across functions. This is particularly relevant to Digital Transformation, Data &amp;amp; AI, and Cybersecurity, which require several teams to work together.</p>
-            <h3 id="5-metrics-kpis-and-performance-management" data-th="5. Metrics, KPI และ Performance Management" data-en="5. Metrics, KPIs, and Performance Management">5. Metrics, KPIs, and Performance Management</h3>
-            <p data-th="ตัวชี้วัดเป็นกลไกสำคัญที่ทำให้องค์กรรู้ว่ากำลังขยับเข้าใกล้กลยุทธ์หรือไม่ KPI ที่ดีควรเชื่อมจาก corporate objectives ไปสู่ business units, teams และ initiatives อย่างเป็นระบบ" data-en="Metrics help an organization understand whether it is moving toward its strategic goals. Effective KPIs connect corporate objectives systematically to business units, teams, and initiatives.">Metrics help an organization understand whether it is moving toward its strategic goals. Effective KPIs connect corporate objectives systematically to business units, teams, and initiatives.</p>
-            <p data-th="นอกจาก dashboard องค์กรควรมี management rhythm ที่ชัดเจน เช่น monthly business review, transformation review หรือ portfolio review เพื่อให้ข้อมูลนำไปสู่ action ไม่ใช่แค่การรับทราบตัวเลข" data-en="Beyond dashboards, organizations need a clear management rhythm, such as monthly business, transformation, or portfolio reviews, so information leads to action rather than simply acknowledging figures.">Beyond dashboards, organizations need a clear management rhythm, such as monthly business, transformation, or portfolio reviews, so information leads to action rather than simply acknowledging figures.</p>
-            <h3 id="6-data-technology-and-enabling-capabilities" data-th="6. Data, Technology และ Enabling Capabilities" data-en="6. Data, Technology, and Enabling Capabilities">6. Data, Technology, and Enabling Capabilities</h3>
-            <p data-th="Operating Model ในยุคดิจิทัลต้องพิจารณาว่าข้อมูล ระบบ และเทคโนโลยีใดจำเป็นต่อวิธีทำงานใหม่ เช่น data platform, workflow automation, CRM, ERP, analytics dashboard, AI assistant หรือ cybersecurity control" data-en="A digital Operating Model must identify the data, systems, and technology needed for new ways of working. These may include data platforms, workflow automation, CRM, ERP, analytics dashboards, AI assistants, or cybersecurity controls.">A digital Operating Model must identify the data, systems, and technology needed for new ways of working. These may include data platforms, workflow automation, CRM, ERP, analytics dashboards, AI assistants, or cybersecurity controls.</p>
-            <p data-th="หากเทคโนโลยีไม่สอดคล้องกับ process และ decision model องค์กรอาจลงทุนระบบใหม่แต่ยังทำงานแบบเดิม ผลลัพธ์จึงไม่เกิดขึ้นเต็มที่" data-en="When technology does not align with processes and the decision model, an organization may invest in new systems while continuing to work in the same way, limiting the results.">When technology does not align with processes and the decision model, an organization may invest in new systems while continuing to work in the same way, limiting the results.</p>
-            <h3 id="7-talent-skills-and-change-adoption" data-th="7. Talent, Skills และ Change Adoption" data-en="7. Talent, Skills, and Change Adoption">7. Talent, Skills, and Change Adoption</h3>
-            <p data-th="Operating Model ที่ดีต้องคำนึงถึงคน ไม่ใช่แค่โครงสร้างและระบบ องค์กรต้องรู้ว่าทักษะใดจำเป็น บทบาทใดต้องพัฒนา วิธีทำงานใหม่ต้องการพฤติกรรมแบบใด และจะสร้าง adoption อย่างไร" data-en="An effective Operating Model considers people alongside structures and systems. Organizations need to identify essential skills, roles that need development, the behaviors required for new ways of working, and how to encourage adoption.">An effective Operating Model considers people alongside structures and systems. Organizations need to identify essential skills, roles that need development, the behaviors required for new ways of working, and how to encourage adoption.</p>
-            <p data-th="การเปลี่ยน Operating Model จึงควรมี change plan ที่ชัด ทั้งการสื่อสาร การอบรม การ coaching และการติดตาม feedback จากทีมที่ใช้งานจริง" data-en="Changes to an Operating Model should therefore include a clear change plan covering communication, training, coaching, and feedback from the teams using it.">Changes to an Operating Model should therefore include a clear change plan covering communication, training, coaching, and feedback from the teams using it.</p>
-            <h2 id="when-to-review-your-operating-model" data-th="ควรทบทวน Operating Model เมื่อใด?" data-en="When should you review your operating model?">When should you review your operating model?</h2>
-            <p data-th="องค์กรควรพิจารณาออกแบบหรือปรับ Operating Model เมื่อมีสัญญาณเหล่านี้" data-en="Consider designing or updating an Operating Model when these signs appear:">Consider designing or updating an Operating Model when these signs appear:</p>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="ประกาศกลยุทธ์ใหม่ แต่หน่วยงานยังทำงานแบบเดิม" data-en="A new strategy has been announced, but teams still work in the same way.">A new strategy has been announced, but teams still work in the same way.</li>
-              <li data-th="ต้องการทำ Digital Transformation หรือ AI Transformation ในหลายสายงาน" data-en="Digital Transformation or AI Transformation needs to span several functions.">Digital Transformation or AI Transformation needs to span several functions.</li>
-              <li data-th="องค์กรเติบโตเร็วและโครงสร้างเดิมเริ่มไม่รองรับ" data-en="Rapid growth is putting pressure on the existing structure.">Rapid growth is putting pressure on the existing structure.</li>
-              <li data-th="มีปัญหา ownership ระหว่างหน่วยธุรกิจ IT, Data, Risk หรือ Operations" data-en="Ownership is unclear between business units, IT, Data, Risk, or Operations.">Ownership is unclear between business units, IT, Data, Risk, or Operations.</li>
-              <li data-th="กระบวนการอนุมัติและตัดสินใจใช้เวลานานเกินไป" data-en="Approvals and decisions take too long.">Approvals and decisions take too long.</li>
-              <li data-th="KPI รายฝ่ายไม่สนับสนุนผลลัพธ์ระดับองค์กร" data-en="Departmental KPIs do not support organization-wide outcomes.">Departmental KPIs do not support organization-wide outcomes.</li>
-              <li data-th="ผู้บริหารต้องการความชัดเจนว่าใครรับผิดชอบผลลัพธ์ใด" data-en="Leaders need clarity about accountability for specific outcomes.">Leaders need clarity about accountability for specific outcomes.</li>
-            </ul>
-            <h2 id="how-to-design-a-practical-operating-model" data-th="จะออกแบบ Operating Model ให้ใช้ได้จริงอย่างไร?" data-en="How do you design a practical operating model?">How do you design a practical operating model?</h2>
-            <p data-th="การออกแบบ Operating Model ไม่ควรเริ่มจากการวาดโครงสร้างใหม่ทันที แต่ควรเริ่มจากโจทย์ธุรกิจและผลลัพธ์ที่ต้องการ โดยมีลำดับการทำงานที่ชัดเจน" data-en="Operating Model design should begin with the business problem and desired outcomes, rather than immediately drawing a new organization chart. A clear sequence of work includes:">Operating Model design should begin with the business problem and desired outcomes, rather than immediately drawing a new organization chart. A clear sequence of work includes:</p>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="ทำความเข้าใจ strategic priorities และ pain points ของผู้บริหาร" data-en="Understand leaders' strategic priorities and pain points.">Understand leaders' strategic priorities and pain points.</li>
-              <li data-th="ประเมิน current-state operating model ทั้งโครงสร้าง process, governance, data, technology และ skills" data-en="Assess the current Operating Model across structure, processes, governance, data, technology, and skills.">Assess the current Operating Model across structure, processes, governance, data, technology, and skills.</li>
-              <li data-th="ระบุ gap ที่ทำให้กลยุทธ์ไม่เกิดผลลัพธ์" data-en="Identify the gaps preventing the strategy from delivering results.">Identify the gaps preventing the strategy from delivering results.</li>
-              <li data-th="ออกแบบ target operating model พร้อมบทบาท decision rights และ governance" data-en="Design a target Operating Model with clear roles, decision rights, and governance.">Design a target Operating Model with clear roles, decision rights, and governance.</li>
-              <li data-th="กำหนด KPI/OKR และ reporting cadence ที่เชื่อมกับผลลัพธ์ธุรกิจ" data-en="Define KPIs/OKRs and a reporting cadence connected to business outcomes.">Define KPIs/OKRs and a reporting cadence connected to business outcomes.</li>
-              <li data-th="จัดทำ roadmap การเปลี่ยนผ่านที่ทำได้จริงตามความพร้อมขององค์กร" data-en="Develop a practical transition roadmap based on organizational readiness.">Develop a practical transition roadmap based on organizational readiness.</li>
-              <li data-th="ติดตาม adoption และปรับปรุงอย่างต่อเนื่องหลังเริ่มใช้งาน" data-en="Monitor adoption and continuously improve after implementation.">Monitor adoption and continuously improve after implementation.</li>
-            </ul>
-            <h2 id="how-an-operating-model-connects-to-data-ai-and-digital-trans" data-th="Operating Model เชื่อมกับ Data, AI และ Digital Transformation อย่างไร?" data-en="How does an operating model connect to data, AI, and digital transformation?">How does an operating model connect to data, AI, and digital transformation?</h2>
-            <p data-th="หลายองค์กรเริ่ม Digital Transformation จากการซื้อระบบใหม่ หรือเริ่ม AI จากการทดลอง use case แต่หากไม่มี Operating Model ที่รองรับ การขยายผลมักติดขัด เช่น ไม่มี Data Owner, ไม่มี governance ในการอนุมัติ AI use case, ไม่มีทีมข้ามสายงาน, หรือไม่มี KPI ที่วัดผลลัพธ์หลังใช้งานจริง" data-en="Many organizations begin Digital Transformation by purchasing a system, or start AI through a use-case pilot. Without a supporting Operating Model, scaling often stalls: there may be no Data Owner, no governance for approving AI use cases, no cross-functional team, or no KPIs for measuring outcomes after deployment.">Many organizations begin Digital Transformation by purchasing a system, or start AI through a use-case pilot. Without a supporting Operating Model, scaling often stalls: there may be no Data Owner, no governance for approving AI use cases, no cross-functional team, or no KPIs for measuring outcomes after deployment.</p>
-            <p data-th="ดังนั้น Operating Model จึงเป็นฐานสำคัญของการทำ transformation เพราะช่วยให้องค์กรกำหนดว่าใครเป็นเจ้าของเรื่องใด ข้อมูลไหลอย่างไร ระบบใดเป็น source of truth และการตัดสินใจเพื่อขยายผลควรเกิดที่เวทีใด" data-en="The Operating Model is therefore a foundation for transformation. It clarifies ownership, how data flows, which systems serve as the source of truth, and where decisions about scaling should be made.">The Operating Model is therefore a foundation for transformation. It clarifies ownership, how data flows, which systems serve as the source of truth, and where decisions about scaling should be made.</p>
-            <aside class="ek-callout" aria-label="Executive note">
-              <div class="ek-callout-title">Executive note</div>
-              <div class="ek-callout-body">Strategy takes effect through everyday processes such as sales, customer service, product development, project management, data management, and risk management.</div>
-            </aside>
-            <h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">Conclusion</h2>
-            <p data-th="Operating Model คือกลไกที่ทำให้กลยุทธ์ไม่หยุดอยู่บนสไลด์ แต่ถูกแปลงเป็นวิธีทำงานจริงขององค์กร ผ่านโครงสร้าง บทบาท กระบวนการ governance ข้อมูล เทคโนโลยี ตัวชี้วัด และทักษะของคน" data-en="An Operating Model turns strategy from presentation slides into the organization's actual ways of working through structures, roles, processes, governance, data, technology, metrics, and people’s skills.">An Operating Model turns strategy from presentation slides into the organization's actual ways of working through structures, roles, processes, governance, data, technology, metrics, and people’s skills.</p>
-            <p data-th="องค์กรที่มี Operating Model ชัดเจนจะตัดสินใจได้เร็วขึ้น ลดความซ้ำซ้อน ทำงานข้ามสายงานได้ดีขึ้น และเชื่อมการลงทุนกับผลลัพธ์ทางธุรกิจได้ชัดกว่าเดิม" data-en="Organizations with a clear Operating Model can make decisions faster, reduce duplication, improve collaboration across functions, and connect investment more clearly to business outcomes.">Organizations with a clear Operating Model can make decisions faster, reduce duplication, improve collaboration across functions, and connect investment more clearly to business outcomes.</p>
-            <p data-th="สำหรับผู้บริหารที่ต้องขับเคลื่อนกลยุทธ์ใหม่ Digital Transformation, Data &amp;amp; AI หรือการปรับปรุงประสิทธิภาพองค์กร การทบทวน Operating Model จึงไม่ใช่งานโครงสร้างองค์กรเพียงอย่างเดียว แต่เป็นงานสำคัญในการทำให้กลยุทธ์เกิดผลลัพธ์จริง" data-en="For leaders driving a new strategy, Digital Transformation, Data &amp;amp; AI, or operational improvement, reviewing the Operating Model is more than an exercise in organization structure. It is essential to translating strategy into results.">For leaders driving a new strategy, Digital Transformation, Data &amp;amp; AI, or operational improvement, reviewing the Operating Model is more than an exercise in organization structure. It is essential to translating strategy into results.</p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white">Design an operating model that turns strategy into action</h2>
-              <a href="../management-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Management Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">Frequently Asked Questions</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Operating Model คืออะไร" data-en="What is an Operating Model?">What is an Operating Model?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="Operating Model คือวิธีที่องค์กรจัดวางโครงสร้าง บทบาท กระบวนการ governance ข้อมูล เทคโนโลยี และตัวชี้วัด เพื่อให้กลยุทธ์ถูกนำไปปฏิบัติได้จริง" data-en="An Operating Model defines how an organization arranges its structures, roles, processes, governance, data, technology, and metrics so that strategy can be put into practice.">An Operating Model defines how an organization arranges its structures, roles, processes, governance, data, technology, and metrics so that strategy can be put into practice.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Operating Model ต่างจาก Organization Chart อย่างไร" data-en="How does an Operating Model differ from an Organization Chart?">How does an Operating Model differ from an Organization Chart?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="Organization Chart แสดงโครงสร้างตำแหน่ง แต่ Operating Model อธิบายวิธีทำงานร่วมกัน decision rights, process, metrics, technology และ governance cadence" data-en="An Organization Chart shows the hierarchy of positions. An Operating Model explains collaboration, decision rights, processes, metrics, technology, and governance cadence.">An Organization Chart shows the hierarchy of positions. An Operating Model explains collaboration, decision rights, processes, metrics, technology, and governance cadence.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="องค์กรควรออกแบบ Operating Model เมื่อใด" data-en="When should an organization design an Operating Model?">When should an organization design an Operating Model?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ควรทำเมื่อกลยุทธ์เปลี่ยน ธุรกิจเติบโตเร็ว มี transformation หลายด้าน หรือบทบาท ความรับผิดชอบ และการตัดสินใจระหว่างหน่วยงานไม่ชัดเจน" data-en="When strategy changes, the business grows rapidly, several transformation initiatives are underway, or roles, responsibilities, and decisions between departments are unclear.">When strategy changes, the business grows rapidly, several transformation initiatives are underway, or roles, responsibilities, and decisions between departments are unclear.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Elite Knight ช่วยเรื่อง Operating Model อย่างไร" data-en="How does Elite Knight help with Operating Model design?">How does Elite Knight help with Operating Model design?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เราช่วยวิเคราะห์ current-state, ออกแบบ target operating model, governance, RACI, KPI/OKR, roadmap และแผนการเปลี่ยนผ่านที่เหมาะกับบริบทองค์กร" data-en="We assess the current state and design a target Operating Model, governance, RACI, KPIs/OKRs, a roadmap, and a transition plan suited to the organization’s context.">We assess the current state and design a target Operating Model, governance, RACI, KPIs/OKRs, a roadmap, and a transition plan suited to the organization’s context.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950">Should the operating model change across the whole organization at once?</summary>
-                  <p class="mt-3 leading-7 text-slate-700">No. Changing everything at once disrupts day-to-day work and is hard to reverse when problems appear. What works is choosing one or two value streams with the clearest pain, adjusting decision rights, meeting cadence, and metrics within that boundary, measuring for three to six months, then extending what worked.</p>
-                </details>
-              </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p>Related articles</p>
-              <ul>
-                <li><a href="digital-strategy-to-portfolio.html">From Digital Strategy to an Executable Portfolio</a></li>
-                <li><a href="strategic-pmo-vs-traditional-pmo.html">How Strategic PMO Differs from a Traditional PMO</a></li>
-                <li><a href="ai-transformation-use-case.html">AI Transformation Starts with Use Cases, Not Just AI Tools</a></li>
+              <p>When these issues arise, an organization may have a convincing roadmap while day-to-day execution remains full of friction and reactive problem-solving.</p>
+              <h2 id="key-components-of-an-operating-model">What are the key components of an operating model?</h2>
+              <p>An effective Operating Model covers multiple dimensions, rather than only changing the organization chart or introducing tools. Its key components include:</p>
+              <h3 id="1-strategic-priorities-and-value-proposition">1. Strategic Priorities and Value Proposition</h3>
+              <p>Operating Model design starts with clarity about the value the organization wants to create for customers and stakeholders, its most important strategic priorities, and the trade-offs leaders must accept.</p>
+              <p>Without clear strategic priorities, changes to structures, processes, and metrics become adjustments without a shared direction.</p>
+              <h3 id="2-organization-structure-and-role-clarity">2. Organization Structure and Role Clarity</h3>
+              <p>The organization structure should reflect how the business creates value, rather than simply following familiar boundaries. Roles, responsibilities, and relationships between teams must be explicit, including Business Owners, Product Owners, Data Owners, Process Owners, Risk Owners, and Governance Bodies.</p>
+              <p>Tools such as RACI and decision-rights matrices clarify who decides, who provides input, and who is accountable for the final outcome.</p>
+              <h3 id="3-governance-and-decision-cadence">3. Governance and Decision Cadence</h3>
+              <p>Many organizations hold numerous meetings but still make decisions slowly. Their meetings are not designed to answer key questions: what needs approval, what must be escalated, what should stop, and what needs reprioritization.</p>
+              <p>An effective Operating Model establishes a clear governance cadence from executives and business units to delivery teams, with the information each level needs to make decisions.</p>
+              <h3 id="4-core-processes-and-ways-of-working">4. Core Processes and Ways of Working</h3>
+              <p>Strategy takes effect through everyday processes such as sales, customer service, product development, project management, data management, and risk management.</p>
+              <p>Processes should reduce steps that add no value, remove unnecessary handoffs, and improve collaboration across functions. This is particularly relevant to Digital Transformation, Data &amp;amp; AI, and Cybersecurity, which require several teams to work together.</p>
+              <h3 id="5-metrics-kpis-and-performance-management">5. Metrics, KPIs, and Performance Management</h3>
+              <p>Metrics help an organization understand whether it is moving toward its strategic goals. Effective KPIs connect corporate objectives systematically to business units, teams, and initiatives.</p>
+              <p>Beyond dashboards, organizations need a clear management rhythm, such as monthly business, transformation, or portfolio reviews, so information leads to action rather than simply acknowledging figures.</p>
+              <h3 id="6-data-technology-and-enabling-capabilities">6. Data, Technology, and Enabling Capabilities</h3>
+              <p>A digital Operating Model must identify the data, systems, and technology needed for new ways of working. These may include data platforms, workflow automation, CRM, ERP, analytics dashboards, AI assistants, or cybersecurity controls.</p>
+              <p>When technology does not align with processes and the decision model, an organization may invest in new systems while continuing to work in the same way, limiting the results.</p>
+              <h3 id="7-talent-skills-and-change-adoption">7. Talent, Skills, and Change Adoption</h3>
+              <p>An effective Operating Model considers people alongside structures and systems. Organizations need to identify essential skills, roles that need development, the behaviors required for new ways of working, and how to encourage adoption.</p>
+              <p>Changes to an Operating Model should therefore include a clear change plan covering communication, training, coaching, and feedback from the teams using it.</p>
+              <h2 id="when-to-review-your-operating-model">When should you review your operating model?</h2>
+              <p>Consider designing or updating an Operating Model when these signs appear:</p>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>A new strategy has been announced, but teams still work in the same way.</li>
+                <li>Digital Transformation or AI Transformation needs to span several functions.</li>
+                <li>Rapid growth is putting pressure on the existing structure.</li>
+                <li>Ownership is unclear between business units, IT, Data, Risk, or Operations.</li>
+                <li>Approvals and decisions take too long.</li>
+                <li>Departmental KPIs do not support organization-wide outcomes.</li>
+                <li>Leaders need clarity about accountability for specific outcomes.</li>
               </ul>
-            </nav>
+              <h2 id="how-to-design-a-practical-operating-model">How do you design a practical operating model?</h2>
+              <p>Operating Model design should begin with the business problem and desired outcomes, rather than immediately drawing a new organization chart. A clear sequence of work includes:</p>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>Understand leaders' strategic priorities and pain points.</li>
+                <li>Assess the current Operating Model across structure, processes, governance, data, technology, and skills.</li>
+                <li>Identify the gaps preventing the strategy from delivering results.</li>
+                <li>Design a target Operating Model with clear roles, decision rights, and governance.</li>
+                <li>Define KPIs/OKRs and a reporting cadence connected to business outcomes.</li>
+                <li>Develop a practical transition roadmap based on organizational readiness.</li>
+                <li>Monitor adoption and continuously improve after implementation.</li>
+              </ul>
+              <h2 id="how-an-operating-model-connects-to-data-ai-and-digital-trans">How does an operating model connect to data, AI, and digital transformation?</h2>
+              <p>Many organizations begin Digital Transformation by purchasing a system, or start AI through a use-case pilot. Without a supporting Operating Model, scaling often stalls: there may be no Data Owner, no governance for approving AI use cases, no cross-functional team, or no KPIs for measuring outcomes after deployment.</p>
+              <p>The Operating Model is therefore a foundation for transformation. It clarifies ownership, how data flows, which systems serve as the source of truth, and where decisions about scaling should be made.</p>
+              <aside class="ek-callout" aria-label="Executive note">
+                <div class="ek-callout-title">Executive note</div>
+                <div class="ek-callout-body">Strategy takes effect through everyday processes such as sales, customer service, product development, project management, data management, and risk management.</div>
+              </aside>
+              <h2 id="conclusion">Conclusion</h2>
+              <p>An Operating Model turns strategy from presentation slides into the organization's actual ways of working through structures, roles, processes, governance, data, technology, metrics, and people’s skills.</p>
+              <p>Organizations with a clear Operating Model can make decisions faster, reduce duplication, improve collaboration across functions, and connect investment more clearly to business outcomes.</p>
+              <p>For leaders driving a new strategy, Digital Transformation, Data &amp;amp; AI, or operational improvement, reviewing the Operating Model is more than an exercise in organization structure. It is essential to translating strategy into results.</p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">Design an operating model that turns strategy into action</h2>
+                <a href="../management-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Management Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Contact us</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">Frequently Asked Questions</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">What is an Operating Model?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">An Operating Model defines how an organization arranges its structures, roles, processes, governance, data, technology, and metrics so that strategy can be put into practice.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How does an Operating Model differ from an Organization Chart?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">An Organization Chart shows the hierarchy of positions. An Operating Model explains collaboration, decision rights, processes, metrics, technology, and governance cadence.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">When should an organization design an Operating Model?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">When strategy changes, the business grows rapidly, several transformation initiatives are underway, or roles, responsibilities, and decisions between departments are unclear.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How does Elite Knight help with Operating Model design?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">We assess the current state and design a target Operating Model, governance, RACI, KPIs/OKRs, a roadmap, and a transition plan suited to the organization’s context.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">Should the operating model change across the whole organization at once?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">No. Changing everything at once disrupts day-to-day work and is hard to reverse when problems appear. What works is choosing one or two value streams with the clearest pain, adjusting decision rights, meeting cadence, and metrics within that boundary, measuring for three to six months, then extending what worked.</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>Related articles</p>
+                <ul>
+                  <li><a href="digital-strategy-to-portfolio.html">From Digital Strategy to an Executable Portfolio</a></li>
+                  <li><a href="strategic-pmo-vs-traditional-pmo.html">How Strategic PMO Differs from a Traditional PMO</a></li>
+                  <li><a href="ai-transformation-use-case.html">AI Transformation Starts with Use Cases, Not Just AI Tools</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
@@ -441,7 +422,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -450,32 +431,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../services.html">Services</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../cookie-policy.html">Cookie Policy</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

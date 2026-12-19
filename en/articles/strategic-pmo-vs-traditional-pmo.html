@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -240,29 +218,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/strategic-pmo-vs-traditional-pmo.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="strategic-pmo-vs-traditional-pmo.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">Home</a>
+          <a class="nav-link font-semibold" href="../about.html">About</a>
+          <a class="nav-link font-semibold" href="../services.html">Services</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="../contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/strategic-pmo-vs-traditional-pmo.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="strategic-pmo-vs-traditional-pmo.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -273,181 +251,184 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li>
-                <li><a href="../management-pmo-insights.html" data-th="Management &amp; PMO" data-en="Management &amp; PMO">Management &amp; PMO</a></li>
-                <li><span aria-current="page" data-th="Strategic PMO ต่างจาก PMO ทั่วไปอย่างไร" data-en="How Strategic PMO Differs from a Traditional PMO">How Strategic PMO Differs from a Traditional PMO</span></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../insights.html">Insights</a></li>
+                <li><a href="../management-pmo-insights.html">Management &amp; PMO</a></li>
+                <li><span aria-current="page">How Strategic PMO Differs from a Traditional PMO</span></li>
               </ol>
             </nav>
             <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Strategy &amp; PMO</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="Strategic PMO ต่างจาก PMO ทั่วไปอย่างไร" data-en="How Strategic PMO Differs from a Traditional PMO">How Strategic PMO Differs from a Traditional PMO</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="ทำไมองค์กรที่ต้องขับเคลื่อน Transformation จึงต้องการ PMO ที่เชื่อมกลยุทธ์ งบประมาณ ทรัพยากร และผลลัพธ์เข้าด้วยกัน" data-en="Why organizations driving Transformation need a PMO that connects strategy, budgets, resources, and outcomes.">Why organizations driving Transformation need a PMO that connects strategy, budgets, resources, and outcomes.</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 28 มิถุนายน 2569 (ค.ศ. 2026) · 6 นาทีในการอ่าน" data-en="Published 28 June 2026 · 6 min read">Published 28 June 2026 · 6 min read</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">How Strategic PMO Differs from a Traditional PMO</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">Why organizations driving Transformation need a PMO that connects strategy, budgets, resources, and outcomes.</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">Published <time datetime="2026-06-28">28 June 2026</time> · 6 min read</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?text=Strategic+PMO+vs+Traditional+PMO&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p data-th="หลายองค์กรมี PMO เพื่อช่วยติดตามโครงการ จัดทำรายงานสถานะ และดูแลให้การส่งมอบงานเป็นไปตามแผน แต่เมื่อองค์กรต้องขับเคลื่อน Digital Transformation, AI, Cybersecurity, Core System Modernization หรือโครงการเปลี่ยนแปลงระดับองค์กร บทบาท PMO แบบเดิมอาจไม่เพียงพอ" data-en="Many organizations have a PMO to track projects, prepare status reports, and keep delivery on plan. When they need to drive Digital Transformation, AI, Cybersecurity, Core System Modernization, or enterprise-wide change, a traditional PMO role may no longer be sufficient.">Many organizations have a PMO to track projects, prepare status reports, and keep delivery on plan. When they need to drive Digital Transformation, AI, Cybersecurity, Core System Modernization, or enterprise-wide change, a traditional PMO role may no longer be sufficient.</p>
-            <p data-th="เพราะความท้าทายไม่ได้อยู่แค่การถามว่าโครงการล่าช้าหรือไม่ แต่องค์กรต้องตอบให้ได้ว่าโครงการใดควรทำก่อน ใช้งบประมาณและทรัพยากรอย่างไร มีผลต่อกลยุทธ์ใด และสร้างผลลัพธ์ทางธุรกิจจริงหรือไม่" data-en="The challenge goes beyond asking whether a project is late. Organizations need to determine which projects come first, how to allocate budgets and resources, which strategies they support, and whether they deliver actual business outcomes.">The challenge goes beyond asking whether a project is late. Organizations need to determine which projects come first, how to allocate budgets and resources, which strategies they support, and whether they deliver actual business outcomes.</p>
-            <p data-th="นี่คือจุดที่ Strategic PMO เข้ามามีบทบาทสำคัญ" data-en="This is where Strategic PMO plays an essential role.">This is where Strategic PMO plays an essential role.</p>
-            <aside class="ek-takeaways" aria-label="Key takeaways">
-              <p>Key takeaways</p>
-              <ul>
-                <li>A traditional PMO reports how projects are doing. A strategic PMO reports how far the strategy has moved.</li>
-                <li>The decisive shift is measuring benefits realization instead of project completion.</li>
-                <li>Consider a strategic PMO when many cross-functional projects compete for the same resources.</li>
-              </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p>In this article</p>
-              <ol>
-                <li><a href="#traditional-pmos-tend-to-focus-on-delivery-control" data-th="PMO ทั่วไปทำอะไรเป็นหลัก?" data-en="What does a traditional PMO focus on?">What does a traditional PMO focus on?</a></li>
-                <li><a href="#strategic-pmo-connects-strategy-to-execution" data-th="Strategic PMO ทำอะไรต่างออกไป?" data-en="What does a strategic PMO do differently?">What does a strategic PMO do differently?</a></li>
-                <li><a href="#key-differences-between-a-pmo-and-a-strategic-pmo" data-th="PMO กับ Strategic PMO ต่างกันอย่างไร?" data-en="How does a strategic PMO differ from a traditional PMO?">How does a strategic PMO differ from a traditional PMO?</a></li>
-                <li><a href="#when-should-an-organization-have-a-strategic-pmo" data-th="องค์กรควรมี Strategic PMO เมื่อใด?" data-en="When should an organization have a strategic PMO?">When should an organization have a strategic PMO?</a></li>
-                <li><a href="#core-responsibilities-of-a-strategic-pmo" data-th="Strategic PMO รับผิดชอบอะไรบ้าง?" data-en="What are the core responsibilities of a strategic PMO?">What are the core responsibilities of a strategic PMO?</a></li>
-                <li><a href="#conclusion">Conclusion</a></li>
-              </ol>
-            </nav>
-            <h2 id="traditional-pmos-tend-to-focus-on-delivery-control" data-th="PMO ทั่วไปทำอะไรเป็นหลัก?" data-en="What does a traditional PMO focus on?">What does a traditional PMO focus on?</h2>
-            <p data-th="PMO แบบดั้งเดิมมักทำหน้าที่สนับสนุนการบริหารโครงการในระดับปฏิบัติการ เช่น กำหนด template ติดตาม milestone รวบรวม issue และ risk จัดทำรายงานสถานะ และช่วยให้โครงการดำเนินตามมาตรฐานเดียวกัน" data-en="A traditional PMO typically supports project management at an operational level: defining templates, tracking milestones, collecting issues and risks, preparing status reports, and helping projects follow common standards.">A traditional PMO typically supports project management at an operational level: defining templates, tracking milestones, collecting issues and risks, preparing status reports, and helping projects follow common standards.</p>
-            <p data-th="บทบาทเหล่านี้ยังจำเป็น โดยเฉพาะองค์กรที่มีหลายโครงการพร้อมกัน เพราะช่วยสร้างวินัย ความโปร่งใส และข้อมูลพื้นฐานสำหรับการตัดสินใจ" data-en="These responsibilities remain necessary, particularly when an organization runs several projects at once. They establish discipline, transparency, and a foundation of information for decision-making.">These responsibilities remain necessary, particularly when an organization runs several projects at once. They establish discipline, transparency, and a foundation of information for decision-making.</p>
-            <p data-th="อย่างไรก็ตาม หาก PMO หยุดอยู่แค่การรายงานสถานะ ผู้บริหารอาจเห็นว่าโครงการเป็นสีเขียว เหลือง หรือแดง แต่ยังไม่เห็นว่าภาพรวมของการลงทุนทั้งหมดกำลังพาองค์กรไปสู่เป้าหมายเชิงกลยุทธ์หรือไม่" data-en="However, if a PMO stops at status reporting, executives may see green, amber, or red project indicators without understanding whether the overall investment portfolio is moving the organization toward its strategic goals.">However, if a PMO stops at status reporting, executives may see green, amber, or red project indicators without understanding whether the overall investment portfolio is moving the organization toward its strategic goals.</p>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="How Strategic PMO Differs from a Traditional PMO"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What does a strategic PMO do differently?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How does a strategic PMO differ from a traditional PMO?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">When should an organization have a strategic PMO?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the core responsibilities of a strategic PMO?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Conclusion</div></foreignObject></svg>
-            </figure>
-            <h2 id="strategic-pmo-connects-strategy-to-execution" data-th="Strategic PMO ทำอะไรต่างออกไป?" data-en="What does a strategic PMO do differently?">What does a strategic PMO do differently?</h2>
-            <p data-th="Strategic PMO ยกระดับบทบาทจากการติดตามโครงการรายตัว ไปสู่การบริหาร portfolio ของโครงการที่เชื่อมโยงกับเป้าหมายองค์กร โดยทำงานใกล้ชิดกับผู้บริหาร หน่วยธุรกิจ IT, Data, Cybersecurity, Finance และทีมส่งมอบงาน" data-en="Strategic PMO expands the role from tracking individual projects to managing a portfolio aligned with organizational objectives. It works closely with executives, business units, IT, Data, Cybersecurity, Finance, and delivery teams.">Strategic PMO expands the role from tracking individual projects to managing a portfolio aligned with organizational objectives. It works closely with executives, business units, IT, Data, Cybersecurity, Finance, and delivery teams.</p>
-            <p data-th="หัวใจของ Strategic PMO คือการทำให้องค์กรตัดสินใจได้ดีขึ้น ตั้งแต่การเลือกโครงการ การจัดลำดับความสำคัญ การจัดสรรทรัพยากร การบริหาร dependency ไปจนถึงการติดตามผลลัพธ์หลังส่งมอบ" data-en="At its core, Strategic PMO helps an organization make better decisions about project selection, prioritization, resource allocation, dependencies, and tracking outcomes after delivery.">At its core, Strategic PMO helps an organization make better decisions about project selection, prioritization, resource allocation, dependencies, and tracking outcomes after delivery.</p>
-            <h2 id="key-differences-between-a-pmo-and-a-strategic-pmo" data-th="PMO กับ Strategic PMO ต่างกันอย่างไร?" data-en="How does a strategic PMO differ from a traditional PMO?">How does a strategic PMO differ from a traditional PMO?</h2>
-            <div class="table-wrap">
-              <table>
-                <caption>Traditional PMO versus strategic PMO on the five sharpest differences</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Dimension</th>
-                    <th scope="col">Traditional PMO</th>
-                    <th scope="col">Strategic PMO</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Core question</th>
-                    <td>Is the project on plan?</td>
-                    <td>Is the strategy advancing and still worth it?</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Unit managed</th>
-                    <td>Individual projects</td>
-                    <td>Portfolios and strategic themes</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Funding</th>
-                    <td>Approved annually against a plan</td>
-                    <td>Released in tranches against proven outcomes</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Role of reporting</th>
-                    <td>Reporting for status awareness</td>
-                    <td>Reporting to stop, accelerate, or move resources</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Success criterion</th>
-                    <td>Delivered to scope, time, and budget</td>
-                    <td>Benefits realised and measured after delivery</td>
-                  </tr>
-                </tbody>
-              </table>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=Strategic+PMO+vs+Traditional+PMO&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstrategic-pmo-vs-traditional-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <h3 id="1-from-project-status-to-strategic-alignment" data-th="1. จาก Project Status สู่ Strategic Alignment" data-en="1. From Project Status to Strategic Alignment">1. From Project Status to Strategic Alignment</h3>
-            <p data-th="PMO ทั่วไปมักรายงานความคืบหน้าในมุม scope, schedule, budget และ risk ส่วน Strategic PMO จะถามต่อว่าโครงการนี้สนับสนุน strategic priority ใด สร้างคุณค่าอะไร และยังควรอยู่ใน portfolio หรือไม่เมื่อบริบทเปลี่ยนไป" data-en="A traditional PMO reports progress in terms of scope, schedule, budget, and risk. Strategic PMO also asks which strategic priority a project supports, what value it creates, and whether it should remain in the portfolio as circumstances change.">A traditional PMO reports progress in terms of scope, schedule, budget, and risk. Strategic PMO also asks which strategic priority a project supports, what value it creates, and whether it should remain in the portfolio as circumstances change.</p>
-            <p data-th="การรายงานจึงไม่ใช่แค่สถานะของงาน แต่เป็นข้อมูลสำหรับการตัดสินใจเชิงกลยุทธ์" data-en="Reporting therefore becomes a source of information for strategic decisions, beyond the status of ongoing work.">Reporting therefore becomes a source of information for strategic decisions, beyond the status of ongoing work.</p>
-            <h3 id="2-from-individual-project-tracking-to-portfolio-management" data-th="2. จากการติดตามโครงการรายตัว สู่การบริหาร Portfolio" data-en="2. From Individual Project Tracking to Portfolio Management">2. From Individual Project Tracking to Portfolio Management</h3>
-            <p data-th="เมื่อองค์กรมีโครงการจำนวนมาก ปัญหามักไม่ได้อยู่ที่โครงการใดโครงการหนึ่ง แต่อยู่ที่ภาพรวม เช่น โครงการซ้ำซ้อน ทรัพยากรชนกัน dependency ไม่ชัดเจน หรือมีโครงการมากกว่าความสามารถในการส่งมอบ" data-en="When an organization has many projects, the main problems often span the whole portfolio: overlapping initiatives, competing demands for resources, unclear dependencies, or more projects than the organization can deliver.">When an organization has many projects, the main problems often span the whole portfolio: overlapping initiatives, competing demands for resources, unclear dependencies, or more projects than the organization can deliver.</p>
-            <p data-th="Strategic PMO ช่วยมองทั้ง portfolio เพื่อจัดกลุ่มโครงการตาม strategic theme เช่น Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust หรือ Core Platform Modernization" data-en="Strategic PMO takes a portfolio-wide view, grouping projects under strategic themes such as Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust, or Core Platform Modernization.">Strategic PMO takes a portfolio-wide view, grouping projects under strategic themes such as Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust, or Core Platform Modernization.</p>
-            <h3 id="3-from-spending-to-plan-to-investing-for-outcomes" data-th="3. จากการใช้งบประมาณตามแผน สู่การลงทุนเพื่อผลลัพธ์" data-en="3. From Spending to Plan to Investing for Outcomes">3. From Spending to Plan to Investing for Outcomes</h3>
-            <p data-th="PMO ทั่วไปอาจติดตามว่าโครงการใช้งบประมาณเกินหรือต่ำกว่าแผน แต่ Strategic PMO จะเชื่อมงบประมาณกับ value ที่องค์กรคาดหวัง เช่น รายได้ที่เพิ่มขึ้น ต้นทุนที่ลดลง ความเสี่ยงที่ลดลง ระยะเวลาทำงานที่สั้นลง หรือ adoption ของผู้ใช้งาน" data-en="A traditional PMO may track whether project spending is above or below budget. Strategic PMO connects budgets with expected value, such as increased revenue, lower costs, reduced risk, shorter processing times, or user adoption.">A traditional PMO may track whether project spending is above or below budget. Strategic PMO connects budgets with expected value, such as increased revenue, lower costs, reduced risk, shorter processing times, or user adoption.</p>
-            <p data-th="มุมมองนี้ทำให้การบริหารโครงการเป็นส่วนหนึ่งของการบริหารการลงทุน ไม่ใช่เพียงการควบคุมค่าใช้จ่าย" data-en="This perspective makes project management part of investment management, extending its role beyond controlling expenditure.">This perspective makes project management part of investment management, extending its role beyond controlling expenditure.</p>
-            <h3 id="4-from-reports-for-awareness-to-governance-for-decisions" data-th="4. จากรายงานเพื่อรับทราบ สู่ Governance เพื่อการตัดสินใจ" data-en="4. From Reports for Awareness to Governance for Decisions">4. From Reports for Awareness to Governance for Decisions</h3>
-            <p data-th="รายงาน PMO ที่ดีไม่ควรเป็นเอกสารจำนวนมากที่ผู้บริหารอ่านแล้วรับทราบเท่านั้น แต่ควรนำไปสู่ decision cadence ที่ชัดเจน เช่น เรื่องใดต้อง escalate เรื่องใดต้องตัดสินใจ เรื่องใดต้องเปลี่ยนลำดับความสำคัญ และเรื่องใดต้องหยุดหรือปรับขอบเขต" data-en="Effective PMO reporting should lead to a clear decision cadence, rather than large documents that executives simply acknowledge. It should identify what needs escalation, a decision, reprioritization, cancellation, or a change in scope.">Effective PMO reporting should lead to a clear decision cadence, rather than large documents that executives simply acknowledge. It should identify what needs escalation, a decision, reprioritization, cancellation, or a change in scope.</p>
-            <p data-th="Strategic PMO จึงออกแบบ governance ให้การประชุมและ dashboard มีเป้าหมายเพื่อการตัดสินใจ ไม่ใช่เพื่อรายงานความเคลื่อนไหวเท่านั้น" data-en="Strategic PMO designs governance so that meetings and dashboards serve decisions, beyond reporting activity.">Strategic PMO designs governance so that meetings and dashboards serve decisions, beyond reporting activity.</p>
-            <h3 id="5-from-project-completion-to-benefits-realization" data-th="5. จาก Project Completion สู่ Benefits Realization" data-en="5. From Project Completion to Benefits Realization">5. From Project Completion to Benefits Realization</h3>
-            <p data-th="โครงการที่ส่งมอบตรงเวลาและไม่เกินงบประมาณอาจยังไม่ถือว่าสำเร็จ หากผู้ใช้งานไม่ใช้จริง กระบวนการไม่เปลี่ยน หรือผลลัพธ์ทางธุรกิจไม่เกิดขึ้น" data-en="A project delivered on time and within budget may still fall short of success if people do not use it, processes remain unchanged, or business outcomes fail to materialize.">A project delivered on time and within budget may still fall short of success if people do not use it, processes remain unchanged, or business outcomes fail to materialize.</p>
-            <p data-th="Strategic PMO จึงติดตาม benefits หลังส่งมอบ เช่น KPI ทางธุรกิจ ระดับ adoption การลดเวลาในกระบวนการ คุณภาพข้อมูล ความเสี่ยงที่ลดลง หรือประสบการณ์ลูกค้าที่ดีขึ้น" data-en="Strategic PMO therefore tracks benefits after delivery, including business KPIs, adoption, reduced processing time, data quality, lower risk, and improved customer experience.">Strategic PMO therefore tracks benefits after delivery, including business KPIs, adoption, reduced processing time, data quality, lower risk, and improved customer experience.</p>
-            <h2 id="when-should-an-organization-have-a-strategic-pmo" data-th="องค์กรควรมี Strategic PMO เมื่อใด?" data-en="When should an organization have a strategic PMO?">When should an organization have a strategic PMO?</h2>
-            <p data-th="Strategic PMO เหมาะกับองค์กรที่มีโครงการเปลี่ยนแปลงหลายด้านพร้อมกัน และต้องการให้การลงทุนทั้งหมดเชื่อมโยงกับกลยุทธ์อย่างเป็นระบบ โดยเฉพาะเมื่อพบสัญญาณเหล่านี้" data-en="Strategic PMO suits organizations managing several transformation initiatives that need to connect all investment systematically to strategy, especially when they see these signs:">Strategic PMO suits organizations managing several transformation initiatives that need to connect all investment systematically to strategy, especially when they see these signs:</p>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="มีโครงการจำนวนมาก แต่จัดลำดับความสำคัญได้ยาก" data-en="There are many projects, but prioritization is difficult.">There are many projects, but prioritization is difficult.</li>
-              <li data-th="ผู้บริหารเห็นรายงานสถานะ แต่ยังไม่เห็นผลลัพธ์ทางธุรกิจ" data-en="Executives see status reports without a clear view of business outcomes.">Executives see status reports without a clear view of business outcomes.</li>
-              <li data-th="หลายหน่วยงานใช้ทรัพยากรชุดเดียวกันจนเกิดคอขวด" data-en="Several departments depend on the same resources, creating bottlenecks.">Several departments depend on the same resources, creating bottlenecks.</li>
-              <li data-th="โครงการดิจิทัล Data, AI หรือ Cybersecurity มี dependency ต่อกันสูง" data-en="Digital, Data, AI, and Cybersecurity projects have significant interdependencies.">Digital, Data, AI, and Cybersecurity projects have significant interdependencies.</li>
-              <li data-th="งบประมาณถูกอนุมัติเป็นรายโครงการ แต่ยังไม่มีมุมมอง portfolio" data-en="Budgets are approved project by project without a portfolio perspective.">Budgets are approved project by project without a portfolio perspective.</li>
-              <li data-th="องค์กรต้องการวัดผลลัพธ์หลังส่งมอบอย่างจริงจัง" data-en="The organization wants to measure outcomes rigorously after delivery.">The organization wants to measure outcomes rigorously after delivery.</li>
-            </ul>
-            <h2 id="core-responsibilities-of-a-strategic-pmo" data-th="Strategic PMO รับผิดชอบอะไรบ้าง?" data-en="What are the core responsibilities of a strategic PMO?">What are the core responsibilities of a strategic PMO?</h2>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="เชื่อมกลยุทธ์องค์กรกับ portfolio ของโครงการ" data-en="Connect organizational strategy with the project portfolio.">Connect organizational strategy with the project portfolio.</li>
-              <li data-th="กำหนดหลักเกณฑ์การจัดลำดับความสำคัญและการลงทุน" data-en="Define criteria for prioritization and investment.">Define criteria for prioritization and investment.</li>
-              <li data-th="บริหาร dependency, risk, issue และ resource constraint ในระดับ portfolio" data-en="Manage dependencies, risks, issues, and resource constraints across the portfolio.">Manage dependencies, risks, issues, and resource constraints across the portfolio.</li>
-              <li data-th="ออกแบบ executive dashboard ที่เน้น insight และ decision" data-en="Design executive dashboards focused on insights and decisions.">Design executive dashboards focused on insights and decisions.</li>
-              <li data-th="จัดวาง governance cadence สำหรับผู้บริหารและทีมส่งมอบ" data-en="Establish a governance cadence for executives and delivery teams.">Establish a governance cadence for executives and delivery teams.</li>
-              <li data-th="ติดตาม benefits realization หลังโครงการส่งมอบ" data-en="Track benefits realization after project delivery.">Track benefits realization after project delivery.</li>
-              <li data-th="ยกระดับมาตรฐานการบริหารโครงการ โปรแกรม และ portfolio" data-en="Improve standards for project, program, and portfolio management.">Improve standards for project, program, and portfolio management.</li>
-            </ul>
-            <aside class="ek-callout" aria-label="Executive note">
-              <div class="ek-callout-title">Executive note</div>
-              <div class="ek-callout-body">Strategic PMO takes a portfolio-wide view, grouping projects under strategic themes such as Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust, or Core Platform Modernization.</div>
-            </aside>
-            <h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">Conclusion</h2>
-            <p data-th="PMO ทั่วไปช่วยให้องค์กรบริหารการส่งมอบโครงการได้เป็นระบบมากขึ้น แต่ Strategic PMO ช่วยให้องค์กรมั่นใจว่าโครงการที่เลือกทำคือโครงการที่สำคัญต่อกลยุทธ์ ใช้ทรัพยากรอย่างเหมาะสม และสร้างผลลัพธ์ทางธุรกิจจริง" data-en="A traditional PMO brings greater structure to project delivery. Strategic PMO helps the organization select projects that matter to its strategy, use resources appropriately, and achieve actual business outcomes.">A traditional PMO brings greater structure to project delivery. Strategic PMO helps the organization select projects that matter to its strategy, use resources appropriately, and achieve actual business outcomes.</p>
-            <p data-th="สำหรับองค์กรที่กำลังขับเคลื่อน Transformation บทบาทของ PMO จึงไม่ควรเป็นเพียงศูนย์กลางการรายงานสถานะ แต่ควรเป็นกลไกสำคัญในการเชื่อมกลยุทธ์เข้ากับการลงมือทำและการวัดผลลัพธ์" data-en="For organizations driving Transformation, the PMO should be a key mechanism connecting strategy, execution, and outcome measurement, with a role extending beyond centralized status reporting.">For organizations driving Transformation, the PMO should be a key mechanism connecting strategy, execution, and outcome measurement, with a role extending beyond centralized status reporting.</p>
-            <p data-th="Strategic PMO จึงไม่ใช่ PMO ที่ทำเอกสารมากขึ้น แต่เป็น PMO ที่ช่วยให้องค์กรตัดสินใจดีขึ้น ลงทุนแม่นยำขึ้น และส่งมอบการเปลี่ยนแปลงได้ใกล้กับเป้าหมายทางธุรกิจมากขึ้น" data-en="The value of Strategic PMO lies in helping organizations make better decisions, invest more effectively, and deliver change that advances business goals, rather than producing more documentation.">The value of Strategic PMO lies in helping organizations make better decisions, invest more effectively, and deliver change that advances business goals, rather than producing more documentation.</p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white">Connect strategy, portfolios, and measurable business outcomes</h2>
-              <a href="../strategic-pmo-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">Frequently Asked Questions</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Strategic PMO ต่างจาก PMO ทั่วไปอย่างไร" data-en="How Strategic PMO Differs from a Traditional PMO">How Strategic PMO Differs from a Traditional PMO</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="Strategic PMO เชื่อมโครงการกับกลยุทธ์ portfolio decisions, resource allocation และ benefits realization ไม่ใช่เพียงรายงานสถานะ" data-en="Strategic PMO connects projects with strategy, portfolio decisions, resource allocation, and benefits realization, extending its role beyond status reporting.">Strategic PMO connects projects with strategy, portfolio decisions, resource allocation, and benefits realization, extending its role beyond status reporting.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="องค์กรควรมี Strategic PMO เมื่อใด" data-en="When should an organization have a Strategic PMO?">When should an organization have a Strategic PMO?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เมื่อมีโครงการ transformation หลายด้านพร้อมกัน มี dependency สูง หรือผู้บริหารต้องการตัดสินใจจากภาพรวม portfolio" data-en="When several transformation initiatives run at the same time, dependencies are significant, or executives need to make decisions from a portfolio-wide perspective.">When several transformation initiatives run at the same time, dependencies are significant, or executives need to make decisions from a portfolio-wide perspective.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Elite Knight ช่วยจัดตั้ง Strategic PMO อย่างไร" data-en="How does Elite Knight help establish a Strategic PMO?">How does Elite Knight help establish a Strategic PMO?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เราช่วยออกแบบ operating model, governance cadence, dashboard, prioritization criteria และ benefits tracking" data-en="We help design the operating model, governance cadence, dashboards, prioritization criteria, and benefits tracking.">We help design the operating model, governance cadence, dashboards, prioritization criteria, and benefits tracking.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950">Must the existing PMO be dissolved to create a strategic PMO?</summary>
-                  <p class="mt-3 leading-7 text-slate-700">Usually not. Most organizations keep delivery control in the existing PMO or with delivery teams and add a portfolio-level decision layer above it. What must actually change is the meeting agenda, the funding criteria, and who can stop a project — not the unit's name.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950">How many people does a strategic PMO need?</summary>
-                  <p class="mt-3 leading-7 text-slate-700">Three to seven people is common for a portfolio in the hundreds of millions of baht, because the work is analysis and decision preparation rather than running projects for the teams. Growing past ten without any stop decisions having been made usually signals a drift back to status reporting.</p>
-                </details>
+            <div class="article-prose space-y-6">
+              <p>Many organizations have a PMO to track projects, prepare status reports, and keep delivery on plan. When they need to drive Digital Transformation, AI, Cybersecurity, Core System Modernization, or enterprise-wide change, a traditional PMO role may no longer be sufficient.</p>
+              <p>The challenge goes beyond asking whether a project is late. Organizations need to determine which projects come first, how to allocate budgets and resources, which strategies they support, and whether they deliver actual business outcomes.</p>
+              <p>This is where Strategic PMO plays an essential role.</p>
+              <aside class="ek-takeaways" aria-label="Key takeaways">
+                <p>Key takeaways</p>
+                <ul>
+                  <li>A traditional PMO reports how projects are doing. A strategic PMO reports how far the strategy has moved.</li>
+                  <li>The decisive shift is measuring benefits realization instead of project completion.</li>
+                  <li>Consider a strategic PMO when many cross-functional projects compete for the same resources.</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>In this article</p>
+                <ol>
+                  <li><a href="#traditional-pmos-tend-to-focus-on-delivery-control">What does a traditional PMO focus on?</a></li>
+                  <li><a href="#strategic-pmo-connects-strategy-to-execution">What does a strategic PMO do differently?</a></li>
+                  <li><a href="#key-differences-between-a-pmo-and-a-strategic-pmo">How does a strategic PMO differ from a traditional PMO?</a></li>
+                  <li><a href="#when-should-an-organization-have-a-strategic-pmo">When should an organization have a strategic PMO?</a></li>
+                  <li><a href="#core-responsibilities-of-a-strategic-pmo">What are the core responsibilities of a strategic PMO?</a></li>
+                  <li><a href="#conclusion">Conclusion</a></li>
+                </ol>
+              </nav>
+              <h2 id="traditional-pmos-tend-to-focus-on-delivery-control">What does a traditional PMO focus on?</h2>
+              <p>A traditional PMO typically supports project management at an operational level: defining templates, tracking milestones, collecting issues and risks, preparing status reports, and helping projects follow common standards.</p>
+              <p>These responsibilities remain necessary, particularly when an organization runs several projects at once. They establish discipline, transparency, and a foundation of information for decision-making.</p>
+              <p>However, if a PMO stops at status reporting, executives may see green, amber, or red project indicators without understanding whether the overall investment portfolio is moving the organization toward its strategic goals.</p>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="How Strategic PMO Differs from a Traditional PMO"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What does a strategic PMO do differently?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How does a strategic PMO differ from a traditional PMO?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">When should an organization have a strategic PMO?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What are the core responsibilities of a strategic PMO?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Conclusion</div></foreignObject></svg>
+              </figure>
+              <h2 id="strategic-pmo-connects-strategy-to-execution">What does a strategic PMO do differently?</h2>
+              <p>Strategic PMO expands the role from tracking individual projects to managing a portfolio aligned with organizational objectives. It works closely with executives, business units, IT, Data, Cybersecurity, Finance, and delivery teams.</p>
+              <p>At its core, Strategic PMO helps an organization make better decisions about project selection, prioritization, resource allocation, dependencies, and tracking outcomes after delivery.</p>
+              <h2 id="key-differences-between-a-pmo-and-a-strategic-pmo">How does a strategic PMO differ from a traditional PMO?</h2>
+              <div class="table-wrap">
+                <table>
+                  <caption>Traditional PMO versus strategic PMO on the five sharpest differences</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Dimension</th>
+                      <th scope="col">Traditional PMO</th>
+                      <th scope="col">Strategic PMO</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Core question</th>
+                      <td>Is the project on plan?</td>
+                      <td>Is the strategy advancing and still worth it?</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Unit managed</th>
+                      <td>Individual projects</td>
+                      <td>Portfolios and strategic themes</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Funding</th>
+                      <td>Approved annually against a plan</td>
+                      <td>Released in tranches against proven outcomes</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Role of reporting</th>
+                      <td>Reporting for status awareness</td>
+                      <td>Reporting to stop, accelerate, or move resources</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Success criterion</th>
+                      <td>Delivered to scope, time, and budget</td>
+                      <td>Benefits realised and measured after delivery</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p>Related articles</p>
-              <ul>
-                <li><a href="digital-strategy-to-portfolio.html">From Digital Strategy to an Executable Portfolio</a></li>
-                <li><a href="operating-model-strategy-execution.html">What Is an Operating Model and How Does It Help Execute Strategy?</a></li>
-                <li><a href="cyber-resilience-executive-metrics.html">Measuring Cyber Resilience in Terms Executives Understand</a></li>
+              <h3 id="1-from-project-status-to-strategic-alignment">1. From Project Status to Strategic Alignment</h3>
+              <p>A traditional PMO reports progress in terms of scope, schedule, budget, and risk. Strategic PMO also asks which strategic priority a project supports, what value it creates, and whether it should remain in the portfolio as circumstances change.</p>
+              <p>Reporting therefore becomes a source of information for strategic decisions, beyond the status of ongoing work.</p>
+              <h3 id="2-from-individual-project-tracking-to-portfolio-management">2. From Individual Project Tracking to Portfolio Management</h3>
+              <p>When an organization has many projects, the main problems often span the whole portfolio: overlapping initiatives, competing demands for resources, unclear dependencies, or more projects than the organization can deliver.</p>
+              <p>Strategic PMO takes a portfolio-wide view, grouping projects under strategic themes such as Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust, or Core Platform Modernization.</p>
+              <h3 id="3-from-spending-to-plan-to-investing-for-outcomes">3. From Spending to Plan to Investing for Outcomes</h3>
+              <p>A traditional PMO may track whether project spending is above or below budget. Strategic PMO connects budgets with expected value, such as increased revenue, lower costs, reduced risk, shorter processing times, or user adoption.</p>
+              <p>This perspective makes project management part of investment management, extending its role beyond controlling expenditure.</p>
+              <h3 id="4-from-reports-for-awareness-to-governance-for-decisions">4. From Reports for Awareness to Governance for Decisions</h3>
+              <p>Effective PMO reporting should lead to a clear decision cadence, rather than large documents that executives simply acknowledge. It should identify what needs escalation, a decision, reprioritization, cancellation, or a change in scope.</p>
+              <p>Strategic PMO designs governance so that meetings and dashboards serve decisions, beyond reporting activity.</p>
+              <h3 id="5-from-project-completion-to-benefits-realization">5. From Project Completion to Benefits Realization</h3>
+              <p>A project delivered on time and within budget may still fall short of success if people do not use it, processes remain unchanged, or business outcomes fail to materialize.</p>
+              <p>Strategic PMO therefore tracks benefits after delivery, including business KPIs, adoption, reduced processing time, data quality, lower risk, and improved customer experience.</p>
+              <h2 id="when-should-an-organization-have-a-strategic-pmo">When should an organization have a strategic PMO?</h2>
+              <p>Strategic PMO suits organizations managing several transformation initiatives that need to connect all investment systematically to strategy, especially when they see these signs:</p>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>There are many projects, but prioritization is difficult.</li>
+                <li>Executives see status reports without a clear view of business outcomes.</li>
+                <li>Several departments depend on the same resources, creating bottlenecks.</li>
+                <li>Digital, Data, AI, and Cybersecurity projects have significant interdependencies.</li>
+                <li>Budgets are approved project by project without a portfolio perspective.</li>
+                <li>The organization wants to measure outcomes rigorously after delivery.</li>
               </ul>
-            </nav>
+              <h2 id="core-responsibilities-of-a-strategic-pmo">What are the core responsibilities of a strategic PMO?</h2>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>Connect organizational strategy with the project portfolio.</li>
+                <li>Define criteria for prioritization and investment.</li>
+                <li>Manage dependencies, risks, issues, and resource constraints across the portfolio.</li>
+                <li>Design executive dashboards focused on insights and decisions.</li>
+                <li>Establish a governance cadence for executives and delivery teams.</li>
+                <li>Track benefits realization after project delivery.</li>
+                <li>Improve standards for project, program, and portfolio management.</li>
+              </ul>
+              <aside class="ek-callout" aria-label="Executive note">
+                <div class="ek-callout-title">Executive note</div>
+                <div class="ek-callout-body">Strategic PMO takes a portfolio-wide view, grouping projects under strategic themes such as Operational Excellence, Customer Experience, Data &amp;amp; AI, Cybersecurity &amp;amp; Digital Trust, or Core Platform Modernization.</div>
+              </aside>
+              <h2 id="conclusion">Conclusion</h2>
+              <p>A traditional PMO brings greater structure to project delivery. Strategic PMO helps the organization select projects that matter to its strategy, use resources appropriately, and achieve actual business outcomes.</p>
+              <p>For organizations driving Transformation, the PMO should be a key mechanism connecting strategy, execution, and outcome measurement, with a role extending beyond centralized status reporting.</p>
+              <p>The value of Strategic PMO lies in helping organizations make better decisions, invest more effectively, and deliver change that advances business goals, rather than producing more documentation.</p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">Connect strategy, portfolios, and measurable business outcomes</h2>
+                <a href="../strategic-pmo-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Contact us</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">Frequently Asked Questions</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How Strategic PMO Differs from a Traditional PMO</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Strategic PMO connects projects with strategy, portfolio decisions, resource allocation, and benefits realization, extending its role beyond status reporting.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">When should an organization have a Strategic PMO?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">When several transformation initiatives run at the same time, dependencies are significant, or executives need to make decisions from a portfolio-wide perspective.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How does Elite Knight help establish a Strategic PMO?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">We help design the operating model, governance cadence, dashboards, prioritization criteria, and benefits tracking.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">Must the existing PMO be dissolved to create a strategic PMO?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Usually not. Most organizations keep delivery control in the existing PMO or with delivery teams and add a portfolio-level decision layer above it. What must actually change is the meeting agenda, the funding criteria, and who can stop a project — not the unit's name.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How many people does a strategic PMO need?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Three to seven people is common for a portfolio in the hundreds of millions of baht, because the work is analysis and decision preparation rather than running projects for the teams. Growing past ten without any stop decisions having been made usually signals a drift back to status reporting.</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>Related articles</p>
+                <ul>
+                  <li><a href="digital-strategy-to-portfolio.html">From Digital Strategy to an Executable Portfolio</a></li>
+                  <li><a href="operating-model-strategy-execution.html">What Is an Operating Model and How Does It Help Execute Strategy?</a></li>
+                  <li><a href="cyber-resilience-executive-metrics.html">Measuring Cyber Resilience in Terms Executives Understand</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
@@ -456,7 +437,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -465,32 +446,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../services.html">Services</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../cookie-policy.html">Cookie Policy</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

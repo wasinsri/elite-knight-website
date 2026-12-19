@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -213,29 +191,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/shared-services-operating-model.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="shared-services-operating-model.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">Home</a>
+          <a class="nav-link font-semibold" href="../about.html">About</a>
+          <a class="nav-link font-semibold" href="../services.html">Services</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="../contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../../articles/shared-services-operating-model.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="shared-services-operating-model.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -246,134 +224,137 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="Breadcrumb" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a></li>
-                <li><a href="../management-pmo-insights.html" data-th="Management Consulting" data-en="Management Consulting">Management Consulting</a></li>
-                <li><span aria-current="page" data-th="บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน" data-en="Shared Services Operating Model: Design for Business Outcomes">Shared Services Operating Model: Design for Business Outcomes</span></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../insights.html">Insights</a></li>
+                <li><a href="../management-pmo-insights.html">Management Consulting</a></li>
+                <li><span aria-current="page">Shared Services Operating Model: Design for Business Outcomes</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="Management Consulting" data-en="Management Consulting">Management Consulting</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน" data-en="Shared Services Operating Model: Design for Business Outcomes">Shared Services Operating Model: Design for Business Outcomes</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="ออกแบบบริการส่วนกลางสำหรับองค์กรไทยให้มีเจ้าของ ขอบเขตงาน ระดับบริการ และต้นทุนที่ตรวจสอบได้ พร้อมแนวทางทดลองก่อนรวมงานหลายหน่วยเข้าสู่ศูนย์เดียว" data-en="Design shared services for Thai enterprises with clear ownership, service boundaries, measurable quality, and transparent costs before moving work into a central team.">Design shared services for Thai enterprises with clear ownership, service boundaries, measurable quality, and transparent costs before moving work into a central team.</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 7 ธันวาคม 2569 (ค.ศ. 2026) · 8 นาทีในการอ่าน" data-en="Published 7 December 2026 · 8 min read">Published 7 December 2026 · 8 min read</p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Management Consulting</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">Shared Services Operating Model: Design for Business Outcomes</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">Design shared services for Thai enterprises with clear ownership, service boundaries, measurable quality, and transparent costs before moving work into a central team.</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">Published <time datetime="2026-12-07">7 December 2026</time> · 8 min read</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p  data-th="การรวมงานจัดซื้อ บุคคล บัญชี หรือสนับสนุนระบบไว้ส่วนกลางอาจช่วยลดความซ้ำซ้อน แต่การเปลี่ยนผังองค์กรเพียงอย่างเดียวไม่ทำให้บริการดีขึ้น บทความนี้เสนอกรอบสำหรับผู้บริหารที่ต้องตัดสินใจว่างานใดควรรวม และจะรักษาความคล่องตัวของหน่วยธุรกิจอย่างไร" data-en="Centralising procurement, HR, finance operations, or technology support can reduce duplication. An organisation chart alone will not improve service. This framework helps leaders decide what to share and how to preserve responsiveness for business units.">Centralising procurement, HR, finance operations, or technology support can reduce duplication. An organisation chart alone will not improve service. This framework helps leaders decide what to share and how to preserve responsiveness for business units.</p>
-            <aside class="ek-takeaways">
-              <p  data-th="สาระสำคัญ" data-en="Key takeaways">Key takeaways</p>
-              <ul>
-                <li  data-th="ออกแบบบริการและความรับผิดชอบก่อนรวมทีม วัดต้นทุนพร้อมคุณภาพ และทดลองก่อนขยาย" data-en="Design services and accountability before moving teams; measure cost with quality and pilot before expanding.">Design services and accountability before moving teams; measure cost with quality and pilot before expanding.</li>
-              </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p  data-th="ในบทความนี้" data-en="In this article">In this article</p>
-              <ol>
-                <li><a href="#part-0" data-th="เริ่มจากปัญหาของผู้ใช้บริการภายใน" data-en="Start with the internal customer&#x27;s problem">Start with the internal customer&#x27;s problem</a></li>
-                <li><a href="#part-1" data-th="เลือกงานที่จะรวมด้วยเงื่อนไขที่ชัดเจน" data-en="Select work using explicit conditions">Select work using explicit conditions</a></li>
-                <li><a href="#part-2" data-th="กำหนดรายการบริการและสิทธิ์ตัดสินใจ" data-en="Define the service catalogue and decision rights">Define the service catalogue and decision rights</a></li>
-                <li><a href="#part-3" data-th="มองต้นทุนพร้อมคุณภาพและภาระที่ย้ายไป" data-en="Measure costs alongside quality and transferred effort">Measure costs alongside quality and transferred effort</a></li>
-                <li><a href="#part-4" data-th="ทดลองย้ายบริการหนึ่งรายการก่อนขยาย" data-en="Pilot one service before expanding">Pilot one service before expanding</a></li>
-                <li><a href="#part-5" data-th="ให้ผู้บริหารตัดสินจากผลบริการจริง" data-en="Govern through service outcomes">Govern through service outcomes</a></li>
-              </ol>
-            </nav>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption" data-th="ลำดับการออกแบบบริการส่วนกลาง" data-en="Shared services design sequence">Shared services design sequence</figcaption>
-              <svg viewBox="0 0 720 140" width="720" height="140" role="img" aria-label="Map work, define the service, pilot, and review"><rect x="5" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="84" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">1</text><text x="84" y="82" text-anchor="middle" fill="#0f172a" font-size="14" data-th="สำรวจงาน" data-en="Map work">Map work</text><path d="M 166 68 L 182 68 M 177 63 L 182 68 L 177 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="185" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="264" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">2</text><text x="264" y="82" text-anchor="middle" fill="#0f172a" font-size="14" data-th="กำหนดบริการ" data-en="Define service">Define service</text><path d="M 346 68 L 362 68 M 357 63 L 362 68 L 357 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="365" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="444" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">3</text><text x="444" y="82" text-anchor="middle" fill="#0f172a" font-size="14" data-th="ทดลอง" data-en="Pilot">Pilot</text><path d="M 526 68 L 542 68 M 537 63 L 542 68 L 537 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="545" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="624" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">4</text><text x="624" y="82" text-anchor="middle" fill="#0f172a" font-size="14" data-th="ทบทวนผล" data-en="Review">Review</text></svg>
-            </figure>
-            <h2 id="part-0" data-th="1. เริ่มจากปัญหาของผู้ใช้บริการภายใน" data-en="1. Start with the internal customer&#x27;s problem">1. Start with the internal customer&#x27;s problem</h2>
-            <p  data-th="ก่อนตัดสินใจตั้งศูนย์บริการส่วนกลาง ให้ติดตามงานจริงจากผู้ขอจนถึงผลลัพธ์ เช่น สาขาต้องการพนักงานเริ่มงานทันวันเปิดร้าน ไม่ได้ต้องการเพียงเลขรับเรื่องจากฝ่ายบุคคล เก็บปริมาณงาน ระยะเวลารอ จำนวนครั้งที่ส่งกลับแก้ และจุดที่ต้องตามงานนอกระบบ แยกตามประเภทคำขอและช่วงที่มีงานสูง เพราะค่าเฉลี่ยรวมอาจซ่อนปัญหาของสาขาขนาดเล็กหรือช่วงปิดบัญชี สัมภาษณ์ทั้งผู้ขอและผู้ปฏิบัติงานเพื่อแยกสาเหตุจากเอกสารไม่ครบ กติกาไม่ชัด หรือกำลังคนไม่พอ ใช้ข้อมูลนี้ตั้งเป้าร่วมกันก่อนพูดถึงการลดคน มิฉะนั้นองค์กรอาจย้ายคอขวดไปส่วนกลางโดยไม่ได้แก้ต้นเหตุ" data-en="Trace real work from request to outcome before establishing a shared service centre. A branch needs a new employee ready for opening day, rather than merely a ticket number from HR. Measure request volumes, waiting time, returned submissions, and off-system chasing by request type and peak period. An overall average can hide problems affecting small branches or accounting close. Interview requesters and delivery staff to distinguish incomplete information, unclear rules, and capacity constraints. Agree the problem and the target outcome before treating headcount reduction as the primary success measure.">Trace real work from request to outcome before establishing a shared service centre. A branch needs a new employee ready for opening day, rather than merely a ticket number from HR. Measure request volumes, waiting time, returned submissions, and off-system chasing by request type and peak period. An overall average can hide problems affecting small branches or accounting close. Interview requesters and delivery staff to distinguish incomplete information, unclear rules, and capacity constraints. Agree the problem and the target outcome before treating headcount reduction as the primary success measure.</p>
-            <h2 id="part-1" data-th="2. เลือกงานที่จะรวมด้วยเงื่อนไขที่ชัดเจน" data-en="2. Select work using explicit conditions">2. Select work using explicit conditions</h2>
-            <p  data-th="งานที่กติกาคล้ายกัน มีข้อมูลเข้าเป็นมาตรฐาน และมีปริมาณเพียงพอเหมาะกับการพิจารณารวมมากกว่างานที่ต้องตัดสินใจใกล้ลูกค้า แต่ไม่ควรตัดสินจากชื่อแผนกทั้งก้อน ตัวอย่างเช่น การตรวจเอกสารผู้ขายอาจรวมได้ ขณะที่การเลือกคู่ค้าที่มีผลต่อกลยุทธ์ยังต้องมีหน่วยธุรกิจร่วมตัดสินใจ ระบุงานมาตรฐาน งานที่ต้องใช้ผู้เชี่ยวชาญ และงานที่คงอยู่ในพื้นที่ พร้อมเหตุผลและผู้อนุมัติข้อยกเว้น หากแต่ละสาขามีขั้นตอนต่างกัน ให้ตรวจว่าความต่างจำเป็นจริงหรือเกิดจากความเคยชิน อย่ารวมกระบวนการที่ยังไม่มีเจ้าของหรือข้อมูลหลักไม่นิ่ง แล้วคาดหวังว่าระบบใหม่จะแก้ความไม่ชัดเจนทั้งหมด" data-en="Work with repeatable rules, consistent inputs, and sufficient volume is a stronger candidate for sharing than work requiring local judgement. Assess activities rather than moving an entire department as one block. Supplier document checks may be centralised while strategically important sourcing decisions still involve the business. Distinguish standard transactions, specialist advice, and work retained locally, with an owner for exceptions. Where branches use different steps, test whether the differences meet a real need. Moving an unowned process with unstable master data into a new platform rarely resolves the underlying ambiguity.">Work with repeatable rules, consistent inputs, and sufficient volume is a stronger candidate for sharing than work requiring local judgement. Assess activities rather than moving an entire department as one block. Supplier document checks may be centralised while strategically important sourcing decisions still involve the business. Distinguish standard transactions, specialist advice, and work retained locally, with an owner for exceptions. Where branches use different steps, test whether the differences meet a real need. Moving an unowned process with unstable master data into a new platform rarely resolves the underlying ambiguity.</p>
-            <div class="table-wrap">
-              <table>
-                <caption>Illustrative responsibility split</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" data-th="งาน" data-en="Activity">Activity</th>
-                    <th scope="col" data-th="ส่วนกลาง" data-en="Shared team">Shared team</th>
-                    <th scope="col" data-th="หน่วยธุรกิจ" data-en="Business unit">Business unit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td  data-th="เอกสารผู้ขาย" data-en="Supplier documents">Supplier documents</td>
-                    <td  data-th="ตรวจความครบถ้วน" data-en="Check completeness">Check completeness</td>
-                    <td  data-th="ยืนยันความจำเป็น" data-en="Confirm business need">Confirm business need</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="คำขอเร่งด่วน" data-en="Urgent request">Urgent request</td>
-                    <td  data-th="จัดคิวตามเกณฑ์" data-en="Apply priority rules">Apply priority rules</td>
-                    <td  data-th="ยืนยันผลกระทบ" data-en="Confirm impact">Confirm impact</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="ข้อยกเว้น" data-en="Exception">Exception</td>
-                    <td  data-th="บันทึกและติดตาม" data-en="Record and track">Record and track</td>
-                    <td  data-th="ผู้มีอำนาจอนุมัติ" data-en="Authorised approval">Authorised approval</td>
-                  </tr>
-                </tbody>
-              </table>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <h2 id="part-2" data-th="3. กำหนดรายการบริการและสิทธิ์ตัดสินใจ" data-en="3. Define the service catalogue and decision rights">3. Define the service catalogue and decision rights</h2>
-            <p  data-th="รายการบริการต้องบอกว่ารับงานอะไร ไม่รับอะไร ต้องส่งข้อมูลใด และผู้ขอจะรู้สถานะได้อย่างไร กำหนดเจ้าของกระบวนการตลอดเส้นทาง เจ้าของการส่งมอบ และผู้ตัดสินข้อขัดแย้งเมื่อหลายหน่วยมีความเร่งด่วนพร้อมกัน ตกลงระดับบริการตามความสำคัญของงาน เช่น งานที่ทำให้สาขาหยุดดำเนินการควรแยกจากคำขอทั่วไป ระบุจุดเริ่มและจุดหยุดนับเวลาให้ตรวจสอบได้ พร้อมเปิดเผยเวลารอข้อมูลจากผู้ขอ ไม่ใช้การหยุดนาฬิกาเพื่อทำให้ตัวเลขดูดี สำหรับองค์กรไทยหลายบริษัทในกลุ่ม ควรแยกอำนาจอนุมัติของแต่ละนิติบุคคลให้ชัด แม้ใช้ทีมปฏิบัติงานร่วมกัน และกำหนดผู้รับช่วงเมื่อเจ้าของงานไม่อยู่" data-en="A service catalogue must state what is included, excluded, required as input, and visible to the requester. Name the end-to-end process owner, delivery owner, and decision-maker for competing priorities. Differentiate requests that stop a branch operating from routine administration. Define auditable clock-start and clock-stop rules, showing time awaiting requester information rather than using pauses to improve reported results. Thai groups with several legal entities should distinguish each entity&#x27;s approval authority even when processing is shared. Provide deputies so an absent approver does not leave an otherwise standard request without a route forward.">A service catalogue must state what is included, excluded, required as input, and visible to the requester. Name the end-to-end process owner, delivery owner, and decision-maker for competing priorities. Differentiate requests that stop a branch operating from routine administration. Define auditable clock-start and clock-stop rules, showing time awaiting requester information rather than using pauses to improve reported results. Thai groups with several legal entities should distinguish each entity&#x27;s approval authority even when processing is shared. Provide deputies so an absent approver does not leave an otherwise standard request without a route forward.</p>
-            <h2 id="part-3" data-th="4. มองต้นทุนพร้อมคุณภาพและภาระที่ย้ายไป" data-en="4. Measure costs alongside quality and transferred effort">4. Measure costs alongside quality and transferred effort</h2>
-            <p  data-th="การประเมินความคุ้มค่าควรรวมค่าเตรียมข้อมูล ย้ายงาน ฝึกอบรม ระบบ และงานที่ยังต้องทำในหน่วยธุรกิจด้วย ต้นทุนของศูนย์ที่ลดลงอาจมาจากการให้สาขากรอกข้อมูลซ้ำหรือรับภาระตรวจเอกสารมากขึ้น เลือกหน่วยต้นทุนที่เทียบกันได้ เช่น ต่อคำขอที่ดำเนินการสำเร็จ แยกงานง่ายกับงานซับซ้อน และดูคู่กับความถูกต้องตั้งแต่ครั้งแรก ระยะเวลารอ และเรื่องร้องเรียน หากมีการปันต้นทุนกลับ ให้เปิดเผยหลักคิดและวิธีทบทวน ไม่จำเป็นต้องเริ่มจากสูตรละเอียดที่สุด แต่ต้องทำให้หน่วยธุรกิจเข้าใจว่าพฤติกรรมใดส่งผลต่อต้นทุน หลีกเลี่ยงการรับประกันว่าจะประหยัดตามสัดส่วนตายตัวก่อนมีข้อมูลฐานและขอบเขตงานที่ตกลงกัน" data-en="Include data preparation, migration, training, platforms, and work retained in the business when assessing value. Lower centre costs may reflect branches re-entering information or taking on additional checking. Use a comparable unit such as cost per successfully completed request, separating simple and complex cases. Review it alongside first-time accuracy, waiting time, and complaints. If costs are allocated back, explain the allocation basis and review process. A simple transparent starting method is often more useful than an elaborate unexplained formula. Avoid promising a fixed saving percentage before agreeing the baseline, service scope, and effort transferred to other teams.">Include data preparation, migration, training, platforms, and work retained in the business when assessing value. Lower centre costs may reflect branches re-entering information or taking on additional checking. Use a comparable unit such as cost per successfully completed request, separating simple and complex cases. Review it alongside first-time accuracy, waiting time, and complaints. If costs are allocated back, explain the allocation basis and review process. A simple transparent starting method is often more useful than an elaborate unexplained formula. Avoid promising a fixed saving percentage before agreeing the baseline, service scope, and effort transferred to other teams.</p>
-            <aside class="ek-callout">
-              <p class="ek-callout-title" data-th="ข้อคิดสำหรับผู้บริหาร" data-en="Executive note">Executive note</p>
-              <p  data-th="อย่าตัดสินความสำเร็จจากต้นทุนส่วนกลางเพียงจุดเดียว ต้องเห็นภาระที่เหลือกับผู้ขอและผลต่อบริการด้วย" data-en="Assess retained requester effort and service outcomes alongside the central team cost.">Assess retained requester effort and service outcomes alongside the central team cost.</p>
-            </aside>
-            <h2 id="part-4" data-th="5. ทดลองย้ายบริการหนึ่งรายการก่อนขยาย" data-en="5. Pilot one service before expanding">5. Pilot one service before expanding</h2>
-            <p  data-th="เลือกบริการที่มีปริมาณพอให้เรียนรู้และจำกัดผลกระทบได้ ทดลองกับกลุ่มผู้ใช้ที่สะท้อนทั้งสาขาทั่วไปและกรณีซับซ้อน กำหนดผู้ช่วยช่วงเปลี่ยนผ่าน ช่องทางเร่งด่วน และวิธีนำงานกลับไปดำเนินการเมื่อบริการส่วนกลางติดขัด ทดสอบตั้งแต่การส่งคำขอจนถึงการปิดงาน ไม่จบเพียงระบบรับเรื่องใช้ได้ ระหว่างทดลองให้ติดตามงานค้างตามอายุ ข้อผิดพลาด และชั่วโมงที่ผู้ใช้ต้องตามเรื่อง เมื่อพบปัญหาให้แก้กติกาหรือข้อมูลก่อนเพิ่มงานเข้าไปอีก การตัดสินใจขยายควรอาศัยหลักฐานว่าคุณภาพและความต่อเนื่องอยู่ในระดับที่ตกลง ทีมรับงานพร้อม และหน่วยธุรกิจยอมรับภาระงานใหม่ที่เหลืออยู่" data-en="Choose a service with enough volume to learn from and a manageable impact if problems occur. Include typical branches and more complex cases in the pilot. Agree transition support, an urgent escalation route, and a fallback for work that cannot be processed centrally. Test the complete request-to-resolution journey, not just whether a ticket can be opened. Monitor backlog age, defects, and requester chasing effort. Correct rules and data issues before adding volume. Expansion should depend on evidence of agreed quality, continuity, receiving-team capability, and business acceptance of any remaining local responsibilities.">Choose a service with enough volume to learn from and a manageable impact if problems occur. Include typical branches and more complex cases in the pilot. Agree transition support, an urgent escalation route, and a fallback for work that cannot be processed centrally. Test the complete request-to-resolution journey, not just whether a ticket can be opened. Monitor backlog age, defects, and requester chasing effort. Correct rules and data issues before adding volume. Expansion should depend on evidence of agreed quality, continuity, receiving-team capability, and business acceptance of any remaining local responsibilities.</p>
-            <h2 id="part-5" data-th="6. ให้ผู้บริหารตัดสินจากผลบริการจริง" data-en="6. Govern through service outcomes">6. Govern through service outcomes</h2>
-            <p  data-th="ตั้งวงทบทวนที่มีเจ้าของบริการและผู้แทนหน่วยธุรกิจร่วมกันดูปัญหาและตัดสินใจปรับขอบเขต ไม่เปลี่ยนการประชุมเป็นเพียงรายงานว่าปิดเรื่องได้กี่รายการ งานที่ปิดเร็วแต่ผู้ใช้ยังทำงานต่อไม่ได้ไม่ใช่ผลลัพธ์ที่ดี ให้ตรวจตัวอย่างคำขอจริงและติดตามมาตรการแก้ไขจนเห็นผล ที่ปรึกษาการบริหารช่วยวิเคราะห์กิจกรรม ออกแบบอำนาจตัดสินใจ และตรวจความสมเหตุสมผลของประโยชน์ที่คาดหวังได้ แต่ผู้บริหารต้องเป็นเจ้าของการเปลี่ยนแปลงและการยอมรับความเสี่ยงเอง เมื่อขยายบริการ ให้ทบทวนกำลังคน ความรู้ที่ต้องรักษา และความเสี่ยงจากการพึ่งศูนย์เดียว เพื่อให้บริการส่วนกลางเติบโตตามธุรกิจอย่างมีหลักฐานรองรับ" data-en="Create a review forum where service owners and business representatives can resolve problems and adjust scope. Counting closed tickets is insufficient when users still cannot complete their work. Review sample requests and follow corrective actions through to observed improvement. Management consultants can analyse activities, design decision rights, and challenge benefit assumptions; executives remain accountable for the change and its risks. As services expand, reassess capacity, essential expertise, and dependence on a single centre. This makes the shared service an operating capability that can evolve with the business rather than a one-off restructuring exercise.">Create a review forum where service owners and business representatives can resolve problems and adjust scope. Counting closed tickets is insufficient when users still cannot complete their work. Review sample requests and follow corrective actions through to observed improvement. Management consultants can analyse activities, design decision rights, and challenge benefit assumptions; executives remain accountable for the change and its risks. As services expand, reassess capacity, essential expertise, and dependence on a single centre. This makes the shared service an operating capability that can evolve with the business rather than a one-off restructuring exercise.</p>
-            <p  data-th="แนวคิดการเริ่มจากผู้ใช้และความรับผิดชอบด้านผลบริการสอดคล้องกับหลักการออกแบบบริการส่วนกลางของรัฐบาลสหราชอาณาจักร ใช้เป็นแนวเทียบเคียงและปรับให้เหมาะกับบริบทองค์กรไทย" data-en="The focus on user needs and service accountability is consistent with UK government shared services design principles; adapt the approach to the Thai enterprise context.">The focus on user needs and service accountability is consistent with UK government shared services design principles; adapt the approach to the Thai enterprise context.</p>
-            <p><a href="https://www.gov.uk/government/publications/a-shared-services-strategy-for-government/design-principles-summary" data-th="อ่านหลักการออกแบบบริการส่วนกลางจาก GOV.UK" data-en="Read GOV.UK shared services design principles">Read GOV.UK shared services design principles</a></p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white" data-th="ออกแบบบริการส่วนกลางให้ตอบโจทย์ธุรกิจ" data-en="Design shared services around business needs">Design shared services around business needs</h2>
-              <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../management-consulting.html" data-th="บริการที่ปรึกษาการบริหาร" data-en="Explore Management Consulting">Explore Management Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">Contact us</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently asked questions">Frequently asked questions</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="บริการส่วนกลางเหมาะกับองค์กรขนาดใด" data-en="What size of organisation suits shared services?">What size of organisation suits shared services?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่มีจำนวนพนักงานตายตัว ให้ดูปริมาณงานซ้ำ ความคล้ายของกระบวนการ และความพร้อมด้านข้อมูล หากงานน้อยหรือแตกต่างมาก อาจเริ่มจากมาตรฐานร่วมโดยยังไม่ย้ายทีม" data-en="There is no fixed headcount threshold. Assess repeated volume, process similarity, and data readiness. With low volume or major differences, shared standards may be a better first step than moving teams.">There is no fixed headcount threshold. Assess repeated volume, process similarity, and data readiness. With low volume or major differences, shared standards may be a better first step than moving teams.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="บริการส่วนกลางต้องจ้างบริษัทภายนอกหรือไม่" data-en="Does shared services require outsourcing?">Does shared services require outsourcing?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่จำเป็น องค์กรอาจใช้ทีมภายใน ผู้ให้บริการภายนอก หรือรูปแบบผสม โดยต้องกำหนดเจ้าของบริการ อำนาจตัดสินใจ และการเข้าถึงข้อมูลให้เหมาะกับแต่ละแบบ" data-en="No. Delivery may be internal, external, or mixed. Each option still needs service ownership, decision rights, appropriate data access, and a clear route for resolving issues.">No. Delivery may be internal, external, or mixed. Each option still needs service ownership, decision rights, appropriate data access, and a clear route for resolving issues.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ควรเริ่มจากระบบใหม่หรือออกแบบกระบวนการก่อน" data-en="Should the organisation buy a platform first?">Should the organisation buy a platform first?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ควรตกลงปัญหา ขอบเขตบริการ และความรับผิดชอบก่อน แล้วจึงเลือกเครื่องมือที่รองรับ การซื้อระบบก่อนอาจทำให้ต้องปรับงานตามข้อจำกัดที่ไม่ตรงความต้องการ" data-en="Agree the problem, service boundaries, and responsibilities first, then choose supporting tools. Buying a platform too early can lock the service into assumptions that do not match user needs.">Agree the problem, service boundaries, and responsibilities first, then choose supporting tools. Buying a platform too early can lock the service into assumptions that do not match user needs.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="จะรู้ได้อย่างไรว่าการรวมงานคุ้มค่า" data-en="How can leaders assess whether centralisation is worthwhile?">How can leaders assess whether centralisation is worthwhile?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เทียบต้นทุนรวมและคุณภาพกับข้อมูลก่อนเปลี่ยน รวมภาระที่ยังอยู่กับสาขา ค่าเปลี่ยนผ่าน และข้อผิดพลาด ไม่ดูเฉพาะงบประมาณของทีมส่วนกลางที่ลดลง" data-en="Compare total effort, transition costs, service quality, and errors against the baseline, including work retained by branches. A lower central budget alone does not establish value.">Compare total effort, transition costs, service quality, and errors against the baseline, including work retained by branches. A lower central budget alone does not establish value.</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="หากทดลองแล้วบริการช้าลงควรทำอย่างไร" data-en="What if the pilot makes the service slower?">What if the pilot makes the service slower?</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="แยกเวลารอและเวลาทำงาน ตรวจข้อมูลเข้า กติกา และกำลังคน แล้วแก้สาเหตุก่อนขยาย หากผลกระทบเกินเกณฑ์ที่ตกลง ให้ใช้แผนสำรองและทบทวนขอบเขตบริการ" data-en="Separate waiting from processing time and investigate inputs, rules, and capacity. Fix the cause before expanding; use the agreed fallback if impact exceeds the pilot&#x27;s limits.">Separate waiting from processing time and investigate inputs, rules, and capacity. Fix the cause before expanding; use the agreed fallback if impact exceeds the pilot&#x27;s limits.</p>
-                </details>
+            <div class="article-prose space-y-6">
+              <p>Centralising procurement, HR, finance operations, or technology support can reduce duplication. An organisation chart alone will not improve service. This framework helps leaders decide what to share and how to preserve responsiveness for business units.</p>
+              <aside class="ek-takeaways">
+                <p>Key takeaways</p>
+                <ul>
+                  <li>Design services and accountability before moving teams; measure cost with quality and pilot before expanding.</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>In this article</p>
+                <ol>
+                  <li><a href="#part-0">Start with the internal customer&#x27;s problem</a></li>
+                  <li><a href="#part-1">Select work using explicit conditions</a></li>
+                  <li><a href="#part-2">Define the service catalogue and decision rights</a></li>
+                  <li><a href="#part-3">Measure costs alongside quality and transferred effort</a></li>
+                  <li><a href="#part-4">Pilot one service before expanding</a></li>
+                  <li><a href="#part-5">Govern through service outcomes</a></li>
+                </ol>
+              </nav>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">Shared services design sequence</figcaption>
+                <svg viewBox="0 0 720 140" width="720" height="140" role="img" aria-label="Map work, define the service, pilot, and review"><rect x="5" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="84" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">1</text><text x="84" y="82" text-anchor="middle" fill="#0f172a" font-size="14">Map work</text><path d="M 166 68 L 182 68 M 177 63 L 182 68 L 177 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="185" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="264" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">2</text><text x="264" y="82" text-anchor="middle" fill="#0f172a" font-size="14">Define service</text><path d="M 346 68 L 362 68 M 357 63 L 362 68 L 357 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="365" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="444" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">3</text><text x="444" y="82" text-anchor="middle" fill="#0f172a" font-size="14">Pilot</text><path d="M 526 68 L 542 68 M 537 63 L 542 68 L 537 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="545" y="24" width="158" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="624" y="51" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="700">4</text><text x="624" y="82" text-anchor="middle" fill="#0f172a" font-size="14">Review</text></svg>
+              </figure>
+              <h2 id="part-0">1. Start with the internal customer&#x27;s problem</h2>
+              <p>Trace real work from request to outcome before establishing a shared service centre. A branch needs a new employee ready for opening day, rather than merely a ticket number from HR. Measure request volumes, waiting time, returned submissions, and off-system chasing by request type and peak period. An overall average can hide problems affecting small branches or accounting close. Interview requesters and delivery staff to distinguish incomplete information, unclear rules, and capacity constraints. Agree the problem and the target outcome before treating headcount reduction as the primary success measure.</p>
+              <h2 id="part-1">2. Select work using explicit conditions</h2>
+              <p>Work with repeatable rules, consistent inputs, and sufficient volume is a stronger candidate for sharing than work requiring local judgement. Assess activities rather than moving an entire department as one block. Supplier document checks may be centralised while strategically important sourcing decisions still involve the business. Distinguish standard transactions, specialist advice, and work retained locally, with an owner for exceptions. Where branches use different steps, test whether the differences meet a real need. Moving an unowned process with unstable master data into a new platform rarely resolves the underlying ambiguity.</p>
+              <div class="table-wrap">
+                <table>
+                  <caption>Illustrative responsibility split</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Activity</th>
+                      <th scope="col">Shared team</th>
+                      <th scope="col">Business unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Supplier documents</td>
+                      <td>Check completeness</td>
+                      <td>Confirm business need</td>
+                    </tr>
+                    <tr>
+                      <td>Urgent request</td>
+                      <td>Apply priority rules</td>
+                      <td>Confirm impact</td>
+                    </tr>
+                    <tr>
+                      <td>Exception</td>
+                      <td>Record and track</td>
+                      <td>Authorised approval</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p  data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">Related articles</p>
-              <ul>
-                <li><a href="operating-model-strategy-execution.html" data-th="Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร" data-en="What Is an Operating Model and How Does It Help Execute Strategy?">What Is an Operating Model and How Does It Help Execute Strategy?</a></li>
-                <li><a href="strategy-execution-decision-cadence.html" data-th="Management Consulting: กำหนดจังหวะตัดสินใจให้กลยุทธ์เดินหน้า" data-en="Management Consulting: A Decision Cadence That Keeps Strategy Moving">Management Consulting: A Decision Cadence That Keeps Strategy Moving</a></li>
-                <li><a href="digital-product-operating-model.html" data-th="Digital Product Operating Model: ทำให้ผลิตภัณฑ์ดิจิทัลสร้างคุณค่าต่อเนื่องหลังเปิดใช้" data-en="Digital Product Operating Model: Sustaining Value After Digital Products Go Live">Digital Product Operating Model: Sustaining Value After Digital Products Go Live</a></li>
-              </ul>
-            </nav>
+              <h2 id="part-2">3. Define the service catalogue and decision rights</h2>
+              <p>A service catalogue must state what is included, excluded, required as input, and visible to the requester. Name the end-to-end process owner, delivery owner, and decision-maker for competing priorities. Differentiate requests that stop a branch operating from routine administration. Define auditable clock-start and clock-stop rules, showing time awaiting requester information rather than using pauses to improve reported results. Thai groups with several legal entities should distinguish each entity&#x27;s approval authority even when processing is shared. Provide deputies so an absent approver does not leave an otherwise standard request without a route forward.</p>
+              <h2 id="part-3">4. Measure costs alongside quality and transferred effort</h2>
+              <p>Include data preparation, migration, training, platforms, and work retained in the business when assessing value. Lower centre costs may reflect branches re-entering information or taking on additional checking. Use a comparable unit such as cost per successfully completed request, separating simple and complex cases. Review it alongside first-time accuracy, waiting time, and complaints. If costs are allocated back, explain the allocation basis and review process. A simple transparent starting method is often more useful than an elaborate unexplained formula. Avoid promising a fixed saving percentage before agreeing the baseline, service scope, and effort transferred to other teams.</p>
+              <aside class="ek-callout">
+                <p class="ek-callout-title">Executive note</p>
+                <p>Assess retained requester effort and service outcomes alongside the central team cost.</p>
+              </aside>
+              <h2 id="part-4">5. Pilot one service before expanding</h2>
+              <p>Choose a service with enough volume to learn from and a manageable impact if problems occur. Include typical branches and more complex cases in the pilot. Agree transition support, an urgent escalation route, and a fallback for work that cannot be processed centrally. Test the complete request-to-resolution journey, not just whether a ticket can be opened. Monitor backlog age, defects, and requester chasing effort. Correct rules and data issues before adding volume. Expansion should depend on evidence of agreed quality, continuity, receiving-team capability, and business acceptance of any remaining local responsibilities.</p>
+              <h2 id="part-5">6. Govern through service outcomes</h2>
+              <p>Create a review forum where service owners and business representatives can resolve problems and adjust scope. Counting closed tickets is insufficient when users still cannot complete their work. Review sample requests and follow corrective actions through to observed improvement. Management consultants can analyse activities, design decision rights, and challenge benefit assumptions; executives remain accountable for the change and its risks. As services expand, reassess capacity, essential expertise, and dependence on a single centre. This makes the shared service an operating capability that can evolve with the business rather than a one-off restructuring exercise.</p>
+              <p>The focus on user needs and service accountability is consistent with UK government shared services design principles; adapt the approach to the Thai enterprise context.</p>
+              <p><a href="https://www.gov.uk/government/publications/a-shared-services-strategy-for-government/design-principles-summary">Read GOV.UK shared services design principles</a></p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">Design shared services around business needs</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../management-consulting.html">Explore Management Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Contact us</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">Frequently asked questions</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">What size of organisation suits shared services?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">There is no fixed headcount threshold. Assess repeated volume, process similarity, and data readiness. With low volume or major differences, shared standards may be a better first step than moving teams.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">Does shared services require outsourcing?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">No. Delivery may be internal, external, or mixed. Each option still needs service ownership, decision rights, appropriate data access, and a clear route for resolving issues.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">Should the organisation buy a platform first?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Agree the problem, service boundaries, and responsibilities first, then choose supporting tools. Buying a platform too early can lock the service into assumptions that do not match user needs.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">How can leaders assess whether centralisation is worthwhile?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Compare total effort, transition costs, service quality, and errors against the baseline, including work retained by branches. A lower central budget alone does not establish value.</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">What if the pilot makes the service slower?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Separate waiting from processing time and investigate inputs, rules, and capacity. Fix the cause before expanding; use the agreed fallback if impact exceeds the pilot&#x27;s limits.</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>Related articles</p>
+                <ul>
+                  <li><a href="operating-model-strategy-execution.html">What Is an Operating Model and How Does It Help Execute Strategy?</a></li>
+                  <li><a href="strategy-execution-decision-cadence.html">Management Consulting: A Decision Cadence That Keeps Strategy Moving</a></li>
+                  <li><a href="digital-product-operating-model.html">Digital Product Operating Model: Sustaining Value After Digital Products Go Live</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
@@ -382,7 +363,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -391,32 +372,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../services.html">Services</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../cookie-policy.html">Cookie Policy</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

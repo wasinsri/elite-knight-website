@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     expected_rules = (
-        ".ek-site .article-cta > a:first-of-type { background: #2dd4bf; border: 1px solid #5eead4; color: #073b37; }",
-        ".ek-site .article-cta > a:first-of-type:hover { background: #5eead4; color: #062f2c; }",
-        ".ek-site .article-cta > a:last-of-type { background: #fff; border: 1px solid #fff; color: #0d4f48; }",
-        ".ek-site .article-cta > a:last-of-type:hover { background: #ccfbf1; border-color: #ccfbf1; color: #064e3b; }",
+        ".ek-site .article-cta > a:first-of-type { background: var(--ek-teal-400); border: 1px solid var(--ek-teal-300); color: #073b37; }",
+        ".ek-site .article-cta > a:first-of-type:hover { background: var(--ek-teal-300); color: #062f2c; }",
+        ".ek-site .article-cta > a:last-of-type { background: var(--ek-white); border: 1px solid var(--ek-white); color: #0d4f48; }",
+        ".ek-site .article-cta > a:last-of-type:hover { background: var(--ek-teal-100); border-color: var(--ek-teal-100); color: #064e3b; }",
     )
     for rule in expected_rules:
         assert rule in css, f"missing article CTA contrast rule: {rule}"

@@ -22,34 +22,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -225,29 +203,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-inner ek-category-landing">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link active text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link active text-sm font-semibold" href="insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link active font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">Home</a>
+          <a class="nav-link font-semibold" href="about.html">About</a>
+          <a class="nav-link font-semibold" href="services.html">Services</a>
+          <a class="nav-link active font-semibold" href="insights.html" aria-current="page">Insights</a>
+          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -289,31 +267,31 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data dashboard on screen" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Data &amp; AI · 10 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-governance-ai.html" data-th="Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้" data-en="Good Data Governance Is the Starting Point for Trustworthy AI">Good Data Governance Is the Starting Point for Trustworthy AI</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="Data Governance ไม่ใช่เรื่องของฝ่าย IT เท่านั้น แต่เป็นรากฐานของ AI ที่เชื่อถือได้" data-en="Data Governance extends beyond IT: it is a foundation for trustworthy AI.">Data Governance extends beyond IT: it is a foundation for trustworthy AI.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-governance-ai.html">Good Data Governance Is the Starting Point for Trustworthy AI</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Data Governance extends beyond IT: it is a foundation for trustworthy AI.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data+Governance+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-governance-ai.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-governance-ai.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Checklist on a clipboard beside a laptop" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Generative AI · 11 นาที" data-en="Generative AI · 11 min">Generative AI · 11 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/generative-ai-enterprise-safety-checklist.html" data-th="Generative AI ในองค์กรไทย: Checklist ก่อนเริ่มใช้ Copilot, Chatbot และ Knowledge Assistant อย่างปลอดภัย" data-en="Generative AI in Thai Organizations: A Safety Checklist for Copilots, Chatbots, and Knowledge Assistants">Generative AI in Thai Organizations: A Safety Checklist for Copilots, Chatbots, and Knowledge Assistants</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="เช็กความพร้อมด้านข้อมูล ความปลอดภัย และ governance ก่อนใช้ Copilot, chatbot และ knowledge assistant" data-en="Check data, security, and governance readiness before using copilots, chatbots, and knowledge assistants.">Check data, security, and governance readiness before using copilots, chatbots, and knowledge assistants.</p>
+                <p class="article-meta">Generative AI · 11 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/generative-ai-enterprise-safety-checklist.html">Generative AI in Thai Organizations: A Safety Checklist for Copilots, Chatbots, and Knowledge Assistants</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Check data, security, and governance readiness before using copilots, chatbots, and knowledge assistants.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Generative+AI+Enterprise+Safety+Checklist&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/generative-ai-enterprise-safety-checklist.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/generative-ai-enterprise-safety-checklist.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -321,15 +299,15 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Secure enterprise data and artificial intelligence" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">AI Governance · 10 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/pdpa-generative-ai-enterprise.html" data-th="PDPA กับ Generative AI ในองค์กร: ใช้ข้อมูลอย่างไรให้รอบคอบ" data-en="PDPA and Generative AI: Using Enterprise Data Responsibly">PDPA and Generative AI: Using Enterprise Data Responsibly</a></h3>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/pdpa-generative-ai-enterprise.html">PDPA and Generative AI: Using Enterprise Data Responsibly</a></h3>
                 <p class="mt-3 text-sm leading-6 text-slate-700">A framework for using generative AI while protecting personal data, security, and accountability.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=PDPA%20and%20Generative%20AI%3A%20Using%20Enterprise%20Data%20Responsibly&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/pdpa-generative-ai-enterprise.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/pdpa-generative-ai-enterprise.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -337,31 +315,31 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Printed analysis chart with a pen, ready for assessment" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">AI Governance · 11 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-risk-assessment-use-case.html" data-th="AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง" data-en="What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment">What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment</a></h3>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-risk-assessment-use-case.html">What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment</a></h3>
                 <p class="mt-3 text-sm leading-6 text-slate-700">How to tier AI use cases and set proportionate governance controls.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=What%20Is%20an%20AI%20Risk%20Assessment%3F%20Evaluate%20Use%20Cases%20Before%20Deployment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-risk-assessment-use-case.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-risk-assessment-use-case.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Leadership team discussing AI governance and enterprise risk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="AI Governance · 12 นาที" data-en="AI Governance · 12 min">AI Governance · 12 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-governance-thailand-getting-started.html" data-th="AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร" data-en="What Is AI Governance and How Should Thai Organizations Get Started?">What Is AI Governance and How Should Thai Organizations Get Started?</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางเริ่มต้น 90 วัน ตั้งแต่ AI inventory การแบ่งระดับความเสี่ยง บทบาท นโยบาย และการติดตามผล" data-en="A practical 90-day plan covering AI inventory, risk tiers, roles, policies, and monitoring.">A practical 90-day plan covering AI inventory, risk tiers, roles, policies, and monitoring.</p>
+                <p class="article-meta">AI Governance · 12 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-governance-thailand-getting-started.html">What Is AI Governance and How Should Thai Organizations Get Started?</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical 90-day plan covering AI inventory, risk tiers, roles, policies, and monitoring.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-governance-thailand-getting-started.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-governance-thailand-getting-started.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -369,63 +347,63 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Digital governance and artificial intelligence network visual" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">AI Governance · 9 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-iec-42001-ai-management-system.html" data-th="ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ" data-en="ISO/IEC 42001: A new standard for trustworthy enterprise AI">ISO/IEC 42001: A new standard for trustworthy enterprise AI</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="มาตรฐานระบบบริหารจัดการ AI สำหรับองค์กรที่ต้องการใช้ AI อย่างปลอดภัย โปร่งใส และตรวจสอบได้" data-en="An AI management system standard for organizations seeking safe, transparent, and auditable use of AI.">An AI management system standard for organizations seeking safe, transparent, and auditable use of AI.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: A new standard for trustworthy enterprise AI</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">An AI management system standard for organizations seeking safe, transparent, and auditable use of AI.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+42001+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/iso-iec-42001-ai-management-system.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/iso-iec-42001-ai-management-system.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Combination padlock on a keyboard, representing information security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity · 12 นาที" data-en="Cybersecurity · 12 min">Cybersecurity · 12 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-27001-gap-assessment.html" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางประเมินความพร้อม จัดลำดับช่องว่างตามความเสี่ยง และวาง roadmap สู่ ISMS ที่ใช้งานได้จริง" data-en="Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.">Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.</p>
+                <p class="article-meta">Cybersecurity · 12 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+27001+Gap+Assessment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/iso-27001-gap-assessment.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/iso-27001-gap-assessment.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Consultant presenting a plan to a business team at a whiteboard" data-alt-th="ที่ปรึกษานำเสนอแผนงานให้ทีมธุรกิจหน้ากระดาน" data-alt-en="Consultant presenting a plan to a business team at a whiteboard" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Consultant presenting a plan to a business team at a whiteboard" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="AI Consulting · 11 นาที" data-en="AI Consulting · 11 min">AI Consulting · 11 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-consultant-business-outcomes.html" data-th="AI Consultant ช่วยองค์กรไทยเปลี่ยนจากการทดลองสู่ผลลัพธ์ธุรกิจอย่างไร" data-en="AI Consultant: Turning Enterprise AI Experiments into Business Outcomes">AI Consultant: Turning Enterprise AI Experiments into Business Outcomes</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางเลือก use case สร้างรากฐานข้อมูล กำกับความเสี่ยง และวัดผล AI ให้พร้อมขยายในองค์กร" data-en="How to select use cases, build data foundations, govern risk, and measure AI value before enterprise scale-up.">How to select use cases, build data foundations, govern risk, and measure AI value before enterprise scale-up.</p>
+                <p class="article-meta">AI Consulting · 11 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-consultant-business-outcomes.html">AI Consultant: Turning Enterprise AI Experiments into Business Outcomes</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">How to select use cases, build data foundations, govern risk, and measure AI value before enterprise scale-up.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=How%20an%20AI%20Consultant%20Turns%20Enterprise%20Experiments%20into%20Business%20Outcomes&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-consultant-business-outcomes.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-consultant-business-outcomes.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Cross-functional workshop designing an AI operating model" data-alt-th="เวิร์กช็อปทีมข้ามสายงานเพื่อออกแบบ AI Operating Model" data-alt-en="Cross-functional workshop designing an AI operating model" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Cross-functional workshop designing an AI operating model" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="AI Consulting · 8 นาที" data-en="AI Consulting · 8 min">AI Consulting · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-operating-model-thailand.html" data-th="AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง" data-en="AI Operating Model: How Thai Organizations Turn AI into Results">AI Operating Model: How Thai Organizations Turn AI into Results</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางกำหนดบทบาท decision rights และจังหวะการทำงาน เพื่อเปลี่ยน AI pilot เป็นผลลัพธ์ที่ขยายได้" data-en="A practical way to define roles, decision rights, and delivery cadence so AI pilots become scalable outcomes.">A practical way to define roles, decision rights, and delivery cadence so AI pilots become scalable outcomes.</p>
+                <p class="article-meta">AI Consulting · 8 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-operating-model-thailand.html">AI Operating Model: How Thai Organizations Turn AI into Results</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical way to define roles, decision rights, and delivery cadence so AI pilots become scalable outcomes.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Operating+Model&amp;url=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-operating-model-thailand.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-operating-model-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -433,175 +411,175 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing an AI vendor proposal" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Data &amp; AI · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-vendor-due-diligence-thailand.html" data-th="ประเมินผู้ให้บริการ AI ก่อนซื้อ: คู่มือ Due Diligence สำหรับองค์กรไทย" data-en="AI Vendor Due Diligence: A Practical Guide for Thai Enterprises">AI Vendor Due Diligence: A Practical Guide for Thai Enterprises</a></h3>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-vendor-due-diligence-thailand.html">AI Vendor Due Diligence: A Practical Guide for Thai Enterprises</a></h3>
                 <p class="mt-3 text-sm leading-6 text-slate-700">Seven questions procurement, business, data, and risk teams should answer together before adopting a third-party AI system.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-vendor-due-diligence-thailand.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-vendor-due-diligence-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red padlock on a keyboard, representing protection of critical systems" data-alt-th="แม่กุญแจสีแดงบนแป้นพิมพ์ สื่อถึงการปกป้องระบบสำคัญ" data-alt-en="Red padlock on a keyboard, representing protection of critical systems" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red padlock on a keyboard, representing protection of critical systems" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity Consulting · 9 นาที" data-en="Cybersecurity Consulting · 9 min">Cybersecurity Consulting · 9 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html" data-th="Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก" data-en="Cybersecurity Consulting: Executive Priorities for the First 90 Days">Cybersecurity Consulting: Executive Priorities for the First 90 Days</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบ 90 วันสำหรับผู้บริหาร: จัดลำดับบริการสำคัญ กำหนดเจ้าของความเสี่ยง ทดสอบมาตรการ และติดตามหลักฐานการลดความเสี่ยง" data-en="An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction">An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction</p>
+                <p class="article-meta">Cybersecurity Consulting · 9 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html">Cybersecurity Consulting: Executive Priorities for the First 90 Days</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity%20Consulting%3A%2090-Day%20Executive%20Priorities%20for%20Thai%20Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-consulting-executive-priorities.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/cybersecurity-consulting-executive-priorities.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Signing an agreement document" data-alt-th="การลงนามในเอกสารข้อตกลงร่วมกัน" data-alt-en="Signing an agreement document" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Signing an agreement document" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Data &amp; AI · 9 นาที" data-en="Data &amp; AI · 9 min">Data &amp; AI · 9 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-contracts-thailand.html" data-th="Data Contract สำหรับองค์กรไทย: ลดปัญหาข้อมูลคลาดเคลื่อนระหว่างทีม" data-en="Data Contracts for Thai Enterprises: Align Teams on Trusted Data">Data Contracts for Thai Enterprises: Align Teams on Trusted Data</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางกำหนดความหมาย คุณภาพ และระดับบริการข้อมูลร่วมกันระหว่างทีม" data-en="Align teams on data meaning, quality, service levels, and change management.">Align teams on data meaning, quality, service levels, and change management.</p>
+                <p class="article-meta">Data &amp; AI · 9 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-contracts-thailand.html">Data Contracts for Thai Enterprises: Align Teams on Trusted Data</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Align teams on data meaning, quality, service levels, and change management.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-contracts-thailand.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-contracts-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Working group meeting around a conference table to make decisions" data-alt-th="คณะทำงานประชุมร่วมกันที่โต๊ะประชุมเพื่อตัดสินใจ" data-alt-en="Working group meeting around a conference table to make decisions" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Working group meeting around a conference table to make decisions" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Data Governance · 12 นาที" data-en="Data Governance · 12 min">Data Governance · 12 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-governance-decision-rights.html" data-th="Data Governance Decision Rights: ใครตัดสินใจเรื่องข้อมูล และตัดสินใจอย่างไรให้ธุรกิจเดินหน้า" data-en="Data Governance Decision Rights: Who Decides About Data and How to Keep the Business Moving">Data Governance Decision Rights: Who Decides About Data and How to Keep the Business Moving</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="วิธีออกแบบสิทธิ์ตัดสินใจเรื่องข้อมูลให้เจ้าของธุรกิจ ทีมข้อมูล และผู้กำกับดูแลทำงานร่วมกันได้ โดยไม่สร้างคณะกรรมการที่ช้าเกินจำเป็น" data-en="How to design data decision rights so business owners, data teams, and governance leaders work together without creating unnecessary committee delay.">How to design data decision rights so business owners, data teams, and governance leaders work together without creating unnecessary committee delay.</p>
+                <p class="article-meta">Data Governance · 12 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-governance-decision-rights.html">Data Governance Decision Rights: Who Decides About Data and How to Keep the Business Moving</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">How to design data decision rights so business owners, data teams, and governance leaders work together without creating unnecessary committee delay.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data%20Governance%20Decision%20Rights%3A%20Who%20Decides%20About%20Data%20and%20How%20to%20Keep%20the%20Business%20Moving&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-governance-decision-rights.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-governance-decision-rights.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data quality dashboard used to prepare enterprise data for AI" data-alt-th="แดชบอร์ดคุณภาพข้อมูลสำหรับเตรียมความพร้อม AI" data-alt-en="Data quality dashboard used to prepare enterprise data for AI" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data quality dashboard used to prepare enterprise data for AI" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Data Governance · 8 นาที" data-en="Data Governance · 8 min">Data Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-quality-ai-readiness-90-day-plan.html" data-th="Data Quality สำหรับ AI: แผน 90 วันเตรียมข้อมูลให้พร้อมใช้" data-en="Data Quality for AI: A 90-Day Readiness Plan">Data Quality for AI: A 90-Day Readiness Plan</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แผน 90 วันเพื่อจัดลำดับข้อมูลสำคัญ ตั้งเจ้าของและกฎคุณภาพ พร้อมเชื่อมการปรับปรุงข้อมูลกับผลลัพธ์ AI" data-en="A 90-day plan to prioritize critical data, define ownership and quality rules, and connect data improvements to AI outcomes.">A 90-day plan to prioritize critical data, define ownership and quality rules, and connect data improvements to AI outcomes.</p>
+                <p class="article-meta">Data Governance · 8 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-quality-ai-readiness-90-day-plan.html">Data Quality for AI: A 90-Day Readiness Plan</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A 90-day plan to prioritize critical data, define ownership and quality rules, and connect data improvements to AI outcomes.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data+Quality+for+AI&amp;url=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-quality-ai-readiness-90-day-plan.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-quality-ai-readiness-90-day-plan.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team collaborating on data stewardship" data-alt-th="ทีมธุรกิจร่วมกันวางแผนและกำกับดูแลข้อมูล" data-alt-en="Business team collaborating on data stewardship" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team collaborating on data stewardship" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Data Governance · 12 นาที" data-en="Data Governance · 12 min">Data Governance · 12 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-stewardship-operating-model.html" data-th="Data Stewardship Operating Model: กำหนดเจ้าของข้อมูลให้ทำงานได้จริง" data-en="Data Stewardship Operating Model: Clear Ownership for Reliable Enterprise Data">Data Stewardship Operating Model: Clear Ownership for Reliable Enterprise Data</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางออกแบบ Data Stewardship Operating Model สำหรับองค์กรไทย ตั้งแต่บทบาท Data Owner และ Data Steward สิทธิ์ตัดสินใจ เวิร์กโฟลว์ ไปจนถึงแผนเริ่มต้น 90 วัน" data-en="A practical Data Stewardship Operating Model for Thai enterprises, covering Data Owner and Data Steward roles, decision rights, workflows, measures, and a 90-day launch.">A practical Data Stewardship Operating Model for Thai enterprises, covering Data Owner and Data Steward roles, decision rights, workflows, measures, and a 90-day launch.</p>
+                <p class="article-meta">Data Governance · 12 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-stewardship-operating-model.html">Data Stewardship Operating Model: Clear Ownership for Reliable Enterprise Data</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical Data Stewardship Operating Model for Thai enterprises, covering Data Owner and Data Steward roles, decision rights, workflows, measures, and a 90-day launch.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-stewardship-operating-model.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-stewardship-operating-model.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing access and security controls" data-alt-th="ทีมงานองค์กรทบทวนสิทธิ์การเข้าถึงและความปลอดภัย" data-alt-en="Business team reviewing access and security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing access and security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity Consulting · 12 นาที" data-en="Cybersecurity Consulting · 12 min">Cybersecurity Consulting · 12 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/identity-access-management-enterprise.html" data-th="Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย" data-en="Identity and Access Management: A Practical Roadmap for Thai Enterprises">Identity and Access Management: A Practical Roadmap for Thai Enterprises</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews." data-en="A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews.">A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews.</p>
+                <p class="article-meta">Cybersecurity Consulting · 12 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/identity-access-management-enterprise.html">Identity and Access Management: A Practical Roadmap for Thai Enterprises</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/identity-access-management-enterprise.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/identity-access-management-enterprise.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Line chart on a screen showing ongoing performance monitoring" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="AI Governance · 8 นาที" data-en="AI Governance · 8 min">AI Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-model-governance-monitoring.html" data-th="AI Model Governance: กำกับการเปลี่ยนแปลงและติดตามผลอย่างไร" data-en="AI Model Governance: How to Govern Change and Ongoing Monitoring">AI Model Governance: How to Govern Change and Ongoing Monitoring</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางกำกับการเปลี่ยนแปลงโมเดล AI และติดตามผลการใช้งานอย่างต่อเนื่อง" data-en="A practical approach to govern model changes and monitor AI use over time.">A practical approach to govern model changes and monitor AI use over time.</p>
+                <p class="article-meta">AI Governance · 8 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-model-governance-monitoring.html">AI Model Governance: How to Govern Change and Ongoing Monitoring</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical approach to govern model changes and monitor AI use over time.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-model-governance-monitoring.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-model-governance-monitoring.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red and green candlesticks showing changes over time" data-alt-th="กราฟแท่งเทียนสีแดงและเขียวแสดงการเปลี่ยนแปลงของตัวเลขตามเวลา" data-alt-en="Red and green candlesticks showing changes over time" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red and green candlesticks showing changes over time" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="AI Governance · 8 นาที" data-en="AI Governance · 8 min">AI Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-governance-assurance-metrics.html" data-th="AI Governance Metrics: วัดผลการกำกับ AI ให้ผู้บริหารตัดสินใจได้" data-en="AI Governance Metrics: Executive Measures for Accountable AI">AI Governance Metrics: Executive Measures for Accountable AI</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางกำกับการเปลี่ยนแปลงโมเดล AI และติดตามผลการใช้งานอย่างต่อเนื่อง" data-en="A practical approach to govern model changes and monitor AI use over time.">A practical approach to govern model changes and monitor AI use over time.</p>
+                <p class="article-meta">AI Governance · 8 min</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-governance-assurance-metrics.html">AI Governance Metrics: Executive Measures for Accountable AI</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical approach to govern model changes and monitor AI use over time.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-governance-assurance-metrics.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-governance-assurance-metrics.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" loading="lazy" decoding="async" alt="Checking figures on paper using a phone calculator" data-alt-th="ตรวจตัวเลขในเอกสารด้วยเครื่องคิดเลขบนโทรศัพท์" data-alt-en="Checking figures on paper using a phone calculator" srcset="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" loading="lazy" decoding="async" alt="Checking figures on paper using a phone calculator" srcset="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Data Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-quality-issue-management.html" data-th="จัดการปัญหาข้อมูลให้แก้ถึงต้นเหตุ" data-en="Data Quality Issues: Fix the Root Cause">Data Quality Issues: Fix the Root Cause</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทาง Data Governance สำหรับองค์กรไทย ตั้งเจ้าของปัญหาข้อมูล จัดระดับผลกระทบ และยืนยันผลแก้ไขก่อนปิดงาน" data-en="A Data Governance approach for Thai enterprises to assign data issue owners, prioritize business impact, and verify fixes before closure.">A Data Governance approach for Thai enterprises to assign data issue owners, prioritize business impact, and verify fixes before closure.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/data-quality-issue-management.html">Data Quality Issues: Fix the Root Cause</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A Data Governance approach for Thai enterprises to assign data issue owners, prioritize business impact, and verify fixes before closure.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-quality-issue-management.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/data-quality-issue-management.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" loading="lazy" decoding="async" alt="A team working in an office with a glass meeting room" data-alt-th="ทีมงานในสำนักงานที่มีห้องประชุมกระจก" data-alt-en="A team working in an office with a glass meeting room" srcset="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" loading="lazy" decoding="async" alt="A team working in an office with a glass meeting room" srcset="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">AI Consulting · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-pilot-scale-decision.html" data-th="ทดลอง AI แล้วจะตัดสินใจขยายผลอย่างไร" data-en="AI Pilots: Decide When to Scale">AI Pilots: Decide When to Scale</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางประเมินโครงการทดลอง AI สำหรับองค์กรไทย ตั้งเกณฑ์คุณภาพ การใช้งาน ต้นทุน และความเสี่ยงก่อนตัดสินใจขยาย ปรับ หรือหยุด พร้อมหลักฐานที่ผู้บริหารใช้ตัดสินใจได้" data-en="A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-pilot-scale-decision.html">AI Pilots: Decide When to Scale</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-pilot-scale-decision.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-pilot-scale-decision.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -609,15 +587,15 @@
               <img class="h-48 w-full object-cover" width="900" height="506" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" alt="A hand writing a checklist in a notebook" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Data Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/business-glossary-metric-definitions.html" data-th="Data Governance: ตกลงนิยามตัวชี้วัดก่อนสร้างรายงานและ AI" data-en="Data Governance: Agree Metric Definitions Before Dashboards and AI">Data Governance: Agree Metric Definitions Before Dashboards and AI</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทาง Data Governance สำหรับองค์กรไทย สร้างคลังนิยามธุรกิจที่ผูกกับสูตร แหล่งข้อมูล เจ้าของ และรุ่นที่ใช้งาน เพื่อลดตัวเลขขัดกันระหว่างทีมก่อนทำรายงานหรือ AI" data-en="A Data Governance approach for Thai enterprises to align business terms, calculation rules, sources, owners, and versions before building dashboards or AI applications.">A Data Governance approach for Thai enterprises to align business terms, calculation rules, sources, owners, and versions before building dashboards or AI applications.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/business-glossary-metric-definitions.html">Data Governance: Agree Metric Definitions Before Dashboards and AI</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A Data Governance approach for Thai enterprises to align business terms, calculation rules, sources, owners, and versions before building dashboards or AI applications.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/business-glossary-metric-definitions.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/business-glossary-metric-definitions.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -625,15 +603,15 @@
               <img class="h-48 w-full object-cover" width="900" height="506" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" alt="A person typing on a laptop at a desk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">AI Governance · 8 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-human-oversight-design.html" data-th="AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง" data-en="AI Governance: Design Human Oversight That Can Intervene">AI Governance: Design Human Oversight That Can Intervene</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทาง AI Governance สำหรับองค์กรไทย กำหนดจุดตรวจทาน อำนาจหยุดระบบ หลักฐานประกอบ และกำลังคน เพื่อให้การกำกับดูแล AI โดยมนุษย์เกิดขึ้นได้จริงในงานประจำ" data-en="A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.">A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/ai-human-oversight-design.html">AI Governance: Design Human Oversight That Can Intervene</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="Share this article" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-human-oversight-design.html" data-th="อ่านบทความ" data-en="Read article">Read article</a>
+                  <a class="inline-flex" href="articles/ai-human-oversight-design.html">Read article</a>
                 </div>
               </div>
             </article>
@@ -649,7 +627,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -658,32 +636,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

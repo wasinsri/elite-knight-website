@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -245,29 +223,29 @@
     <meta property="og:locale:alternate" content="en_US">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="iso-iec-42001-ai-management-system.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/iso-iec-42001-ai-management-system.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
+          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาโจทย์ธุรกิจ</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="iso-iec-42001-ai-management-system.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/iso-iec-42001-ai-management-system.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -278,145 +256,148 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a></li>
-                <li><a href="../data-ai-insights.html" data-th="Data &amp; AI" data-en="Data &amp; AI">Data &amp; AI</a></li>
-                <li><span aria-current="page" data-th="ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ" data-en="ISO/IEC 42001: A new standard for trustworthy enterprise AI">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</span></li>
+                <li><a href="../index.html">หน้าแรก</a></li>
+                <li><a href="../insights.html">คลังความรู้</a></li>
+                <li><a href="../data-ai-insights.html">Data &amp; AI</a></li>
+                <li><span aria-current="page">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</span></li>
               </ol>
             </nav>
             <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">AI Governance</p>
             <h1 class="text-4xl font-black tracking-tight md:text-6xl">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</h1>
             <p class="mt-6 text-lg leading-8 text-slate-100">มาตรฐานระบบบริหารจัดการ AI สำหรับองค์กรที่ต้องการใช้ AI อย่างปลอดภัย โปร่งใส เป็นธรรม และตรวจสอบได้</p>
-            <p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ 28 พฤษภาคม 2569 (ค.ศ. 2026) · 6 นาทีในการอ่าน</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ <time datetime="2026-05-28">28 พฤษภาคม 2569 (ค.ศ. 2026)</time> · 6 นาทีในการอ่าน</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC%2042001%20for%20Trustworthy%20AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p>ปัญญาประดิษฐ์ หรือ AI กำลังเปลี่ยนวิธีทำงานขององค์กรอย่างรวดเร็ว ตั้งแต่การวิเคราะห์ข้อมูล การให้บริการลูกค้า การตรวจจับความเสี่ยง ไปจนถึงการช่วยตัดสินใจของผู้บริหาร แต่ยิ่ง AI ถูกนำไปใช้ในกระบวนการสำคัญมากขึ้น คำถามที่ตามมาก็ยิ่งชัดเจนขึ้นว่า องค์กรจะมั่นใจได้อย่างไรว่า AI ที่ใช้อยู่นั้น “ปลอดภัย โปร่งใส เป็นธรรม และตรวจสอบได้”</p>
-            <p>นี่คือเหตุผลที่ ISO/IEC 42001 เริ่มมีบทบาทสำคัญในโลกธุรกิจ</p>
-            <p>ISO/IEC 42001:2023 เป็นมาตรฐานสากลสำหรับ Artificial Intelligence Management System หรือ AIMS ซึ่งกำหนดแนวทางในการจัดตั้ง นำไปใช้ รักษา และปรับปรุงระบบบริหารจัดการ AI ภายในองค์กรอย่างต่อเนื่อง โดย ISO ระบุว่าเป็นมาตรฐานระบบบริหารจัดการ AI ฉบับแรกของโลก และถูกออกแบบมาเพื่อช่วยให้องค์กรบริหารทั้ง “โอกาส” และ “ความเสี่ยง” จาก AI อย่างเป็นระบบ</p>
-            <aside class="ek-takeaways" aria-label="Key takeaways">
-              <p data-th="สรุปสาระสำคัญ" data-en="Key takeaways">สรุปสาระสำคัญ</p>
-              <ul>
-                <li data-th="ISO/IEC 42001 เป็นมาตรฐานระบบบริหาร จึงเน้นกระบวนการ บทบาท และหลักฐาน ไม่ได้กำหนดว่าต้องใช้เทคโนโลยีใด" data-en="ISO/IEC 42001 is a management system standard: it governs process, roles, and evidence, not which technology you use.">ISO/IEC 42001 เป็นมาตรฐานระบบบริหาร จึงเน้นกระบวนการ บทบาท และหลักฐาน ไม่ได้กำหนดว่าต้องใช้เทคโนโลยีใด</li>
-                <li data-th="โครงสร้างข้อกำหนดเป็นแบบเดียวกับ ISO/IEC 27001 และ ISO 9001 องค์กรที่มีระบบเหล่านี้อยู่แล้วจึงต่อยอดได้เร็วกว่าเริ่มใหม่" data-en="Its clause structure matches ISO/IEC 27001 and ISO 9001, so organizations already running those extend faster than starting fresh.">โครงสร้างข้อกำหนดเป็นแบบเดียวกับ ISO/IEC 27001 และ ISO 9001 องค์กรที่มีระบบเหล่านี้อยู่แล้วจึงต่อยอดได้เร็วกว่าเริ่มใหม่</li>
-                <li data-th="จุดเริ่มที่ได้ผลคือ AI inventory และการจัดกลุ่มความเสี่ยงของ use case ไม่ใช่การเขียนนโยบายก่อน" data-en="The effective starting point is an AI inventory and use-case risk grouping, not writing the policy first.">จุดเริ่มที่ได้ผลคือ AI inventory และการจัดกลุ่มความเสี่ยงของ use case ไม่ใช่การเขียนนโยบายก่อน</li>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC%2042001%20for%20Trustworthy%20AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+            <div class="article-prose space-y-6">
+              <p>ปัญญาประดิษฐ์ หรือ AI กำลังเปลี่ยนวิธีทำงานขององค์กรอย่างรวดเร็ว ตั้งแต่การวิเคราะห์ข้อมูล การให้บริการลูกค้า การตรวจจับความเสี่ยง ไปจนถึงการช่วยตัดสินใจของผู้บริหาร แต่ยิ่ง AI ถูกนำไปใช้ในกระบวนการสำคัญมากขึ้น คำถามที่ตามมาก็ยิ่งชัดเจนขึ้นว่า องค์กรจะมั่นใจได้อย่างไรว่า AI ที่ใช้อยู่นั้น “ปลอดภัย โปร่งใส เป็นธรรม และตรวจสอบได้”</p>
+              <p>นี่คือเหตุผลที่ ISO/IEC 42001 เริ่มมีบทบาทสำคัญในโลกธุรกิจ</p>
+              <p>ISO/IEC 42001:2023 เป็นมาตรฐานสากลสำหรับ Artificial Intelligence Management System หรือ AIMS ซึ่งกำหนดแนวทางในการจัดตั้ง นำไปใช้ รักษา และปรับปรุงระบบบริหารจัดการ AI ภายในองค์กรอย่างต่อเนื่อง โดย ISO ระบุว่าเป็นมาตรฐานระบบบริหารจัดการ AI ฉบับแรกของโลก และถูกออกแบบมาเพื่อช่วยให้องค์กรบริหารทั้ง “โอกาส” และ “ความเสี่ยง” จาก AI อย่างเป็นระบบ</p>
+              <aside class="ek-takeaways" aria-label="Key takeaways">
+                <p>สรุปสาระสำคัญ</p>
+                <ul>
+                  <li>ISO/IEC 42001 เป็นมาตรฐานระบบบริหาร จึงเน้นกระบวนการ บทบาท และหลักฐาน ไม่ได้กำหนดว่าต้องใช้เทคโนโลยีใด</li>
+                  <li>โครงสร้างข้อกำหนดเป็นแบบเดียวกับ ISO/IEC 27001 และ ISO 9001 องค์กรที่มีระบบเหล่านี้อยู่แล้วจึงต่อยอดได้เร็วกว่าเริ่มใหม่</li>
+                  <li>จุดเริ่มที่ได้ผลคือ AI inventory และการจัดกลุ่มความเสี่ยงของ use case ไม่ใช่การเขียนนโยบายก่อน</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>ในบทความนี้</p>
+                <ol>
+                  <li><a href="#why-iso-iec-42001-matters">ทำไม ISO/IEC 42001 จึงสำคัญ?</a></li>
+                  <li><a href="#iso-iec-42001-is-not-solely-an-it-responsibility">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</a></li>
+                  <li><a href="#how-organizations-benefit-from-iso-iec-42001">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</a></li>
+                  <li><a href="#getting-started-with-iso-iec-42001">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</a></li>
+                  <li><a href="#iso-iec-42001-and-thai-organizations">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</a></li>
+                  <li><a href="#conclusion">บทสรุป</a></li>
+                </ol>
+              </nav>
+              <h2 id="why-iso-iec-42001-matters">ทำไม ISO/IEC 42001 จึงสำคัญ?</h2>
+              <p>หลายองค์กรเริ่มต้น AI จากการทดลองใช้เครื่องมือ เช่น chatbot, generative AI, analytics model หรือ automation tool แต่เมื่อการใช้งานขยายวงกว้างขึ้น ความท้าทายไม่ได้อยู่ที่เทคโนโลยีเพียงอย่างเดียวอีกต่อไป แต่อยู่ที่การกำกับดูแลว่า AI เหล่านั้นถูกพัฒนา ใช้งาน และติดตามผลอย่างเหมาะสมหรือไม่</p>
+              <p>ตัวอย่างคำถามที่ผู้บริหารควรถาม ได้แก่</p>
+              <ul class="list-disc space-y-2 pl-6">
+                <li>AI ใช้ข้อมูลจากแหล่งใด ข้อมูลนั้นมีคุณภาพและได้รับอนุญาตให้ใช้หรือไม่</li>
+                <li>ผลลัพธ์จาก AI มี bias หรือความเอนเอียงหรือไม่</li>
+                <li>ใครเป็นผู้รับผิดชอบเมื่อ AI ให้คำแนะนำผิดพลาด</li>
+                <li>มีการติดตาม performance, accuracy, model drift และความเสี่ยงหลังใช้งานจริงหรือไม่</li>
+                <li>องค์กรสามารถอธิบายการตัดสินใจของ AI ต่อ regulator, ลูกค้า หรือผู้ตรวจสอบได้หรือไม่</li>
               </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p data-th="ในบทความนี้" data-en="In this article">ในบทความนี้</p>
-              <ol>
-                <li><a href="#why-iso-iec-42001-matters" data-th="ทำไม ISO/IEC 42001 จึงสำคัญ?" data-en="Why does ISO/IEC 42001 matter?">ทำไม ISO/IEC 42001 จึงสำคัญ?</a></li>
-                <li><a href="#iso-iec-42001-is-not-solely-an-it-responsibility" data-th="ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?" data-en="Is ISO/IEC 42001 only an IT responsibility?">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</a></li>
-                <li><a href="#how-organizations-benefit-from-iso-iec-42001" data-th="องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?" data-en="How do organizations benefit from ISO/IEC 42001?">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</a></li>
-                <li><a href="#getting-started-with-iso-iec-42001" data-th="ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?" data-en="How do you get started with ISO/IEC 42001?">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</a></li>
-                <li><a href="#iso-iec-42001-and-thai-organizations" data-th="ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?" data-en="What does ISO/IEC 42001 mean for Thai organizations?">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</a></li>
-                <li><a href="#conclusion" data-th="บทสรุป" data-en="Conclusion">บทสรุป</a></li>
-              </ol>
-            </nav>
-            <h2 id="why-iso-iec-42001-matters" data-th="ทำไม ISO/IEC 42001 จึงสำคัญ?" data-en="Why does ISO/IEC 42001 matter?">ทำไม ISO/IEC 42001 จึงสำคัญ?</h2>
-            <p data-th="หลายองค์กรเริ่มต้น AI จากการทดลองใช้เครื่องมือ เช่น chatbot, generative AI, analytics model หรือ automation tool แต่เมื่อการใช้งานขยายวงกว้างขึ้น ความท้าทายไม่ได้อยู่ที่เทคโนโลยีเพียงอย่างเดียวอีกต่อไป แต่อยู่ที่การกำกับดูแลว่า AI เหล่านั้นถูกพัฒนา ใช้งาน และติดตามผลอย่างเหมาะสมหรือไม่" data-en="Many organizations start with AI tools such as chatbots, Generative AI, analytics models, or automation. As usage expands, the challenge extends beyond technology to ensuring that AI is developed, used, and monitored appropriately.">หลายองค์กรเริ่มต้น AI จากการทดลองใช้เครื่องมือ เช่น chatbot, generative AI, analytics model หรือ automation tool แต่เมื่อการใช้งานขยายวงกว้างขึ้น ความท้าทายไม่ได้อยู่ที่เทคโนโลยีเพียงอย่างเดียวอีกต่อไป แต่อยู่ที่การกำกับดูแลว่า AI เหล่านั้นถูกพัฒนา ใช้งาน และติดตามผลอย่างเหมาะสมหรือไม่</p>
-            <p data-th="ตัวอย่างคำถามที่ผู้บริหารควรถาม ได้แก่" data-en="Questions executives should ask include:">ตัวอย่างคำถามที่ผู้บริหารควรถาม ได้แก่</p>
-            <ul class="list-disc space-y-2 pl-6">
-              <li data-th="AI ใช้ข้อมูลจากแหล่งใด ข้อมูลนั้นมีคุณภาพและได้รับอนุญาตให้ใช้หรือไม่" data-en="Where does AI's data come from, and is it of adequate quality and authorized for use?">AI ใช้ข้อมูลจากแหล่งใด ข้อมูลนั้นมีคุณภาพและได้รับอนุญาตให้ใช้หรือไม่</li>
-              <li data-th="ผลลัพธ์จาก AI มี bias หรือความเอนเอียงหรือไม่" data-en="Are AI outputs biased?">ผลลัพธ์จาก AI มี bias หรือความเอนเอียงหรือไม่</li>
-              <li data-th="ใครเป็นผู้รับผิดชอบเมื่อ AI ให้คำแนะนำผิดพลาด" data-en="Who is accountable when AI gives incorrect recommendations?">ใครเป็นผู้รับผิดชอบเมื่อ AI ให้คำแนะนำผิดพลาด</li>
-              <li data-th="มีการติดตาม performance, accuracy, model drift และความเสี่ยงหลังใช้งานจริงหรือไม่" data-en="Are performance, accuracy, model drift, and risks monitored after deployment?">มีการติดตาม performance, accuracy, model drift และความเสี่ยงหลังใช้งานจริงหรือไม่</li>
-              <li data-th="องค์กรสามารถอธิบายการตัดสินใจของ AI ต่อ regulator, ลูกค้า หรือผู้ตรวจสอบได้หรือไม่" data-en="Can the organization explain AI decisions to regulators, customers, or auditors?">องค์กรสามารถอธิบายการตัดสินใจของ AI ต่อ regulator, ลูกค้า หรือผู้ตรวจสอบได้หรือไม่</li>
-            </ul>
-            <p data-th="ISO/IEC 42001 ช่วยให้องค์กรตอบคำถามเหล่านี้ผ่านระบบบริหารจัดการ ไม่ใช่การควบคุมแบบเฉพาะกิจ โดยมาตรฐานนี้ครอบคลุมประเด็นอย่าง AI governance, risk management, impact assessment, lifecycle management และการกำกับดูแลผู้ให้บริการหรือ third party ที่เกี่ยวข้องกับ AI" data-en="ISO/IEC 42001 helps organizations answer these questions through a management system rather than ad hoc controls. It addresses AI governance, risk management, impact assessment, lifecycle management, and oversight of relevant providers and third parties.">ISO/IEC 42001 ช่วยให้องค์กรตอบคำถามเหล่านี้ผ่านระบบบริหารจัดการ ไม่ใช่การควบคุมแบบเฉพาะกิจ โดยมาตรฐานนี้ครอบคลุมประเด็นอย่าง AI governance, risk management, impact assessment, lifecycle management และการกำกับดูแลผู้ให้บริการหรือ third party ที่เกี่ยวข้องกับ AI</p>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-              <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">บทสรุป</div></foreignObject></svg>
-            </figure>
-            <h2 id="iso-iec-42001-is-not-solely-an-it-responsibility" data-th="ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?" data-en="Is ISO/IEC 42001 only an IT responsibility?">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</h2>
-            <p data-th="ความเข้าใจผิดที่พบบ่อยคือ AI governance เป็นเรื่องของฝ่าย IT หรือทีม Data Science เท่านั้น แต่ในความเป็นจริง AI ส่งผลต่อหลายมิติขององค์กร ทั้งกฎหมาย ความเป็นส่วนตัว ความปลอดภัยไซเบอร์ จริยธรรม การบริหารความเสี่ยง ประสบการณ์ลูกค้า และชื่อเสียงองค์กร" data-en="AI governance is often assumed to belong only to IT or data science teams. In reality, AI affects legal compliance, privacy, cybersecurity, ethics, risk management, customer experience, and organizational reputation.">ความเข้าใจผิดที่พบบ่อยคือ AI governance เป็นเรื่องของฝ่าย IT หรือทีม Data Science เท่านั้น แต่ในความเป็นจริง AI ส่งผลต่อหลายมิติขององค์กร ทั้งกฎหมาย ความเป็นส่วนตัว ความปลอดภัยไซเบอร์ จริยธรรม การบริหารความเสี่ยง ประสบการณ์ลูกค้า และชื่อเสียงองค์กร</p>
-            <p data-th="SGS ระบุว่า การนำ AIMS ไปใช้จำเป็นต้องอาศัยมุมมองแบบสหสาขา ซึ่งอาจเกี่ยวข้องกับทีมกฎหมาย privacy, operations, marketing, R&amp;amp;D, sales, HR, IT และ risk management ขึ้นอยู่กับลักษณะของ use case" data-en="SGS notes that implementing an AIMS requires a multidisciplinary perspective. Depending on the use case, it may involve legal, privacy, operations, marketing, R&amp;amp;D, sales, HR, IT, and risk management teams.">SGS ระบุว่า การนำ AIMS ไปใช้จำเป็นต้องอาศัยมุมมองแบบสหสาขา ซึ่งอาจเกี่ยวข้องกับทีมกฎหมาย privacy, operations, marketing, R&amp;amp;D, sales, HR, IT และ risk management ขึ้นอยู่กับลักษณะของ use case</p>
-            <p data-th="ดังนั้น ISO/IEC 42001 จึงควรถูกมองเป็น “management system” ระดับองค์กร คล้ายกับที่ ISO/IEC 27001 เป็นกรอบบริหารความมั่นคงปลอดภัยสารสนเทศ ไม่ใช่เพียง checklist ทางเทคนิค" data-en="ISO/IEC 42001 should therefore be treated as an enterprise management system, much as ISO/IEC 27001 provides an information security management framework, rather than merely a technical checklist.">ดังนั้น ISO/IEC 42001 จึงควรถูกมองเป็น “management system” ระดับองค์กร คล้ายกับที่ ISO/IEC 27001 เป็นกรอบบริหารความมั่นคงปลอดภัยสารสนเทศ ไม่ใช่เพียง checklist ทางเทคนิค</p>
-            <h2 id="how-organizations-benefit-from-iso-iec-42001" data-th="องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?" data-en="How do organizations benefit from ISO/IEC 42001?">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</h2>
-            <p data-th="ประโยชน์สำคัญของ ISO/IEC 42001 คือการทำให้องค์กรสามารถใช้ AI ได้อย่างมั่นใจและควบคุมได้มากขึ้น โดยเฉพาะในกรณีที่ AI เข้าไปเกี่ยวข้องกับการตัดสินใจทางธุรกิจ การให้บริการลูกค้า ข้อมูลส่วนบุคคล หรือกระบวนการที่มีผลกระทบสูง" data-en="A key benefit is greater confidence and control over AI use, particularly where AI affects business decisions, customer services, personal data, or high-impact processes.">ประโยชน์สำคัญของ ISO/IEC 42001 คือการทำให้องค์กรสามารถใช้ AI ได้อย่างมั่นใจและควบคุมได้มากขึ้น โดยเฉพาะในกรณีที่ AI เข้าไปเกี่ยวข้องกับการตัดสินใจทางธุรกิจ การให้บริการลูกค้า ข้อมูลส่วนบุคคล หรือกระบวนการที่มีผลกระทบสูง</p>
-            <h3 id="1-build-confidence-among-executives-and-stakeholders" data-th="1. สร้างความเชื่อมั่นให้ผู้บริหารและผู้มีส่วนได้ส่วนเสีย" data-en="1. Build Confidence Among Executives and Stakeholders">1. สร้างความเชื่อมั่นให้ผู้บริหารและผู้มีส่วนได้ส่วนเสีย</h3>
-            <p data-th="องค์กรสามารถแสดงให้เห็นว่าการใช้ AI ไม่ได้เป็นเพียงการทดลองเทคโนโลยี แต่มีนโยบาย บทบาท ความรับผิดชอบ การควบคุม และกระบวนการติดตามผลที่ชัดเจน" data-en="Organizations can demonstrate that AI use is supported by clear policies, roles, responsibilities, controls, and monitoring processes rather than technology experimentation alone.">องค์กรสามารถแสดงให้เห็นว่าการใช้ AI ไม่ได้เป็นเพียงการทดลองเทคโนโลยี แต่มีนโยบาย บทบาท ความรับผิดชอบ การควบคุม และกระบวนการติดตามผลที่ชัดเจน</p>
-            <h3 id="2-reduce-risks-from-inappropriate-ai-use" data-th="2. ลดความเสี่ยงจากการใช้ AI อย่างไม่เหมาะสม" data-en="2. Reduce Risks from Inappropriate AI Use">2. ลดความเสี่ยงจากการใช้ AI อย่างไม่เหมาะสม</h3>
-            <p data-th="AI อาจสร้างความเสี่ยงจากข้อมูลที่ไม่ถูกต้อง bias การละเมิดข้อมูลส่วนบุคคล การตัดสินใจที่อธิบายไม่ได้ หรือการพึ่งพาโมเดลโดยไม่มี human oversight มาตรฐานนี้ช่วยให้องค์กรบริหารความเสี่ยงเหล่านี้อย่างเป็นระบบ" data-en="AI can introduce risks from inaccurate data, bias, privacy violations, unexplained decisions, or reliance on models without human oversight. The standard supports systematic management of these risks.">AI อาจสร้างความเสี่ยงจากข้อมูลที่ไม่ถูกต้อง bias การละเมิดข้อมูลส่วนบุคคล การตัดสินใจที่อธิบายไม่ได้ หรือการพึ่งพาโมเดลโดยไม่มี human oversight มาตรฐานนี้ช่วยให้องค์กรบริหารความเสี่ยงเหล่านี้อย่างเป็นระบบ</p>
-            <h3 id="3-support-future-growth-in-ai-use-cases" data-th="3. รองรับการเติบโตของ AI use cases ในอนาคต" data-en="3. Support Future Growth in AI Use Cases">3. รองรับการเติบโตของ AI use cases ในอนาคต</h3>
-            <p data-th="เมื่อองค์กรมี governance framework ที่ชัดเจน การขยาย AI จาก pilot ไปสู่ enterprise-wide adoption จะทำได้ง่ายขึ้น เพราะมีแนวทางกลางในการประเมิน อนุมัติ พัฒนา ใช้งาน และ monitor AI systems" data-en="A clear governance framework makes it easier to move from pilots to enterprise-wide adoption by providing a common approach to assessing, approving, developing, using, and monitoring AI systems.">เมื่อองค์กรมี governance framework ที่ชัดเจน การขยาย AI จาก pilot ไปสู่ enterprise-wide adoption จะทำได้ง่ายขึ้น เพราะมีแนวทางกลางในการประเมิน อนุมัติ พัฒนา ใช้งาน และ monitor AI systems</p>
-            <h3 id="4-prepare-for-regulation-and-market-expectations" data-th="4. เตรียมพร้อมต่อกฎระเบียบและความคาดหวังของตลาด" data-en="4. Prepare for Regulation and Market Expectations">4. เตรียมพร้อมต่อกฎระเบียบและความคาดหวังของตลาด</h3>
-            <p data-th="หลายประเทศและอุตสาหกรรมเริ่มให้ความสำคัญกับ AI regulation และ responsible AI มากขึ้น การมี AIMS ตามมาตรฐานสากลช่วยให้องค์กรอยู่ในสถานะที่พร้อมกว่าในการตอบคำถามจาก regulator, partner, auditor และลูกค้า" data-en="Countries and industries are placing greater emphasis on AI regulation and responsible AI. An AIMS based on international standards helps organizations prepare to answer questions from regulators, partners, auditors, and customers.">หลายประเทศและอุตสาหกรรมเริ่มให้ความสำคัญกับ AI regulation และ responsible AI มากขึ้น การมี AIMS ตามมาตรฐานสากลช่วยให้องค์กรอยู่ในสถานะที่พร้อมกว่าในการตอบคำถามจาก regulator, partner, auditor และลูกค้า</p>
-            <h3 id="5-strengthen-competitiveness" data-th="5. เพิ่มความสามารถในการแข่งขัน" data-en="5. Strengthen Competitiveness">5. เพิ่มความสามารถในการแข่งขัน</h3>
-            <p data-th="ในอนาคต ลูกค้าและคู่ค้าจะไม่ได้ถามเพียงว่าองค์กร “ใช้ AI หรือไม่” แต่จะถามว่า “ใช้ AI อย่างรับผิดชอบหรือไม่” องค์กรที่มีแนวทาง AI governance ที่ชัดเจนจึงมีโอกาสสร้างความน่าเชื่อถือและความแตกต่างในตลาด" data-en="Customers and partners will increasingly ask whether an organization uses AI responsibly, rather than simply whether it uses AI. Clear AI governance can help build credibility and market differentiation.">ในอนาคต ลูกค้าและคู่ค้าจะไม่ได้ถามเพียงว่าองค์กร “ใช้ AI หรือไม่” แต่จะถามว่า “ใช้ AI อย่างรับผิดชอบหรือไม่” องค์กรที่มีแนวทาง AI governance ที่ชัดเจนจึงมีโอกาสสร้างความน่าเชื่อถือและความแตกต่างในตลาด</p>
-            <h2 id="getting-started-with-iso-iec-42001" data-th="ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?" data-en="How do you get started with ISO/IEC 42001?">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</h2>
-            <p data-th="การเริ่มต้นไม่จำเป็นต้องเริ่มจากการทำ certification ทันที แต่องค์กรควรเริ่มจากการเข้าใจสถานะปัจจุบันของตนเองก่อนว่า AI ถูกใช้อยู่ที่ไหน ใช้เพื่ออะไร และมีความเสี่ยงระดับใด" data-en="Organizations do not need to begin with certification. They should first understand where AI is used, its purposes, and its risk levels.">การเริ่มต้นไม่จำเป็นต้องเริ่มจากการทำ certification ทันที แต่องค์กรควรเริ่มจากการเข้าใจสถานะปัจจุบันของตนเองก่อนว่า AI ถูกใช้อยู่ที่ไหน ใช้เพื่ออะไร และมีความเสี่ยงระดับใด</p>
-            <p data-th="แนวทางเริ่มต้นที่เหมาะสม ได้แก่" data-en="Suitable starting steps include:">แนวทางเริ่มต้นที่เหมาะสม ได้แก่</p>
-            <h3 id="inventory-ai-use-cases-across-the-organization" data-th="สำรวจ AI use cases ทั้งองค์กร" data-en="Inventory AI Use Cases Across the Organization">สำรวจ AI use cases ทั้งองค์กร</h3>
-            <p data-th="ระบุว่าองค์กรมีการใช้ AI ในหน่วยงานใดบ้าง ทั้งที่เป็นระบบทางการ เครื่องมือสำเร็จรูป หรือการใช้ generative AI ในการทำงานประจำวัน" data-en="Identify AI usage in every department, including formal systems, off-the-shelf tools, and Generative AI used in everyday work.">ระบุว่าองค์กรมีการใช้ AI ในหน่วยงานใดบ้าง ทั้งที่เป็นระบบทางการ เครื่องมือสำเร็จรูป หรือการใช้ generative AI ในการทำงานประจำวัน</p>
-            <h3 id="classify-ai-use-cases-by-risk" data-th="จัดกลุ่มความเสี่ยงของ AI use cases" data-en="Classify AI Use Cases by Risk">จัดกลุ่มความเสี่ยงของ AI use cases</h3>
-            <p data-th="ไม่ใช่ทุก use case มีความเสี่ยงเท่ากัน เช่น AI ที่ช่วยสรุปเอกสารภายในอาจมีความเสี่ยงต่างจาก AI ที่ใช้คัดกรองลูกค้า ประเมินเครดิต หรือให้คำแนะนำด้านสุขภาพ" data-en="Use cases do not all carry the same risk. An internal document summarization assistant may have different risks from AI used for customer screening, credit assessment, or health advice.">ไม่ใช่ทุก use case มีความเสี่ยงเท่ากัน เช่น AI ที่ช่วยสรุปเอกสารภายในอาจมีความเสี่ยงต่างจาก AI ที่ใช้คัดกรองลูกค้า ประเมินเครดิต หรือให้คำแนะนำด้านสุขภาพ</p>
-            <h3 id="define-ai-policy-and-governance-structure" data-th="กำหนด AI policy และ governance structure" data-en="Define AI Policy and Governance Structure">กำหนด AI policy และ governance structure</h3>
-            <p data-th="องค์กรควรกำหนดหลักการใช้ AI บทบาทผู้รับผิดชอบ กระบวนการอนุมัติ use case และกลไก escalation เมื่อพบความเสี่ยง" data-en="Set principles for AI use, assign accountable roles, establish use case approval processes, and define escalation mechanisms when risks arise.">องค์กรควรกำหนดหลักการใช้ AI บทบาทผู้รับผิดชอบ กระบวนการอนุมัติ use case และกลไก escalation เมื่อพบความเสี่ยง</p>
-            <h3 id="establish-ai-risk-and-impact-assessment" data-th="วางกระบวนการ AI risk &amp; impact assessment" data-en="Establish AI Risk and Impact Assessment">วางกระบวนการ AI risk &amp; impact assessment</h3>
-            <p data-th="ก่อนนำ AI ไปใช้งานจริง ควรมีการประเมินผลกระทบต่อผู้ใช้งาน ลูกค้า ข้อมูลส่วนบุคคล ความปลอดภัย ความเป็นธรรม และความสามารถในการอธิบายผลลัพธ์" data-en="Before deployment, assess effects on users, customers, personal data, security, fairness, and the ability to explain outputs.">ก่อนนำ AI ไปใช้งานจริง ควรมีการประเมินผลกระทบต่อผู้ใช้งาน ลูกค้า ข้อมูลส่วนบุคคล ความปลอดภัย ความเป็นธรรม และความสามารถในการอธิบายผลลัพธ์</p>
-            <h3 id="define-lifecycle-management" data-th="กำหนด lifecycle management" data-en="Define Lifecycle Management">กำหนด lifecycle management</h3>
-            <p data-th="AI ไม่ใช่ระบบที่ติดตั้งแล้วจบ แต่ต้องมีการ monitor, review, retrain, audit และ retire เมื่อไม่เหมาะสมต่อการใช้งาน" data-en="AI is not finished at installation. Systems require monitoring, review, retraining, auditing, and retirement when no longer suitable.">AI ไม่ใช่ระบบที่ติดตั้งแล้วจบ แต่ต้องมีการ monitor, review, retrain, audit และ retire เมื่อไม่เหมาะสมต่อการใช้งาน</p>
-            <h2 id="iso-iec-42001-and-thai-organizations" data-th="ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?" data-en="What does ISO/IEC 42001 mean for Thai organizations?">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</h2>
-            <p data-th="สำหรับองค์กรไทย ISO/IEC 42001 มีความเกี่ยวข้องมากขึ้น โดยเฉพาะองค์กรที่กำลังนำ AI ไปใช้ในงานสำคัญ เช่น ธนาคาร ประกันภัย โทรคมนาคม ค้าปลีก พลังงาน สุขภาพ ภาครัฐ และองค์กรขนาดใหญ่ที่มีข้อมูลจำนวนมาก" data-en="ISO/IEC 42001 is increasingly relevant to Thai organizations, particularly those applying AI in important activities across banking, insurance, telecommunications, retail, energy, healthcare, government, and large data-intensive enterprises.">สำหรับองค์กรไทย ISO/IEC 42001 มีความเกี่ยวข้องมากขึ้น โดยเฉพาะองค์กรที่กำลังนำ AI ไปใช้ในงานสำคัญ เช่น ธนาคาร ประกันภัย โทรคมนาคม ค้าปลีก พลังงาน สุขภาพ ภาครัฐ และองค์กรขนาดใหญ่ที่มีข้อมูลจำนวนมาก</p>
-            <p data-th="ประเด็นที่องค์กรไทยควรให้ความสำคัญ ได้แก่ ความสอดคล้องกับ PDPA, cybersecurity control, data governance, third-party AI service, cloud AI platform และการใช้ generative AI ของพนักงานในชีวิตประจำวัน" data-en="Areas of attention include alignment with the PDPA, cybersecurity controls, Data Governance, third-party AI services, cloud AI platforms, and employees' everyday use of Generative AI.">ประเด็นที่องค์กรไทยควรให้ความสำคัญ ได้แก่ ความสอดคล้องกับ PDPA, cybersecurity control, data governance, third-party AI service, cloud AI platform และการใช้ generative AI ของพนักงานในชีวิตประจำวัน</p>
-            <p data-th="ในทางปฏิบัติ ISO/IEC 42001 ควรเชื่อมโยงกับกรอบการบริหารอื่นที่องค์กรมีอยู่แล้ว เช่น ISO/IEC 27001, data governance framework, enterprise risk management, internal audit และ digital transformation governance เพื่อไม่ให้ AI governance กลายเป็นงานแยกส่วน" data-en="In practice, ISO/IEC 42001 should connect to existing frameworks such as ISO/IEC 27001, Data Governance, enterprise risk management, internal audit, and digital transformation governance, so AI governance does not become isolated work.">ในทางปฏิบัติ ISO/IEC 42001 ควรเชื่อมโยงกับกรอบการบริหารอื่นที่องค์กรมีอยู่แล้ว เช่น ISO/IEC 27001, data governance framework, enterprise risk management, internal audit และ digital transformation governance เพื่อไม่ให้ AI governance กลายเป็นงานแยกส่วน</p>
-            <aside class="ek-callout" aria-label="ประเด็นสำคัญสำหรับผู้บริหาร">
-              <div class="ek-callout-title">ประเด็นสำคัญสำหรับผู้บริหาร</div>
-              <div class="ek-callout-body">หลายประเทศและอุตสาหกรรมเริ่มให้ความสำคัญกับ AI regulation และ responsible AI มากขึ้น การมี AIMS ตามมาตรฐานสากลช่วยให้องค์กรอยู่ในสถานะที่พร้อมกว่าในการตอบคำถามจาก regulator, partner, auditor และลูกค้า</div>
-            </aside>
-            <h2 id="conclusion" data-th="บทสรุป" data-en="Conclusion">บทสรุป</h2>
-            <p data-th="AI จะสร้างมูลค่าให้องค์กรได้จริงก็ต่อเมื่อองค์กรสามารถบริหารความเสี่ยงและสร้างความเชื่อมั่นควบคู่ไปกับการสร้างนวัตกรรม" data-en="AI creates real organizational value when risk management and trust develop alongside innovation.">AI จะสร้างมูลค่าให้องค์กรได้จริงก็ต่อเมื่อองค์กรสามารถบริหารความเสี่ยงและสร้างความเชื่อมั่นควบคู่ไปกับการสร้างนวัตกรรม</p>
-            <p data-th="ISO/IEC 42001 จึงไม่ใช่เพียงมาตรฐานเพื่อการรับรอง แต่เป็นกรอบคิดสำคัญสำหรับองค์กรที่ต้องการยกระดับจากการ “ทดลองใช้ AI” ไปสู่การ “บริหารจัดการ AI อย่างเป็นระบบ”" data-en="ISO/IEC 42001 is therefore more than a certification standard. It provides a framework for moving from AI experimentation to systematic AI management.">ISO/IEC 42001 จึงไม่ใช่เพียงมาตรฐานเพื่อการรับรอง แต่เป็นกรอบคิดสำคัญสำหรับองค์กรที่ต้องการยกระดับจากการ “ทดลองใช้ AI” ไปสู่การ “บริหารจัดการ AI อย่างเป็นระบบ”</p>
-            <p data-th="สำหรับผู้บริหาร คำถามสำคัญอาจไม่ใช่ว่าองค์กรควรใช้ AI หรือไม่ เพราะคำตอบในวันนี้ชัดเจนขึ้นเรื่อย ๆ ว่า “ควร” แต่คำถามที่สำคัญกว่าคือ" data-en="For executives, the question may no longer be whether to use AI, as the answer increasingly points to yes. The more important question is:">สำหรับผู้บริหาร คำถามสำคัญอาจไม่ใช่ว่าองค์กรควรใช้ AI หรือไม่ เพราะคำตอบในวันนี้ชัดเจนขึ้นเรื่อย ๆ ว่า “ควร” แต่คำถามที่สำคัญกว่าคือ</p>
-            <p data-th="องค์กรของเราพร้อมกำกับดูแล AI ให้ปลอดภัย น่าเชื่อถือ และสร้างคุณค่าทางธุรกิจได้อย่างยั่งยืนแล้วหรือยัง" data-en="Is our organization ready to govern AI safely and reliably while creating sustainable business value?">องค์กรของเราพร้อมกำกับดูแล AI ให้ปลอดภัย น่าเชื่อถือ และสร้างคุณค่าทางธุรกิจได้อย่างยั่งยืนแล้วหรือยัง</p>
-            <p data-th="ISO/IEC 42001 คือหนึ่งในจุดเริ่มต้นที่ช่วยให้องค์กรตอบคำถามนี้ได้อย่างมั่นใจมากขึ้น" data-en="ISO/IEC 42001 offers one starting point for answering this question with greater confidence.">ISO/IEC 42001 คือหนึ่งในจุดเริ่มต้นที่ช่วยให้องค์กรตอบคำถามนี้ได้อย่างมั่นใจมากขึ้น</p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2>
-              <a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">คำถามที่พบบ่อย</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ISO/IEC 42001 คืออะไร" data-en="What Is ISO/IEC 42001?">ISO/IEC 42001 คืออะไร</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ISO/IEC 42001 คือมาตรฐานระบบบริหารจัดการ AI ที่ช่วยให้องค์กรกำกับดูแลโอกาสและความเสี่ยงจาก AI อย่างเป็นระบบ" data-en="ISO/IEC 42001 is an AI management system standard that helps organizations govern AI opportunities and risks systematically.">ISO/IEC 42001 คือมาตรฐานระบบบริหารจัดการ AI ที่ช่วยให้องค์กรกำกับดูแลโอกาสและความเสี่ยงจาก AI อย่างเป็นระบบ</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ISO/IEC 42001 เหมาะกับองค์กรแบบใด" data-en="Which Organizations Is ISO/IEC 42001 Suitable For?">ISO/IEC 42001 เหมาะกับองค์กรแบบใด</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เหมาะกับองค์กรที่ใช้หรือกำลังขยาย AI ในกระบวนการสำคัญ และต้องการความโปร่งใส ความปลอดภัย และการตรวจสอบได้" data-en="It suits organizations using or expanding AI in important processes that need transparency, security, and auditability.">เหมาะกับองค์กรที่ใช้หรือกำลังขยาย AI ในกระบวนการสำคัญ และต้องการความโปร่งใส ความปลอดภัย และการตรวจสอบได้</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ควรเริ่มเตรียม ISO/IEC 42001 อย่างไร" data-en="How Should an Organization Prepare for ISO/IEC 42001?">ควรเริ่มเตรียม ISO/IEC 42001 อย่างไร</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="เริ่มจาก inventory ของ AI use cases, risk classification, policy, governance structure และ AI risk impact assessment" data-en="Start with an AI use case inventory, risk classification, policy, governance structure, and AI risk and impact assessment.">เริ่มจาก inventory ของ AI use cases, risk classification, policy, governance structure และ AI risk impact assessment</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ISO/IEC 42001 ต้องทำพร้อมกับ ISO/IEC 27001 หรือไม่" data-en="Does ISO/IEC 42001 have to run alongside ISO/IEC 27001?">ISO/IEC 42001 ต้องทำพร้อมกับ ISO/IEC 27001 หรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่บังคับ แต่ทำงานร่วมกันได้ดีเพราะใช้โครงสร้างข้อกำหนดแบบเดียวกัน องค์กรที่มี ISMS อยู่แล้วสามารถใช้กระบวนการประเมินความเสี่ยง การตรวจสอบภายใน และการทบทวนโดยฝ่ายบริหารร่วมกันได้ ทำให้ภาระเพิ่มขึ้นน้อยกว่าการสร้างระบบใหม่ทั้งชุด ส่วนองค์กรที่ยังไม่มีมาตรฐานใดเลยควรพิจารณาว่าความเสี่ยงหลักอยู่ที่ข้อมูลหรืออยู่ที่การตัดสินใจของ AI แล้วเริ่มจากด้านนั้นก่อน" data-en="It is not required, though the two fit well because they share a clause structure. An organization with an ISMS can reuse its risk assessment, internal audit, and management review processes, so the added burden is far smaller than building a second system. An organization with neither should decide whether its main exposure is data or AI decision-making, and start there.">ไม่บังคับ แต่ทำงานร่วมกันได้ดีเพราะใช้โครงสร้างข้อกำหนดแบบเดียวกัน องค์กรที่มี ISMS อยู่แล้วสามารถใช้กระบวนการประเมินความเสี่ยง การตรวจสอบภายใน และการทบทวนโดยฝ่ายบริหารร่วมกันได้ ทำให้ภาระเพิ่มขึ้นน้อยกว่าการสร้างระบบใหม่ทั้งชุด ส่วนองค์กรที่ยังไม่มีมาตรฐานใดเลยควรพิจารณาว่าความเสี่ยงหลักอยู่ที่ข้อมูลหรืออยู่ที่การตัดสินใจของ AI แล้วเริ่มจากด้านนั้นก่อน</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="การขอการรับรอง ISO/IEC 42001 ใช้เวลานานเท่าใด" data-en="How long does ISO/IEC 42001 certification take?">การขอการรับรอง ISO/IEC 42001 ใช้เวลานานเท่าใด</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="องค์กรที่มีระบบบริหารมาตรฐานอื่นอยู่แล้วมักใช้เวลาเก้าถึงสิบห้าเดือนนับจากเริ่มจัดทำจนถึงการตรวจรับรอง โดยช่วงที่ใช้เวลามากที่สุดคือการรวบรวม AI inventory ให้ครบและการสร้างหลักฐานการทำงานของกระบวนการอย่างน้อยหนึ่งรอบเต็ม องค์กรที่ยังไม่มีระบบบริหารใดเลยควรเผื่อเวลาเพิ่มอีกประมาณหกเดือน" data-en="Organizations already running another management system typically need nine to fifteen months from start to certification audit. The longest stretches are completing the AI inventory and generating at least one full cycle of process evidence. Organizations with no management system should allow roughly six months more.">องค์กรที่มีระบบบริหารมาตรฐานอื่นอยู่แล้วมักใช้เวลาเก้าถึงสิบห้าเดือนนับจากเริ่มจัดทำจนถึงการตรวจรับรอง โดยช่วงที่ใช้เวลามากที่สุดคือการรวบรวม AI inventory ให้ครบและการสร้างหลักฐานการทำงานของกระบวนการอย่างน้อยหนึ่งรอบเต็ม องค์กรที่ยังไม่มีระบบบริหารใดเลยควรเผื่อเวลาเพิ่มอีกประมาณหกเดือน</p>
-                </details>
-              </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">บทความที่เกี่ยวข้อง</p>
-              <ul>
-                <li><a href="ai-governance-thailand-getting-started.html" data-th="AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร" data-en="What Is AI Governance and How Should Thai Organizations Get Started?">AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร</a></li>
-                <li><a href="ai-risk-assessment-use-case.html" data-th="AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง" data-en="What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment">AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง</a></li>
-                <li><a href="iso-27001-gap-assessment.html" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></li>
-              </ul>
-            </nav>
+              <p>ISO/IEC 42001 ช่วยให้องค์กรตอบคำถามเหล่านี้ผ่านระบบบริหารจัดการ ไม่ใช่การควบคุมแบบเฉพาะกิจ โดยมาตรฐานนี้ครอบคลุมประเด็นอย่าง AI governance, risk management, impact assessment, lifecycle management และการกำกับดูแลผู้ให้บริการหรือ third party ที่เกี่ยวข้องกับ AI</p>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">บทสรุป</div></foreignObject></svg>
+              </figure>
+              <h2 id="iso-iec-42001-is-not-solely-an-it-responsibility">ISO/IEC 42001 เป็นหน้าที่ของฝ่าย IT เท่านั้นหรือไม่?</h2>
+              <p>ความเข้าใจผิดที่พบบ่อยคือ AI governance เป็นเรื่องของฝ่าย IT หรือทีม Data Science เท่านั้น แต่ในความเป็นจริง AI ส่งผลต่อหลายมิติขององค์กร ทั้งกฎหมาย ความเป็นส่วนตัว ความปลอดภัยไซเบอร์ จริยธรรม การบริหารความเสี่ยง ประสบการณ์ลูกค้า และชื่อเสียงองค์กร</p>
+              <p>SGS ระบุว่า การนำ AIMS ไปใช้จำเป็นต้องอาศัยมุมมองแบบสหสาขา ซึ่งอาจเกี่ยวข้องกับทีมกฎหมาย privacy, operations, marketing, R&amp;amp;D, sales, HR, IT และ risk management ขึ้นอยู่กับลักษณะของ use case</p>
+              <p>ดังนั้น ISO/IEC 42001 จึงควรถูกมองเป็น “management system” ระดับองค์กร คล้ายกับที่ ISO/IEC 27001 เป็นกรอบบริหารความมั่นคงปลอดภัยสารสนเทศ ไม่ใช่เพียง checklist ทางเทคนิค</p>
+              <h2 id="how-organizations-benefit-from-iso-iec-42001">องค์กรได้ประโยชน์อะไรจาก ISO/IEC 42001?</h2>
+              <p>ประโยชน์สำคัญของ ISO/IEC 42001 คือการทำให้องค์กรสามารถใช้ AI ได้อย่างมั่นใจและควบคุมได้มากขึ้น โดยเฉพาะในกรณีที่ AI เข้าไปเกี่ยวข้องกับการตัดสินใจทางธุรกิจ การให้บริการลูกค้า ข้อมูลส่วนบุคคล หรือกระบวนการที่มีผลกระทบสูง</p>
+              <h3 id="1-build-confidence-among-executives-and-stakeholders">1. สร้างความเชื่อมั่นให้ผู้บริหารและผู้มีส่วนได้ส่วนเสีย</h3>
+              <p>องค์กรสามารถแสดงให้เห็นว่าการใช้ AI ไม่ได้เป็นเพียงการทดลองเทคโนโลยี แต่มีนโยบาย บทบาท ความรับผิดชอบ การควบคุม และกระบวนการติดตามผลที่ชัดเจน</p>
+              <h3 id="2-reduce-risks-from-inappropriate-ai-use">2. ลดความเสี่ยงจากการใช้ AI อย่างไม่เหมาะสม</h3>
+              <p>AI อาจสร้างความเสี่ยงจากข้อมูลที่ไม่ถูกต้อง bias การละเมิดข้อมูลส่วนบุคคล การตัดสินใจที่อธิบายไม่ได้ หรือการพึ่งพาโมเดลโดยไม่มี human oversight มาตรฐานนี้ช่วยให้องค์กรบริหารความเสี่ยงเหล่านี้อย่างเป็นระบบ</p>
+              <h3 id="3-support-future-growth-in-ai-use-cases">3. รองรับการเติบโตของ AI use cases ในอนาคต</h3>
+              <p>เมื่อองค์กรมี governance framework ที่ชัดเจน การขยาย AI จาก pilot ไปสู่ enterprise-wide adoption จะทำได้ง่ายขึ้น เพราะมีแนวทางกลางในการประเมิน อนุมัติ พัฒนา ใช้งาน และ monitor AI systems</p>
+              <h3 id="4-prepare-for-regulation-and-market-expectations">4. เตรียมพร้อมต่อกฎระเบียบและความคาดหวังของตลาด</h3>
+              <p>หลายประเทศและอุตสาหกรรมเริ่มให้ความสำคัญกับ AI regulation และ responsible AI มากขึ้น การมี AIMS ตามมาตรฐานสากลช่วยให้องค์กรอยู่ในสถานะที่พร้อมกว่าในการตอบคำถามจาก regulator, partner, auditor และลูกค้า</p>
+              <h3 id="5-strengthen-competitiveness">5. เพิ่มความสามารถในการแข่งขัน</h3>
+              <p>ในอนาคต ลูกค้าและคู่ค้าจะไม่ได้ถามเพียงว่าองค์กร “ใช้ AI หรือไม่” แต่จะถามว่า “ใช้ AI อย่างรับผิดชอบหรือไม่” องค์กรที่มีแนวทาง AI governance ที่ชัดเจนจึงมีโอกาสสร้างความน่าเชื่อถือและความแตกต่างในตลาด</p>
+              <h2 id="getting-started-with-iso-iec-42001">ควรเริ่มต้นทำ ISO/IEC 42001 อย่างไร?</h2>
+              <p>การเริ่มต้นไม่จำเป็นต้องเริ่มจากการทำ certification ทันที แต่องค์กรควรเริ่มจากการเข้าใจสถานะปัจจุบันของตนเองก่อนว่า AI ถูกใช้อยู่ที่ไหน ใช้เพื่ออะไร และมีความเสี่ยงระดับใด</p>
+              <p>แนวทางเริ่มต้นที่เหมาะสม ได้แก่</p>
+              <h3 id="inventory-ai-use-cases-across-the-organization">สำรวจ AI use cases ทั้งองค์กร</h3>
+              <p>ระบุว่าองค์กรมีการใช้ AI ในหน่วยงานใดบ้าง ทั้งที่เป็นระบบทางการ เครื่องมือสำเร็จรูป หรือการใช้ generative AI ในการทำงานประจำวัน</p>
+              <h3 id="classify-ai-use-cases-by-risk">จัดกลุ่มความเสี่ยงของ AI use cases</h3>
+              <p>ไม่ใช่ทุก use case มีความเสี่ยงเท่ากัน เช่น AI ที่ช่วยสรุปเอกสารภายในอาจมีความเสี่ยงต่างจาก AI ที่ใช้คัดกรองลูกค้า ประเมินเครดิต หรือให้คำแนะนำด้านสุขภาพ</p>
+              <h3 id="define-ai-policy-and-governance-structure">กำหนด AI policy และ governance structure</h3>
+              <p>องค์กรควรกำหนดหลักการใช้ AI บทบาทผู้รับผิดชอบ กระบวนการอนุมัติ use case และกลไก escalation เมื่อพบความเสี่ยง</p>
+              <h3 id="establish-ai-risk-and-impact-assessment">วางกระบวนการ AI risk &amp; impact assessment</h3>
+              <p>ก่อนนำ AI ไปใช้งานจริง ควรมีการประเมินผลกระทบต่อผู้ใช้งาน ลูกค้า ข้อมูลส่วนบุคคล ความปลอดภัย ความเป็นธรรม และความสามารถในการอธิบายผลลัพธ์</p>
+              <h3 id="define-lifecycle-management">กำหนด lifecycle management</h3>
+              <p>AI ไม่ใช่ระบบที่ติดตั้งแล้วจบ แต่ต้องมีการ monitor, review, retrain, audit และ retire เมื่อไม่เหมาะสมต่อการใช้งาน</p>
+              <h2 id="iso-iec-42001-and-thai-organizations">ISO/IEC 42001 เกี่ยวข้องกับองค์กรไทยอย่างไร?</h2>
+              <p>สำหรับองค์กรไทย ISO/IEC 42001 มีความเกี่ยวข้องมากขึ้น โดยเฉพาะองค์กรที่กำลังนำ AI ไปใช้ในงานสำคัญ เช่น ธนาคาร ประกันภัย โทรคมนาคม ค้าปลีก พลังงาน สุขภาพ ภาครัฐ และองค์กรขนาดใหญ่ที่มีข้อมูลจำนวนมาก</p>
+              <p>ประเด็นที่องค์กรไทยควรให้ความสำคัญ ได้แก่ ความสอดคล้องกับ PDPA, cybersecurity control, data governance, third-party AI service, cloud AI platform และการใช้ generative AI ของพนักงานในชีวิตประจำวัน</p>
+              <p>ในทางปฏิบัติ ISO/IEC 42001 ควรเชื่อมโยงกับกรอบการบริหารอื่นที่องค์กรมีอยู่แล้ว เช่น ISO/IEC 27001, data governance framework, enterprise risk management, internal audit และ digital transformation governance เพื่อไม่ให้ AI governance กลายเป็นงานแยกส่วน</p>
+              <aside class="ek-callout" aria-label="ประเด็นสำคัญสำหรับผู้บริหาร">
+                <div class="ek-callout-title">ประเด็นสำคัญสำหรับผู้บริหาร</div>
+                <div class="ek-callout-body">หลายประเทศและอุตสาหกรรมเริ่มให้ความสำคัญกับ AI regulation และ responsible AI มากขึ้น การมี AIMS ตามมาตรฐานสากลช่วยให้องค์กรอยู่ในสถานะที่พร้อมกว่าในการตอบคำถามจาก regulator, partner, auditor และลูกค้า</div>
+              </aside>
+              <h2 id="conclusion">บทสรุป</h2>
+              <p>AI จะสร้างมูลค่าให้องค์กรได้จริงก็ต่อเมื่อองค์กรสามารถบริหารความเสี่ยงและสร้างความเชื่อมั่นควบคู่ไปกับการสร้างนวัตกรรม</p>
+              <p>ISO/IEC 42001 จึงไม่ใช่เพียงมาตรฐานเพื่อการรับรอง แต่เป็นกรอบคิดสำคัญสำหรับองค์กรที่ต้องการยกระดับจากการ “ทดลองใช้ AI” ไปสู่การ “บริหารจัดการ AI อย่างเป็นระบบ”</p>
+              <p>สำหรับผู้บริหาร คำถามสำคัญอาจไม่ใช่ว่าองค์กรควรใช้ AI หรือไม่ เพราะคำตอบในวันนี้ชัดเจนขึ้นเรื่อย ๆ ว่า “ควร” แต่คำถามที่สำคัญกว่าคือ</p>
+              <p>องค์กรของเราพร้อมกำกับดูแล AI ให้ปลอดภัย น่าเชื่อถือ และสร้างคุณค่าทางธุรกิจได้อย่างยั่งยืนแล้วหรือยัง</p>
+              <p>ISO/IEC 42001 คือหนึ่งในจุดเริ่มต้นที่ช่วยให้องค์กรตอบคำถามนี้ได้อย่างมั่นใจมากขึ้น</p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2>
+                <a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ติดต่อเรา</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ISO/IEC 42001 คืออะไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ISO/IEC 42001 คือมาตรฐานระบบบริหารจัดการ AI ที่ช่วยให้องค์กรกำกับดูแลโอกาสและความเสี่ยงจาก AI อย่างเป็นระบบ</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ISO/IEC 42001 เหมาะกับองค์กรแบบใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เหมาะกับองค์กรที่ใช้หรือกำลังขยาย AI ในกระบวนการสำคัญ และต้องการความโปร่งใส ความปลอดภัย และการตรวจสอบได้</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ควรเริ่มเตรียม ISO/IEC 42001 อย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เริ่มจาก inventory ของ AI use cases, risk classification, policy, governance structure และ AI risk impact assessment</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ISO/IEC 42001 ต้องทำพร้อมกับ ISO/IEC 27001 หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่บังคับ แต่ทำงานร่วมกันได้ดีเพราะใช้โครงสร้างข้อกำหนดแบบเดียวกัน องค์กรที่มี ISMS อยู่แล้วสามารถใช้กระบวนการประเมินความเสี่ยง การตรวจสอบภายใน และการทบทวนโดยฝ่ายบริหารร่วมกันได้ ทำให้ภาระเพิ่มขึ้นน้อยกว่าการสร้างระบบใหม่ทั้งชุด ส่วนองค์กรที่ยังไม่มีมาตรฐานใดเลยควรพิจารณาว่าความเสี่ยงหลักอยู่ที่ข้อมูลหรืออยู่ที่การตัดสินใจของ AI แล้วเริ่มจากด้านนั้นก่อน</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">การขอการรับรอง ISO/IEC 42001 ใช้เวลานานเท่าใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">องค์กรที่มีระบบบริหารมาตรฐานอื่นอยู่แล้วมักใช้เวลาเก้าถึงสิบห้าเดือนนับจากเริ่มจัดทำจนถึงการตรวจรับรอง โดยช่วงที่ใช้เวลามากที่สุดคือการรวบรวม AI inventory ให้ครบและการสร้างหลักฐานการทำงานของกระบวนการอย่างน้อยหนึ่งรอบเต็ม องค์กรที่ยังไม่มีระบบบริหารใดเลยควรเผื่อเวลาเพิ่มอีกประมาณหกเดือน</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>บทความที่เกี่ยวข้อง</p>
+                <ul>
+                  <li><a href="ai-governance-thailand-getting-started.html">AI Governance คืออะไร และองค์กรไทยควรเริ่มต้นอย่างไร</a></li>
+                  <li><a href="ai-risk-assessment-use-case.html">AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง</a></li>
+                  <li><a href="iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
@@ -425,7 +406,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="text-lg font-black text-white">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -434,32 +415,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+          <a href="../index.html">หน้าแรก</a>
+          <a href="../about.html">เกี่ยวกับเรา</a>
+          <a href="../services.html">บริการ</a>
+          <a href="../insights.html">คลังความรู้</a>
+          <a href="../contact.html">ติดต่อเรา</a>
+          <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
+          <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
+          <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
+          <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">ยอมรับ</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

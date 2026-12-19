@@ -22,33 +22,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -125,29 +103,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-inner">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../cookie-policy.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="cookie-policy.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">Home</a>
+          <a class="nav-link font-semibold" href="about.html">About</a>
+          <a class="nav-link font-semibold" href="services.html">Services</a>
+          <a class="nav-link font-semibold" href="insights.html">Insights</a>
+          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../cookie-policy.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="cookie-policy.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -157,41 +135,41 @@
     <main id="main-content" tabindex="-1">
       <section class="page-hero py-24 text-white">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</p>
-          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl" data-th="การใช้คุกกี้บนเว็บไซต์ของเรา" data-en="How we use cookies on our website">How we use cookies on our website</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100" data-th="หน้านี้อธิบายประเภทคุกกี้ที่เว็บไซต์ใช้ เหตุผลในการใช้งาน และทางเลือกของผู้ใช้งาน" data-en="This page explains the types of cookies we use, why we use them, and the choices available to visitors.">This page explains the types of cookies we use, why we use them, and the choices available to visitors.</p>
+          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Cookie Policy</p>
+          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl">How we use cookies on our website</h1>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100">This page explains the types of cookies we use, why we use them, and the choices available to visitors.</p>
         </div>
       </section>
       <section class="bg-white py-20">
         <div class="mx-auto max-w-4xl px-5 lg:px-8">
           <div class="space-y-8 text-slate-700">
-            <p class="text-sm font-bold text-slate-700" data-th="ปรับปรุงล่าสุด: 19 ธันวาคม 2569" data-en="Last updated: 19 December 2026">Last updated: 19 December 2026</p>
+            <p class="text-sm font-bold text-slate-700">Last updated: 19 December 2026</p>
             <section aria-labelledby="cookie-necessary">
-              <h2 id="cookie-necessary" class="text-2xl font-black text-slate-950" data-th="การจดจำการตั้งค่าที่จำเป็น" data-en="Necessary preferences">Necessary preferences</h2>
-              <p class="mt-3 leading-7" data-th="เว็บไซต์บันทึกตัวเลือกภาษาและตัวเลือกคุกกี้ของคุณไว้ในพื้นที่จัดเก็บของเบราว์เซอร์ (local storage) บนอุปกรณ์ของคุณ เพื่อไม่ต้องถามซ้ำทุกครั้งที่เปิดหน้าใหม่ ข้อมูลส่วนนี้ไม่ถูกส่งออกไปยังบริษัทหรือบุคคลอื่น" data-en="The website stores your language choice and your cookie choice in your browser&#x27;s local storage on your device, so it does not have to ask again on every page. This information is not sent to us or to anyone else.">The website stores your language choice and your cookie choice in your browser&#x27;s local storage on your device, so it does not have to ask again on every page. This information is not sent to us or to anyone else.</p>
+              <h2 id="cookie-necessary" class="text-2xl font-black text-slate-950">Necessary preferences</h2>
+              <p class="mt-3 leading-7">The website stores your language choice and your cookie choice in your browser&#x27;s local storage on your device, so it does not have to ask again on every page. This information is not sent to us or to anyone else.</p>
             </section>
             <section aria-labelledby="cookie-analytics">
-              <h2 id="cookie-analytics" class="text-2xl font-black text-slate-950" data-th="คุกกี้เพื่อการวิเคราะห์" data-en="Analytics cookies">Analytics cookies</h2>
-              <p class="mt-3 leading-7" data-th="เว็บไซต์ใช้ Google Analytics 4 เพื่อดูว่าผู้เข้าชมใช้งานหน้าใดและอย่างไร และนำข้อมูลไปปรับปรุงเนื้อหา เราจะโหลด Google Analytics และใช้คุกกี้วิเคราะห์ เช่น _ga เมื่อคุณกด “ยอมรับ” และเบราว์เซอร์บันทึกตัวเลือกได้เท่านั้น หากคุณปฏิเสธหรือปิดแถบแจ้งเตือน เราจะไม่เริ่มการวิเคราะห์ หากเคยยอมรับแล้ว คุณสามารถกดเปลี่ยนตัวเลือกด้านล่างเพื่อหยุดการวิเคราะห์ได้ทันที การวิเคราะห์จะเริ่มอีกครั้งเมื่อคุณยอมรับใหม่ คุณลบคุกกี้เดิมได้ในการตั้งค่าเบราว์เซอร์" data-en="We use Google Analytics 4 to see how visitors use the site and improve our content. We load Google Analytics and use analytics cookies such as _ga only after you accept and your browser saves your choice. If you decline or dismiss the notice, analytics stays off. If you previously accepted, changing your choice below pauses analytics immediately until you accept again. You can delete existing cookies in your browser settings.">We use Google Analytics 4 to see how visitors use the site and improve our content. We load Google Analytics and use analytics cookies such as _ga only after you accept and your browser saves your choice. If you decline or dismiss the notice, analytics stays off. If you previously accepted, changing your choice below pauses analytics immediately until you accept again. You can delete existing cookies in your browser settings.</p>
-              <p class="mt-3 leading-7" data-th="เมื่อเปิดใช้งาน Google Analytics จะบันทึกข้อมูล เช่น หน้าที่เข้าชม การคลิกลิงก์โทรศัพท์หรืออีเมล การแชร์บทความ และระยะการเลื่อนอ่านบทความ ซึ่งเราเห็นในรูปสถิติรวม" data-en="When enabled, Google Analytics records information such as pages viewed, clicks on phone or email links, article shares, and how far an article is scrolled, which we see as aggregate statistics.">When enabled, Google Analytics records information such as pages viewed, clicks on phone or email links, article shares, and how far an article is scrolled, which we see as aggregate statistics.</p>
+              <h2 id="cookie-analytics" class="text-2xl font-black text-slate-950">Analytics cookies</h2>
+              <p class="mt-3 leading-7">We use Google Analytics 4 to see how visitors use the site and improve our content. We load Google Analytics and use analytics cookies such as _ga only after you accept and your browser saves your choice. If you decline or dismiss the notice, analytics stays off. If you previously accepted, changing your choice below pauses analytics immediately until you accept again. You can delete existing cookies in your browser settings.</p>
+              <p class="mt-3 leading-7">When enabled, Google Analytics records information such as pages viewed, clicks on phone or email links, article shares, and how far an article is scrolled, which we see as aggregate statistics.</p>
             </section>
             <section aria-labelledby="cookie-third-party">
-              <h2 id="cookie-third-party" class="text-2xl font-black text-slate-950" data-th="บริการจากบุคคลที่สาม" data-en="Third-party services">Third-party services</h2>
-              <p class="mt-3 leading-7" data-th="หน้าเว็บเรียกใช้บริการภายนอกต่อไปนี้ ซึ่งผู้ให้บริการจะได้รับหมายเลข IP ของคุณและอาจประมวลผลข้อมูลตามนโยบายของตนเอง" data-en="Pages load the following external services. Each provider receives your IP address and may process information under its own policy.">Pages load the following external services. Each provider receives your IP address and may process information under its own policy.</p>
+              <h2 id="cookie-third-party" class="text-2xl font-black text-slate-950">Third-party services</h2>
+              <p class="mt-3 leading-7">Pages load the following external services. Each provider receives your IP address and may process information under its own policy.</p>
               <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
-                <li class="leading-7" data-th="Google Fonts สำหรับแสดงตัวอักษรบนเว็บไซต์" data-en="Google Fonts, for the typefaces used on the website.">Google Fonts, for the typefaces used on the website.</li>
-                <li class="leading-7" data-th="Unsplash สำหรับแสดงรูปประกอบ" data-en="Unsplash, for images shown on the website.">Unsplash, for images shown on the website.</li>
-                <li class="leading-7" data-th="Google Maps สำหรับแผนที่ในหน้าติดต่อเรา ซึ่งอาจวางคุกกี้ของ Google เมื่อแผนที่โหลด" data-en="Google Maps, for the map on the Contact page, which may set Google cookies when the map loads.">Google Maps, for the map on the Contact page, which may set Google cookies when the map loads.</li>
-                <li class="leading-7" data-th="LinkedIn, Facebook และ X เมื่อคุณคลิกลิงก์หรือปุ่มแชร์ไปยังแพลตฟอร์มเหล่านั้น" data-en="LinkedIn, Facebook, and X, when you follow a link or share button to those platforms.">LinkedIn, Facebook, and X, when you follow a link or share button to those platforms.</li>
+                <li class="leading-7">Google Fonts, for the typefaces used on the website.</li>
+                <li class="leading-7">Unsplash, for images shown on the website.</li>
+                <li class="leading-7">Google Maps, for the map on the Contact page, which may set Google cookies when the map loads.</li>
+                <li class="leading-7">LinkedIn, Facebook, and X, when you follow a link or share button to those platforms.</li>
               </ul>
             </section>
             <section aria-labelledby="cookie-choice">
-              <h2 id="cookie-choice" class="text-2xl font-black text-slate-950" data-th="การจัดการคุกกี้" data-en="Managing cookies">Managing cookies</h2>
-              <p class="mt-3 leading-7" data-th="คุณเปลี่ยนตัวเลือกคุกกี้ได้ทุกเมื่อด้วยปุ่มด้านล่าง ซึ่งจะแสดงแถบแจ้งเตือนคุกกี้อีกครั้ง นอกจากนี้คุณสามารถลบหรือปิดกั้นคุกกี้ได้จากการตั้งค่าเบราว์เซอร์ โดยเว็บไซต์ยังใช้งานได้ตามปกติ" data-en="You can change your cookie choice at any time with the button below, which shows the cookie notice again. You can also delete or block cookies in your browser settings; the website will keep working normally.">You can change your cookie choice at any time with the button below, which shows the cookie notice again. You can also delete or block cookies in your browser settings; the website will keep working normally.</p>
-              <p class="mt-6"><button type="button" data-cookie-reset class="rounded bg-teal-700 px-5 py-3 font-bold text-white focus:outline-none focus:ring-2 focus:ring-teal-200" data-th="เปลี่ยนตัวเลือกคุกกี้" data-en="Change cookie choice">Change cookie choice</button></p>
+              <h2 id="cookie-choice" class="text-2xl font-black text-slate-950">Managing cookies</h2>
+              <p class="mt-3 leading-7">You can change your cookie choice at any time with the button below, which shows the cookie notice again. You can also delete or block cookies in your browser settings; the website will keep working normally.</p>
+              <p class="mt-6"><button type="button" data-cookie-reset class="rounded bg-teal-700 px-5 py-3 font-bold text-white focus:outline-none focus:ring-2 focus:ring-teal-200">Change cookie choice</button></p>
             </section>
             <section aria-labelledby="cookie-contact">
-              <h2 id="cookie-contact" class="text-2xl font-black text-slate-950" data-th="ติดต่อเรา" data-en="Contact Us">Contact Us</h2>
+              <h2 id="cookie-contact" class="text-2xl font-black text-slate-950">Contact Us</h2>
               <p class="mt-3 leading-7">See how we handle personal data in our <a class="font-bold text-teal-700" href="privacy-policy.html">Privacy Policy</a>. For questions about this Cookie Policy, please contact <a class="font-bold text-teal-700" href="mailto:info@ek.co.th">info@ek.co.th</a> or <a class="font-bold text-teal-700" href="tel:+66636641555">063-664-1555</a>.</p>
             </section>
           </div>
@@ -203,7 +181,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -212,32 +190,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

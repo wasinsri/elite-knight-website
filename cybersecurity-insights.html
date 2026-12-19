@@ -22,34 +22,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -165,29 +143,29 @@
     <meta property="og:locale:alternate" content="en_US">
   </head>
   <body class="ek-site ek-inner ek-category-landing">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-insights.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/cybersecurity-insights.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a class="nav-link active font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">หน้าแรก</a>
+          <a class="nav-link font-semibold" href="about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link font-semibold" href="services.html">บริการ</a>
+          <a class="nav-link active font-semibold" href="insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาโจทย์ธุรกิจ</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-insights.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/cybersecurity-insights.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -226,66 +204,66 @@
           <h2 id="category-articles" class="mt-3 text-3xl font-black text-slate-950">บทความในหมวดนี้</h2>
           <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมผู้บริหารซ้อมรับมือเหตุการณ์ Cybersecurity" data-alt-th="ทีมผู้บริหารซ้อมรับมือเหตุการณ์ Cybersecurity" data-alt-en="Leadership team rehearsing a cybersecurity incident response" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมผู้บริหารซ้อมรับมือเหตุการณ์ Cybersecurity" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity · 7 นาที" data-en="Cybersecurity · 7 min">Cybersecurity · 7 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-tabletop-exercise.html" data-th="Cybersecurity Tabletop Exercise: ซ้อมรับเหตุให้ผู้บริหารตัดสินใจได้เร็ว" data-en="Cybersecurity Tabletop Exercise: Prepare Leaders to Decide Faster">Cybersecurity Tabletop Exercise: ซ้อมรับเหตุให้ผู้บริหารตัดสินใจได้เร็ว</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางออกแบบการซ้อมรับเหตุเพื่อทดสอบบทบาท การสื่อสาร และการตัดสินใจขององค์กร" data-en="A practical exercise to test incident roles, communications, and executive decisions.">แนวทางออกแบบการซ้อมรับเหตุเพื่อทดสอบบทบาท การสื่อสาร และการตัดสินใจขององค์กร</p>
+                <p class="article-meta">Cybersecurity · 7 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-tabletop-exercise.html">Cybersecurity Tabletop Exercise: ซ้อมรับเหตุให้ผู้บริหารตัดสินใจได้เร็ว</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">แนวทางออกแบบการซ้อมรับเหตุเพื่อทดสอบบทบาท การสื่อสาร และการตัดสินใจขององค์กร</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/articles/cybersecurity-tabletop-exercise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/articles/cybersecurity-tabletop-exercise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity+Tabletop+Exercise&amp;url=https://www.ek.co.th/articles/cybersecurity-tabletop-exercise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-tabletop-exercise.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cybersecurity-tabletop-exercise.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="สายเครือข่ายเชื่อมต่ออุปกรณ์ สื่อถึงการเชื่อมต่อกับคู่ค้า" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity · 8 นาที" data-en="Cybersecurity · 8 min">Cybersecurity · 8 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/third-party-cyber-risk-90-day-plan.html" data-th="บริหารความเสี่ยง Cybersecurity จากคู่ค้า: แผน 90 วันสำหรับองค์กรไทย" data-en="Third-Party Cyber Risk: A 90-Day Plan for Thai Organizations">บริหารความเสี่ยง Cybersecurity จากคู่ค้า: แผน 90 วันสำหรับองค์กรไทย</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางจัดลำดับคู่ค้าสำคัญ ประเมินความเสี่ยง และติดตามแผนแก้ไขที่ผู้บริหารใช้ตัดสินใจได้" data-en="A practical way to prioritize critical suppliers, assess risk, and track executive-ready remediation.">แนวทางจัดลำดับคู่ค้าสำคัญ ประเมินความเสี่ยง และติดตามแผนแก้ไขที่ผู้บริหารใช้ตัดสินใจได้</p>
+                <p class="article-meta">Cybersecurity · 8 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/third-party-cyber-risk-90-day-plan.html">บริหารความเสี่ยง Cybersecurity จากคู่ค้า: แผน 90 วันสำหรับองค์กรไทย</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">แนวทางจัดลำดับคู่ค้าสำคัญ ประเมินความเสี่ยง และติดตามแผนแก้ไขที่ผู้บริหารใช้ตัดสินใจได้</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fthird-party-cyber-risk-90-day-plan.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fthird-party-cyber-risk-90-day-plan.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%20Cybersecurity%20%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B9%89%E0%B8%B2%3A%20%E0%B9%81%E0%B8%9C%E0%B8%99%2090%20%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%81%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fthird-party-cyber-risk-90-day-plan.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/third-party-cyber-risk-90-day-plan.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/third-party-cyber-risk-90-day-plan.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="การทำธุรกรรมดิจิทัลอย่างปลอดภัยบนอุปกรณ์มือถือ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Digital Trust · 9 นาที" data-en="Digital Trust · 9 min">Digital Trust · 9 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/digital-trust-enterprise-services.html" data-th="Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น" data-en="What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust">Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบคิดเพื่อออกแบบบริการที่ปลอดภัย โปร่งใส น่าเชื่อถือ และรับผิดชอบ" data-en="A framework for secure, transparent, reliable, and accountable digital services.">กรอบคิดเพื่อออกแบบบริการที่ปลอดภัย โปร่งใส น่าเชื่อถือ และรับผิดชอบ</p>
+                <p class="article-meta">Digital Trust · 9 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/digital-trust-enterprise-services.html">Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">กรอบคิดเพื่อออกแบบบริการที่ปลอดภัย โปร่งใส น่าเชื่อถือ และรับผิดชอบ</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Digital%20Trust%20%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%3A%205%20%E0%B9%80%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B4%E0%B8%88%E0%B8%B4%E0%B8%97%E0%B8%B1%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%B1%E0%B9%88%E0%B8%99&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/digital-trust-enterprise-services.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/digital-trust-enterprise-services.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="แม่กุญแจรหัสวางบนแป้นพิมพ์ สื่อถึงการควบคุมความมั่นคงปลอดภัยสารสนเทศ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity · 12 นาที" data-en="Cybersecurity · 12 min">Cybersecurity · 12 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-27001-gap-assessment.html" data-th="ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร" data-en="ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางประเมินความพร้อม จัดลำดับช่องว่างตามความเสี่ยง และวาง roadmap สู่ ISMS ที่ใช้งานได้จริง" data-en="Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.">แนวทางประเมินความพร้อม จัดลำดับช่องว่างตามความเสี่ยง และวาง roadmap สู่ ISMS ที่ใช้งานได้จริง</p>
+                <p class="article-meta">Cybersecurity · 12 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: องค์กรควรเตรียมตัวอย่างไร</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">แนวทางประเมินความพร้อม จัดลำดับช่องว่างตามความเสี่ยง และวาง roadmap สู่ ISMS ที่ใช้งานได้จริง</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC%2027001%20Gap%20Assessment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/iso-27001-gap-assessment.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/iso-27001-gap-assessment.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
@@ -293,79 +271,79 @@
               <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="หน้าจอเฝ้าระวังความปลอดภัยไซเบอร์" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Cybersecurity · 9 min</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cyber-resilience-executive-metrics.html" data-th="Cyber Resilience วัดอย่างไรให้ผู้บริหารเข้าใจ" data-en="Measuring Cyber Resilience in Terms Executives Understand">Cyber Resilience วัดอย่างไรให้ผู้บริหารเข้าใจ</a></h3>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cyber-resilience-executive-metrics.html">Cyber Resilience วัดอย่างไรให้ผู้บริหารเข้าใจ</a></h3>
                 <p class="mt-3 text-sm leading-6 text-slate-700">แปลง Cyber Resilience จากภาษาทางเทคนิคให้เป็นตัวชี้วัดทางธุรกิจ</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-resilience-executive-metrics.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-resilience-executive-metrics.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cyber%20Resilience%20Metrics%20for%20Executives&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-resilience-executive-metrics.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cyber-resilience-executive-metrics.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cyber-resilience-executive-metrics.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="แม่กุญแจสีแดงบนแป้นพิมพ์ สื่อถึงการปกป้องระบบสำคัญ" data-alt-th="แม่กุญแจสีแดงบนแป้นพิมพ์ สื่อถึงการปกป้องระบบสำคัญ" data-alt-en="Red padlock on a keyboard, representing protection of critical systems" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="แม่กุญแจสีแดงบนแป้นพิมพ์ สื่อถึงการปกป้องระบบสำคัญ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity Consulting · 9 นาที" data-en="Cybersecurity Consulting · 9 min">Cybersecurity Consulting · 9 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html" data-th="Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก" data-en="Cybersecurity Consulting: Executive Priorities for the First 90 Days">Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบ 90 วันสำหรับผู้บริหาร: จัดลำดับบริการสำคัญ กำหนดเจ้าของความเสี่ยง ทดสอบมาตรการ และติดตามหลักฐานการลดความเสี่ยง" data-en="An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction">กรอบ 90 วันสำหรับผู้บริหาร: จัดลำดับบริการสำคัญ กำหนดเจ้าของความเสี่ยง ทดสอบมาตรการ และติดตามหลักฐานการลดความเสี่ยง</p>
+                <p class="article-meta">Cybersecurity Consulting · 9 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html">Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">กรอบ 90 วันสำหรับผู้บริหาร: จัดลำดับบริการสำคัญ กำหนดเจ้าของความเสี่ยง ทดสอบมาตรการ และติดตามหลักฐานการลดความเสี่ยง</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity%20Consulting%3A%20%E0%B8%A5%E0%B8%B3%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B8%B3%E0%B8%84%E0%B8%B1%E0%B8%8D%2090%20%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-consulting-executive-priorities.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cybersecurity-consulting-executive-priorities.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมเทคนิคตรวจสอบระบบในศูนย์ข้อมูล" data-alt-th="ทีมเทคนิคตรวจสอบระบบในศูนย์ข้อมูล" data-alt-en="Technical team checking systems in a data center" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมเทคนิคตรวจสอบระบบในศูนย์ข้อมูล" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity · 12 นาที" data-en="Cybersecurity · 12 min">Cybersecurity · 12 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-incident-retainer-executive-readiness.html" data-th="Cybersecurity Incident Retainer: เตรียมผู้บริหารตัดสินใจใน 24 ชั่วโมงแรกของเหตุการณ์ไซเบอร์" data-en="Cybersecurity Incident Retainer: Preparing Executive Decisions for the First 24 Hours">Cybersecurity Incident Retainer: เตรียมผู้บริหารตัดสินใจใน 24 ชั่วโมงแรกของเหตุการณ์ไซเบอร์</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบเตรียมความพร้อมสำหรับเหตุการณ์ไซเบอร์ที่ทำให้การเรียกผู้เชี่ยวชาญ สิทธิ์ตัดสินใจ หลักฐาน และการสื่อสารพร้อมใช้ก่อนเกิดเหตุ" data-en="A readiness framework that prepares specialist activation, decision rights, evidence, and communications before a cyber incident occurs.">กรอบเตรียมความพร้อมสำหรับเหตุการณ์ไซเบอร์ที่ทำให้การเรียกผู้เชี่ยวชาญ สิทธิ์ตัดสินใจ หลักฐาน และการสื่อสารพร้อมใช้ก่อนเกิดเหตุ</p>
+                <p class="article-meta">Cybersecurity · 12 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-incident-retainer-executive-readiness.html">Cybersecurity Incident Retainer: เตรียมผู้บริหารตัดสินใจใน 24 ชั่วโมงแรกของเหตุการณ์ไซเบอร์</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">กรอบเตรียมความพร้อมสำหรับเหตุการณ์ไซเบอร์ที่ทำให้การเรียกผู้เชี่ยวชาญ สิทธิ์ตัดสินใจ หลักฐาน และการสื่อสารพร้อมใช้ก่อนเกิดเหตุ</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-incident-retainer-executive-readiness.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-incident-retainer-executive-readiness.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity%20Incident%20Retainer%3A%20%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%2024%20%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%84%E0%B8%8B%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-incident-retainer-executive-readiness.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-incident-retainer-executive-readiness.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cybersecurity-incident-retainer-executive-readiness.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมงานองค์กรทบทวนสิทธิ์การเข้าถึงและความปลอดภัย" data-alt-th="ทีมงานองค์กรทบทวนสิทธิ์การเข้าถึงและความปลอดภัย" data-alt-en="Business team reviewing access and security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมงานองค์กรทบทวนสิทธิ์การเข้าถึงและความปลอดภัย" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
-                <p class="article-meta" data-th="Cybersecurity Consulting · 12 นาที" data-en="Cybersecurity Consulting · 12 min">Cybersecurity Consulting · 12 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/identity-access-management-enterprise.html" data-th="Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย" data-en="Identity and Access Management: A Practical Roadmap for Thai Enterprises">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แผนดูแลบัญชีและสิทธิ์ของพนักงาน คู่ค้า และระบบสำคัญ ตั้งแต่การเริ่มงานจนถึงการปิดบัญชี" data-en="แผนดูแลบัญชีและสิทธิ์ของพนักงาน คู่ค้า และระบบสำคัญ ตั้งแต่การเริ่มงานจนถึงการปิดบัญชี">แผนดูแลบัญชีและสิทธิ์ของพนักงาน คู่ค้า และระบบสำคัญ ตั้งแต่การเริ่มงานจนถึงการปิดบัญชี</p>
+                <p class="article-meta">Cybersecurity Consulting · 12 นาที</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/identity-access-management-enterprise.html">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">แผนดูแลบัญชีและสิทธิ์ของพนักงาน คู่ค้า และระบบสำคัญ ตั้งแต่การเริ่มงานจนถึงการปิดบัญชี</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/identity-access-management-enterprise.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/identity-access-management-enterprise.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="แผนผังวงจรอิเล็กทรอนิกส์สีฟ้าบนจอสีดำ" data-alt-th="แผนผังวงจรอิเล็กทรอนิกส์สีฟ้าบนจอสีดำ" data-alt-en="A turquoise circuit diagram on a dark screen" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="แผนผังวงจรอิเล็กทรอนิกส์สีฟ้าบนจอสีดำ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Cybersecurity · 8 นาที</p>
-                <h3><a class="article-title-link" href="articles/cyber-recovery-business-acceptance.html" data-th="ทดสอบกู้คืนระบบให้ธุรกิจกลับมาใช้งานได้จริง" data-en="Cyber Recovery: Proving Business Readiness">ทดสอบกู้คืนระบบให้ธุรกิจกลับมาใช้งานได้จริง</a></h3>
-                <p data-th="แนวทางทดสอบกู้คืนระบบสำหรับองค์กรไทย ตั้งเป้าหมายจากผลกระทบธุรกิจ ตรวจข้อมูล และกำหนดผู้อนุมัติกลับมาให้บริการ" data-en="A practical recovery test for Thai enterprises: define business targets, validate data, and assign authority to resume services.">แนวทางทดสอบกู้คืนระบบสำหรับองค์กรไทย ตั้งเป้าหมายจากผลกระทบธุรกิจ ตรวจข้อมูล และกำหนดผู้อนุมัติกลับมาให้บริการ</p>
+                <h3><a class="article-title-link" href="articles/cyber-recovery-business-acceptance.html">ทดสอบกู้คืนระบบให้ธุรกิจกลับมาใช้งานได้จริง</a></h3>
+                <p>แนวทางทดสอบกู้คืนระบบสำหรับองค์กรไทย ตั้งเป้าหมายจากผลกระทบธุรกิจ ตรวจข้อมูล และกำหนดผู้อนุมัติกลับมาให้บริการ</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cyber-recovery-business-acceptance.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cyber-recovery-business-acceptance.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
@@ -373,15 +351,15 @@
               <img class="h-48 w-full object-cover" width="900" height="506" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" alt="เอกสารแผนงานและการติดตามการอนุมัติ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Cybersecurity · 8 นาที</p>
-                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-exception-management.html" data-th="จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ" data-en="Cybersecurity Exceptions with an Exit Plan">จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ</a></h3>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางจัดการข้อยกเว้นความปลอดภัยสำหรับองค์กรไทย ระบุผู้รับความเสี่ยง มาตรการชั่วคราว วันหมดอายุ และหลักฐานปิดงาน เพื่อให้ธุรกิจเดินหน้าพร้อมติดตามความเสี่ยงได้" data-en="A practical cybersecurity exception process for Thai enterprises: assign risk ownership, temporary controls, expiry dates, and evidence for closure.">แนวทางจัดการข้อยกเว้นความปลอดภัยสำหรับองค์กรไทย ระบุผู้รับความเสี่ยง มาตรการชั่วคราว วันหมดอายุ และหลักฐานปิดงาน เพื่อให้ธุรกิจเดินหน้าพร้อมติดตามความเสี่ยงได้</p>
+                <h3 class="mt-3 text-xl font-black text-slate-950"><a class="article-title-link" href="articles/cybersecurity-exception-management.html">จัดการข้อยกเว้นความปลอดภัยให้มีวันจบ</a></h3>
+                <p class="mt-3 text-sm leading-6 text-slate-700">แนวทางจัดการข้อยกเว้นความปลอดภัยสำหรับองค์กรไทย ระบุผู้รับความเสี่ยง มาตรการชั่วคราว วันหมดอายุ และหลักฐานปิดงาน เพื่อให้ธุรกิจเดินหน้าพร้อมติดตามความเสี่ยงได้</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-exception-management.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-exception-management.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-exception-management.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-exception-management.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cybersecurity-exception-management.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
@@ -389,15 +367,15 @@
               <img width="900" height="506" class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" alt="พื้นที่สำนักงานพร้อมโต๊ะและอุปกรณ์ทำงาน" loading="lazy" srcset="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
               <div class="p-6">
                 <p class="article-meta">Cybersecurity · 8 นาที</p>
-                <h3><a class="article-title-link" href="articles/cybersecurity-asset-inventory-ownership.html" data-th="Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง" data-en="Cybersecurity Asset Inventory: Turn Discovery into Ownership">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</a></h3>
-                <p data-th="แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง" data-en="Build a decision-ready cybersecurity asset inventory for Thai enterprises by connecting discovered devices to owners, critical services, and security control coverage.">แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง</p>
+                <h3><a class="article-title-link" href="articles/cybersecurity-asset-inventory-ownership.html">Cybersecurity: ทะเบียนสินทรัพย์ที่ใช้ตัดสินใจความเสี่ยงได้จริง</a></h3>
+                <p>แนวทางจัดทำทะเบียนสินทรัพย์ไอทีสำหรับองค์กรไทย เชื่อมอุปกรณ์กับเจ้าของ บริการสำคัญ และสถานะการควบคุม เพื่อจัดลำดับการแก้ไขช่องว่างความปลอดภัยได้จริง</p>
                 <div class="article-card-actions">
-                  <div role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
+                  <div role="group" aria-label="แชร์บทความนี้">
                     <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">LinkedIn</a>
                     <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">Facebook</a>
                     <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-asset-inventory-ownership.html">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-asset-inventory-ownership.html" data-th="อ่านบทความ" data-en="Read article">อ่านบทความ</a>
+                  <a class="inline-flex" href="articles/cybersecurity-asset-inventory-ownership.html">อ่านบทความ</a>
                 </div>
               </div>
             </article>
@@ -413,7 +391,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="text-lg font-black text-white">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -422,32 +400,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+          <a href="index.html">หน้าแรก</a>
+          <a href="about.html">เกี่ยวกับเรา</a>
+          <a href="services.html">บริการ</a>
+          <a href="insights.html">คลังความรู้</a>
+          <a href="contact.html">ติดต่อเรา</a>
+          <a href="cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
+          <a href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
+          <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
+          <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">ยอมรับ</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">ดูนโยบาย</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

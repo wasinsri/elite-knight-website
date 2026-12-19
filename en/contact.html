@@ -22,33 +22,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -125,29 +103,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-inner">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a><a class="nav-link active text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact" aria-current="page">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link active text-sm font-semibold" href="contact.html" aria-current="page">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../contact.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="contact.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a class="nav-link active font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact" aria-current="page">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">Home</a>
+          <a class="nav-link font-semibold" href="about.html">About</a>
+          <a class="nav-link font-semibold" href="services.html">Services</a>
+          <a class="nav-link font-semibold" href="insights.html">Insights</a>
+          <a class="nav-link active font-semibold" href="contact.html" aria-current="page">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../contact.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="contact.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -157,30 +135,30 @@
     <main id="main-content" tabindex="-1">
       <section class="page-hero py-24 text-white">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="ติดต่อเรา" data-en="Contact">Contact</p>
-          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl" data-th="ปรึกษา AI, Data และ Digital Transformation กับ Elite Knight" data-en="Discuss AI, Data, and Digital Transformation with Elite Knight">Discuss AI, Data, and Digital Transformation with Elite Knight</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100" data-th="พูดคุยกับทีม Elite Knight เพื่อประเมินโอกาส วางกรอบโครงการ หรือเริ่มต้นแผนงานเชิงกลยุทธ์" data-en="Talk to Elite Knight to assess opportunities, frame initiatives, or start a strategic program.">Talk to Elite Knight to assess opportunities, frame initiatives, or start a strategic program.</p>
+          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Contact</p>
+          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Discuss AI, Data, and Digital Transformation with Elite Knight</h1>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100">Talk to Elite Knight to assess opportunities, frame initiatives, or start a strategic program.</p>
         </div>
       </section>
       <section class="data-mesh py-20" aria-labelledby="contact-form-heading">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="ek-contact-grid">
             <div class="mint-card rounded p-7">
-              <p class="section-kicker" data-th="ส่งข้อความถึงเรา" data-en="Send us a message">Send us a message</p>
-              <h2 id="contact-form-heading" class="mt-4 text-3xl font-black text-slate-950" data-th="เล่าโจทย์ของคุณให้เราฟัง" data-en="Tell us about your challenge">Tell us about your challenge</h2>
-              <p class="mt-4 text-slate-700" data-th="กรอกแบบฟอร์มด้านล่าง ทีมงานจะติดต่อกลับภายในวันทำการถัดไป หรือโทรหาเราได้โดยตรงที่ 063-664-1555" data-en="Fill in the form below and we will get back to you within the next business day, or call us directly on 063-664-1555.">Fill in the form below and we will get back to you within the next business day, or call us directly on 063-664-1555.</p>
+              <p class="section-kicker">Send us a message</p>
+              <h2 id="contact-form-heading" class="mt-4 text-3xl font-black text-slate-950">Tell us about your challenge</h2>
+              <p class="mt-4 text-slate-700">Fill in the form below and we will get back to you within the next business day, or call us directly on 063-664-1555.</p>
               <div class="mt-7">
-                <form class="ek-form" data-contact-form novalidate><div class="ek-field"><span class="ek-label-row"><label for="cf-name" data-th="ชื่อ - นามสกุล" data-en="Full name">Full name</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-name" name="name" type="text" autocomplete="name" required aria-required="true"><p class="ek-error" id="cf-name-error" data-error-for="cf-name" aria-live="polite"></p></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-email" data-th="อีเมลที่ทำงาน" data-en="Work email">Work email</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true"><p class="ek-error" id="cf-email-error" data-error-for="cf-email" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-phone" data-th="เบอร์ติดต่อ" data-en="Phone">Phone</label> <span class="ek-hint" data-th="(ไม่บังคับ)" data-en="(optional)">(optional)</span></span><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="ek-error" id="cf-phone-error" data-error-for="cf-phone" aria-live="polite"></p></div></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-company" data-th="บริษัท / หน่วยงาน" data-en="Company or organization">Company or organization</label> <span class="ek-hint" data-th="(ไม่บังคับ)" data-en="(optional)">(optional)</span></span><input id="cf-company" name="company" type="text" autocomplete="organization"><p class="ek-error" id="cf-company-error" data-error-for="cf-company" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-topic" data-th="เรื่องที่สนใจ" data-en="What can we help with?">What can we help with?</label><span class="ek-required" aria-hidden="true"> *</span></span><select id="cf-topic" name="topic" required aria-required="true"><option value="" data-th="เลือกหัวข้อ" data-en="Select a topic">Select a topic</option><option value="data-ai" data-th="Data &amp; AI" data-en="Data &amp; AI">Data &amp; AI</option><option value="cybersecurity" data-th="Cybersecurity &amp; Digital Trust" data-en="Cybersecurity &amp; Digital Trust">Cybersecurity &amp; Digital Trust</option><option value="digital-excellence" data-th="Digital Excellence &amp; Delivery" data-en="Digital Excellence &amp; Delivery">Digital Excellence &amp; Delivery</option><option value="management" data-th="Management Consulting" data-en="Management Consulting">Management Consulting</option><option value="pmo" data-th="Strategic PMO" data-en="Strategic PMO">Strategic PMO</option><option value="other" data-th="อื่น ๆ" data-en="Other">Other</option></select><p class="ek-error" id="cf-topic-error" data-error-for="cf-topic" aria-live="polite"></p></div></div><div class="ek-field"><span class="ek-label-row"><label for="cf-message" data-th="รายละเอียดโจทย์" data-en="Your message">Your message</label><span class="ek-required" aria-hidden="true"> *</span></span><p class="ek-hint" id="cf-message-hint" data-th="Context, goals, and timing help us prepare a more useful answer." data-en="Context, goals, and timing help us prepare a more useful answer.">Context, goals, and timing help us prepare a more useful answer.</p><textarea id="cf-message" name="message" rows="6" required aria-required="true" aria-describedby="cf-message-hint"></textarea><p class="ek-error" id="cf-message-error" data-error-for="cf-message" aria-live="polite"></p></div><div class="ek-field"><div class="ek-consent"><input id="cf-consent" name="consent" type="checkbox" required aria-required="true"><label for="cf-consent" data-th="ข้าพเจ้ายินยอมให้ บริษัท เอลีท ไนท์ จำกัด เก็บและใช้ข้อมูลที่กรอกไว้เพื่อติดต่อกลับตามคำขอนี้" data-en="I consent to Elite Knight Co., Ltd. storing and using these details to respond to this enquiry.">I consent to Elite Knight Co., Ltd. storing and using these details to respond to this enquiry.</label></div><p class="ek-hint">See how we handle your details in our <a class="font-bold text-teal-700" href="privacy-policy.html">Privacy Policy</a>.</p><p class="ek-error" id="cf-consent-error" data-error-for="cf-consent" aria-live="polite"></p></div><p class="ek-hint" data-th="ช่องที่มี * จำเป็นต้องกรอก" data-en="Fields marked * are required">Fields marked * are required</p><button type="submit" data-th="ส่งข้อความ" data-en="Send message">Send message</button><p class="ek-form-status" data-form-status role="status" aria-live="polite"></p></form>
+                <form class="ek-form" data-contact-form novalidate><div class="ek-field"><span class="ek-label-row"><label for="cf-name">Full name</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-name" name="name" type="text" autocomplete="name" required aria-required="true"><p class="ek-error" id="cf-name-error" data-error-for="cf-name" aria-live="polite"></p></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-email">Work email</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true"><p class="ek-error" id="cf-email-error" data-error-for="cf-email" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-phone">Phone</label> <span class="ek-hint">(optional)</span></span><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="ek-error" id="cf-phone-error" data-error-for="cf-phone" aria-live="polite"></p></div></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-company">Company or organization</label> <span class="ek-hint">(optional)</span></span><input id="cf-company" name="company" type="text" autocomplete="organization"><p class="ek-error" id="cf-company-error" data-error-for="cf-company" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-topic">What can we help with?</label><span class="ek-required" aria-hidden="true"> *</span></span><select id="cf-topic" name="topic" required aria-required="true"><option value="">Select a topic</option><option value="data-ai">Data &amp; AI</option><option value="cybersecurity">Cybersecurity &amp; Digital Trust</option><option value="digital-excellence">Digital Excellence &amp; Delivery</option><option value="management">Management Consulting</option><option value="pmo">Strategic PMO</option><option value="other">Other</option></select><p class="ek-error" id="cf-topic-error" data-error-for="cf-topic" aria-live="polite"></p></div></div><div class="ek-field"><span class="ek-label-row"><label for="cf-message">Your message</label><span class="ek-required" aria-hidden="true"> *</span></span><p class="ek-hint" id="cf-message-hint">Context, goals, and timing help us prepare a more useful answer.</p><textarea id="cf-message" name="message" rows="6" required aria-required="true" aria-describedby="cf-message-hint"></textarea><p class="ek-error" id="cf-message-error" data-error-for="cf-message" aria-live="polite"></p></div><div class="ek-field"><div class="ek-consent"><input id="cf-consent" name="consent" type="checkbox" required aria-required="true"><label for="cf-consent">I consent to Elite Knight Co., Ltd. storing and using these details to respond to this enquiry.</label></div><p class="ek-hint">See how we handle your details in our <a class="font-bold text-teal-700" href="privacy-policy.html">Privacy Policy</a>.</p><p class="ek-error" id="cf-consent-error" data-error-for="cf-consent" aria-live="polite"></p></div><p class="ek-hint">Fields marked * are required</p><button type="submit">Send message</button><p class="ek-form-status" data-form-status role="status" aria-live="polite"></p></form>
               </div>
             </div>
             <aside class="mint-card rounded p-7" aria-labelledby="contact-details">
-              <p class="section-kicker" data-th="ข้อมูลติดต่อ" data-en="Contact Details">Contact Details</p>
-              <h2 id="contact-details" class="mt-4 text-3xl font-black text-slate-950" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</h2>
+              <p class="section-kicker">Contact Details</p>
+              <h2 id="contact-details" class="mt-4 text-3xl font-black text-slate-950">Elite Knight Co., Ltd.</h2>
               <address class="mt-6 space-y-4 not-italic text-slate-700">
                 <p><strong>Mobile:</strong> <a class="text-teal-700 hover:text-teal-900" href="tel:+66636641555">063-664-1555</a></p>
                 <p><strong>Email:</strong> <a class="text-teal-700 hover:text-teal-900" href="mailto:info@ek.co.th">info@ek.co.th</a></p>
-                <p><strong data-th="ที่อยู่:" data-en="Address:">Address:</strong> <span data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</span></p>
-                <p><strong data-th="เปิดบริการ:" data-en="Office hours:">Office hours:</strong> <span data-th="จันทร์ - ศุกร์ เวลา 9.00 - 17.30 น." data-en="Monday - Friday, 9:00 AM - 5:30 PM">Monday - Friday, 9:00 AM - 5:30 PM</span></p>
+                <p><strong>Address:</strong> <span>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</span></p>
+                <p><strong>Office hours:</strong> <span>Monday - Friday, 9:00 AM - 5:30 PM</span></p>
               </address>
             </aside>
           </div>
@@ -190,10 +168,10 @@
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p class="section-kicker" data-th="แผนที่บริษัท" data-en="Company Map">Company Map</p>
-              <h2 id="map-heading" class="mt-4 text-3xl font-black text-slate-950" data-th="เยี่ยมชม Elite Knight Co., Ltd." data-en="Visit Elite Knight Co., Ltd.">Visit Elite Knight Co., Ltd.</h2>
+              <p class="section-kicker">Company Map</p>
+              <h2 id="map-heading" class="mt-4 text-3xl font-black text-slate-950">Visit Elite Knight Co., Ltd.</h2>
             </div>
-            <a class="w-fit rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="https://maps.app.goo.gl/rFnGLZcroc1BzL1r7" target="_blank" rel="noopener noreferrer" data-th="เปิดใน Google Maps" data-en="Open in Google Maps">Open in Google Maps</a>
+            <a class="w-fit rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="https://maps.app.goo.gl/rFnGLZcroc1BzL1r7" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
           </div>
           <div class="overflow-hidden rounded border border-slate-200 shadow-sm">
             <iframe class="map-frame" title="Elite Knight Co., Ltd. map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=13.7909189%2C100.3389068&amp;z=17&amp;output=embed"></iframe>
@@ -206,7 +184,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -215,32 +193,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

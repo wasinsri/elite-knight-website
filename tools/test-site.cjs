@@ -25,6 +25,10 @@ function element() {
       }
     },
     setAttribute(name, value) { this[name] = value; },
+    getAttribute(name) { return this[name]; },
+    removeAttribute(name) { delete this[name]; },
+    append() {},
+    appendChild(node) { (this.children ||= []).push(node); },
     insertAdjacentElement(where, node) { this[where] = node; },
     click() { this.dispatchEvent(new Event("click")); },
     focus() { this.focused = true; },
@@ -32,7 +36,7 @@ function element() {
   });
 }
 
-function openPage({ lang = "th", nodes = {}, choice, readyState = "complete" } = {}) {
+function openPage({ lang = "th", nodes = {}, choice, readyState = "complete", article = false, matchMedia, createElement = element } = {}) {
   const storage = new Map([[consentKey, choice]]);
   const requests = [];
   const window = new EventTarget();
@@ -41,19 +45,19 @@ function openPage({ lang = "th", nodes = {}, choice, readyState = "complete" } =
   for (const name of ["mobile-menu", "mobile-menu-button", "cookie-banner", "cookie-accept", "cookie-decline", "cookie-reset"]) {
     controls[name] = nodes["[data-" + name + "]"] = element();
   }
-  controls["mobile-menu"].classList.add("hidden");
+  controls["mobile-menu"].hidden = true;
   nodes[".ek-call-fab"] = element();
   Object.assign(document, {
     readyState,
-    body: element(),
+    body: Object.assign(element(), { classList: { contains: (name) => article && name === "ek-article" } }),
     documentElement: { lang, dataset: { languageRouting: "true" } },
     head: { appendChild: (node) => requests.push(node) },
     querySelector: (key) => nodes[key] || null,
     querySelectorAll: (key) => nodes[key] ? [].concat(nodes[key]) : [],
-    createElement: element
+    createElement
   });
   Object.assign(window, {
-    window, document, URLSearchParams, URL,
+    window, document, URLSearchParams, URL, matchMedia,
     location: new URL("https://www.ek.co.th/"),
     history: { replaceState: (_, title, url) => { window.location = url; } },
     scrollTo() {},
@@ -64,8 +68,6 @@ function openPage({ lang = "th", nodes = {}, choice, readyState = "complete" } =
     }
   });
   const context = vm.createContext(window);
-  const loader = read(lang === "th" ? "index.html" : "en/index.html").match(/<script>([\s\S]*?)<\/script>/)[1];
-  vm.runInContext(loader, context);
   vm.runInContext(script, context);
   const escape = () => document.dispatchEvent(Object.assign(new Event("keydown", { cancelable: true }), { key: "Escape" }));
   return { window, document, storage, requests, controls, escape };
@@ -135,21 +137,22 @@ test("blocked storage keeps analytics off", () => {
 for (const lang of ["th", "en"]) {
   test(lang + " insights order, search, show all and category filters", () => {
     const html = read(lang === "th" ? "insights.html" : "en/insights.html");
-    const mapping = JSON.parse(script.match(/const articleCategories = (\{.*?\});/s)[1]);
     const grid = element();
     const search = element();
     const results = element();
-    const cards = Array.from(html.split("data-insights-grid")[1].matchAll(/<article class="article-card">(.*?)<\/article>/gs), ([, block]) => {
+    const showAll = element();
+    const cards = Array.from(html.split("data-insights-grid")[1].matchAll(/<article class="article-card" data-categories="([^"]*)">(.*?)<\/article>/gs), ([, categories, block]) => {
       const [, slug, title] = block.match(/class="article-title-link" href="articles\/(.*?)\.html"[^>]*>(.*?)<\/a>/s);
       const card = element();
       card.slug = slug;
+      card.dataset.categories = categories;
       card.querySelector = key => key === ".article-title-link"
         ? { textContent: title, getAttribute: () => "articles/" + slug + ".html" }
         : { textContent: block.match(/<\/h3>\s*<p[^>]*>(.*?)<\/p>/s)?.[1] || "" };
       return card;
     });
+    assert.ok(cards.length >= 48);
     grid.querySelectorAll = () => cards;
-    grid.append = (...nodes) => { grid.display = nodes; };
     const filters = Array.from(html.matchAll(/data-insight-filter="([^"]+)"/g), ([, category]) => {
       const button = element();
       button.dataset.insightFilter = category;
@@ -157,16 +160,18 @@ for (const lang of ["th", "en"]) {
     });
     const { window } = openPage({ lang, nodes: {
       "[data-insights-grid]": grid, "[data-insight-search]": search,
-      "[data-insight-results]": results, "[data-insight-filter]": filters
+      "[data-insight-results]": results, "[data-insight-filter]": filters,
+      "[data-insights-show-all]": showAll, "[data-insight-overview]": element()
     } });
-    const visible = () => grid.display.filter(card => !card.hidden);
+    const visible = () => cards.filter(card => !card.hidden);
     assert.equal(visible().length, 15);
-    assert.equal(visible()[0], cards.at(-1));
-    grid.afterend.click();
+    assert.equal(visible()[0], cards[0]);
+    assert.equal(html.slice(html.indexOf("featured-insight"), html.indexOf("data-insights-grid")).match(/href="articles\/(.*?)\.html"/)[1], cards[0].slug);
+    showAll.click();
     assert.equal(visible().length, cards.length);
-    search.value = cards[0].querySelector(".article-title-link").textContent.toUpperCase();
+    search.value = cards.at(-1).querySelector(".article-title-link").textContent.toUpperCase();
     search.dispatchEvent(new Event("input"));
-    assert.deepEqual(visible(), [cards[0]]);
+    assert.deepEqual(visible(), [cards.at(-1)]);
     search.value = "";
     for (const button of filters) {
       const category = button.dataset.insightFilter;
@@ -174,51 +179,42 @@ for (const lang of ["th", "en"]) {
       button.click();
       assert.equal(window.location.searchParams.get("category"), category);
       assert.equal(button["aria-pressed"], "true");
-      assert.deepEqual(visible(), grid.display.filter(card => mapping[card.slug].includes(category)));
+      assert.deepEqual(visible(), cards.filter(card => card.dataset.categories.split(" ").includes(category)));
+      assert.ok(visible().length > 0);
     }
   });
 }
 
-test("article sidebar waits for desktop and initializes only once", () => {
+test("article sidebar is filled from the inline contents list, on desktop, once", () => {
   const media = Object.assign(new EventTarget(), { matches: false });
-  const wrapper = element();
+  const sidebar = element();
   const sourceLink = { textContent: "1. Topic", getAttribute: () => "#topic" };
-  wrapper.querySelector = () => ({ querySelectorAll: () => [sourceLink] });
-  let builds = 0;
-  wrapper.append = (main, sidebar) => {
-    builds++;
-    assert.equal(main.className, "ek-article-main");
-    assert.equal(sidebar.className, "ek-article-sidebar");
-  };
+  const mainCol = { querySelector: (selector) => selector === "nav.ek-toc"
+    ? { querySelectorAll: () => [sourceLink] }
+    : selector === "#topic" ? { id: "topic" } : null };
   const created = [];
-  const document = {
-    body: { classList: { contains: () => true } },
-    documentElement: { lang: "en" },
-    querySelector: () => wrapper,
-    createElement: (tag) => {
-      const node = Object.assign(element(), {
-        append() {}, appendChild() {},
-        getAttribute(key) { return this[key]; },
-        querySelector: selector => selector === "#topic" ? { id: "topic" } : null
-      });
-      if (tag === "a") created.push(node);
-      return node;
-    }
-  };
-  const window = { matchMedia: query => {
-    assert.equal(query, "(min-width: 1024px)");
-    return media;
-  } };
-  const start = script.indexOf("/* Article Reading UX:");
-  assert.ok(start > 0);
-  vm.runInNewContext(script.slice(start), { window, document });
-  assert.equal(builds, 0);
+  openPage({
+    lang: "en", article: true,
+    nodes: { ".ek-article-sidebar": sidebar, ".ek-article-main": mainCol },
+    matchMedia: (query) => { assert.equal(query, "(min-width: 1024px)"); return media; },
+    createElement: (tag) => { const node = element(); if (tag === "a") created.push(node); return node; }
+  });
+  assert.equal(sidebar.children, undefined);
   for (const matches of [true, false, true]) {
     media.matches = matches;
     media.dispatchEvent(new Event("change"));
   }
-  assert.equal(builds, 1);
+  assert.equal(sidebar.children.length, 1);
+  assert.equal(sidebar.dataset.ready, "true");
   assert.equal(created[0].textContent, "1. Topic");
   assert.equal(created[0]["aria-current"], "location");
   assert.equal(created[1].href, "#main-content");
+});
+
+test("the script keeps its names out of the global scope", () => {
+  const { window } = openPage();
+  for (const name of ["loadAnalytics", "hasAnalyticsConsent", "initializeInsights", "safeStorageGet", "analyticsLoaded"]) {
+    assert.equal(name in window, false, name);
+  }
+  assert.equal(typeof window.ekTrack, "function");
 });

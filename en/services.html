@@ -22,33 +22,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -300,29 +278,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-inner">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a><a class="nav-link active text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services" aria-current="page">Services</a><a class="nav-link text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link active text-sm font-semibold" href="services.html" aria-current="page">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../services.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="services.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a class="nav-link active font-semibold" href="services.html" data-th="บริการ" data-en="Services" aria-current="page">Services</a>
-          <a class="nav-link font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">Home</a>
+          <a class="nav-link font-semibold" href="about.html">About</a>
+          <a class="nav-link active font-semibold" href="services.html" aria-current="page">Services</a>
+          <a class="nav-link font-semibold" href="insights.html">Insights</a>
+          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../services.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="services.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -334,18 +312,18 @@
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="ek-hero-grid">
             <div class="ek-hero-copy self-start">
-              <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="บริการ" data-en="Services">Services</p>
-              <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl" data-th="บริการที่ปรึกษา AI, Data, Cybersecurity และ Digital Transformation สำหรับองค์กรไทย" data-en="AI, Data, Cybersecurity, and Digital Transformation consulting for Thai enterprises">AI, Data, Cybersecurity, and Digital Transformation consulting for Thai enterprises</h1>
-              <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100" data-th="ทีมที่ปรึกษาที่ช่วยองค์กรไทยตั้งแต่วางกลยุทธ์ จัดลำดับสิ่งที่ควรทำ ไปจนถึงกำกับให้เกิดผลจริง ครอบคลุม 5 ด้านที่เชื่อมถึงกัน" data-en="One consulting team that helps Thai organizations set strategy, prioritize what matters, and see it through to results across five connected service areas.">One consulting team that helps Thai organizations set strategy, prioritize what matters, and see it through to results across five connected service areas.</p>
+              <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">Services</p>
+              <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl">AI, Data, Cybersecurity, and Digital Transformation consulting for Thai enterprises</h1>
+              <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100">One consulting team that helps Thai organizations set strategy, prioritize what matters, and see it through to results across five connected service areas.</p>
               <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a class="rounded bg-teal-500 px-6 py-3 text-center font-bold text-slate-950 hover:bg-teal-300" href="contact.html" data-th="ปรึกษาโจทย์ขององค์กร" data-en="Discuss your challenge">Discuss your challenge</a>
-                <a class="rounded border border-white/60 px-6 py-3 text-center font-bold text-white hover:bg-white/10" href="#services-heading" data-th="ดูบริการทั้ง 5 ด้าน" data-en="Explore the five service areas">Explore the five service areas</a>
+                <a class="rounded bg-teal-500 px-6 py-3 text-center font-bold text-slate-950 hover:bg-teal-300" href="contact.html">Discuss your challenge</a>
+                <a class="rounded border border-white/60 px-6 py-3 text-center font-bold text-white hover:bg-white/10" href="#services-heading">Explore the five service areas</a>
               </div>
             </div>
             <figure>
               <picture>
                 <source type="image/webp" srcset="../assets/img/hero-services-480.webp 480w, ../assets/img/hero-services-768.webp 768w, ../assets/img/hero-services-1080.webp 1080w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(45vw - 31.5px), (max-width: 1264px) calc(45vw - 56px), 513px">
-                <img class="w-full rounded" src="../assets/img/hero-services.jpg" width="1080" height="900" alt="Business charts and a tablet on a conference table by the window" data-alt-th="รายงานผลประกอบการและแท็บเล็ตบนโต๊ะประชุมริมหน้าต่าง" data-alt-en="Business charts and a tablet on a conference table by the window" loading="eager" fetchpriority="high" decoding="async">
+                <img class="w-full rounded" src="../assets/img/hero-services.jpg" width="1080" height="900" alt="Business charts and a tablet on a conference table by the window" loading="eager" fetchpriority="high" decoding="async">
               </picture>
             </figure>
           </div>
@@ -354,225 +332,225 @@
       <section class="bg-white py-20" aria-labelledby="services-heading">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="mb-10 max-w-3xl">
-            <p class="section-kicker" data-th="บริการทั้งหมด" data-en="All Services">All Services</p>
-            <h2 id="services-heading" class="mt-4 text-3xl font-black text-slate-950" data-th="เลือกด้านที่ตรงกับโจทย์ หรือเปิดดูบริการย่อยด้านล่าง" data-en="Pick the area that fits your challenge, or open the detailed services below">Pick the area that fits your challenge, or open the detailed services below</h2>
+            <p class="section-kicker">All Services</p>
+            <h2 id="services-heading" class="mt-4 text-3xl font-black text-slate-950">Pick the area that fits your challenge, or open the detailed services below</h2>
           </div>
-          <nav class="ek-service-jump" aria-label="Service pages" data-aria-th="หน้าบริการแต่ละด้าน" data-aria-en="Service pages">
+          <nav class="ek-service-jump" aria-label="Service pages">
             <ul>
-              <li><a class="ek-jump-card" href="data-ai-consulting.html"><span class="ek-jump-num">01</span><span class="ek-jump-name">Data &amp; AI</span><span class="ek-jump-desc" data-th="เปลี่ยนข้อมูลให้เป็นการตัดสินใจ" data-en="Turn data into better decisions">Turn data into better decisions</span><span class="ek-jump-link"><span data-th="ดูหน้าบริการ" data-en="View service">View service</span> <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="ek-jump-card" href="cybersecurity-consulting.html"><span class="ek-jump-num">02</span><span class="ek-jump-name">Cybersecurity &amp; Digital Trust</span><span class="ek-jump-desc" data-th="สร้างความเชื่อมั่นให้ธุรกิจดิจิทัล" data-en="Build trust in digital business">Build trust in digital business</span><span class="ek-jump-link"><span data-th="ดูหน้าบริการ" data-en="View service">View service</span> <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="ek-jump-card" href="digital-transformation-consulting.html"><span class="ek-jump-num">03</span><span class="ek-jump-name">Digital Transformation</span><span class="ek-jump-desc" data-th="เชื่อมแผนดิจิทัลกับการลงมือทำ" data-en="Connect digital strategy to delivery">Connect digital strategy to delivery</span><span class="ek-jump-link"><span data-th="ดูหน้าบริการ" data-en="View service">View service</span> <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="ek-jump-card" href="management-consulting.html"><span class="ek-jump-num">04</span><span class="ek-jump-name">Management Consulting</span><span class="ek-jump-desc" data-th="ออกแบบองค์กรให้พร้อมเติบโต" data-en="Design an organization ready to grow">Design an organization ready to grow</span><span class="ek-jump-link"><span data-th="ดูหน้าบริการ" data-en="View service">View service</span> <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="ek-jump-card" href="strategic-pmo-consulting.html"><span class="ek-jump-num">05</span><span class="ek-jump-name">Strategic PMO</span><span class="ek-jump-desc" data-th="ทำให้โครงการขับเคลื่อนกลยุทธ์" data-en="Make projects deliver on strategy">Make projects deliver on strategy</span><span class="ek-jump-link"><span data-th="ดูหน้าบริการ" data-en="View service">View service</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="data-ai-consulting.html"><span class="ek-jump-num">01</span><span class="ek-jump-name">Data &amp; AI</span><span class="ek-jump-desc">Turn data into better decisions</span><span class="ek-jump-link"><span>View service</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="cybersecurity-consulting.html"><span class="ek-jump-num">02</span><span class="ek-jump-name">Cybersecurity &amp; Digital Trust</span><span class="ek-jump-desc">Build trust in digital business</span><span class="ek-jump-link"><span>View service</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="digital-transformation-consulting.html"><span class="ek-jump-num">03</span><span class="ek-jump-name">Digital Transformation</span><span class="ek-jump-desc">Connect digital strategy to delivery</span><span class="ek-jump-link"><span>View service</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="management-consulting.html"><span class="ek-jump-num">04</span><span class="ek-jump-name">Management Consulting</span><span class="ek-jump-desc">Design an organization ready to grow</span><span class="ek-jump-link"><span>View service</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="strategic-pmo-consulting.html"><span class="ek-jump-num">05</span><span class="ek-jump-name">Strategic PMO</span><span class="ek-jump-desc">Make projects deliver on strategy</span><span class="ek-jump-link"><span>View service</span> <span aria-hidden="true">↗</span></span></a></li>
             </ul>
           </nav>
           <div class="space-y-5">
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="true" aria-controls="service-panel-1"><span><span class="block text-sm font-black text-teal-700">01</span><span class="mt-2 block text-2xl font-black text-slate-950">Big Data &amp; Artificial Intelligence</span><span class="mt-2 block text-sm leading-6 text-slate-700" data-th="บริการด้านข้อมูล ปัญญาประดิษฐ์ และการใช้ข้อมูลเพื่อสร้างมูลค่าทางธุรกิจ" data-en="Data, artificial intelligence, and data-driven business value creation.">Data, artificial intelligence, and data-driven business value creation.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="true" aria-controls="service-panel-1"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><span class="block text-sm font-black text-teal-700">01</span><span class="mt-2 block text-2xl font-black text-slate-950">Big Data &amp; Artificial Intelligence</span><span class="mt-2 block text-sm leading-6 text-slate-700">Data, artificial intelligence, and data-driven business value creation.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
               <div id="service-panel-1" class="accordion-panel border-t border-slate-200 p-6">
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>Data Strategy &amp; Data Roadmap</strong>
-                    <p data-th="วางกลยุทธ์ข้อมูล แผนพัฒนาระบบข้อมูล และลำดับความสำคัญของ use cases" data-en="Define data strategy, data system roadmap, and prioritized use cases.">Define data strategy, data system roadmap, and prioritized use cases.</p>
+                    <p>Define data strategy, data system roadmap, and prioritized use cases.</p>
                   </li>
                   <li><strong>Data Governance &amp; Data Management</strong>
-                    <p data-th="ออกแบบนโยบายข้อมูล เจ้าของข้อมูล คุณภาพข้อมูล Data Catalog และมาตรฐานการใช้ข้อมูล" data-en="Design data policies, ownership, quality, data catalog, and usage standards.">Design data policies, ownership, quality, data catalog, and usage standards.</p>
+                    <p>Design data policies, ownership, quality, data catalog, and usage standards.</p>
                   </li>
                   <li><strong>Data Platform &amp; Data Architecture</strong>
-                    <p data-th="ออกแบบ Data Lake, Data Warehouse, Lakehouse, Data Pipeline และ Cloud Data Platform" data-en="Design data lakes, warehouses, lakehouses, pipelines, and cloud data platforms.">Design data lakes, warehouses, lakehouses, pipelines, and cloud data platforms.</p>
+                    <p>Design data lakes, warehouses, lakehouses, pipelines, and cloud data platforms.</p>
                   </li>
                   <li><strong>Business Intelligence &amp; Analytics</strong>
-                    <p data-th="พัฒนา dashboard, executive reporting, KPI analytics และ self-service BI" data-en="Develop dashboards, executive reporting, KPI analytics, and self-service BI.">Develop dashboards, executive reporting, KPI analytics, and self-service BI.</p>
+                    <p>Develop dashboards, executive reporting, KPI analytics, and self-service BI.</p>
                   </li>
                   <li><strong>Advanced Analytics &amp; Predictive Modeling</strong>
-                    <p data-th="วิเคราะห์เชิงพยากรณ์ เช่น forecast demand, churn prediction, risk scoring และ optimization" data-en="Build predictive analytics such as demand forecasts, churn prediction, risk scoring, and optimization.">Build predictive analytics such as demand forecasts, churn prediction, risk scoring, and optimization.</p>
+                    <p>Build predictive analytics such as demand forecasts, churn prediction, risk scoring, and optimization.</p>
                   </li>
                   <li><strong>Artificial Intelligence Use Case Development</strong>
-                    <p data-th="คัดเลือก ออกแบบ และพัฒนา AI use cases ที่สร้างผลลัพธ์ทางธุรกิจจริง" data-en="Select, design, and develop AI use cases that deliver real business outcomes.">Select, design, and develop AI use cases that deliver real business outcomes.</p>
+                    <p>Select, design, and develop AI use cases that deliver real business outcomes.</p>
                   </li>
                   <li><strong>Generative AI Advisory &amp; Implementation</strong>
-                    <p data-th="ให้คำปรึกษาและพัฒนา GenAI เช่น chatbot, document intelligence, knowledge assistant และ workflow automation" data-en="Advise and implement GenAI such as chatbots, document intelligence, knowledge assistants, and workflow automation.">Advise and implement GenAI such as chatbots, document intelligence, knowledge assistants, and workflow automation.</p>
+                    <p>Advise and implement GenAI such as chatbots, document intelligence, knowledge assistants, and workflow automation.</p>
                   </li>
                   <li><strong>Machine Learning Operations (MLOps)</strong>
-                    <p data-th="วางกระบวนการ deploy, monitor, retrain และควบคุม model lifecycle" data-en="Establish deployment, monitoring, retraining, and model lifecycle controls.">Establish deployment, monitoring, retraining, and model lifecycle controls.</p>
+                    <p>Establish deployment, monitoring, retraining, and model lifecycle controls.</p>
                   </li>
                   <li><strong>Data Monetization</strong>
-                    <p data-th="วิเคราะห์โอกาสสร้างรายได้จากข้อมูล ผลิตภัณฑ์ข้อมูล หรือ data-driven services" data-en="Identify revenue opportunities from data assets, data products, or data-driven services.">Identify revenue opportunities from data assets, data products, or data-driven services.</p>
+                    <p>Identify revenue opportunities from data assets, data products, or data-driven services.</p>
                   </li>
                   <li><strong>AI Governance &amp; Responsible AI</strong>
-                    <p data-th="วางกรอบการใช้ AI อย่างปลอดภัย โปร่งใส ตรวจสอบได้ และสอดคล้องกับกฎหมาย/นโยบายองค์กร" data-en="Set frameworks for safe, transparent, auditable, and compliant AI use.">Set frameworks for safe, transparent, auditable, and compliant AI use.</p>
+                    <p>Set frameworks for safe, transparent, auditable, and compliant AI use.</p>
                   </li>
                 </ul>
                 <div class="mt-6">
-                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="data-ai-consulting.html" data-th="ดูรายละเอียดบริการ ที่ปรึกษา Data &amp; AI" data-en="View Data &amp; AI Consulting details">View Data &amp; AI Consulting details</a>
+                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="data-ai-consulting.html">View Data &amp; AI Consulting details</a>
                 </div>
               </div>
             </article>
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-2"><span><span class="block text-sm font-black text-teal-700">02</span><span class="mt-2 block text-2xl font-black text-slate-950">Cybersecurity &amp; Digital Trust</span><span class="mt-2 block text-sm leading-6 text-slate-700" data-th="บริการด้านความมั่นคงปลอดภัยไซเบอร์ ความน่าเชื่อถือดิจิทัล และการบริหารความเสี่ยงเทคโนโลยี" data-en="Cybersecurity, digital trust, and technology risk management services.">Cybersecurity, digital trust, and technology risk management services.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-2"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 5 6v5.5c0 4 3 7.7 7 9.5 4-1.8 7-5.5 7-9.5V6l-7-3Z"/><path d="m9.2 11.8 2 2 3.6-3.6"/></svg></span><span><span class="block text-sm font-black text-teal-700">02</span><span class="mt-2 block text-2xl font-black text-slate-950">Cybersecurity &amp; Digital Trust</span><span class="mt-2 block text-sm leading-6 text-slate-700">Cybersecurity, digital trust, and technology risk management services.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
               <div id="service-panel-2" class="accordion-panel border-t border-slate-200 p-6" hidden>
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>Cybersecurity Strategy &amp; Roadmap</strong>
-                    <p data-th="วางยุทธศาสตร์ความมั่นคงปลอดภัยไซเบอร์ และแผนยกระดับตามความเสี่ยงขององค์กร" data-en="Define cybersecurity strategy and risk-based improvement roadmap.">Define cybersecurity strategy and risk-based improvement roadmap.</p>
+                    <p>Define cybersecurity strategy and risk-based improvement roadmap.</p>
                   </li>
                   <li><strong>Cyber Risk Assessment</strong>
-                    <p data-th="ประเมินความเสี่ยงด้านไซเบอร์ ระบบ เทคโนโลยี ข้อมูล และ third-party risk" data-en="Assess cyber, system, technology, data, and third-party risk.">Assess cyber, system, technology, data, and third-party risk.</p>
+                    <p>Assess cyber, system, technology, data, and third-party risk.</p>
                   </li>
                   <li><strong>Security Governance, Risk &amp; Compliance</strong>
-                    <p data-th="วางโครงสร้างกำกับดูแล นโยบาย มาตรฐาน และ compliance เช่น ISO 27001, NIST, PDPA" data-en="Design governance, policy, standards, and compliance for ISO 27001, NIST, PDPA, and more.">Design governance, policy, standards, and compliance for ISO 27001, NIST, PDPA, and more.</p>
+                    <p>Design governance, policy, standards, and compliance for ISO 27001, NIST, PDPA, and more.</p>
                   </li>
                   <li><strong>Digital Trust &amp; Privacy Advisory</strong>
-                    <p data-th="ให้คำปรึกษาด้านความเป็นส่วนตัว การคุ้มครองข้อมูลส่วนบุคคล และ trust framework" data-en="Advise on privacy, personal data protection, and trust frameworks.">Advise on privacy, personal data protection, and trust frameworks.</p>
+                    <p>Advise on privacy, personal data protection, and trust frameworks.</p>
                   </li>
                   <li><strong>Security Architecture Review</strong>
-                    <p data-th="ทบทวนและออกแบบสถาปัตยกรรมความปลอดภัยสำหรับระบบ enterprise, cloud และ application" data-en="Review and design security architecture for enterprise, cloud, and applications.">Review and design security architecture for enterprise, cloud, and applications.</p>
+                    <p>Review and design security architecture for enterprise, cloud, and applications.</p>
                   </li>
                   <li><strong>Cloud Security Advisory</strong>
-                    <p data-th="ประเมินและออกแบบ security control สำหรับ cloud, hybrid cloud และ multi-cloud" data-en="Assess and design controls for cloud, hybrid cloud, and multi-cloud environments.">Assess and design controls for cloud, hybrid cloud, and multi-cloud environments.</p>
+                    <p>Assess and design controls for cloud, hybrid cloud, and multi-cloud environments.</p>
                   </li>
                   <li><strong>Identity &amp; Access Management</strong>
-                    <p data-th="ออกแบบ IAM, privileged access, single sign-on, zero trust access และ role-based access control" data-en="Design IAM, privileged access, SSO, zero trust access, and role-based controls.">Design IAM, privileged access, SSO, zero trust access, and role-based controls.</p>
+                    <p>Design IAM, privileged access, SSO, zero trust access, and role-based controls.</p>
                   </li>
                   <li><strong>Cyber Resilience &amp; Incident Response Readiness</strong>
-                    <p data-th="เตรียมความพร้อมรับมือเหตุการณ์ไซเบอร์ crisis playbook, tabletop exercise และ recovery planning" data-en="Prepare crisis playbooks, tabletop exercises, and recovery planning.">Prepare crisis playbooks, tabletop exercises, and recovery planning.</p>
+                    <p>Prepare crisis playbooks, tabletop exercises, and recovery planning.</p>
                   </li>
                   <li><strong>Security Awareness &amp; Cyber Culture</strong>
-                    <p data-th="อบรม สร้างความตระหนัก และออกแบบแคมเปญลดความเสี่ยงจาก human factor" data-en="Train teams and design campaigns to reduce human-factor risk.">Train teams and design campaigns to reduce human-factor risk.</p>
+                    <p>Train teams and design campaigns to reduce human-factor risk.</p>
                   </li>
                   <li><strong>Third-Party &amp; Supply Chain Security</strong>
-                    <p data-th="ประเมินความเสี่ยงคู่ค้า vendor, outsourcing, technology partners และ ecosystem security" data-en="Assess vendor, outsourcing, technology partner, and ecosystem security risk.">Assess vendor, outsourcing, technology partner, and ecosystem security risk.</p>
+                    <p>Assess vendor, outsourcing, technology partner, and ecosystem security risk.</p>
                   </li>
                 </ul>
                 <div class="mt-6">
-                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="cybersecurity-consulting.html" data-th="ดูรายละเอียดบริการ ที่ปรึกษา Cybersecurity" data-en="View Cybersecurity Consulting details">View Cybersecurity Consulting details</a>
+                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="cybersecurity-consulting.html">View Cybersecurity Consulting details</a>
                 </div>
               </div>
             </article>
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-3"><span><span class="block text-sm font-black text-teal-700">03</span><span class="mt-2 block text-2xl font-black text-slate-950">Digital Excellence &amp; Delivery</span><span class="mt-2 block text-sm leading-6 text-slate-700" data-th="บริการด้านการยกระดับความสามารถดิจิทัล การส่งมอบโครงการ และการปรับปรุงกระบวนการทำงาน" data-en="Digital capability, delivery excellence, and process improvement services.">Digital capability, delivery excellence, and process improvement services.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-3"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 17.5 9 11l4 4 8-8.5"/><path d="M15 6.5h6v6"/><path d="M3 21h18"/></svg></span><span><span class="block text-sm font-black text-teal-700">03</span><span class="mt-2 block text-2xl font-black text-slate-950">Digital Excellence &amp; Delivery</span><span class="mt-2 block text-sm leading-6 text-slate-700">Digital capability, delivery excellence, and process improvement services.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
               <div id="service-panel-3" class="accordion-panel border-t border-slate-200 p-6" hidden>
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>Digital Transformation Strategy</strong>
-                    <p data-th="วางแผนการเปลี่ยนผ่านสู่ดิจิทัล ทั้งด้าน business model, process, technology และ people" data-en="Plan digital transformation across business model, process, technology, and people.">Plan digital transformation across business model, process, technology, and people.</p>
+                    <p>Plan digital transformation across business model, process, technology, and people.</p>
                   </li>
                   <li><strong>Digital Operating Model</strong>
-                    <p data-th="ออกแบบรูปแบบการทำงานดิจิทัล โครงสร้างทีม บทบาท หน้าที่ และ governance" data-en="Design digital operating models, team structures, roles, responsibilities, and governance.">Design digital operating models, team structures, roles, responsibilities, and governance.</p>
+                    <p>Design digital operating models, team structures, roles, responsibilities, and governance.</p>
                   </li>
                   <li><strong>Agile Transformation &amp; Agile Delivery</strong>
-                    <p data-th="วางระบบ agile, scrum, scaled agile, product team และ delivery cadence" data-en="Establish agile, scrum, scaled agile, product teams, and delivery cadence.">Establish agile, scrum, scaled agile, product teams, and delivery cadence.</p>
+                    <p>Establish agile, scrum, scaled agile, product teams, and delivery cadence.</p>
                   </li>
                   <li><strong>Product Management Advisory</strong>
-                    <p data-th="ช่วยออกแบบ product vision, roadmap, backlog management, MVP และ go-to-market" data-en="Shape product vision, roadmap, backlog management, MVP, and go-to-market.">Shape product vision, roadmap, backlog management, MVP, and go-to-market.</p>
+                    <p>Shape product vision, roadmap, backlog management, MVP, and go-to-market.</p>
                   </li>
                   <li><strong>Process Optimization &amp; Automation</strong>
-                    <p data-th="วิเคราะห์และปรับปรุงกระบวนการ ลดขั้นตอน ลดต้นทุน และเพิ่มประสิทธิภาพด้วย automation" data-en="Analyze and improve processes to reduce steps, cost, and increase efficiency through automation.">Analyze and improve processes to reduce steps, cost, and increase efficiency through automation.</p>
+                    <p>Analyze and improve processes to reduce steps, cost, and increase efficiency through automation.</p>
                   </li>
                   <li><strong>Robotic Process Automation (RPA)</strong>
-                    <p data-th="คัดเลือก use cases ออกแบบ bot และวาง governance สำหรับ automation" data-en="Select use cases, design bots, and establish automation governance.">Select use cases, design bots, and establish automation governance.</p>
+                    <p>Select use cases, design bots, and establish automation governance.</p>
                   </li>
                   <li><strong>Customer &amp; Employee Experience Design</strong>
-                    <p data-th="ออกแบบ digital journey, service blueprint, UX improvement และ experience strategy" data-en="Design digital journeys, service blueprints, UX improvements, and experience strategy.">Design digital journeys, service blueprints, UX improvements, and experience strategy.</p>
+                    <p>Design digital journeys, service blueprints, UX improvements, and experience strategy.</p>
                   </li>
                   <li><strong>Technology Delivery Assurance</strong>
-                    <p data-th="ตรวจสอบความพร้อมของโครงการเทคโนโลยี เช่น scope, timeline, vendor, risk และ quality" data-en="Review technology delivery readiness across scope, timeline, vendors, risk, and quality.">Review technology delivery readiness across scope, timeline, vendors, risk, and quality.</p>
+                    <p>Review technology delivery readiness across scope, timeline, vendors, risk, and quality.</p>
                   </li>
                   <li><strong>Change Management &amp; Adoption</strong>
-                    <p data-th="วางแผนการเปลี่ยนแปลง การสื่อสาร การฝึกอบรม และการสร้าง adoption" data-en="Plan change, communications, training, and adoption.">Plan change, communications, training, and adoption.</p>
+                    <p>Plan change, communications, training, and adoption.</p>
                   </li>
                   <li><strong>Digital Capability Building</strong>
-                    <p data-th="พัฒนาทักษะดิจิทัลให้ผู้บริหาร ทีมงาน และหน่วยธุรกิจ" data-en="Build digital skills for executives, teams, and business units.">Build digital skills for executives, teams, and business units.</p>
+                    <p>Build digital skills for executives, teams, and business units.</p>
                   </li>
                 </ul>
                 <div class="mt-6">
-                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="digital-transformation-consulting.html" data-th="ดูรายละเอียดบริการ ที่ปรึกษา Digital Transformation" data-en="View Digital Transformation Consulting details">View Digital Transformation Consulting details</a>
+                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="digital-transformation-consulting.html">View Digital Transformation Consulting details</a>
                 </div>
               </div>
             </article>
             <aside class="ek-inline-cta">
               <div>
-                <p class="ek-inline-cta-title" data-th="ยังไม่แน่ใจว่าควรเริ่มจากด้านไหน?" data-en="Not sure where to start?">Not sure where to start?</p>
-                <p data-th="เล่าโจทย์ให้เราฟัง แล้วเราจะช่วยชี้ว่าเรื่องใดควรทำก่อน และต้องใช้ความเชี่ยวชาญด้านใดบ้าง" data-en="Tell us about your challenge and we will help you see what to tackle first and which expertise it needs.">Tell us about your challenge and we will help you see what to tackle first and which expertise it needs.</p>
+                <p class="ek-inline-cta-title">Not sure where to start?</p>
+                <p>Tell us about your challenge and we will help you see what to tackle first and which expertise it needs.</p>
               </div>
               <div class="ek-inline-cta-actions">
-                <a class="ek-button" href="contact.html"><span data-th="ปรึกษาทีมที่ปรึกษา" data-en="Talk to a consultant">Talk to a consultant</span><span aria-hidden="true">↗</span></a><a class="ek-secondary" href="tel:+66636641555"><span data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</span></a>
+                <a class="ek-button" href="contact.html"><span>Talk to a consultant</span><span aria-hidden="true">↗</span></a><a class="ek-secondary" href="tel:+66636641555"><span>Call 063-664-1555</span></a>
               </div>
             </aside>
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-4"><span><span class="block text-sm font-black text-teal-700">04</span><span class="mt-2 block text-2xl font-black text-slate-950">Management Consulting</span><span class="mt-2 block text-sm leading-6 text-slate-700" data-th="บริการให้คำปรึกษาด้านกลยุทธ์ การบริหารองค์กร การดำเนินงาน และการสร้างความสามารถในการแข่งขัน" data-en="Strategy, organization, operations, and competitiveness consulting.">Strategy, organization, operations, and competitiveness consulting.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-4"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7.5" r="3"/><path d="M3 20v-1.5C3 16 5.7 14 9 14s6 2 6 4.5V20"/><path d="M16.5 10.5a2.5 2.5 0 1 0 0-5"/><path d="M17.5 14c2.1.5 3.5 2.1 3.5 4v2"/></svg></span><span><span class="block text-sm font-black text-teal-700">04</span><span class="mt-2 block text-2xl font-black text-slate-950">Management Consulting</span><span class="mt-2 block text-sm leading-6 text-slate-700">Strategy, organization, operations, and competitiveness consulting.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
               <div id="service-panel-4" class="accordion-panel border-t border-slate-200 p-6" hidden>
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>Corporate Strategy</strong>
-                    <p data-th="วางกลยุทธ์องค์กร ทิศทางธุรกิจ เป้าหมายระยะกลาง-ยาว และ strategic priorities" data-en="Define corporate strategy, business direction, medium- to long-term goals, and priorities.">Define corporate strategy, business direction, medium- to long-term goals, and priorities.</p>
+                    <p>Define corporate strategy, business direction, medium- to long-term goals, and priorities.</p>
                   </li>
                   <li><strong>Business Model Design</strong>
-                    <p data-th="ออกแบบโมเดลธุรกิจใหม่ revenue model, value proposition และ ecosystem strategy" data-en="Design business models, revenue models, value propositions, and ecosystem strategy.">Design business models, revenue models, value propositions, and ecosystem strategy.</p>
+                    <p>Design business models, revenue models, value propositions, and ecosystem strategy.</p>
                   </li>
                   <li><strong>Market &amp; Competitive Analysis</strong>
-                    <p data-th="วิเคราะห์ตลาด คู่แข่ง ลูกค้า แนวโน้มอุตสาหกรรม และโอกาสการเติบโต" data-en="Analyze markets, competitors, customers, industry trends, and growth opportunities.">Analyze markets, competitors, customers, industry trends, and growth opportunities.</p>
+                    <p>Analyze markets, competitors, customers, industry trends, and growth opportunities.</p>
                   </li>
                   <li><strong>Operating Model Design</strong>
-                    <p data-th="ออกแบบโครงสร้างการดำเนินงาน กระบวนการ บทบาท หน้าที่ และ governance" data-en="Design operating structures, processes, roles, responsibilities, and governance.">Design operating structures, processes, roles, responsibilities, and governance.</p>
+                    <p>Design operating structures, processes, roles, responsibilities, and governance.</p>
                   </li>
                   <li><strong>Organization Design</strong>
-                    <p data-th="ปรับโครงสร้างองค์กร workforce model, role clarity และ decision rights" data-en="Shape organization structure, workforce model, role clarity, and decision rights.">Shape organization structure, workforce model, role clarity, and decision rights.</p>
+                    <p>Shape organization structure, workforce model, role clarity, and decision rights.</p>
                   </li>
                   <li><strong>Performance Management</strong>
-                    <p data-th="ออกแบบ KPI, OKR, performance dashboard และ management review rhythm" data-en="Design KPIs, OKRs, performance dashboards, and management review rhythm.">Design KPIs, OKRs, performance dashboards, and management review rhythm.</p>
+                    <p>Design KPIs, OKRs, performance dashboards, and management review rhythm.</p>
                   </li>
                   <li><strong>Cost Optimization</strong>
-                    <p data-th="วิเคราะห์ต้นทุน หาโอกาสลดค่าใช้จ่าย เพิ่ม productivity และปรับ resource allocation" data-en="Analyze cost, identify savings, increase productivity, and optimize resource allocation.">Analyze cost, identify savings, increase productivity, and optimize resource allocation.</p>
+                    <p>Analyze cost, identify savings, increase productivity, and optimize resource allocation.</p>
                   </li>
                   <li><strong>Business Process Improvement</strong>
-                    <p data-th="ปรับปรุงกระบวนการทำงาน end-to-end เพื่อเพิ่มประสิทธิภาพและคุณภาพบริการ" data-en="Improve end-to-end processes for efficiency and service quality.">Improve end-to-end processes for efficiency and service quality.</p>
+                    <p>Improve end-to-end processes for efficiency and service quality.</p>
                   </li>
                   <li><strong>Transformation Management</strong>
-                    <p data-th="วางแผนและขับเคลื่อนการเปลี่ยนแปลงระดับองค์กร" data-en="Plan and drive enterprise-wide transformation.">Plan and drive enterprise-wide transformation.</p>
+                    <p>Plan and drive enterprise-wide transformation.</p>
                   </li>
                   <li><strong>Executive Advisory</strong>
-                    <p data-th="ที่ปรึกษาเชิงกลยุทธ์สำหรับผู้บริหารระดับสูงในประเด็นสำคัญขององค์กร" data-en="Strategic advisory for senior executives on critical enterprise topics.">Strategic advisory for senior executives on critical enterprise topics.</p>
+                    <p>Strategic advisory for senior executives on critical enterprise topics.</p>
                   </li>
                 </ul>
                 <div class="mt-6">
-                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="management-consulting.html" data-th="ดูรายละเอียดบริการ ที่ปรึกษา Management Consulting" data-en="View Management Consulting details">View Management Consulting details</a>
+                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="management-consulting.html">View Management Consulting details</a>
                 </div>
               </div>
             </article>
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-5"><span><span class="block text-sm font-black text-teal-700">05</span><span class="mt-2 block text-2xl font-black text-slate-950">Strategic PMO</span><span class="mt-2 block text-sm leading-6 text-slate-700" data-th="บริการจัดตั้งและบริหารสำนักงานบริหารโครงการเชิงกลยุทธ์ เพื่อให้แผนงานสำคัญส่งมอบผลลัพธ์ได้จริง" data-en="Strategic PMO setup and management to deliver outcomes from critical initiatives.">Strategic PMO setup and management to deliver outcomes from critical initiatives.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-5"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><span><span class="block text-sm font-black text-teal-700">05</span><span class="mt-2 block text-2xl font-black text-slate-950">Strategic PMO</span><span class="mt-2 block text-sm leading-6 text-slate-700">Strategic PMO setup and management to deliver outcomes from critical initiatives.</span></span><span class="accordion-chevron text-2xl text-teal-700" aria-hidden="true">⌄</span></button></h3>
               <div id="service-panel-5" class="accordion-panel border-t border-slate-200 p-6" hidden>
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>PMO Setup &amp; Operating Model</strong>
-                    <p data-th="ออกแบบและจัดตั้ง PMO รวมถึงบทบาท หน้าที่ governance cadence และ reporting structure" data-en="Design and set up PMO roles, responsibilities, governance cadence, and reporting structure.">Design and set up PMO roles, responsibilities, governance cadence, and reporting structure.</p>
+                    <p>Design and set up PMO roles, responsibilities, governance cadence, and reporting structure.</p>
                   </li>
                   <li><strong>Portfolio Management</strong>
-                    <p data-th="บริหารพอร์ตโครงการ จัดลำดับความสำคัญ ติดตามงบประมาณ ทรัพยากร ความเสี่ยง และผลลัพธ์" data-en="Manage project portfolios, priorities, budget, resources, risk, and outcomes.">Manage project portfolios, priorities, budget, resources, risk, and outcomes.</p>
+                    <p>Manage project portfolios, priorities, budget, resources, risk, and outcomes.</p>
                   </li>
                   <li><strong>Program &amp; Project Governance</strong>
-                    <p data-th="วางระบบกำกับดูแลโครงการ stage gate, steering committee, escalation path และ decision process" data-en="Establish stage gates, steering committees, escalation paths, and decision processes.">Establish stage gates, steering committees, escalation paths, and decision processes.</p>
+                    <p>Establish stage gates, steering committees, escalation paths, and decision processes.</p>
                   </li>
                   <li><strong>Strategic Initiative Management</strong>
-                    <p data-th="ช่วยขับเคลื่อน strategic initiatives ที่สำคัญ เช่น transformation, digital, cost, growth หรือ compliance" data-en="Drive strategic initiatives such as transformation, digital, cost, growth, or compliance.">Drive strategic initiatives such as transformation, digital, cost, growth, or compliance.</p>
+                    <p>Drive strategic initiatives such as transformation, digital, cost, growth, or compliance.</p>
                   </li>
                   <li><strong>Project Health Check</strong>
-                    <p data-th="ตรวจสุขภาพโครงการ ประเมิน scope, timeline, budget, risk, issue และ delivery readiness" data-en="Assess scope, timeline, budget, risk, issues, and delivery readiness.">Assess scope, timeline, budget, risk, issues, and delivery readiness.</p>
+                    <p>Assess scope, timeline, budget, risk, issues, and delivery readiness.</p>
                   </li>
                   <li><strong>Benefits Realization Management</strong>
-                    <p data-th="ติดตามผลประโยชน์ทางธุรกิจจากโครงการ เช่น revenue uplift, cost saving, efficiency gain และ risk reduction" data-en="Track benefits such as revenue uplift, cost saving, efficiency gain, and risk reduction.">Track benefits such as revenue uplift, cost saving, efficiency gain, and risk reduction.</p>
+                    <p>Track benefits such as revenue uplift, cost saving, efficiency gain, and risk reduction.</p>
                   </li>
                   <li><strong>Executive Dashboard &amp; Reporting</strong>
-                    <p data-th="สร้าง dashboard และรายงานผู้บริหารแบบ concise, action-oriented และ decision-focused" data-en="Create concise, action-oriented, decision-focused executive dashboards and reports.">Create concise, action-oriented, decision-focused executive dashboards and reports.</p>
+                    <p>Create concise, action-oriented, decision-focused executive dashboards and reports.</p>
                   </li>
                   <li><strong>Risk, Issue &amp; Dependency Management</strong>
-                    <p data-th="วางระบบติดตามความเสี่ยง ปัญหา dependency และ mitigation plan ระหว่างโครงการ" data-en="Set up risk, issue, dependency, and mitigation tracking across projects.">Set up risk, issue, dependency, and mitigation tracking across projects.</p>
+                    <p>Set up risk, issue, dependency, and mitigation tracking across projects.</p>
                   </li>
                   <li><strong>Vendor &amp; Implementation Partner Management</strong>
-                    <p data-th="ช่วยบริหาร vendor, system integrator และ partner ให้ส่งมอบตามเป้าหมาย" data-en="Manage vendors, system integrators, and partners toward target outcomes.">Manage vendors, system integrators, and partners toward target outcomes.</p>
+                    <p>Manage vendors, system integrators, and partners toward target outcomes.</p>
                   </li>
                   <li><strong>PMO Capability Building</strong>
-                    <p data-th="พัฒนามาตรฐาน เครื่องมือ template และทักษะ project/program management ให้ทีมภายใน" data-en="Develop standards, tools, templates, and project/program management skills for internal teams.">Develop standards, tools, templates, and project/program management skills for internal teams.</p>
+                    <p>Develop standards, tools, templates, and project/program management skills for internal teams.</p>
                   </li>
                 </ul>
                 <div class="mt-6">
-                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="strategic-pmo-consulting.html" data-th="ดูรายละเอียดบริการ ที่ปรึกษา Strategic PMO" data-en="View Strategic PMO Consulting details">View Strategic PMO Consulting details</a>
+                  <a class="inline-flex rounded bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="strategic-pmo-consulting.html">View Strategic PMO Consulting details</a>
                 </div>
               </div>
             </article>
@@ -582,23 +560,23 @@
       <section class="soft-grid py-20" aria-labelledby="services-faq-heading">
         <div class="mx-auto max-w-4xl px-5 lg:px-8">
           <p class="section-kicker">FAQ</p>
-          <h2 id="services-faq-heading" class="mt-4 text-3xl font-black text-slate-950" data-th="คำถามที่พบบ่อยเกี่ยวกับบริการที่ปรึกษาดิจิทัล" data-en="Frequently asked questions about digital consulting services">Frequently asked questions about digital consulting services</h2>
+          <h2 id="services-faq-heading" class="mt-4 text-3xl font-black text-slate-950">Frequently asked questions about digital consulting services</h2>
           <div class="mt-8 grid gap-4">
             <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-extrabold text-slate-950" data-th="บริษัทที่ปรึกษา Digital Transformation ช่วยองค์กรอย่างไร" data-en="How does a Digital Transformation consultancy help an organization?">How does a Digital Transformation consultancy help an organization?</summary>
-              <p class="mt-3 leading-7 text-slate-700" data-th="ช่วยแปลงเป้าหมายธุรกิจเป็น roadmap, portfolio, operating model, governance และแผน adoption ที่ส่งมอบผลลัพธ์ได้จริง" data-en="It translates business goals into a roadmap, portfolio, Operating Model, governance, and adoption plan that can deliver practical outcomes.">It translates business goals into a roadmap, portfolio, Operating Model, governance, and adoption plan that can deliver practical outcomes.</p>
+              <summary class="cursor-pointer font-extrabold text-slate-950">How does a Digital Transformation consultancy help an organization?</summary>
+              <p class="mt-3 leading-7 text-slate-700">It translates business goals into a roadmap, portfolio, Operating Model, governance, and adoption plan that can deliver practical outcomes.</p>
             </details>
             <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Elite Knight ให้บริการ AI Consulting เรื่องใดบ้าง" data-en="What AI Consulting services does Elite Knight offer?">What AI Consulting services does Elite Knight offer?</summary>
-              <p class="mt-3 leading-7 text-slate-700" data-th="ครอบคลุม data strategy, data governance, AI use case development, Generative AI, MLOps และ AI governance" data-en="Our services cover data strategy, Data Governance, AI use case development, Generative AI, MLOps, and AI Governance.">Our services cover data strategy, Data Governance, AI use case development, Generative AI, MLOps, and AI Governance.</p>
+              <summary class="cursor-pointer font-extrabold text-slate-950">What AI Consulting services does Elite Knight offer?</summary>
+              <p class="mt-3 leading-7 text-slate-700">Our services cover data strategy, Data Governance, AI use case development, Generative AI, MLOps, and AI Governance.</p>
             </details>
             <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Strategic PMO เหมาะกับองค์กรแบบใด" data-en="What types of organizations benefit from Strategic PMO?">What types of organizations benefit from Strategic PMO?</summary>
-              <p class="mt-3 leading-7 text-slate-700" data-th="เหมาะกับองค์กรที่มีโครงการ transformation หลายด้าน ต้องบริหาร portfolio, budget, resource, dependency และ benefits realization" data-en="Organizations running several transformation initiatives that need to manage portfolios, budgets, resources, dependencies, and benefits realization.">Organizations running several transformation initiatives that need to manage portfolios, budgets, resources, dependencies, and benefits realization.</p>
+              <summary class="cursor-pointer font-extrabold text-slate-950">What types of organizations benefit from Strategic PMO?</summary>
+              <p class="mt-3 leading-7 text-slate-700">Organizations running several transformation initiatives that need to manage portfolios, budgets, resources, dependencies, and benefits realization.</p>
             </details>
             <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-extrabold text-slate-950" data-th="Cybersecurity Consulting ควรเริ่มจากอะไร" data-en="Where should Cybersecurity Consulting begin?">Where should Cybersecurity Consulting begin?</summary>
-              <p class="mt-3 leading-7 text-slate-700" data-th="ควรเริ่มจาก risk assessment และ maturity review เพื่อจัดลำดับ roadmap ตามความเสี่ยงและเป้าหมายธุรกิจ" data-en="Begin with a risk assessment and maturity review to prioritize a roadmap based on risks and business goals.">Begin with a risk assessment and maturity review to prioritize a roadmap based on risks and business goals.</p>
+              <summary class="cursor-pointer font-extrabold text-slate-950">Where should Cybersecurity Consulting begin?</summary>
+              <p class="mt-3 leading-7 text-slate-700">Begin with a risk assessment and maturity review to prioritize a roadmap based on risks and business goals.</p>
             </details>
           </div>
         </div>
@@ -607,10 +585,10 @@
         <div class="ek-wrap">
           <div>
             <p class="ek-eyebrow">LET’S MOVE FORWARD</p>
-            <h2 data-th="เริ่มต้นด้วยโจทย์ของคุณ" data-en="Let’s start with your challenge">Let’s start with your challenge</h2>
-            <p data-th="ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร" data-en="Find an approach that fits your goals and your organization.">Find an approach that fits your goals and your organization.</p>
+            <h2>Let’s start with your challenge</h2>
+            <p>Find an approach that fits your goals and your organization.</p>
           </div>
-          <a href="contact.html" class="ek-button"><span data-th="พูดคุยกับ Elite Knight" data-en="Talk to Elite Knight">Talk to Elite Knight</span><span aria-hidden="true">↗</span></a>
+          <a href="contact.html" class="ek-button"><span>Talk to Elite Knight</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
@@ -619,7 +597,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -628,32 +606,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

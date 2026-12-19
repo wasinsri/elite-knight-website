@@ -25,33 +25,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -218,29 +196,29 @@
     <meta property="og:locale:alternate" content="en_US">
   </head>
   <body class="ek-site ek-article">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-human-oversight-design.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-human-oversight-design.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">ปรึกษาโจทย์ธุรกิจ</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
+          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
+          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาโจทย์ธุรกิจ</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="ai-human-oversight-design.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/ai-human-oversight-design.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -251,130 +229,133 @@
       <article>
         <header class="page-hero py-24 text-white">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
-            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง" data-aria-th="เส้นทางนำทาง" data-aria-en="Breadcrumb">
+            <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
-                <li><a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li>
-                <li><a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a></li>
-                <li><a href="../data-ai-insights.html" data-th="AI Governance" data-en="AI Governance">AI Governance</a></li>
-                <li><span aria-current="page" data-th="AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง" data-en="AI Governance: Design Human Oversight That Can Intervene">AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง</span></li>
+                <li><a href="../index.html">หน้าแรก</a></li>
+                <li><a href="../insights.html">คลังความรู้</a></li>
+                <li><a href="../data-ai-insights.html">AI Governance</a></li>
+                <li><span aria-current="page">AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="AI Governance" data-en="AI Governance">AI Governance</p>
-            <h1 class="text-4xl font-black tracking-tight md:text-6xl" data-th="AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง" data-en="AI Governance: Design Human Oversight That Can Intervene">AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง</h1>
-            <p class="mt-6 text-lg leading-8 text-slate-100" data-th="แนวทาง AI Governance สำหรับองค์กรไทย กำหนดจุดตรวจทาน อำนาจหยุดระบบ หลักฐานประกอบ และกำลังคน เพื่อให้การกำกับดูแล AI โดยมนุษย์เกิดขึ้นได้จริงในงานประจำ" data-en="A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.">แนวทาง AI Governance สำหรับองค์กรไทย กำหนดจุดตรวจทาน อำนาจหยุดระบบ หลักฐานประกอบ และกำลังคน เพื่อให้การกำกับดูแล AI โดยมนุษย์เกิดขึ้นได้จริงในงานประจำ</p>
-            <p class="mt-5 text-sm font-bold text-teal-100" data-th="เผยแพร่ 14 ธันวาคม 2569 (ค.ศ. 2026) · 8 นาทีในการอ่าน" data-en="Published 14 December 2026 · 8 min read">เผยแพร่ 14 ธันวาคม 2569 (ค.ศ. 2026) · 8 นาทีในการอ่าน</p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">AI Governance</p>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">AI Governance: ออกแบบให้คนตรวจทานและหยุด AI ได้จริง</h1>
+            <p class="mt-6 text-lg leading-8 text-slate-100">แนวทาง AI Governance สำหรับองค์กรไทย กำหนดจุดตรวจทาน อำนาจหยุดระบบ หลักฐานประกอบ และกำลังคน เพื่อให้การกำกับดูแล AI โดยมนุษย์เกิดขึ้นได้จริงในงานประจำ</p>
+            <p class="mt-5 text-sm font-bold text-teal-100">เผยแพร่ <time datetime="2026-12-14">14 ธันวาคม 2569 (ค.ศ. 2026)</time> · 8 นาทีในการอ่าน</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8">
-          <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้" data-aria-th="แชร์บทความนี้" data-aria-en="Share this article">
-            <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">X</a>
-          </div>
-          <div class="article-prose space-y-6">
-            <p  data-th="การเขียนนโยบายว่าให้คนตรวจคำตอบ AI ก่อนใช้ยังไม่เพียงพอ หากผู้ตรวจไม่มีเวลา ไม่มีข้อมูลต้นทาง หรือไม่มีสิทธิ์ปฏิเสธ งานตรวจอาจกลายเป็นเพียงการกดอนุมัติ บทความนี้เสนอวิธีออกแบบการกำกับดูแลโดยมนุษย์ให้เป็นส่วนหนึ่งของกระบวนการทำงานจริง" data-en="A policy requiring human review does not establish effective oversight. Reviewers may lack time, source evidence, or authority to reject a recommendation. This article explains how to make human intervention a working part of an enterprise AI process.">การเขียนนโยบายว่าให้คนตรวจคำตอบ AI ก่อนใช้ยังไม่เพียงพอ หากผู้ตรวจไม่มีเวลา ไม่มีข้อมูลต้นทาง หรือไม่มีสิทธิ์ปฏิเสธ งานตรวจอาจกลายเป็นเพียงการกดอนุมัติ บทความนี้เสนอวิธีออกแบบการกำกับดูแลโดยมนุษย์ให้เป็นส่วนหนึ่งของกระบวนการทำงานจริง</p>
-            <aside class="ek-takeaways">
-              <p  data-th="สาระสำคัญ" data-en="Key takeaways">สาระสำคัญ</p>
-              <ul>
-                <li  data-th="ผู้ตรวจต้องมีหลักฐาน เวลา และอำนาจแทรกแซง พร้อมวิธีทำงานต่อเมื่อระบบหยุด" data-en="Reviewers need evidence, time, intervention authority, and a usable fallback.">ผู้ตรวจต้องมีหลักฐาน เวลา และอำนาจแทรกแซง พร้อมวิธีทำงานต่อเมื่อระบบหยุด</li>
-              </ul>
-            </aside>
-            <nav class="ek-toc" aria-label="Table of contents">
-              <p  data-th="ในบทความนี้" data-en="In this article">ในบทความนี้</p>
-              <ol>
-                <li><a href="#part-0" data-th="ระบุการตัดสินใจที่คนต้องรับผิดชอบ" data-en="Identify the decisions people remain accountable for">ระบุการตัดสินใจที่คนต้องรับผิดชอบ</a></li>
-                <li><a href="#part-1" data-th="เลือกจุดตรวจให้เหมาะกับผลกระทบ" data-en="Put review points where they can change the outcome">เลือกจุดตรวจให้เหมาะกับผลกระทบ</a></li>
-                <li><a href="#part-2" data-th="ให้ข้อมูลและอำนาจแก่ผู้ตรวจ" data-en="Give reviewers evidence and authority">ให้ข้อมูลและอำนาจแก่ผู้ตรวจ</a></li>
-                <li><a href="#part-3" data-th="วางกำลังคนและเงื่อนไขเมื่อคิวล้น" data-en="Plan capacity and behaviour when review queues grow">วางกำลังคนและเงื่อนไขเมื่อคิวล้น</a></li>
-                <li><a href="#part-4" data-th="ทดสอบว่าคนตรวจพบและแทรกแซงได้" data-en="Test whether people detect errors and intervene">ทดสอบว่าคนตรวจพบและแทรกแซงได้</a></li>
-                <li><a href="#part-5" data-th="ทบทวนหลักฐานหลังเปลี่ยนระบบ" data-en="Reassess oversight after the system changes">ทบทวนหลักฐานหลังเปลี่ยนระบบ</a></li>
-              </ol>
-            </nav>
-            <figure class="ek-diagram-card">
-              <figcaption class="ek-diagram-caption" data-th="จุดตรวจที่นำไปสู่การแทรกแซงและติดตามผล" data-en="From review to intervention and monitoring">จุดตรวจที่นำไปสู่การแทรกแซงและติดตามผล</figcaption>
-              <svg viewBox="0 0 720 140" width="720" height="140" role="img" aria-label="ตรวจหลักฐาน ตัดสินใจ และติดตามผล"><rect x="8" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="114" y="60" text-anchor="middle" fill="#0f172a" font-size="18" data-th="ตรวจหลักฐาน" data-en="Review">ตรวจหลักฐาน</text><text x="114" y="88" text-anchor="middle" fill="#0f766e" font-size="14" data-th="ข้อมูลต้นทาง" data-en="Source evidence">ข้อมูลต้นทาง</text><path d="M 223 68 L 243 68 M 238 63 L 243 68 L 238 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="248" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="354" y="60" text-anchor="middle" fill="#0f172a" font-size="18" data-th="ตัดสินใจ" data-en="Intervene">ตัดสินใจ</text><text x="354" y="88" text-anchor="middle" fill="#0f766e" font-size="14" data-th="อนุมัติหรือหยุด" data-en="Approve or stop">อนุมัติหรือหยุด</text><path d="M 463 68 L 483 68 M 478 63 L 483 68 L 478 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="488" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="594" y="60" text-anchor="middle" fill="#0f172a" font-size="18" data-th="ติดตามผล" data-en="Monitor">ติดตามผล</text><text x="594" y="88" text-anchor="middle" fill="#0f766e" font-size="14" data-th="ผลและภาระงาน" data-en="Outcomes and effort">ผลและภาระงาน</text></svg>
-            </figure>
-            <h2 id="part-0" data-th="1. ระบุการตัดสินใจที่คนต้องรับผิดชอบ" data-en="1. Identify the decisions people remain accountable for">1. ระบุการตัดสินใจที่คนต้องรับผิดชอบ</h2>
-            <p  data-th="เริ่มจากงานที่ AI มีส่วนช่วยและผลที่เกิดขึ้นหากคำตอบผิด เช่น ร่างข้อความตอบลูกค้า จัดลำดับคำขอ หรือเสนอแนวทางแก้ปัญหา แยกให้ชัดว่า AI แนะนำข้อมูล เตรียมร่าง หรือสั่งให้ระบบอื่นดำเนินการ เพราะแต่ละแบบต้องการการควบคุมต่างกัน ระบุผู้รับผิดชอบผลลัพธ์ธุรกิจหนึ่งคน และกำหนดสิ่งที่ระบบไม่มีอำนาจตัดสินใจเอง อย่าใช้คำว่ามีคนดูแลเพื่อครอบคลุมงานทุกระดับโดยไม่มีรายละเอียด สำหรับองค์กรไทยหลายสาขา ให้พิจารณาช่วงเวลาทำงาน ภาษา และความเชี่ยวชาญของผู้ตรวจด้วย การออกแบบต้องตั้งอยู่บนคนที่ติดต่อและปฏิบัติงานได้จริง ไม่ใช่ชื่อบทบาทในผังองค์กรเท่านั้น" data-en="Start with the task AI supports and the consequences of an incorrect output: drafting a customer reply, prioritising requests, or suggesting a remedy. Distinguish information support, draft preparation, and actions executed through other systems. These require different controls. Name an accountable business owner and specify decisions the system cannot take independently. Human oversight should not be a vague label applied to every activity. For Thai enterprises with branches, consider working hours, language, and reviewer expertise. Design around people who can actually be reached and perform the work, including cover when the primary reviewer is unavailable.">เริ่มจากงานที่ AI มีส่วนช่วยและผลที่เกิดขึ้นหากคำตอบผิด เช่น ร่างข้อความตอบลูกค้า จัดลำดับคำขอ หรือเสนอแนวทางแก้ปัญหา แยกให้ชัดว่า AI แนะนำข้อมูล เตรียมร่าง หรือสั่งให้ระบบอื่นดำเนินการ เพราะแต่ละแบบต้องการการควบคุมต่างกัน ระบุผู้รับผิดชอบผลลัพธ์ธุรกิจหนึ่งคน และกำหนดสิ่งที่ระบบไม่มีอำนาจตัดสินใจเอง อย่าใช้คำว่ามีคนดูแลเพื่อครอบคลุมงานทุกระดับโดยไม่มีรายละเอียด สำหรับองค์กรไทยหลายสาขา ให้พิจารณาช่วงเวลาทำงาน ภาษา และความเชี่ยวชาญของผู้ตรวจด้วย การออกแบบต้องตั้งอยู่บนคนที่ติดต่อและปฏิบัติงานได้จริง ไม่ใช่ชื่อบทบาทในผังองค์กรเท่านั้น</p>
-            <h2 id="part-1" data-th="2. เลือกจุดตรวจให้เหมาะกับผลกระทบ" data-en="2. Put review points where they can change the outcome">2. เลือกจุดตรวจให้เหมาะกับผลกระทบ</h2>
-            <p  data-th="การตรวจทุกรายการก่อนส่งอาจเหมาะกับงานผลกระทบสูง แต่ทำให้เกิดคิวสะสมได้ ส่วนการสุ่มตรวจภายหลังอาจเหมาะกับงานที่แก้ไขย้อนกลับได้และมีมาตรการจำกัดผลกระทบอยู่แล้ว ให้เลือกตามความเสียหายที่อาจเกิด ความเร็วที่ต้องตอบสนอง และความสามารถในการย้อนกลับ ไม่ใช้วิธีเดียวกับทุกกรณี กำหนดเงื่อนไขส่งต่อให้คน เช่น ข้อมูลต้นทางไม่ครบ คำขออยู่นอกขอบเขต หรือมีความขัดแย้งระหว่างหลักฐาน หากใช้คะแนนความมั่นใจจากระบบ ต้องทดสอบความสัมพันธ์กับข้อผิดพลาดจริงก่อน ไม่ถือว่าคะแนนสูงยืนยันความถูกต้อง และไม่ใช้คะแนนที่ AI กล่าวอ้างเองเป็นเกณฑ์เพียงอย่างเดียว" data-en="Review before every release may suit high-impact work but can create a queue. Sampling after execution may be appropriate for reversible, lower-impact tasks with effective limits. Choose the control based on consequences, response speed, and reversibility rather than applying one model everywhere. Define referral triggers such as missing source information, out-of-scope requests, or conflicting evidence. If a confidence score is used, validate how it relates to actual errors. A high score is not proof of correctness, and a model&#x27;s own assertion that it is confident should not be the sole basis for allowing an action.">การตรวจทุกรายการก่อนส่งอาจเหมาะกับงานผลกระทบสูง แต่ทำให้เกิดคิวสะสมได้ ส่วนการสุ่มตรวจภายหลังอาจเหมาะกับงานที่แก้ไขย้อนกลับได้และมีมาตรการจำกัดผลกระทบอยู่แล้ว ให้เลือกตามความเสียหายที่อาจเกิด ความเร็วที่ต้องตอบสนอง และความสามารถในการย้อนกลับ ไม่ใช้วิธีเดียวกับทุกกรณี กำหนดเงื่อนไขส่งต่อให้คน เช่น ข้อมูลต้นทางไม่ครบ คำขออยู่นอกขอบเขต หรือมีความขัดแย้งระหว่างหลักฐาน หากใช้คะแนนความมั่นใจจากระบบ ต้องทดสอบความสัมพันธ์กับข้อผิดพลาดจริงก่อน ไม่ถือว่าคะแนนสูงยืนยันความถูกต้อง และไม่ใช้คะแนนที่ AI กล่าวอ้างเองเป็นเกณฑ์เพียงอย่างเดียว</p>
-            <div class="table-wrap">
-              <table>
-                <caption  data-th="องค์ประกอบของการกำกับที่ใช้ได้จริง" data-en="Practical oversight controls">องค์ประกอบของการกำกับที่ใช้ได้จริง</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" data-th="จุดควบคุม" data-en="Control">จุดควบคุม</th>
-                    <th scope="col" data-th="หลักฐานที่ต้องเห็น" data-en="Required evidence">หลักฐานที่ต้องเห็น</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td  data-th="ตรวจทาน" data-en="Review">ตรวจทาน</td>
-                    <td  data-th="เห็นข้อมูลต้นทางและข้อจำกัด" data-en="Sources and limitations are visible">เห็นข้อมูลต้นทางและข้อจำกัด</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="แทรกแซง" data-en="Intervene">แทรกแซง</td>
-                    <td  data-th="การปฏิเสธหยุดงานปลายทางได้" data-en="Rejection blocks downstream execution">การปฏิเสธหยุดงานปลายทางได้</td>
-                  </tr>
-                  <tr>
-                    <td  data-th="รองรับงาน" data-en="Capacity">รองรับงาน</td>
-                    <td  data-th="มีคนสำรองและเงื่อนไขคิวล้น" data-en="Backup reviewers and queue limits exist">มีคนสำรองและเงื่อนไขคิวล้น</td>
-                  </tr>
-                </tbody>
-              </table>
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+          <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <h2 id="part-2" data-th="3. ให้ข้อมูลและอำนาจแก่ผู้ตรวจ" data-en="3. Give reviewers evidence and authority">3. ให้ข้อมูลและอำนาจแก่ผู้ตรวจ</h2>
-            <p  data-th="ผู้ตรวจควรเห็นคำถาม ข้อมูลต้นทางที่ได้รับอนุญาต ข้อจำกัดของระบบ และสิ่งที่ AI กำลังจะส่งหรือดำเนินการ โดยแยกหลักฐานออกจากคำอธิบายที่ระบบสร้างเอง ออกแบบให้อนุมัติ แก้ไข ปฏิเสธ หรือส่งต่อได้ พร้อมบันทึกเหตุผลในระดับที่เหมาะกับความเสี่ยง หากปฏิเสธแล้วระบบยังส่งคำตอบเดิมออกไป การตรวจนั้นไม่มีผล ต้องทดสอบว่าการตัดสินใจของคนเปลี่ยนพฤติกรรมปลายทางได้จริง ระบุผู้มีอำนาจหยุดการทำงานและวิธีทำงานทดแทนเมื่อหยุดระบบ ผู้ตรวจไม่ควรถูกกดดันให้รับรองผลที่ตรวจไม่ได้เพียงเพื่อรักษาตัวเลขความเร็วในการให้บริการ" data-en="Reviewers need the request, permitted source evidence, system limitations, and the exact response or action awaiting release. Separate original evidence from explanations generated by the AI itself. Provide approve, edit, reject, and refer options, with proportionate reasons recorded. If rejection still allows the original action to execute, the control is ineffective. Test that the human decision changes downstream behaviour. Identify who may suspend operation and how the business continues during suspension. Do not use service-speed targets to pressure reviewers into endorsing outputs they cannot assess or sources they cannot access.">ผู้ตรวจควรเห็นคำถาม ข้อมูลต้นทางที่ได้รับอนุญาต ข้อจำกัดของระบบ และสิ่งที่ AI กำลังจะส่งหรือดำเนินการ โดยแยกหลักฐานออกจากคำอธิบายที่ระบบสร้างเอง ออกแบบให้อนุมัติ แก้ไข ปฏิเสธ หรือส่งต่อได้ พร้อมบันทึกเหตุผลในระดับที่เหมาะกับความเสี่ยง หากปฏิเสธแล้วระบบยังส่งคำตอบเดิมออกไป การตรวจนั้นไม่มีผล ต้องทดสอบว่าการตัดสินใจของคนเปลี่ยนพฤติกรรมปลายทางได้จริง ระบุผู้มีอำนาจหยุดการทำงานและวิธีทำงานทดแทนเมื่อหยุดระบบ ผู้ตรวจไม่ควรถูกกดดันให้รับรองผลที่ตรวจไม่ได้เพียงเพื่อรักษาตัวเลขความเร็วในการให้บริการ</p>
-            <h2 id="part-3" data-th="4. วางกำลังคนและเงื่อนไขเมื่อคิวล้น" data-en="4. Plan capacity and behaviour when review queues grow">4. วางกำลังคนและเงื่อนไขเมื่อคิวล้น</h2>
-            <p  data-th="ประเมินจำนวนรายการที่ต้องตรวจ เวลาตรวจต่อรายการ และการกระจายงานในช่วงสูงสุด ไม่คำนวณจากค่าเฉลี่ยรายวันอย่างเดียว ทดลองให้พนักงานทำงานกับตัวอย่างจริงเพื่อดูว่าต้องค้นข้อมูลหรือปรึกษาผู้เชี่ยวชาญเพิ่มเติมเท่าไร กำหนดว่าคิวที่เกินเวลารอจะถูกพัก ส่งต่อ หรือกลับไปใช้กระบวนการเดิมอย่างไร ห้ามปล่อยให้ระบบอนุมัติอัตโนมัติเพียงเพราะไม่มีคนรับงาน เว้นแต่เป็นพฤติกรรมที่ประเมินและอนุมัติไว้ตามความเสี่ยงแล้ว เตรียมคนสำรองและติดตามภาระงานที่เพิ่มขึ้นด้วย มิฉะนั้นประโยชน์ที่ดูเหมือนประหยัดเวลาจาก AI อาจเป็นเพียงการย้ายงานไปให้ทีมตรวจโดยไม่ปรากฏในรายงาน" data-en="Estimate review volume, time per case, and peak demand instead of relying on daily averages. Observe staff handling realistic cases to learn how much source checking and specialist consultation are required. Decide whether overdue cases pause, escalate, or revert to the previous process. A lack of reviewer availability must not silently become permission for automatic approval; any automatic path needs its own assessed and authorised operating conditions. Provide backup staffing and track transferred workload. Apparent AI time savings can otherwise reflect unreported effort moved from the original task to a review team.">ประเมินจำนวนรายการที่ต้องตรวจ เวลาตรวจต่อรายการ และการกระจายงานในช่วงสูงสุด ไม่คำนวณจากค่าเฉลี่ยรายวันอย่างเดียว ทดลองให้พนักงานทำงานกับตัวอย่างจริงเพื่อดูว่าต้องค้นข้อมูลหรือปรึกษาผู้เชี่ยวชาญเพิ่มเติมเท่าไร กำหนดว่าคิวที่เกินเวลารอจะถูกพัก ส่งต่อ หรือกลับไปใช้กระบวนการเดิมอย่างไร ห้ามปล่อยให้ระบบอนุมัติอัตโนมัติเพียงเพราะไม่มีคนรับงาน เว้นแต่เป็นพฤติกรรมที่ประเมินและอนุมัติไว้ตามความเสี่ยงแล้ว เตรียมคนสำรองและติดตามภาระงานที่เพิ่มขึ้นด้วย มิฉะนั้นประโยชน์ที่ดูเหมือนประหยัดเวลาจาก AI อาจเป็นเพียงการย้ายงานไปให้ทีมตรวจโดยไม่ปรากฏในรายงาน</p>
-            <aside class="ek-callout">
-              <p class="ek-callout-title" data-th="ข้อคิดสำหรับผู้บริหาร" data-en="Executive note">ข้อคิดสำหรับผู้บริหาร</p>
-              <p  data-th="การมีชื่อผู้ตรวจไม่ได้พิสูจน์ว่าควบคุมได้ ต้องทดสอบว่าคนสามารถปฏิเสธและหยุดผลกระทบได้จริง" data-en="A named reviewer is insufficient. Test whether a person can reject an output and prevent its consequences.">การมีชื่อผู้ตรวจไม่ได้พิสูจน์ว่าควบคุมได้ ต้องทดสอบว่าคนสามารถปฏิเสธและหยุดผลกระทบได้จริง</p>
-            </aside>
-            <h2 id="part-4" data-th="5. ทดสอบว่าคนตรวจพบและแทรกแซงได้" data-en="5. Test whether people detect errors and intervene">5. ทดสอบว่าคนตรวจพบและแทรกแซงได้</h2>
-            <p  data-th="ก่อนเปิดใช้งาน ให้ทดสอบทั้งกรณีถูกต้องและกรณีผิดที่ดูน่าเชื่อถือ เช่น อ้างเอกสารผิดรุ่น ตกหล่นเงื่อนไข หรือแนะนำการดำเนินการเกินอำนาจ ตรวจว่าผู้ใช้พบข้อผิดพลาดหรือเชื่อคำตอบเพราะรูปแบบดูเป็นทางการ วัดการตรวจพบและการแก้ไขที่สำเร็จควบคู่กับเวลา ไม่ดูเพียงอัตราการกดอนุมัติสูง ฝึกสถานการณ์ที่ผู้ตรวจหลักไม่อยู่หรือระบบหยุดกลางทาง และยืนยันว่าหลังปฏิเสธไม่มีงานหลุดไปปลายทาง ใช้ข้อมูลทดสอบที่ควบคุมได้และไม่สร้างผลเสียกับลูกค้าจริง ผลทดสอบควรนำไปแก้หน้าจอ กติกา หรือการฝึกอบรมก่อนเพิ่มจำนวนผู้ใช้" data-en="Before launch, test correct outputs alongside plausible errors: an obsolete source, an omitted condition, or an action beyond the system&#x27;s authority. Check whether reviewers identify the problem or accept an answer because it looks professional. Measure detection and successful correction alongside handling time, rather than treating a high approval rate as success. Rehearse missing reviewers and interrupted workflows, verifying that rejected actions cannot leak through. Use controlled test data and avoid exposing real customers to intentional defects. Use findings to improve interfaces, rules, or training before increasing the user population.">ก่อนเปิดใช้งาน ให้ทดสอบทั้งกรณีถูกต้องและกรณีผิดที่ดูน่าเชื่อถือ เช่น อ้างเอกสารผิดรุ่น ตกหล่นเงื่อนไข หรือแนะนำการดำเนินการเกินอำนาจ ตรวจว่าผู้ใช้พบข้อผิดพลาดหรือเชื่อคำตอบเพราะรูปแบบดูเป็นทางการ วัดการตรวจพบและการแก้ไขที่สำเร็จควบคู่กับเวลา ไม่ดูเพียงอัตราการกดอนุมัติสูง ฝึกสถานการณ์ที่ผู้ตรวจหลักไม่อยู่หรือระบบหยุดกลางทาง และยืนยันว่าหลังปฏิเสธไม่มีงานหลุดไปปลายทาง ใช้ข้อมูลทดสอบที่ควบคุมได้และไม่สร้างผลเสียกับลูกค้าจริง ผลทดสอบควรนำไปแก้หน้าจอ กติกา หรือการฝึกอบรมก่อนเพิ่มจำนวนผู้ใช้</p>
-            <h2 id="part-5" data-th="6. ทบทวนหลักฐานหลังเปลี่ยนระบบ" data-en="6. Reassess oversight after the system changes">6. ทบทวนหลักฐานหลังเปลี่ยนระบบ</h2>
-            <p  data-th="เมื่อเปลี่ยนโมเดล แหล่งความรู้ สิทธิ์เข้าถึง หรือขอบเขตงาน ต้องทบทวนว่าจุดตรวจและคนที่รับผิดชอบยังเหมาะสมหรือไม่ เก็บหลักฐานการอนุมัติ การปฏิเสธ เหตุผิดพลาด และการหยุดระบบเท่าที่จำเป็นตามนโยบายข้อมูลขององค์กร ใช้เหตุการณ์ที่เกิดขึ้นจริงปรับเงื่อนไขส่งต่อและปรับภาระงาน ที่ปรึกษา AI Governance ช่วยออกแบบบทบาทและการทดสอบได้ แต่เจ้าของธุรกิจยังต้องยอมรับความเสี่ยงและจัดทรัพยากรให้เพียงพอ เริ่มจากกรณีใช้งานหนึ่งรายการ ตั้งคำถามว่าหาก AI ผิดในวันนี้ ใครจะรู้ ใครจะหยุด และใครจะช่วยผู้ได้รับผลกระทบ หากยังตอบไม่ได้ ควรปิดช่องว่างก่อนขยายผล" data-en="Changes to models, knowledge sources, access, or task scope can invalidate the original oversight design. Review both control points and responsible roles after material changes. Retain approval, rejection, incident, and suspension evidence according to the organisation&#x27;s data policies and only to the extent needed. Use observed failures to improve referral rules and workload planning. AI Governance consultants can design roles and tests, but business owners still accept risk and fund the operating model. For one initial use case, ask who would notice an error today, who could stop it, and who would assist affected users. Close unanswered gaps before scaling.">เมื่อเปลี่ยนโมเดล แหล่งความรู้ สิทธิ์เข้าถึง หรือขอบเขตงาน ต้องทบทวนว่าจุดตรวจและคนที่รับผิดชอบยังเหมาะสมหรือไม่ เก็บหลักฐานการอนุมัติ การปฏิเสธ เหตุผิดพลาด และการหยุดระบบเท่าที่จำเป็นตามนโยบายข้อมูลขององค์กร ใช้เหตุการณ์ที่เกิดขึ้นจริงปรับเงื่อนไขส่งต่อและปรับภาระงาน ที่ปรึกษา AI Governance ช่วยออกแบบบทบาทและการทดสอบได้ แต่เจ้าของธุรกิจยังต้องยอมรับความเสี่ยงและจัดทรัพยากรให้เพียงพอ เริ่มจากกรณีใช้งานหนึ่งรายการ ตั้งคำถามว่าหาก AI ผิดในวันนี้ ใครจะรู้ ใครจะหยุด และใครจะช่วยผู้ได้รับผลกระทบ หากยังตอบไม่ได้ ควรปิดช่องว่างก่อนขยายผล</p>
-            <p  data-th="NIST AI RMF 1.0 เน้นการกำหนดบทบาทและกระบวนการกำกับโดยมนุษย์ บทความนี้เสนอแนวทางนำหลักคิดดังกล่าวมาปรับใช้กับงานประจำขององค์กรไทย" data-en="NIST AI RMF 1.0 addresses human oversight roles and processes. This article proposes practical operating arrangements for Thai enterprises.">NIST AI RMF 1.0 เน้นการกำหนดบทบาทและกระบวนการกำกับโดยมนุษย์ บทความนี้เสนอแนวทางนำหลักคิดดังกล่าวมาปรับใช้กับงานประจำขององค์กรไทย</p>
-            <p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" data-th="อ่าน NIST AI RMF 1.0" data-en="Read NIST AI RMF 1.0">อ่าน NIST AI RMF 1.0</a></p>
-            <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading" class="text-2xl font-black text-white" data-th="ออกแบบการกำกับดูแล AI ที่ปฏิบัติได้จริง" data-en="Design practical AI oversight">ออกแบบการกำกับดูแล AI ที่ปฏิบัติได้จริง</h2>
-              <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html" data-th="ดูบริการ AI Governance" data-en="Explore AI Governance">ดูบริการ AI Governance</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</a>
-            </section>
-            <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
-              <h2 id="article-faq-heading" data-th="คำถามที่พบบ่อย" data-en="Frequently asked questions">คำถามที่พบบ่อย</h2>
-              <div class="mt-6 grid gap-4">
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ต้องให้คนอนุมัติทุกคำตอบหรือไม่" data-en="Must a person approve every AI output?">ต้องให้คนอนุมัติทุกคำตอบหรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่จำเป็นทุกกรณี ให้พิจารณาผลกระทบ ความเร็ว และการย้อนกลับ งานเสี่ยงสูงอาจต้องตรวจก่อนใช้ ส่วนงานผลกระทบต่ำอาจใช้การสุ่มตรวจร่วมกับข้อจำกัดอื่น" data-en="Not in every case. Match controls to impact, speed, and reversibility. High-impact work may need prior approval; lower-impact tasks may use sampling with other limits.">ไม่จำเป็นทุกกรณี ให้พิจารณาผลกระทบ ความเร็ว และการย้อนกลับ งานเสี่ยงสูงอาจต้องตรวจก่อนใช้ ส่วนงานผลกระทบต่ำอาจใช้การสุ่มตรวจร่วมกับข้อจำกัดอื่น</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ใครควรมีสิทธิ์หยุดระบบ AI" data-en="Who should be able to suspend an AI workflow?">ใครควรมีสิทธิ์หยุดระบบ AI</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ระบุเจ้าของธุรกิจและผู้ปฏิบัติงานที่มีอำนาจตามสถานการณ์ พร้อมผู้สำรองและขั้นตอนทำงานทดแทน ต้องทดสอบว่าสิทธิ์หยุดใช้ได้จริง" data-en="Name authorised business and operational roles, deputies, and continuity procedures. Test that suspension authority works in practice rather than existing only in policy.">ระบุเจ้าของธุรกิจและผู้ปฏิบัติงานที่มีอำนาจตามสถานการณ์ พร้อมผู้สำรองและขั้นตอนทำงานทดแทน ต้องทดสอบว่าสิทธิ์หยุดใช้ได้จริง</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="คะแนนความมั่นใจใช้แทนการตรวจได้หรือไม่" data-en="Can a confidence score replace review?">คะแนนความมั่นใจใช้แทนการตรวจได้หรือไม่</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ไม่ควรใช้เพียงอย่างเดียว ต้องทดสอบว่าคะแนนสะท้อนข้อผิดพลาดจริงเพียงใด และพิจารณาผลกระทบร่วมด้วย คะแนนสูงไม่ได้รับประกันว่าคำตอบถูกต้อง" data-en="Do not rely on it alone. Validate its relationship to real errors and consider consequences. A high score does not guarantee a correct answer.">ไม่ควรใช้เพียงอย่างเดียว ต้องทดสอบว่าคะแนนสะท้อนข้อผิดพลาดจริงเพียงใด และพิจารณาผลกระทบร่วมด้วย คะแนนสูงไม่ได้รับประกันว่าคำตอบถูกต้อง</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="หากไม่มีคนตรวจทันควรทำอย่างไร" data-en="What happens when reviewers cannot keep up?">หากไม่มีคนตรวจทันควรทำอย่างไร</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ใช้เงื่อนไขที่ตกลงล่วงหน้า เช่น พักงาน ส่งต่อ หรือกลับไปกระบวนการเดิม ไม่เปลี่ยนเป็นอนุมัติอัตโนมัติโดยเงียบเพราะคิวสะสม" data-en="Apply agreed pause, escalation, or fallback rules. A growing queue must not silently switch the process to automatic approval.">ใช้เงื่อนไขที่ตกลงล่วงหน้า เช่น พักงาน ส่งต่อ หรือกลับไปกระบวนการเดิม ไม่เปลี่ยนเป็นอนุมัติอัตโนมัติโดยเงียบเพราะคิวสะสม</p>
-                </details>
-                <details class="rounded border border-slate-200 bg-white p-5">
-                  <summary class="cursor-pointer font-extrabold text-slate-950" data-th="ควรวัดประสิทธิผลของการกำกับอย่างไร" data-en="How should oversight effectiveness be measured?">ควรวัดประสิทธิผลของการกำกับอย่างไร</summary>
-                  <p class="mt-3 leading-7 text-slate-700" data-th="ดูการตรวจพบข้อผิดพลาด การแก้ไขสำเร็จ เวลาและภาระตรวจ รวมถึงเหตุที่หลุดไปถึงผู้ใช้ ไม่ใช้จำนวนการอนุมัติเป็นตัวแทนความปลอดภัย" data-en="Assess detected errors, successful corrections, review time and effort, and failures reaching users. Approval counts alone are not a safety measure.">ดูการตรวจพบข้อผิดพลาด การแก้ไขสำเร็จ เวลาและภาระตรวจ รวมถึงเหตุที่หลุดไปถึงผู้ใช้ ไม่ใช้จำนวนการอนุมัติเป็นตัวแทนความปลอดภัย</p>
-                </details>
+            <div class="article-prose space-y-6">
+              <p>การเขียนนโยบายว่าให้คนตรวจคำตอบ AI ก่อนใช้ยังไม่เพียงพอ หากผู้ตรวจไม่มีเวลา ไม่มีข้อมูลต้นทาง หรือไม่มีสิทธิ์ปฏิเสธ งานตรวจอาจกลายเป็นเพียงการกดอนุมัติ บทความนี้เสนอวิธีออกแบบการกำกับดูแลโดยมนุษย์ให้เป็นส่วนหนึ่งของกระบวนการทำงานจริง</p>
+              <aside class="ek-takeaways">
+                <p>สาระสำคัญ</p>
+                <ul>
+                  <li>ผู้ตรวจต้องมีหลักฐาน เวลา และอำนาจแทรกแซง พร้อมวิธีทำงานต่อเมื่อระบบหยุด</li>
+                </ul>
+              </aside>
+              <nav class="ek-toc" aria-label="Table of contents">
+                <p>ในบทความนี้</p>
+                <ol>
+                  <li><a href="#part-0">ระบุการตัดสินใจที่คนต้องรับผิดชอบ</a></li>
+                  <li><a href="#part-1">เลือกจุดตรวจให้เหมาะกับผลกระทบ</a></li>
+                  <li><a href="#part-2">ให้ข้อมูลและอำนาจแก่ผู้ตรวจ</a></li>
+                  <li><a href="#part-3">วางกำลังคนและเงื่อนไขเมื่อคิวล้น</a></li>
+                  <li><a href="#part-4">ทดสอบว่าคนตรวจพบและแทรกแซงได้</a></li>
+                  <li><a href="#part-5">ทบทวนหลักฐานหลังเปลี่ยนระบบ</a></li>
+                </ol>
+              </nav>
+              <figure class="ek-diagram-card">
+                <figcaption class="ek-diagram-caption">จุดตรวจที่นำไปสู่การแทรกแซงและติดตามผล</figcaption>
+                <svg viewBox="0 0 720 140" width="720" height="140" role="img" aria-label="ตรวจหลักฐาน ตัดสินใจ และติดตามผล"><rect x="8" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="114" y="60" text-anchor="middle" fill="#0f172a" font-size="18">ตรวจหลักฐาน</text><text x="114" y="88" text-anchor="middle" fill="#0f766e" font-size="14">ข้อมูลต้นทาง</text><path d="M 223 68 L 243 68 M 238 63 L 243 68 L 238 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="248" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="354" y="60" text-anchor="middle" fill="#0f172a" font-size="18">ตัดสินใจ</text><text x="354" y="88" text-anchor="middle" fill="#0f766e" font-size="14">อนุมัติหรือหยุด</text><path d="M 463 68 L 483 68 M 478 63 L 483 68 L 478 73" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="488" y="20" width="212" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="594" y="60" text-anchor="middle" fill="#0f172a" font-size="18">ติดตามผล</text><text x="594" y="88" text-anchor="middle" fill="#0f766e" font-size="14">ผลและภาระงาน</text></svg>
+              </figure>
+              <h2 id="part-0">1. ระบุการตัดสินใจที่คนต้องรับผิดชอบ</h2>
+              <p>เริ่มจากงานที่ AI มีส่วนช่วยและผลที่เกิดขึ้นหากคำตอบผิด เช่น ร่างข้อความตอบลูกค้า จัดลำดับคำขอ หรือเสนอแนวทางแก้ปัญหา แยกให้ชัดว่า AI แนะนำข้อมูล เตรียมร่าง หรือสั่งให้ระบบอื่นดำเนินการ เพราะแต่ละแบบต้องการการควบคุมต่างกัน ระบุผู้รับผิดชอบผลลัพธ์ธุรกิจหนึ่งคน และกำหนดสิ่งที่ระบบไม่มีอำนาจตัดสินใจเอง อย่าใช้คำว่ามีคนดูแลเพื่อครอบคลุมงานทุกระดับโดยไม่มีรายละเอียด สำหรับองค์กรไทยหลายสาขา ให้พิจารณาช่วงเวลาทำงาน ภาษา และความเชี่ยวชาญของผู้ตรวจด้วย การออกแบบต้องตั้งอยู่บนคนที่ติดต่อและปฏิบัติงานได้จริง ไม่ใช่ชื่อบทบาทในผังองค์กรเท่านั้น</p>
+              <h2 id="part-1">2. เลือกจุดตรวจให้เหมาะกับผลกระทบ</h2>
+              <p>การตรวจทุกรายการก่อนส่งอาจเหมาะกับงานผลกระทบสูง แต่ทำให้เกิดคิวสะสมได้ ส่วนการสุ่มตรวจภายหลังอาจเหมาะกับงานที่แก้ไขย้อนกลับได้และมีมาตรการจำกัดผลกระทบอยู่แล้ว ให้เลือกตามความเสียหายที่อาจเกิด ความเร็วที่ต้องตอบสนอง และความสามารถในการย้อนกลับ ไม่ใช้วิธีเดียวกับทุกกรณี กำหนดเงื่อนไขส่งต่อให้คน เช่น ข้อมูลต้นทางไม่ครบ คำขออยู่นอกขอบเขต หรือมีความขัดแย้งระหว่างหลักฐาน หากใช้คะแนนความมั่นใจจากระบบ ต้องทดสอบความสัมพันธ์กับข้อผิดพลาดจริงก่อน ไม่ถือว่าคะแนนสูงยืนยันความถูกต้อง และไม่ใช้คะแนนที่ AI กล่าวอ้างเองเป็นเกณฑ์เพียงอย่างเดียว</p>
+              <div class="table-wrap">
+                <table>
+                  <caption>องค์ประกอบของการกำกับที่ใช้ได้จริง</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">จุดควบคุม</th>
+                      <th scope="col">หลักฐานที่ต้องเห็น</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>ตรวจทาน</td>
+                      <td>เห็นข้อมูลต้นทางและข้อจำกัด</td>
+                    </tr>
+                    <tr>
+                      <td>แทรกแซง</td>
+                      <td>การปฏิเสธหยุดงานปลายทางได้</td>
+                    </tr>
+                    <tr>
+                      <td>รองรับงาน</td>
+                      <td>มีคนสำรองและเงื่อนไขคิวล้น</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </section>
-            <nav class="ek-related" aria-label="Related articles">
-              <p  data-th="บทความที่เกี่ยวข้อง" data-en="Related articles">บทความที่เกี่ยวข้อง</p>
-              <ul>
-                <li><a href="ai-risk-assessment-use-case.html" data-th="AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง" data-en="What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment">AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง</a></li>
-                <li><a href="ai-operating-model-thailand.html" data-th="AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง" data-en="AI Operating Model: How Thai Organizations Turn AI into Results">AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง</a></li>
-                <li><a href="ai-model-governance-monitoring.html" data-th="AI Model Governance: กำกับการเปลี่ยนแปลงและติดตามผลอย่างไร" data-en="AI Model Governance: How to Govern Change and Ongoing Monitoring">AI Model Governance: กำกับการเปลี่ยนแปลงและติดตามผลอย่างไร</a></li>
-              </ul>
-            </nav>
+              <h2 id="part-2">3. ให้ข้อมูลและอำนาจแก่ผู้ตรวจ</h2>
+              <p>ผู้ตรวจควรเห็นคำถาม ข้อมูลต้นทางที่ได้รับอนุญาต ข้อจำกัดของระบบ และสิ่งที่ AI กำลังจะส่งหรือดำเนินการ โดยแยกหลักฐานออกจากคำอธิบายที่ระบบสร้างเอง ออกแบบให้อนุมัติ แก้ไข ปฏิเสธ หรือส่งต่อได้ พร้อมบันทึกเหตุผลในระดับที่เหมาะกับความเสี่ยง หากปฏิเสธแล้วระบบยังส่งคำตอบเดิมออกไป การตรวจนั้นไม่มีผล ต้องทดสอบว่าการตัดสินใจของคนเปลี่ยนพฤติกรรมปลายทางได้จริง ระบุผู้มีอำนาจหยุดการทำงานและวิธีทำงานทดแทนเมื่อหยุดระบบ ผู้ตรวจไม่ควรถูกกดดันให้รับรองผลที่ตรวจไม่ได้เพียงเพื่อรักษาตัวเลขความเร็วในการให้บริการ</p>
+              <h2 id="part-3">4. วางกำลังคนและเงื่อนไขเมื่อคิวล้น</h2>
+              <p>ประเมินจำนวนรายการที่ต้องตรวจ เวลาตรวจต่อรายการ และการกระจายงานในช่วงสูงสุด ไม่คำนวณจากค่าเฉลี่ยรายวันอย่างเดียว ทดลองให้พนักงานทำงานกับตัวอย่างจริงเพื่อดูว่าต้องค้นข้อมูลหรือปรึกษาผู้เชี่ยวชาญเพิ่มเติมเท่าไร กำหนดว่าคิวที่เกินเวลารอจะถูกพัก ส่งต่อ หรือกลับไปใช้กระบวนการเดิมอย่างไร ห้ามปล่อยให้ระบบอนุมัติอัตโนมัติเพียงเพราะไม่มีคนรับงาน เว้นแต่เป็นพฤติกรรมที่ประเมินและอนุมัติไว้ตามความเสี่ยงแล้ว เตรียมคนสำรองและติดตามภาระงานที่เพิ่มขึ้นด้วย มิฉะนั้นประโยชน์ที่ดูเหมือนประหยัดเวลาจาก AI อาจเป็นเพียงการย้ายงานไปให้ทีมตรวจโดยไม่ปรากฏในรายงาน</p>
+              <aside class="ek-callout">
+                <p class="ek-callout-title">ข้อคิดสำหรับผู้บริหาร</p>
+                <p>การมีชื่อผู้ตรวจไม่ได้พิสูจน์ว่าควบคุมได้ ต้องทดสอบว่าคนสามารถปฏิเสธและหยุดผลกระทบได้จริง</p>
+              </aside>
+              <h2 id="part-4">5. ทดสอบว่าคนตรวจพบและแทรกแซงได้</h2>
+              <p>ก่อนเปิดใช้งาน ให้ทดสอบทั้งกรณีถูกต้องและกรณีผิดที่ดูน่าเชื่อถือ เช่น อ้างเอกสารผิดรุ่น ตกหล่นเงื่อนไข หรือแนะนำการดำเนินการเกินอำนาจ ตรวจว่าผู้ใช้พบข้อผิดพลาดหรือเชื่อคำตอบเพราะรูปแบบดูเป็นทางการ วัดการตรวจพบและการแก้ไขที่สำเร็จควบคู่กับเวลา ไม่ดูเพียงอัตราการกดอนุมัติสูง ฝึกสถานการณ์ที่ผู้ตรวจหลักไม่อยู่หรือระบบหยุดกลางทาง และยืนยันว่าหลังปฏิเสธไม่มีงานหลุดไปปลายทาง ใช้ข้อมูลทดสอบที่ควบคุมได้และไม่สร้างผลเสียกับลูกค้าจริง ผลทดสอบควรนำไปแก้หน้าจอ กติกา หรือการฝึกอบรมก่อนเพิ่มจำนวนผู้ใช้</p>
+              <h2 id="part-5">6. ทบทวนหลักฐานหลังเปลี่ยนระบบ</h2>
+              <p>เมื่อเปลี่ยนโมเดล แหล่งความรู้ สิทธิ์เข้าถึง หรือขอบเขตงาน ต้องทบทวนว่าจุดตรวจและคนที่รับผิดชอบยังเหมาะสมหรือไม่ เก็บหลักฐานการอนุมัติ การปฏิเสธ เหตุผิดพลาด และการหยุดระบบเท่าที่จำเป็นตามนโยบายข้อมูลขององค์กร ใช้เหตุการณ์ที่เกิดขึ้นจริงปรับเงื่อนไขส่งต่อและปรับภาระงาน ที่ปรึกษา AI Governance ช่วยออกแบบบทบาทและการทดสอบได้ แต่เจ้าของธุรกิจยังต้องยอมรับความเสี่ยงและจัดทรัพยากรให้เพียงพอ เริ่มจากกรณีใช้งานหนึ่งรายการ ตั้งคำถามว่าหาก AI ผิดในวันนี้ ใครจะรู้ ใครจะหยุด และใครจะช่วยผู้ได้รับผลกระทบ หากยังตอบไม่ได้ ควรปิดช่องว่างก่อนขยายผล</p>
+              <p>NIST AI RMF 1.0 เน้นการกำหนดบทบาทและกระบวนการกำกับโดยมนุษย์ บทความนี้เสนอแนวทางนำหลักคิดดังกล่าวมาปรับใช้กับงานประจำขององค์กรไทย</p>
+              <p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">อ่าน NIST AI RMF 1.0</a></p>
+              <section class="article-cta mt-12 rounded bg-slate-950 p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-black text-white">ออกแบบการกำกับดูแล AI ที่ปฏิบัติได้จริง</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">ดูบริการ AI Governance</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ติดต่อเรา</a>
+              </section>
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ต้องให้คนอนุมัติทุกคำตอบหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็นทุกกรณี ให้พิจารณาผลกระทบ ความเร็ว และการย้อนกลับ งานเสี่ยงสูงอาจต้องตรวจก่อนใช้ ส่วนงานผลกระทบต่ำอาจใช้การสุ่มตรวจร่วมกับข้อจำกัดอื่น</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ใครควรมีสิทธิ์หยุดระบบ AI</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ระบุเจ้าของธุรกิจและผู้ปฏิบัติงานที่มีอำนาจตามสถานการณ์ พร้อมผู้สำรองและขั้นตอนทำงานทดแทน ต้องทดสอบว่าสิทธิ์หยุดใช้ได้จริง</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">คะแนนความมั่นใจใช้แทนการตรวจได้หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่ควรใช้เพียงอย่างเดียว ต้องทดสอบว่าคะแนนสะท้อนข้อผิดพลาดจริงเพียงใด และพิจารณาผลกระทบร่วมด้วย คะแนนสูงไม่ได้รับประกันว่าคำตอบถูกต้อง</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">หากไม่มีคนตรวจทันควรทำอย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ใช้เงื่อนไขที่ตกลงล่วงหน้า เช่น พักงาน ส่งต่อ หรือกลับไปกระบวนการเดิม ไม่เปลี่ยนเป็นอนุมัติอัตโนมัติโดยเงียบเพราะคิวสะสม</p>
+                  </details>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-extrabold text-slate-950">ควรวัดประสิทธิผลของการกำกับอย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ดูการตรวจพบข้อผิดพลาด การแก้ไขสำเร็จ เวลาและภาระตรวจ รวมถึงเหตุที่หลุดไปถึงผู้ใช้ ไม่ใช้จำนวนการอนุมัติเป็นตัวแทนความปลอดภัย</p>
+                  </details>
+                </div>
+              </section>
+              <nav class="ek-related" aria-label="Related articles">
+                <p>บทความที่เกี่ยวข้อง</p>
+                <ul>
+                  <li><a href="ai-risk-assessment-use-case.html">AI Risk Assessment คืออะไร: ประเมิน Use Case ก่อนใช้ AI จริง</a></li>
+                  <li><a href="ai-operating-model-thailand.html">AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง</a></li>
+                  <li><a href="ai-model-governance-monitoring.html">AI Model Governance: กำกับการเปลี่ยนแปลงและติดตามผลอย่างไร</a></li>
+                </ul>
+              </nav>
+            </div>
           </div>
+          <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
@@ -383,7 +364,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="text-lg font-black text-white">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -392,32 +373,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
-          <a href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-          <a href="../services.html" data-th="บริการ" data-en="Services">บริการ</a>
-          <a href="../insights.html" data-th="คลังความรู้" data-en="Insights">คลังความรู้</a>
-          <a href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-          <a href="../cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">นโยบายการใช้งานคุกกี้</a>
-          <a href="../privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+          <a href="../index.html">หน้าแรก</a>
+          <a href="../about.html">เกี่ยวกับเรา</a>
+          <a href="../services.html">บริการ</a>
+          <a href="../insights.html">คลังความรู้</a>
+          <a href="../contact.html">ติดต่อเรา</a>
+          <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
+          <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
+          <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
+          <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">ยอมรับ</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>

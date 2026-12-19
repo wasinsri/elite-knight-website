@@ -22,33 +22,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
-    <script>
-      let analyticsLoaded = false;
-      function loadAnalytics(analyticsId) {
-        if (!hasAnalyticsConsent() || analyticsLoaded) return;
-        analyticsLoaded = true;
-        window.dataLayer = window.dataLayer || [];
-        const analytics = document.createElement("script");
-        analytics.async = true;
-        analytics.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
-        analytics.addEventListener("load", () => {
-          if (!hasAnalyticsConsent()) {
-            analyticsLoaded = false;
-            return;
-          }
-          window.gtag = function gtag() { window.dataLayer.push(arguments); };
-          window.gtag("js", new Date());
-          window.gtag("config", analyticsId);
-        });
-        analytics.addEventListener("error", () => { analyticsLoaded = false; });
-        document.head.appendChild(analytics);
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -125,29 +103,29 @@
     <meta property="og:locale:alternate" content="th_TH">
   </head>
   <body class="ek-site ek-inner">
-    <a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="Main menu">Menu</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 md:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a><a class="nav-link active text-sm font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About" aria-current="page">About</a><a class="nav-link text-sm font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a><a class="nav-link text-sm font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link active text-sm font-semibold" href="about.html" aria-current="page">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
+      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu hidden>
         <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a class="nav-link active font-semibold" href="about.html" data-th="เกี่ยวกับเรา" data-en="About" aria-current="page">About</a>
-          <a class="nav-link font-semibold" href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a class="nav-link font-semibold" href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html" data-th="ปรึกษาโจทย์ธุรกิจ" data-en="Discuss your challenge">Discuss your challenge</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555" data-th="โทร 063-664-1555" data-en="Call 063-664-1555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
+          <a class="nav-link font-semibold" href="index.html">Home</a>
+          <a class="nav-link active font-semibold" href="about.html" aria-current="page">About</a>
+          <a class="nav-link font-semibold" href="services.html">Services</a>
+          <a class="nav-link font-semibold" href="insights.html">Insights</a>
+          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Discuss your challenge</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
@@ -157,70 +135,70 @@
     <main id="main-content" tabindex="-1">
       <section class="page-hero py-24 text-white">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100" data-th="เกี่ยวกับเรา" data-en="About">About</p>
-          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl" data-th="ความเชี่ยวชาญด้าน AI, Data และ Digital Transformation สำหรับองค์กรไทย" data-en="Enterprise expertise in AI, Data, and Digital Transformation">Enterprise expertise in AI, Data, and Digital Transformation</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100" data-th="บริษัท เอลีท ไนท์ จำกัด เติบโตจากประสบการณ์ด้านเทคโนโลยีมากกว่า 10 ปี ทั้งการออกแบบและพัฒนาระบบสารสนเทศ การจัดทำแผนเทคโนโลยี การกำกับดูแล การประเมินผล และการให้คำปรึกษาแก่หน่วยงานภาครัฐและองค์กรธุรกิจ" data-en="Elite Knight Co., Ltd. is built on more than 10 years of technology experience spanning information system design and development, technology planning, governance, assessment, and advisory work for public agencies and enterprises.">Elite Knight Co., Ltd. is built on more than 10 years of technology experience spanning information system design and development, technology planning, governance, assessment, and advisory work for public agencies and enterprises.</p>
+          <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-teal-100">About</p>
+          <h1 class="max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Enterprise expertise in AI, Data, and Digital Transformation</h1>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-100">Elite Knight Co., Ltd. is built on more than 10 years of technology experience spanning information system design and development, technology planning, governance, assessment, and advisory work for public agencies and enterprises.</p>
         </div>
       </section>
       <section class="bg-white py-20" aria-labelledby="mission-heading">
         <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
           <div>
-            <p class="section-kicker" data-th="พันธกิจ" data-en="Our Mission">Our Mission</p>
-            <h2 id="mission-heading" class="mt-4 text-3xl font-black tracking-tight text-slate-950" data-th="ให้บริการความเชี่ยวชาญด้านเทคโนโลยีด้วยคุณภาพสูงสุด" data-en="Delivering high-quality technology expertise">Delivering high-quality technology expertise</h2>
+            <p class="section-kicker">Our Mission</p>
+            <h2 id="mission-heading" class="mt-4 text-3xl font-black tracking-tight text-slate-950">Delivering high-quality technology expertise</h2>
           </div>
           <div class="space-y-6 text-base leading-8 text-slate-700">
-            <p data-th="บริษัท เอลีท ไนท์ จำกัด มุ่งมั่นให้บริการความเชี่ยวชาญด้านเทคโนโลยีที่มีคุณภาพสูงสุด โดยใช้ประสบการณ์และความเข้าใจในการพัฒนาเทคโนโลยีใหม่ เพื่อช่วยลูกค้าเติบโตและพัฒนาธุรกิจอย่างมีประสิทธิภาพ ภายใต้การทำงานที่รับผิดชอบ เป็นมืออาชีพ และยึดมั่นต่อมาตรฐานสูงสุด" data-en="Elite Knight Co., Ltd. is committed to delivering high-quality technology expertise through hands-on experience and a deep understanding of emerging technology, helping clients grow with effective, responsible, and professional services.">Elite Knight Co., Ltd. is committed to delivering high-quality technology expertise through hands-on experience and a deep understanding of emerging technology, helping clients grow with effective, responsible, and professional services.</p>
-            <p data-th="จากจุดเริ่มต้นด้านการออกแบบซอฟต์แวร์ การติดตั้งระบบคอมพิวเตอร์ และการให้คำปรึกษาด้านเทคโนโลยี บริษัทได้พัฒนาสู่การเป็นที่ปรึกษาแบบครบวงจรที่เชื่อมโยงกลยุทธ์ ข้อมูล ความปลอดภัย และการส่งมอบโครงการเข้าด้วยกัน" data-en="From early work in software design, computer systems, and technology advisory, the company has evolved into an integrated consulting partner connecting strategy, data, security, and project delivery.">From early work in software design, computer systems, and technology advisory, the company has evolved into an integrated consulting partner connecting strategy, data, security, and project delivery.</p>
+            <p>Elite Knight Co., Ltd. is committed to delivering high-quality technology expertise through hands-on experience and a deep understanding of emerging technology, helping clients grow with effective, responsible, and professional services.</p>
+            <p>From early work in software design, computer systems, and technology advisory, the company has evolved into an integrated consulting partner connecting strategy, data, security, and project delivery.</p>
           </div>
         </div>
       </section>
       <section class="ek-sectors" aria-labelledby="sectors-heading">
         <div class="ek-wrap ek-sectors-inner">
-          <p id="sectors-heading" class="ek-sectors-label" data-th="องค์กรที่เราให้บริการ" data-en="Who we work with">Who we work with</p>
+          <p id="sectors-heading" class="ek-sectors-label">Who we work with</p>
           <ul class="ek-sectors-list">
-            <li data-th="ภาครัฐและรัฐวิสาหกิจ" data-en="Government &amp; state enterprises">Government &amp; state enterprises</li>
-            <li data-th="สถาบันการเงินและประกัน" data-en="Financial services &amp; insurance">Financial services &amp; insurance</li>
-            <li data-th="การศึกษาและสาธารณสุข" data-en="Education &amp; healthcare">Education &amp; healthcare</li>
-            <li data-th="ค้าปลีกและบริการ" data-en="Retail &amp; services">Retail &amp; services</li>
-            <li data-th="อุตสาหกรรมและพลังงาน" data-en="Manufacturing &amp; energy">Manufacturing &amp; energy</li>
+            <li>Government &amp; state enterprises</li>
+            <li>Financial services &amp; insurance</li>
+            <li>Education &amp; healthcare</li>
+            <li>Retail &amp; services</li>
+            <li>Manufacturing &amp; energy</li>
           </ul>
         </div>
         <div class="ek-wrap">
           <div class="ek-clients">
             <div class="ek-clients-head">
-              <p class="ek-clients-label" data-th="หน่วยงานที่เคยร่วมงานกับเรา" data-en="Organizations we have worked with">Organizations we have worked with</p>
+              <p class="ek-clients-label">Organizations we have worked with</p>
               <div class="ek-clients-nav">
-                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="Scroll left" data-aria-th="เลื่อนไปทางซ้าย" data-aria-en="Scroll left">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="Scroll right" data-aria-th="เลื่อนไปทางขวา" data-aria-en="Scroll right">›</button>
+                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="Scroll left">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="Scroll right">›</button>
               </div>
             </div>
-            <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="Client list, scrollable" data-aria-th="รายชื่อหน่วยงาน เลื่อนดูได้" data-aria-en="Client list, scrollable">
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/nia.png?v=20261027-logos-1" width="160" height="80" alt="National Intelligence Agency logo" data-alt-th="ตราสัญลักษณ์ สำนักข่าวกรองแห่งชาติ" data-alt-en="National Intelligence Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สขช." data-en="NIA">NIA</span><span class="ek-client-name" data-th="สำนักข่าวกรองแห่งชาติ" data-en="National Intelligence Agency">National Intelligence Agency</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mof-ops.png?v=20261027-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Finance logo" data-alt-th="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงการคลัง" data-alt-en="Office of the Permanent Secretary, Ministry of Finance logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สป.กค." data-en="OPS MOF">OPS MOF</span><span class="ek-client-name" data-th="สำนักงานปลัดกระทรวงการคลัง" data-en="Office of the Permanent Secretary, Ministry of Finance">Office of the Permanent Secretary, Ministry of Finance</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mot-ops.png?v=20261027-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Transport logo" data-alt-th="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงคมนาคม" data-alt-en="Office of the Permanent Secretary, Ministry of Transport logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สป.คค." data-en="OPS MOT">OPS MOT</span><span class="ek-client-name" data-th="สำนักงานปลัดกระทรวงคมนาคม" data-en="Office of the Permanent Secretary, Ministry of Transport">Office of the Permanent Secretary, Ministry of Transport</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dlt.png?v=20261027-logos-1" width="160" height="80" alt="Department of Land Transport logo" data-alt-th="ตราสัญลักษณ์ กรมการขนส่งทางบก กระทรวงคมนาคม" data-alt-en="Department of Land Transport logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="ขบ." data-en="DLT">DLT</span><span class="ek-client-name" data-th="กรมการขนส่งทางบก กระทรวงคมนาคม" data-en="Department of Land Transport">Department of Land Transport</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dit.png?v=20261027-logos-1" width="160" height="80" alt="Department of Internal Trade logo" data-alt-th="ตราสัญลักษณ์ กรมการค้าภายใน กระทรวงพาณิชย์" data-alt-en="Department of Internal Trade logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="คน." data-en="DIT">DIT</span><span class="ek-client-name" data-th="กรมการค้าภายใน กระทรวงพาณิชย์" data-en="Department of Internal Trade">Department of Internal Trade</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mdes-ops.png?v=20261027-logos-2" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Digital Economy and Society logo" data-alt-th="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม" data-alt-en="Office of the Permanent Secretary, Ministry of Digital Economy and Society logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สป.ดศ." data-en="OPS MDES">OPS MDES</span><span class="ek-client-name" data-th="สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม" data-en="Office of the Permanent Secretary, Ministry of Digital Economy and Society">Office of the Permanent Secretary, Ministry of Digital Economy and Society</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/onde.png?v=20261027-logos-1" width="160" height="80" alt="Office of the National Digital Economy and Society Commission logo" data-alt-th="ตราสัญลักษณ์ สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ" data-alt-en="Office of the National Digital Economy and Society Commission logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สดช." data-en="ONDE">ONDE</span><span class="ek-client-name" data-th="สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ" data-en="Office of the National Digital Economy and Society Commission">Office of the National Digital Economy and Society Commission</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/cad.png?v=20261027-logos-1" width="160" height="80" alt="Cooperative Auditing Department logo" data-alt-th="ตราสัญลักษณ์ กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์" data-alt-en="Cooperative Auditing Department logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="ตส." data-en="CAD">CAD</span><span class="ek-client-name" data-th="กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์" data-en="Cooperative Auditing Department">Cooperative Auditing Department</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/culture-ops.png?v=20261027-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Culture logo" data-alt-th="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงวัฒนธรรม" data-alt-en="Office of the Permanent Secretary, Ministry of Culture logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สป.วธ." data-en="OPS M-Culture">OPS M-Culture</span><span class="ek-client-name" data-th="สำนักงานปลัดกระทรวงวัฒนธรรม" data-en="Office of the Permanent Secretary, Ministry of Culture">Office of the Permanent Secretary, Ministry of Culture</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/industry-ops.png?v=20261027-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Industry logo" data-alt-th="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงอุตสาหกรรม" data-alt-en="Office of the Permanent Secretary, Ministry of Industry logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สป.อก." data-en="OPS MOI">OPS MOI</span><span class="ek-client-name" data-th="สำนักงานปลัดกระทรวงอุตสาหกรรม" data-en="Office of the Permanent Secretary, Ministry of Industry">Office of the Permanent Secretary, Ministry of Industry</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/bma.png?v=20261027-logos-1" width="160" height="80" alt="Bangkok Metropolitan Administration logo" data-alt-th="ตราสัญลักษณ์ กรุงเทพมหานคร" data-alt-en="Bangkok Metropolitan Administration logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="กทม." data-en="BMA">BMA</span><span class="ek-client-name" data-th="กรุงเทพมหานคร" data-en="Bangkok Metropolitan Administration">Bangkok Metropolitan Administration</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/nrct.png?v=20261027-logos-1" width="160" height="80" alt="National Research Council of Thailand logo" data-alt-th="ตราสัญลักษณ์ สำนักงานการวิจัยแห่งชาติ" data-alt-en="National Research Council of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="วช." data-en="NRCT">NRCT</span><span class="ek-client-name" data-th="สำนักงานการวิจัยแห่งชาติ" data-en="National Research Council of Thailand">National Research Council of Thailand</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/osmep.png?v=20261027-logos-1" width="160" height="80" alt="Office of SMEs Promotion logo" data-alt-th="ตราสัญลักษณ์ สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม" data-alt-en="Office of SMEs Promotion logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สสว." data-en="OSMEP">OSMEP</span><span class="ek-client-name" data-th="สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม" data-en="Office of SMEs Promotion">Office of SMEs Promotion</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tpqi.png?v=20261027-logos-1" width="160" height="80" alt="Thailand Professional Qualification Institute logo" data-alt-th="ตราสัญลักษณ์ สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" data-alt-en="Thailand Professional Qualification Institute logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สคช." data-en="TPQI">TPQI</span><span class="ek-client-name" data-th="สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" data-en="Thailand Professional Qualification Institute">Thailand Professional Qualification Institute</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dga.png?v=20261027-logos-1" width="160" height="80" alt="Digital Government Development Agency logo" data-alt-th="ตราสัญลักษณ์ สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)" data-alt-en="Digital Government Development Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="DGA" data-en="DGA">DGA</span><span class="ek-client-name" data-th="สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)" data-en="Digital Government Development Agency">Digital Government Development Agency</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/gistda.png?v=20261027-logos-1" width="160" height="80" alt="Geo-Informatics and Space Technology Development Agency logo" data-alt-th="ตราสัญลักษณ์ สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)" data-alt-en="Geo-Informatics and Space Technology Development Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="GISTDA" data-en="GISTDA">GISTDA</span><span class="ek-client-name" data-th="สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)" data-en="Geo-Informatics and Space Technology Development Agency">Geo-Informatics and Space Technology Development Agency</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/depa.png?v=20261027-logos-1" width="160" height="80" alt="Digital Economy Promotion Agency logo" data-alt-th="ตราสัญลักษณ์ สำนักงานส่งเสริมเศรษฐกิจดิจิทัล" data-alt-en="Digital Economy Promotion Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="depa" data-en="depa">depa</span><span class="ek-client-name" data-th="สำนักงานส่งเสริมเศรษฐกิจดิจิทัล" data-en="Digital Economy Promotion Agency">Digital Economy Promotion Agency</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/hsri.png?v=20261027-logos-1" width="160" height="80" alt="Health Systems Research Institute logo" data-alt-th="ตราสัญลักษณ์ สถาบันวิจัยระบบสาธารณสุข" data-alt-en="Health Systems Research Institute logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สวรส." data-en="HSRI">HSRI</span><span class="ek-client-name" data-th="สถาบันวิจัยระบบสาธารณสุข" data-en="Health Systems Research Institute">Health Systems Research Institute</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/media-fund.png?v=20261027-logos-1" width="160" height="80" alt="Thai Media Fund logo" data-alt-th="ตราสัญลักษณ์ สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์" data-alt-en="Thai Media Fund logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="กองทุนสื่อ" data-en="Media Fund">Media Fund</span><span class="ek-client-name" data-th="สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์" data-en="Thai Media Fund">Thai Media Fund</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/pawnshop.png?v=20261027-logos-1" width="160" height="80" alt="Government Pawnshop Office (Thanaanukroh) logo" data-alt-th="ตราสัญลักษณ์ สำนักงานธนานุเคราะห์" data-alt-en="Government Pawnshop Office (Thanaanukroh) logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="สธค." data-en="Thanaanukroh">Thanaanukroh</span><span class="ek-client-name" data-th="สำนักงานธนานุเคราะห์" data-en="Government Pawnshop Office (Thanaanukroh)">Government Pawnshop Office (Thanaanukroh)</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/pat.png?v=20261027-logos-1" width="160" height="80" alt="Port Authority of Thailand logo" data-alt-th="ตราสัญลักษณ์ การท่าเรือแห่งประเทศไทย" data-alt-en="Port Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="กทท." data-en="PAT">PAT</span><span class="ek-client-name" data-th="การท่าเรือแห่งประเทศไทย" data-en="Port Authority of Thailand">Port Authority of Thailand</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/egat.png?v=20261027-logos-1" width="160" height="80" alt="Electricity Generating Authority of Thailand logo" data-alt-th="ตราสัญลักษณ์ การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" data-alt-en="Electricity Generating Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="กฟผ." data-en="EGAT">EGAT</span><span class="ek-client-name" data-th="การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" data-en="Electricity Generating Authority of Thailand">Electricity Generating Authority of Thailand</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mwa.png?v=20261027-logos-1" width="160" height="80" alt="Metropolitan Waterworks Authority logo" data-alt-th="ตราสัญลักษณ์ การประปานครหลวง" data-alt-en="Metropolitan Waterworks Authority logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="กปน." data-en="MWA">MWA</span><span class="ek-client-name" data-th="การประปานครหลวง" data-en="Metropolitan Waterworks Authority">Metropolitan Waterworks Authority</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tat.png?v=20261027-logos-1" width="160" height="80" alt="Tourism Authority of Thailand logo" data-alt-th="ตราสัญลักษณ์ การท่องเที่ยวแห่งประเทศไทย" data-alt-en="Tourism Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="ททท." data-en="TAT">TAT</span><span class="ek-client-name" data-th="การท่องเที่ยวแห่งประเทศไทย" data-en="Tourism Authority of Thailand">Tourism Authority of Thailand</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/farmers-market.png?v=20261027-logos-1" width="160" height="80" alt="Marketing Organization for Farmers logo" data-alt-th="ตราสัญลักษณ์ องค์การตลาดเพื่อเกษตรกร" data-alt-en="Marketing Organization for Farmers logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="อ.ต.ก." data-en="MOF">MOF</span><span class="ek-client-name" data-th="องค์การตลาดเพื่อเกษตรกร" data-en="Marketing Organization for Farmers">Marketing Organization for Farmers</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/wma.png?v=20261027-logos-1" width="160" height="80" alt="Wastewater Management Authority logo" data-alt-th="ตราสัญลักษณ์ องค์การจัดการน้ำเสีย" data-alt-en="Wastewater Management Authority logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="อจน." data-en="WMA">WMA</span><span class="ek-client-name" data-th="องค์การจัดการน้ำเสีย" data-en="Wastewater Management Authority">Wastewater Management Authority</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tpc.png?v=20261027-logos-1" width="160" height="80" alt="Thailand Privilege Card Co., Ltd. logo" data-alt-th="ตราสัญลักษณ์ บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด" data-alt-en="Thailand Privilege Card Co., Ltd. logo" loading="lazy" decoding="async"><span class="ek-client-mark" data-th="TPC" data-en="TPC">TPC</span><span class="ek-client-name" data-th="บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด" data-en="Thailand Privilege Card Co., Ltd.">Thailand Privilege Card Co., Ltd.</span></li>
+            <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="Client list, scrollable">
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/nia.webp?v=20261219-logos-1" width="160" height="80" alt="National Intelligence Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark">NIA</span><span class="ek-client-name">National Intelligence Agency</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mof-ops.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Finance logo" loading="lazy" decoding="async"><span class="ek-client-mark">OPS MOF</span><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Finance</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mot-ops.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Transport logo" loading="lazy" decoding="async"><span class="ek-client-mark">OPS MOT</span><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Transport</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dlt.webp?v=20261219-logos-1" width="160" height="80" alt="Department of Land Transport logo" loading="lazy" decoding="async"><span class="ek-client-mark">DLT</span><span class="ek-client-name">Department of Land Transport</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dit.webp?v=20261219-logos-1" width="160" height="80" alt="Department of Internal Trade logo" loading="lazy" decoding="async"><span class="ek-client-mark">DIT</span><span class="ek-client-name">Department of Internal Trade</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mdes-ops.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Digital Economy and Society logo" loading="lazy" decoding="async"><span class="ek-client-mark">OPS MDES</span><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Digital Economy and Society</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/onde.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the National Digital Economy and Society Commission logo" loading="lazy" decoding="async"><span class="ek-client-mark">ONDE</span><span class="ek-client-name">Office of the National Digital Economy and Society Commission</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/cad.webp?v=20261219-logos-1" width="160" height="80" alt="Cooperative Auditing Department logo" loading="lazy" decoding="async"><span class="ek-client-mark">CAD</span><span class="ek-client-name">Cooperative Auditing Department</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/culture-ops.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Culture logo" loading="lazy" decoding="async"><span class="ek-client-mark">OPS M-Culture</span><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Culture</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/industry-ops.webp?v=20261219-logos-1" width="160" height="80" alt="Office of the Permanent Secretary, Ministry of Industry logo" loading="lazy" decoding="async"><span class="ek-client-mark">OPS MOI</span><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Industry</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/bma.webp?v=20261219-logos-1" width="160" height="80" alt="Bangkok Metropolitan Administration logo" loading="lazy" decoding="async"><span class="ek-client-mark">BMA</span><span class="ek-client-name">Bangkok Metropolitan Administration</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/nrct.webp?v=20261219-logos-1" width="160" height="80" alt="National Research Council of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark">NRCT</span><span class="ek-client-name">National Research Council of Thailand</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/osmep.webp?v=20261219-logos-1" width="160" height="80" alt="Office of SMEs Promotion logo" loading="lazy" decoding="async"><span class="ek-client-mark">OSMEP</span><span class="ek-client-name">Office of SMEs Promotion</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tpqi.webp?v=20261219-logos-1" width="160" height="80" alt="Thailand Professional Qualification Institute logo" loading="lazy" decoding="async"><span class="ek-client-mark">TPQI</span><span class="ek-client-name">Thailand Professional Qualification Institute</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/dga.webp?v=20261219-logos-1" width="160" height="80" alt="Digital Government Development Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark">DGA</span><span class="ek-client-name">Digital Government Development Agency</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/gistda.webp?v=20261219-logos-1" width="160" height="80" alt="Geo-Informatics and Space Technology Development Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark">GISTDA</span><span class="ek-client-name">Geo-Informatics and Space Technology Development Agency</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/depa.webp?v=20261219-logos-1" width="160" height="80" alt="Digital Economy Promotion Agency logo" loading="lazy" decoding="async"><span class="ek-client-mark">depa</span><span class="ek-client-name">Digital Economy Promotion Agency</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/hsri.webp?v=20261219-logos-1" width="160" height="80" alt="Health Systems Research Institute logo" loading="lazy" decoding="async"><span class="ek-client-mark">HSRI</span><span class="ek-client-name">Health Systems Research Institute</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/media-fund.webp?v=20261219-logos-1" width="160" height="80" alt="Thai Media Fund logo" loading="lazy" decoding="async"><span class="ek-client-mark">Media Fund</span><span class="ek-client-name">Thai Media Fund</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/pawnshop.webp?v=20261219-logos-1" width="160" height="80" alt="Government Pawnshop Office (Thanaanukroh) logo" loading="lazy" decoding="async"><span class="ek-client-mark">Thanaanukroh</span><span class="ek-client-name">Government Pawnshop Office (Thanaanukroh)</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/pat.webp?v=20261219-logos-1" width="160" height="80" alt="Port Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark">PAT</span><span class="ek-client-name">Port Authority of Thailand</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/egat.webp?v=20261219-logos-1" width="160" height="80" alt="Electricity Generating Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark">EGAT</span><span class="ek-client-name">Electricity Generating Authority of Thailand</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mwa.webp?v=20261219-logos-1" width="160" height="80" alt="Metropolitan Waterworks Authority logo" loading="lazy" decoding="async"><span class="ek-client-mark">MWA</span><span class="ek-client-name">Metropolitan Waterworks Authority</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tat.webp?v=20261219-logos-1" width="160" height="80" alt="Tourism Authority of Thailand logo" loading="lazy" decoding="async"><span class="ek-client-mark">TAT</span><span class="ek-client-name">Tourism Authority of Thailand</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/farmers-market.webp?v=20261219-logos-1" width="160" height="80" alt="Marketing Organization for Farmers logo" loading="lazy" decoding="async"><span class="ek-client-mark">MOF</span><span class="ek-client-name">Marketing Organization for Farmers</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/wma.webp?v=20261219-logos-1" width="160" height="80" alt="Wastewater Management Authority logo" loading="lazy" decoding="async"><span class="ek-client-mark">WMA</span><span class="ek-client-name">Wastewater Management Authority</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tpc.webp?v=20261219-logos-1" width="160" height="80" alt="Thailand Privilege Card Co., Ltd. logo" loading="lazy" decoding="async"><span class="ek-client-mark">TPC</span><span class="ek-client-name">Thailand Privilege Card Co., Ltd.</span></li>
             </ul>
           </div>
         </div>
@@ -228,90 +206,90 @@
       <section class="data-mesh py-20" aria-labelledby="standards-heading">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="max-w-3xl">
-            <p class="section-kicker" data-th="มาตรฐานและกรอบงานที่เชี่ยวชาญ" data-en="Standards and Frameworks Expertise">Standards and Frameworks Expertise</p>
-            <h2 id="standards-heading" class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl" data-th="ทำให้มาตรฐานสากลกลายเป็นระบบบริหารที่ใช้งานได้จริง" data-en="Turning global standards into practical management systems">Turning global standards into practical management systems</h2>
+            <p class="section-kicker">Standards and Frameworks Expertise</p>
+            <h2 id="standards-heading" class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Turning global standards into practical management systems</h2>
           </div>
           <div class="ek-standard-group">
-            <h3 data-th="ข้อมูลและ AI" data-en="Data &amp; AI">Data &amp; AI</h3>
+            <h3>Data &amp; AI</h3>
             <div>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 42001</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ระบบบริหารปัญญาประดิษฐ์ การกำกับดูแล AI ความเสี่ยง ความโปร่งใส และการใช้งาน AI อย่างรับผิดชอบ" data-en="Artificial intelligence management systems, AI governance, risk, transparency, and responsible AI adoption.">Artificial intelligence management systems, AI governance, risk, transparency, and responsible AI adoption.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Artificial intelligence management systems, AI governance, risk, transparency, and responsible AI adoption.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">DAMA-DMBOK</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบองค์ความรู้ด้านการบริหารจัดการข้อมูล Data Governance, Data Quality, Metadata, Master Data และ Data Architecture" data-en="Data management body of knowledge covering data governance, data quality, metadata, master data, and data architecture.">Data management body of knowledge covering data governance, data quality, metadata, master data, and data architecture.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Data management body of knowledge covering data governance, data quality, metadata, master data, and data architecture.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
-            <h3 data-th="ความปลอดภัยและความต่อเนื่อง" data-en="Security &amp; continuity">Security &amp; continuity</h3>
+            <h3>Security &amp; continuity</h3>
             <div>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 27001</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ระบบบริหารความมั่นคงปลอดภัยสารสนเทศ การประเมินความเสี่ยง และการเตรียมความพร้อมสู่การรับรอง" data-en="Information security management systems, risk assessment, and certification readiness.">Information security management systems, risk assessment, and certification readiness.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Information security management systems, risk assessment, and certification readiness.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 27002</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวปฏิบัติและมาตรการควบคุมด้านความมั่นคงปลอดภัยที่เหมาะกับสภาพแวดล้อมองค์กร" data-en="Information security controls and practices tailored to the enterprise environment.">Information security controls and practices tailored to the enterprise environment.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Information security controls and practices tailored to the enterprise environment.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO 22301</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ระบบบริหารความต่อเนื่องทางธุรกิจ การเตรียมพร้อมรับเหตุหยุดชะงัก และการฟื้นตัวของบริการสำคัญ" data-en="Business continuity management systems, disruption readiness, and recovery of critical services.">Business continuity management systems, disruption readiness, and recovery of critical services.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Business continuity management systems, disruption readiness, and recovery of critical services.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
-            <h3 data-th="ธรรมาภิบาลและการบริหารองค์กร" data-en="Governance &amp; management">Governance &amp; management</h3>
+            <h3>Governance &amp; management</h3>
             <div>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 38500</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ธรรมาภิบาลเทคโนโลยีสารสนเทศสำหรับองค์กร บทบาทคณะกรรมการ ผู้บริหาร และกลไกการตัดสินใจด้านไอที" data-en="Governance of IT for the organization, including board roles, executive accountability, and IT decision mechanisms.">Governance of IT for the organization, including board roles, executive accountability, and IT decision mechanisms.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Governance of IT for the organization, including board roles, executive accountability, and IT decision mechanisms.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">COBIT 2019</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ธรรมาภิบาลและการบริหารจัดการเทคโนโลยีสารสนเทศระดับองค์กร" data-en="Enterprise governance and management of information and technology.">Enterprise governance and management of information and technology.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Enterprise governance and management of information and technology.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">COSO Frameworks</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบการควบคุมภายใน การบริหารความเสี่ยงองค์กร และการเชื่อมโยงความเสี่ยงกับกลยุทธ์" data-en="Internal control, enterprise risk management, and risk-to-strategy alignment.">Internal control, enterprise risk management, and risk-to-strategy alignment.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Internal control, enterprise risk management, and risk-to-strategy alignment.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO 9001</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ระบบบริหารคุณภาพ กระบวนการทำงาน การควบคุมคุณภาพ และการปรับปรุงผลการดำเนินงาน" data-en="Quality management systems, process control, quality assurance, and performance improvement.">Quality management systems, process control, quality assurance, and performance improvement.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Quality management systems, process control, quality assurance, and performance improvement.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">PMQA 4.0</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="มาตรฐานภาครัฐเพื่อยกระดับคุณภาพการบริหารจัดการและการขับเคลื่อนสู่องค์กรดิจิทัล" data-en="Public-sector management quality framework for digital-ready organizations.">Public-sector management quality framework for digital-ready organizations.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Public-sector management quality framework for digital-ready organizations.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
-            <h3 data-th="บริการไอทีและการส่งมอบ" data-en="IT services &amp; delivery">IT services &amp; delivery</h3>
+            <h3>IT services &amp; delivery</h3>
             <div>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 29110</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวทางปรับปรุงกระบวนการซอฟต์แวร์และการบริหารโครงการสำหรับองค์กรขนาดเล็กและทีมพัฒนา" data-en="Software process and project management guidance for small organizations and delivery teams.">Software process and project management guidance for small organizations and delivery teams.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Software process and project management guidance for small organizations and delivery teams.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ISO/IEC 20000-1</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="ระบบบริหารบริการไอที การกำกับคุณภาพบริการ และการปรับปรุงบริการอย่างต่อเนื่อง" data-en="IT service management systems, service quality governance, and continual improvement.">IT service management systems, service quality governance, and continual improvement.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">IT service management systems, service quality governance, and continual improvement.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">ITIL 4</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="การบริหารบริการไอที คุณค่าจากบริการ และกระบวนการสนับสนุนงานดิจิทัล" data-en="IT service management, service value, and digital operations processes.">IT service management, service value, and digital operations processes.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">IT service management, service value, and digital operations processes.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">The TOGAF Standard</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="สถาปัตยกรรมองค์กร การออกแบบเป้าหมายด้านธุรกิจ ข้อมูล แอปพลิเคชัน และเทคโนโลยี" data-en="Enterprise architecture across business, data, application, and technology domains.">Enterprise architecture across business, data, application, and technology domains.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Enterprise architecture across business, data, application, and technology domains.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">PMP</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="แนวปฏิบัติระดับมืออาชีพสำหรับผู้จัดการโครงการ การบริหารผู้มีส่วนได้ส่วนเสีย ความเสี่ยง และผลลัพธ์ทางธุรกิจ" data-en="Professional project management practice for stakeholder, risk, delivery, and business outcome management.">Professional project management practice for stakeholder, risk, delivery, and business outcome management.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Professional project management practice for stakeholder, risk, delivery, and business outcome management.</p>
               </article>
               <article class="mint-card rounded p-6">
                 <h4 class="text-xl font-black text-slate-950">PMBOK Guide</h4>
-                <p class="mt-3 text-sm leading-6 text-slate-700" data-th="กรอบองค์ความรู้ด้านการบริหารโครงการ โปรแกรม พอร์ตโฟลิโอ กระบวนการส่งมอบ และการสร้างคุณค่าจากโครงการ" data-en="Project management body of knowledge for project, program, portfolio, delivery practices, and value realization.">Project management body of knowledge for project, program, portfolio, delivery practices, and value realization.</p>
+                <p class="mt-3 text-sm leading-6 text-slate-700">Project management body of knowledge for project, program, portfolio, delivery practices, and value realization.</p>
               </article>
             </div>
           </div>
@@ -323,7 +301,7 @@
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-black text-white" data-th="บริษัท เอลีท ไนท์ จำกัด" data-en="Elite Knight Co., Ltd.">Elite Knight Co., Ltd.</p>
+            <p class="text-lg font-black text-white">Elite Knight Co., Ltd.</p>
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
@@ -332,32 +310,32 @@
           </div>
         </div>
         <div class="grid gap-2 text-sm">
-          <a href="index.html" data-th="หน้าแรก" data-en="Home">Home</a>
-          <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">About</a>
-          <a href="services.html" data-th="บริการ" data-en="Services">Services</a>
-          <a href="insights.html" data-th="คลังความรู้" data-en="Insights">Insights</a>
-          <a href="contact.html" data-th="ติดต่อเรา" data-en="Contact">Contact</a>
-          <a href="cookie-policy.html" data-th="นโยบายการใช้งานคุกกี้" data-en="Cookie Policy">Cookie Policy</a>
-          <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">Privacy Policy</a>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
         </div>
         <div class="text-sm leading-7">
-          <p data-th="เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170" data-en="1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170">1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
-          <p data-th="เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น." data-en="Office hours: Monday - Friday, 9:00 AM - 5:30 PM">Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
+          <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
+          <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
           <p><a href="mailto:info@ek.co.th">Email: info@ek.co.th</a></p>
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" data-aria-th="แจ้งเตือนการใช้งานคุกกี้" data-aria-en="Cookie notice" hidden>
+    <section class="cookie-banner" data-cookie-banner role="region" aria-label="Cookie notice" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6" data-th="เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้" data-en="This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
         <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html" data-th="ดูนโยบาย" data-en="View Policy">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline data-th="ปฏิเสธ" data-en="Decline">Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept data-th="ยอมรับ" data-en="Accept">Accept</button>
+          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
+          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
+          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-2" defer></script>
+    <script src="../assets/site.js?v=20261219-standards-3" defer></script>
   </body>
 </html>
