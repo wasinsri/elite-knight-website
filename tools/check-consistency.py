@@ -1020,6 +1020,285 @@ def check_site_standards() -> None:
                 err(page, f"visible {language.upper()} text does not match its data-{language} value: {actual[:55]}")
 
 
+# code standards ----------------------------------------------------------------
+# One way to write each recurring piece of markup. Change a standard here, in
+# AGENTS.md and on every page together; a page-specific variant blocks release.
+HEAD_ORDER = [
+    "meta:charset", "meta:viewport", "title", "meta:description", "meta:robots", "link:canonical",
+    "meta:og:type", "meta:og:title", "meta:og:description", "meta:og:url", "meta:og:image",
+    "meta:og:image:width", "meta:og:image:height", "meta:og:image:alt",
+    "meta:article:published_time", "meta:article:modified_time", "meta:article:section",
+    "meta:twitter:card", "meta:twitter:title", "meta:twitter:description", "meta:twitter:image",
+    "meta:twitter:image:alt",
+    "link:icon:192x192", "link:icon:32x32", "link:apple-touch-icon", "script:inline",
+    "link:preconnect:images.unsplash.com", "link:preconnect:fonts.googleapis.com",
+    "link:preconnect:fonts.gstatic.com", "link:preload", "noscript", "link:stylesheet", "script:ld+json",
+    "link:alternate:th", "link:alternate:en", "link:alternate:x-default",
+    "meta:og:locale", "meta:og:locale:alternate",
+]
+HEAD_RANK = {name: index for index, name in enumerate(HEAD_ORDER)}
+FONT_URL = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700"
+            "&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap")
+SKIP_LINK = {
+    "th": '<a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">ข้ามไปยังเนื้อหาหลัก</a>',
+    "en": '<a class="skip-link" href="#main-content" data-th="ข้ามไปยังเนื้อหาหลัก" data-en="Skip to main content">Skip to main content</a>',
+}
+H1_CLASS = {
+    "article": "text-4xl font-black tracking-tight md:text-6xl",
+    "category": "mt-4 text-4xl font-black md:text-6xl",
+    "service": "max-w-5xl text-4xl font-black tracking-tight md:text-6xl",
+    "hub": "max-w-4xl text-4xl font-black tracking-tight md:text-6xl",
+    "404": "mt-4 max-w-3xl text-4xl font-black text-slate-950 md:text-6xl",
+    "home": None,
+}
+EMPTY_VALUE_ALLOWED = {"alt", "value"}
+PRIORITY_IMAGE_REQUIRED = {"home", "service", "services"}
+ARTICLE_KEYS = [
+    "@type", "@id", "mainEntityOfPage", "headline", "description", "image", "datePublished", "dateModified",
+    "author", "publisher", "articleSection", "inLanguage", "wordCount", "timeRequired", "about", "mentions",
+    "speakable", "isAccessibleForFree",
+]
+ARTICLE_AUTHOR = {
+    "@type": "Person", "@id": "https://www.ek.co.th/about.html#wasin-srisawat", "name": "Wasin Srisawat",
+    "jobTitle": "Consultant", "worksFor": {"@id": "https://www.ek.co.th/#organization"},
+}
+ARTICLE_SPEAKABLE = {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".ek-takeaways"]}
+NUMBERED_STANDARD = re.compile(r"^(?:ISO(?:/IEC)?|IEC)\s*(\d{4,5})\b")
+
+
+def page_type(page: str) -> str:
+    name = Path(page).name
+    if "articles/" in page:
+        return "article"
+    if name == "index.html":
+        return "home"
+    if name == "404.html":
+        return "404"
+    if name == "services.html":
+        return "services"
+    if name.endswith("-consulting.html"):
+        return "service"
+    if name.endswith("-insights.html"):
+        return "category"
+    return "hub"
+
+
+class CodeStandardsParser(HTMLParser):
+    """Collects what the code-standard rules need in one pass over a page."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.head: list[str] = []
+        self.duplicate_attrs: list[str] = []
+        self.empty_attrs: list[str] = []
+        self.images: list[dict[str, str | None]] = []
+        self.font_urls: list[str] = []
+        self.h1_class: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        names = [name for name, _ in attrs]
+        for name in sorted({n for n in names if names.count(n) > 1}):
+            self.duplicate_attrs.append(f"<{tag} {name}>")
+        for name, value in attrs:
+            if value == "" and name not in EMPTY_VALUE_ALLOWED:
+                self.empty_attrs.append(f'<{tag} {name}="">')
+        ad = dict(attrs)
+        if self.stack == ["html", "head"]:
+            self.head.append(self.head_name(tag, ad))
+        if tag == "link" and "fonts.googleapis.com/css" in (ad.get("href") or ""):
+            self.font_urls.append(ad["href"] or "")
+        if tag == "img":
+            self.images.append(ad)
+        if tag == "h1" and self.h1_class is None:
+            self.h1_class = ad.get("class") or ""
+        if tag not in ArticleTagBalanceParser.VOID_ELEMENTS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        if tag not in ArticleTagBalanceParser.VOID_ELEMENTS and self.stack:
+            self.stack.pop()
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.stack:
+            while self.stack.pop() != tag:
+                pass
+
+    @staticmethod
+    def head_name(tag: str, ad: dict[str, str | None]) -> str:
+        if tag == "meta":
+            return "meta:" + ("charset" if "charset" in ad else ad.get("name") or ad.get("property") or "?")
+        if tag == "link":
+            rel = ad.get("rel") or "?"
+            if rel == "alternate":
+                return "link:alternate:" + (ad.get("hreflang") or "?")
+            if rel == "preconnect":
+                return "link:preconnect:" + (ad.get("href") or "").removeprefix("https://")
+            if rel == "icon":
+                return "link:icon:" + (ad.get("sizes") or "?")
+            return "link:" + rel
+        if tag == "script":
+            return "script:ld+json" if ad.get("type") == "application/ld+json" else "script:inline"
+        return tag
+
+
+def normalized_footer(src: str) -> str:
+    """The page footer with relative-path depth and whitespace removed."""
+    start, end = src.rfind("<footer"), src.rfind("</footer>")
+    footer = src[start:end] if 0 <= start < end else ""
+    footer = re.sub(r'(href|src)="(?:(?:\.\./)+|/)(?!/)', r'\1="', footer)
+    footer = re.sub(r'href="en/', 'href="', footer)
+    return re.sub(r"\s+", " ", footer).strip()
+
+
+def visible_text(src: str, start_marker: str = "<main") -> str:
+    start = src.find(start_marker)
+    if start_marker != "<main" and start >= 0:
+        start = src.rfind("<", 0, start)
+    body = src[start:src.find("</main>")] if start >= 0 else ""
+    body = re.sub(r"<script\b.*?</script>|<svg\b.*?</svg>", " ", body, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
+
+
+def estimated_word_count(src: str, language: str) -> float:
+    """Words in the article body. Thai has no spaces, so Thai text is estimated
+    from character counts (calibrated against ICU word segmentation, within 4%)."""
+    prose = visible_text(src, "article-prose")
+    if language == "en":
+        return len(re.findall(r"\S*[A-Za-z0-9]\S*", prose)) * 1.013
+    return len(re.findall(r"[\u0E00-\u0E7F]", prose)) / 4.1 + len(re.findall(r"[A-Za-z0-9]+", prose)) * 0.9
+
+
+def check_article_schema(page: str, src: str, language: str) -> None:
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    try:
+        graph = json.loads(block.group(1))["@graph"] if block else []
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return  # reported by check_jsonld
+    types = [node.get("@type") for node in graph]
+    expected_types = ["ProfessionalService", "BlogPosting", "FAQPage", "BreadcrumbList"]
+    if types not in (expected_types, expected_types[:3] + ["HowTo"] + expected_types[3:]):
+        err(page, f"article JSON-LD @graph must be ProfessionalService, BlogPosting, FAQPage, [HowTo], BreadcrumbList; found {types}")
+        return
+    node = graph[1]
+    keys = list(node)
+    if keys not in (ARTICLE_KEYS, [k for k in ARTICLE_KEYS if k != "mentions"]):
+        err(page, "BlogPosting must use the standard property set and order (mentions is the only optional property)")
+        return
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', src)
+    url = canonical.group(1) if canonical else ""
+    meta = {m.group(1): html.unescape(m.group(2))
+            for m in re.finditer(r'<meta property="(article:[a-z_]+)" content="([^"]*)"', src)}
+    hero = re.search(r"page-hero.*?</section>", src, re.S)
+    minutes = re.search(r"(\d+)\s*(?:นาที|min)", hero.group(0)) if hero else None
+    expected = {
+        "@id": url + "#article",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "datePublished": meta.get("article:published_time"),
+        "dateModified": meta.get("article:modified_time"),
+        "author": ARTICLE_AUTHOR,
+        "publisher": {"@id": "https://www.ek.co.th/#organization"},
+        "articleSection": meta.get("article:section"),
+        "inLanguage": "en" if language == "en" else "th-TH",
+        "timeRequired": f"PT{minutes.group(1)}M" if minutes else None,
+        "speakable": ARTICLE_SPEAKABLE,
+        "isAccessibleForFree": True,
+    }
+    for key, value in expected.items():
+        if node.get(key) != value:
+            err(page, f"BlogPosting {key} must be {json.dumps(value, ensure_ascii=False)}")
+    for key in ("about", "mentions"):
+        value = node.get(key, [{"name": "-"}] if key == "mentions" else None)
+        if not isinstance(value, list) or not value or not all(isinstance(e, dict) and e.get("name") for e in value):
+            err(page, f"BlogPosting {key} must be a non-empty list of named things")
+    estimate = estimated_word_count(src, language)
+    count = node.get("wordCount")
+    if not isinstance(count, int) or abs(count - estimate) > 0.15 * estimate:
+        err(page, f"BlogPosting wordCount ({count}) must match the article body (about {round(estimate)} words); do not copy it from another article")
+    pair = page.removeprefix("en/") if language == "en" else "en/" + page
+    pair_src = SOURCES.get(pair, "")
+    both = visible_text(src) + " " + visible_text(pair_src)
+    for entity in node.get("mentions") or []:
+        standard = NUMBERED_STANDARD.match(str(entity.get("name", "")))
+        if standard and standard.group(1) not in both:
+            err(page, f"BlogPosting mentions {entity['name']} but the article never names it")
+    if language == "th" and pair_src:
+        pair_block = re.search(r'<script type="application/ld\+json">(.*?)</script>', pair_src, re.S)
+        try:
+            pair_node = json.loads(pair_block.group(1))["@graph"][1] if pair_block else {}
+        except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+            pair_node = {}
+        for key in ("about", "mentions", "articleSection", "timeRequired", "datePublished"):
+            if node.get(key) != pair_node.get(key):
+                err(page, f"BlogPosting {key} differs between the Thai and English versions")
+
+
+def check_code_standards() -> None:
+    """Enforce one coding standard for the page head, shell, images and article schema."""
+    reference_footer = {"th": normalized_footer(SOURCES.get("index.html", "")),
+                        "en": normalized_footer(SOURCES.get("en/index.html", ""))}
+    for page, src in SOURCES.items():
+        language = "en" if page.startswith("en/") else "th"
+        kind = page_type(page)
+        parsed = CodeStandardsParser()
+        parsed.feed(src)
+
+        # markup hygiene
+        if not src.startswith('<!DOCTYPE html>\n<html lang="'):
+            err(page, 'page must start with <!DOCTYPE html> followed by <html lang="...">')
+        if '<meta charset="utf-8">' not in src:
+            err(page, 'charset must be declared exactly as <meta charset="utf-8">')
+        for item in sorted(set(parsed.duplicate_attrs)):
+            err(page, f"duplicate attribute on one element: {item}")
+        for item in sorted(set(parsed.empty_attrs)):
+            err(page, f"write boolean attributes without a value and drop empty ones: {item}")
+
+        # <head> order
+        unknown = [name for name in parsed.head if name not in HEAD_RANK]
+        if unknown:
+            err(page, f"<head> contains an element outside the standard order: {unknown[0]} (add it to HEAD_ORDER and AGENTS.md first)")
+        else:
+            ranks = [HEAD_RANK[name] for name in parsed.head]
+            for before, after in zip(ranks, ranks[1:]):
+                if after <= before:
+                    err(page, f"<head> order: {HEAD_ORDER[after]} must come before {HEAD_ORDER[before]}")
+                    break
+        tw_image = re.search(r'<meta name="twitter:image" content="[^"]+">', src)
+        tw_alt = re.search(r'<meta name="twitter:image:alt" content="([^"]*)">', src)
+        og_alt = re.search(r'<meta property="og:image:alt" content="([^"]*)">', src)
+        if tw_image and (not tw_alt or not og_alt or tw_alt.group(1) != og_alt.group(1)):
+            err(page, "twitter:image:alt is required and must equal og:image:alt")
+
+        # fonts
+        if len(parsed.font_urls) != 2 or any(url != FONT_URL for url in parsed.font_urls):
+            err(page, "Google Fonts must be loaded with the one standard URL (preload + noscript)")
+
+        # shell
+        if SKIP_LINK[language] not in src:
+            err(page, "skip link must match the standard markup, including data-th/data-en")
+        if normalized_footer(src) != reference_footer[language]:
+            err(page, f"footer differs from the standard footer in {'en/index.html' if language == 'en' else 'index.html'}")
+        if kind in H1_CLASS and H1_CLASS[kind] is not None and parsed.h1_class != H1_CLASS[kind]:
+            err(page, f'<h1> class for {kind} pages must be "{H1_CLASS[kind]}"')
+
+        # the one image that may load with high priority
+        priority = [img for img in parsed.images if img.get("fetchpriority") == "high"]
+        if len(priority) > 1:
+            err(page, "only one image per page may use fetchpriority=\"high\"")
+        if kind in PRIORITY_IMAGE_REQUIRED and len(priority) != 1:
+            err(page, "the hero image must use loading=\"eager\" fetchpriority=\"high\"")
+        for img in parsed.images:
+            eager, high = img.get("loading") == "eager", img.get("fetchpriority") == "high"
+            if eager != high:
+                err(page, "the main image above the fold needs both loading=\"eager\" and fetchpriority=\"high\"")
+            if high and kind != "article" and urlparse(img.get("src") or "").netloc:
+                err(page, "the hero image must be served from assets/img, not a third-party host")
+
+        if kind == "article":
+            check_article_schema(page, src, language)
+
+
 def main() -> int:
     for check in (
         check_cache_version, check_shell, check_consent_gate, check_no_cdn,
@@ -1028,6 +1307,7 @@ def main() -> int:
         check_article_metadata,
         check_article_pair, check_card_reading_buttons,
         check_llms_txt, check_og_image_dimensions, check_site_standards, check_sitemap,
+        check_code_standards,
     ):
         check()
 

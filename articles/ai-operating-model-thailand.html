@@ -21,6 +21,7 @@
     <meta name="twitter:title" content="AI Operating Model: จัดทีมให้ AI สร้างผล | Elite Knight">
     <meta name="twitter:description" content="แนวทางออกแบบ AI Operating Model สำหรับองค์กรไทย ตั้งแต่บทบาทเจ้าของธุรกิจ ทีมข้อมูลและเทคโนโลยี ไปจนถึงการกำกับดูแลและการวัดผลลัพธ์">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+    <meta name="twitter:image:alt" content="เวิร์กช็อปทีมข้ามสายงานเพื่อออกแบบ AI Operating Model">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=20260922-ux-3">
@@ -47,7 +48,7 @@
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-2">
@@ -80,13 +81,17 @@
               "@type": "Person",
               "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
               "name": "Wasin Srisawat",
-              "jobTitle": "Consultant"
+              "jobTitle": "Consultant",
+              "worksFor": {
+                "@id": "https://www.ek.co.th/#organization"
+              }
             },
             "publisher": {
               "@id": "https://www.ek.co.th/#organization"
             },
             "articleSection": "AI Consulting",
             "inLanguage": "th-TH",
+            "wordCount": 1171,
             "timeRequired": "PT8M",
             "about": [
               {
@@ -97,30 +102,15 @@
                 "@type": "Thing",
                 "name": "AI governance"
               }
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://www.ek.co.th/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Insights",
-                "item": "https://www.ek.co.th/insights.html"
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง",
-                "item": "https://www.ek.co.th/articles/ai-operating-model-thailand.html"
-              }
-            ]
+            ],
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [
+                "h1",
+                ".ek-takeaways"
+              ]
+            },
+            "isAccessibleForFree": true
           },
           {
             "@type": "FAQPage",
@@ -166,6 +156,29 @@
                 }
               }
             ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.ek.co.th/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Insights",
+                "item": "https://www.ek.co.th/insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "AI Operating Model: จัดทีมและบทบาทให้ AI สร้างผลลัพธ์ได้จริง",
+                "item": "https://www.ek.co.th/articles/ai-operating-model-thailand.html"
+              }
+            ]
           }
         ]
       }
@@ -181,7 +194,7 @@
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก" data-aria-th="เมนูหลัก" data-aria-en="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-black uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button="" aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
+        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 md:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" data-aria-th="เมนูหลัก" data-aria-en="Main menu" data-th="เมนู" data-en="Menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 md:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html" data-th="บริการ" data-en="Services">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" data-th="คลังความรู้" data-en="Insights" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา" data-aria-th="เลือกภาษา" data-aria-en="Language selector">
@@ -190,7 +203,7 @@
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu="">
+      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden" data-mobile-menu>
         <div class="grid gap-3">
           <a class="nav-link font-semibold" href="../index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
           <a class="nav-link font-semibold" href="../about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
