@@ -121,7 +121,7 @@ def check_no_cdn() -> None:
 
 # 5. every utility class used is actually defined -----------------------------
 COMPONENT_PREFIXES = (
-    "ek-", "article-", "accordion-", "brand-", "footer-", "nav-", "share-",
+    "article-", "accordion-", "brand-", "footer-", "nav-", "share-",
     "cookie-", "lang-", "map-", "mint-", "page-", "section-", "skip-", "social-",
     "soft-", "data-mesh", "glass-", "table-wrap", "active", "sr-only",
 )
@@ -522,7 +522,7 @@ def check_article_layout() -> None:
 def check_article_metadata() -> None:
     """Require complete social, language, and Article metadata on every article."""
     article_pages = [page for page in PAGES if page.startswith(("articles/", "en/articles/"))]
-    expected_author = "https://www.ek.co.th/about.html#wasin-srisawat"
+    expected_author = "https://www.ek.co.th/about.html#ek-admin"
     expected_publisher = "https://www.ek.co.th/#organization"
     sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
 
@@ -561,7 +561,7 @@ def check_article_metadata() -> None:
         if not image or article_schema.get("image") != html.unescape(image[1]):
             err(page, "article JSON-LD image must match og:image")
         if article_schema.get("author", {}).get("@id") != expected_author:
-            err(page, "Article JSON-LD author must identify Wasin Srisawat")
+            err(page, "Article JSON-LD author must identify EK Admin")
         if article_schema.get("publisher", {}).get("@id") != expected_publisher:
             err(page, "Article JSON-LD publisher must identify Elite Knight")
 
@@ -769,8 +769,22 @@ def check_card_reading_buttons() -> None:
         else:
             category = Path(page).name.removesuffix("-insights.html")
             expected = [slug for slug, values in mapping.items() if category in values]
-        if Counter(expected) != Counter(targets):
-            err(page, "article card coverage differs from the data-categories on the Insights cards")
+        if expected != targets:
+            err(page, "article card coverage or newest-first order differs from the Insights grid")
+        ld_m = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+        if ld_m:
+            try:
+                ld_nodes = json.loads(ld_m.group(1)).get("@graph", [])
+            except json.JSONDecodeError:
+                ld_nodes = []
+            for node in ld_nodes:
+                if node.get("@type") == "CollectionPage":
+                    me = node.get("mainEntity", {})
+                    prefix_url = SITE_URL + ("en/articles/" if page.startswith("en/") else "articles/")
+                    expected_urls = [f"{prefix_url}{s}.html" for s in expected]
+                    actual_urls = [it.get("url") for it in me.get("itemListElement", [])]
+                    if me.get("numberOfItems") != len(expected) or actual_urls != expected_urls:
+                        err(page, "CollectionPage ItemList does not match visible article cards in newest-first order")
 
 
 def check_llms_txt() -> None:
@@ -885,10 +899,17 @@ def check_sitemap() -> None:
         if url in seen or url not in expected:
             err("sitemap.xml", f"duplicate or unexpected URL {url}")
         seen.add(url)
+        lastmod_str = entry.findtext("{*}lastmod", "")
         try:
-            date.fromisoformat(entry.findtext("{*}lastmod", ""))
+            date.fromisoformat(lastmod_str)
         except ValueError:
             err("sitemap.xml", f"missing or invalid lastmod for {url}")
+        if "/articles/" in url:
+            rel = url.removeprefix(SITE_URL)
+            if rel in SOURCES:
+                mod_m = re.search(r'<meta property="article:modified_time" content="([^"]+)"', SOURCES[rel])
+                if mod_m and mod_m.group(1) != lastmod_str:
+                    err("sitemap.xml", f"lastmod ({lastmod_str}) differs from article:modified_time ({mod_m.group(1)}) for {url}")
     for missing in sorted(expected - seen):
         err("sitemap.xml", f"missing {missing}")
 
@@ -1061,8 +1082,8 @@ ARTICLE_KEYS = [
     "speakable", "isAccessibleForFree",
 ]
 ARTICLE_AUTHOR = {
-    "@type": "Person", "@id": "https://www.ek.co.th/about.html#wasin-srisawat", "name": "Wasin Srisawat",
-    "jobTitle": "Consultant", "worksFor": {"@id": "https://www.ek.co.th/#organization"},
+    "@type": "Person", "@id": "https://www.ek.co.th/about.html#ek-admin", "name": "EK Admin",
+    "jobTitle": "Editorial Team", "worksFor": {"@id": "https://www.ek.co.th/#organization"},
 }
 ARTICLE_SPEAKABLE = {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".ek-takeaways"]}
 NUMBERED_STANDARD = re.compile(r"^(?:ISO(?:/IEC)?|IEC)\s*(\d{4,5})\b")
@@ -1268,6 +1289,14 @@ def check_code_standards() -> None:
         og_alt = re.search(r'<meta property="og:image:alt" content="([^"]*)">', src)
         if tw_image and (not tw_alt or not og_alt or tw_alt.group(1) != og_alt.group(1)):
             err(page, "twitter:image:alt is required and must equal og:image:alt")
+        desc_m = re.search(r'<meta name="description" content="([^"]*)">', src)
+        og_desc_m = re.search(r'<meta property="og:description" content="([^"]*)">', src)
+        tw_desc_m = re.search(r'<meta name="twitter:description" content="([^"]*)">', src)
+        if desc_m:
+            if og_desc_m and og_desc_m.group(1) != desc_m.group(1):
+                err(page, "og:description must match meta description")
+            if tw_desc_m and tw_desc_m.group(1) != desc_m.group(1):
+                err(page, "twitter:description must match meta description")
 
         # fonts
         if len(parsed.font_urls) != 2 or any(url != FONT_URL for url in parsed.font_urls):
@@ -1288,10 +1317,12 @@ def check_code_standards() -> None:
         if kind in PRIORITY_IMAGE_REQUIRED and len(priority) != 1:
             err(page, "the hero image must use loading=\"eager\" fetchpriority=\"high\"")
         for img in parsed.images:
+            if img.get("decoding") != "async":
+                err(page, "every image must set decoding=\"async\"")
             eager, high = img.get("loading") == "eager", img.get("fetchpriority") == "high"
             if eager != high:
                 err(page, "the main image above the fold needs both loading=\"eager\" and fetchpriority=\"high\"")
-            if high and kind != "article" and urlparse(img.get("src") or "").netloc:
+            if high and kind in PRIORITY_IMAGE_REQUIRED and urlparse(img.get("src") or "").netloc:
                 err(page, "the hero image must be served from assets/img, not a third-party host")
 
         # behaviour lives in assets/site.js; state is carried by attributes
@@ -1319,6 +1350,29 @@ def check_code_standards() -> None:
                     or len(re.findall(r'<aside class="ek-article-sidebar" aria-label="[^"]+"></aside>', src)) != 1):
                 err(page, "article needs the static sidebar column: ek-article-has-sidebar wrapper, one ek-article-main, one empty ek-article-sidebar aside")
             check_article_schema(page, src, language)
+            h1_m = re.search(r"<h1\b[^>]*>(.*?)</h1>", src, re.S)
+            ld_m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+            if h1_m and ld_m:
+                try:
+                    nodes = json.loads(ld_m.group(1)).get("@graph", [])
+                except json.JSONDecodeError:
+                    nodes = []
+                h1_txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h1_m.group(1)))).strip()
+                for node in nodes:
+                    if node.get("@type") == "BlogPosting" and node.get("headline") != h1_txt:
+                        err(page, "BlogPosting headline must match visible <h1>")
+                    if node.get("@type") == "ProfessionalService" and len(node.get("knowsAbout", [])) != len(set(node.get("knowsAbout", []))):
+                        err(page, "ProfessionalService knowsAbout contains duplicate entries")
+                    if node.get("@type") == "BreadcrumbList":
+                        elems = node.get("itemListElement", [])
+                        if len(elems) != 4:
+                            err(page, f"article BreadcrumbList must have 4 levels, found {len(elems)}")
+                        if language == "th" and elems and elems[0].get("name") != "หน้าแรก":
+                            err(page, "Thai article BreadcrumbList must start with หน้าแรก")
+
+    for about_page in ("about.html", "en/about.html"):
+        if 'id="ek-admin"' not in SOURCES.get(about_page, ""):
+            err(about_page, 'missing id="ek-admin" anchor referenced by article author @id')
 
     js = (Path(ROOT) / "assets/site.js").read_text(encoding="utf-8")
     if not js.startswith('(() => {\n  "use strict";\n') or not js.rstrip().endswith("})();"):
@@ -1383,7 +1437,7 @@ def check_css_standards() -> None:
             continue
         if "mask-image" in line:
             continue
-        literal = re.search(r"rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b", line)
+        literal = re.search(r"rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b|:\s*(?:white|black)\b", line)
         if literal:
             err(page, f"colour {literal.group(0)} is written directly; define it in :root and use var(--ek-...)")
     # Utilities mean what their names say: only their own :where(.ek-site) rule may style them.

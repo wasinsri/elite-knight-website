@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261219-standards-7">
+    <link rel="stylesheet" href="../assets/site.css?v=20261220-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -41,6 +41,7 @@
             "alternateName": "บริษัท เอลีท ไนท์ จำกัด",
             "url": "https://www.ek.co.th/",
             "logo": "https://www.ek.co.th/assets/logo.jpg",
+            "image": "https://www.ek.co.th/assets/logo.jpg",
             "telephone": "+66-63-664-1555",
             "email": "info@ek.co.th",
             "address": {
@@ -51,16 +52,28 @@
               "postalCode": "10170",
               "addressCountry": "TH"
             },
+            "openingHours": "Mo-Fr 09:00-17:30",
             "areaServed": [
               "Thailand",
               "Bangkok"
             ],
             "knowsAbout": [
+              "Data Strategy",
+              "Artificial Intelligence",
+              "AI Governance",
+              "Cybersecurity",
+              "Digital Transformation",
+              "Digital Excellence",
+              "Management Consulting",
+              "Strategic PMO",
               "Data Governance",
-              "Data Stewardship",
-              "Data Quality",
-              "Data Management"
+              "ISO/IEC 42001",
+              "ISO/IEC 27001",
+              "NIST Cybersecurity Framework",
+              "COBIT",
+              "ITIL"
             ],
+            "slogan": "Engineering the Future with Data and AI",
             "sameAs": [
               "https://www.linkedin.com/company/elite-knight/",
               "https://www.facebook.com/ek.co.th"
@@ -80,9 +93,9 @@
             "dateModified": "2026-10-19",
             "author": {
               "@type": "Person",
-              "@id": "https://www.ek.co.th/about.html#wasin-srisawat",
-              "name": "Wasin Srisawat",
-              "jobTitle": "Consultant",
+              "@id": "https://www.ek.co.th/about.html#ek-admin",
+              "name": "EK Admin",
+              "jobTitle": "Editorial Team",
               "worksFor": {
                 "@id": "https://www.ek.co.th/#organization"
               }
@@ -171,6 +184,12 @@
               {
                 "@type": "ListItem",
                 "position": 3,
+                "name": "Data & AI",
+                "item": "https://www.ek.co.th/data-ai-insights.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "name": "Data Stewardship Operating Model: กำหนดเจ้าของข้อมูลให้ทำงานได้จริง",
                 "item": "https://www.ek.co.th/articles/data-stewardship-operating-model.html"
               }
@@ -189,11 +208,11 @@
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
+        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="data-stewardship-operating-model.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/data-stewardship-operating-model.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -208,7 +227,7 @@
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาโจทย์ธุรกิจ</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="data-stewardship-operating-model.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="../en/articles/data-stewardship-operating-model.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -217,7 +236,7 @@
     </header>
     <main id="main-content" tabindex="-1">
       <article>
-        <header class="page-hero py-24 text-white">
+        <header class="page-hero">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
@@ -230,7 +249,7 @@
             <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Data Governance</p>
             <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Data Stewardship Operating Model: กำหนดเจ้าของข้อมูลให้ทำงานได้จริง</h1>
             <p class="mt-6 text-lg leading-8 ek-hero-lead">ทำให้คำว่า “มีเจ้าของข้อมูล” กลายเป็นบทบาทและการตัดสินใจที่เกิดขึ้นจริงในงานประจำวัน</p>
-            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-10-19">19 ตุลาคม 2569</time></p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-10-19">19 ตุลาคม 2569 (ค.ศ. 2026)</time></p>
           </div>
         </header>
         <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
@@ -241,7 +260,7 @@
               <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
             <div class="article-prose space-y-6">
-              <aside class="ek-takeaways" aria-label="Key takeaways">
+              <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
                 <ul>
                   <li>แยกบทบาท Data Owner, Data Steward และ Technical Custodian ให้ชัด</li>
@@ -249,7 +268,7 @@
                   <li>ฝังงาน stewardship ใน workflow พร้อม SLA, decision rights และตัวชี้วัด</li>
                 </ul>
               </aside>
-              <nav class="ek-toc" aria-label="Table of contents">
+              <nav class="ek-toc" aria-label="สารบัญบทความ">
                 <p>ในบทความนี้</p>
                 <ol>
                   <li><a href="#why-data-governance-needs-accountable-people-in-daily-work">เหตุใด Data Governance จึงต้องมีคนรับผิดชอบในงานจริง</a></li>
@@ -267,7 +286,7 @@
               <p class="mt-5 leading-8 text-slate-700">Data stewardship คือความรับผิดชอบต่อความหมาย คุณภาพ การใช้ และการเปลี่ยนแปลงของข้อมูลตลอดวงจรชีวิต ไม่ใช่ตำแหน่งที่ต้องตั้งเพิ่มในทุกหน่วยงานเสมอไป องค์กรสามารถมอบหมายหน้าที่นี้ให้คนที่รู้กระบวนการและข้อมูลดีที่สุด โดยกำหนดเวลา อำนาจ และเส้นทางประสานงานให้ชัดเจน หัวใจสำคัญคือให้การตัดสินใจอยู่ใกล้บริบททางธุรกิจ ขณะเดียวกันยังรักษามาตรฐานร่วมที่จำเป็นต่อการใช้ข้อมูลข้ามฝ่าย</p>
               <figure class="ek-diagram-card">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Data Stewardship Operating Model: กำหนดเจ้าของข้อมูลให้ทำงานได้จริง"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="#0f766e"/><text x="26" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แยกบทบาท Data Owner, Data Steward และ Data Custodian</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="#0f766e"/><text x="192" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เลือกโดเมนเริ่มต้นจากคุณค่าและความเสี่ยง</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="#0f766e"/><text x="358" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบเวิร์กโฟลว์ที่ทำให้การดูแลเกิดขึ้น</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="#0f766e"/><text x="524" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เลือกรูปแบบรวมศูนย์หรือกระจายตามบริบท</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="#14b8a6"/><text x="690" y="40" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">กำหนดตัวชี้วัดที่สะท้อนการใช้และผลลัพธ์</div></foreignObject></svg>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Data Stewardship Operating Model: กำหนดเจ้าของข้อมูลให้ทำงานได้จริง"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แยกบทบาท Data Owner, Data Steward และ Data Custodian</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เลือกโดเมนเริ่มต้นจากคุณค่าและความเสี่ยง</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบเวิร์กโฟลว์ที่ทำให้การดูแลเกิดขึ้น</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เลือกรูปแบบรวมศูนย์หรือกระจายตามบริบท</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">กำหนดตัวชี้วัดที่สะท้อนการใช้และผลลัพธ์</div></foreignObject></svg>
               </figure>
               <h2 id="separate-the-data-owner-data-steward-and-data-custodian-roles">แยกบทบาท Data Owner, Data Steward และ Data Custodian</h2>
               <p class="mt-5 leading-8 text-slate-700">Data Owner รับผิดชอบผลลัพธ์และความเสี่ยงของข้อมูลในโดเมน มีอำนาจอนุมัตินิยาม กติกาการเข้าถึง ระดับคุณภาพที่ยอมรับได้ และลำดับความสำคัญของการแก้ไข โดยทั่วไปควรเป็นผู้บริหารหรือหัวหน้ากระบวนการที่มีอำนาจจัดสรรคนและตัดสินใจข้ามทีม เจ้าของข้อมูลไม่จำเป็นต้องแก้ข้อมูลทุกแถวด้วยตัวเอง แต่ต้องยืนยันได้ว่าการใช้ข้อมูลสอดคล้องกับวัตถุประสงค์และความรับผิดชอบของหน่วยงาน</p>
@@ -290,8 +309,8 @@
               </aside>
               <h2 id="make-accountability-survive-beyond-the-project">ทำให้ความรับผิดชอบคงอยู่หลังจบโครงการ</h2>
               <p class="mt-5 leading-8 text-slate-700">ความยั่งยืนเกิดจากการเชื่อมบทบาท stewardship เข้ากับโครงสร้างการบริหารและการเปลี่ยนแปลงคน บันทึกบทบาทไว้ในคำบรรยายงานหรือเป้าหมายของหน่วยงาน จัด onboarding สำหรับ Owner และ Steward คนใหม่ และมีผู้สำรองเมื่อผู้รับผิดชอบลาออกหรือย้ายทีม ทบทวนรายชื่อและสิทธิ์อย่างน้อยเมื่อโครงสร้างธุรกิจหรือระบบเปลี่ยน ไม่ปล่อยให้ชื่อเจ้าของใน catalog ล้าสมัยหลายปี</p>
-              <section class="article-cta rounded ek-dark p-8 text-white">
-                <h2 class="text-2xl font-bold text-white">ออกแบบ Data Governance ให้เหมาะกับองค์กรของคุณ</h2>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ออกแบบ Data Governance ให้เหมาะกับองค์กรของคุณ</h2>
                 <p class="mt-4 leading-7 ek-text-on-dark">เริ่มจากโดเมนข้อมูล บทบาท และผลลัพธ์ที่ต้องการ แล้ววางแนวทางร่วมกับทีมธุรกิจและเทคโนโลยี</p>
                 <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ติดต่อเรา</a>
               </section>
@@ -320,7 +339,7 @@
                   </details>
                 </div>
               </section>
-              <nav class="ek-related" aria-label="Related articles">
+              <nav class="ek-related" aria-label="บทความที่เกี่ยวข้อง">
                 <p>บทความที่เกี่ยวข้อง</p>
                 <ul>
                   <li><a href="data-governance-ai.html">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a></li>
@@ -334,7 +353,7 @@
         </div>
       </article>
     </main>
-    <footer class="bg-slate-950 py-12 text-slate-300">
+    <footer class="text-slate-300">
       <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
@@ -364,7 +383,7 @@
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
+    <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
@@ -374,6 +393,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261219-standards-7" defer></script>
+    <script src="../assets/site.js?v=20261220-standards-3" defer></script>
   </body>
 </html>

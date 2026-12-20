@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261219-standards-7">
+    <link rel="stylesheet" href="assets/site.css?v=20261220-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -128,7 +128,7 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Home",
+                "name": "หน้าแรก",
                 "item": "https://www.ek.co.th/"
               }
             ]
@@ -247,7 +247,7 @@
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home">
-          <img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async">
+          <img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
           <span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span>
         </a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
@@ -257,7 +257,7 @@
           <a class="nav-link text-sm font-semibold" href="services.html">บริการ</a>
           <a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="index.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/index.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -272,7 +272,7 @@
           <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาโจทย์ธุรกิจ</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="index.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/index.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -282,7 +282,7 @@
     <main id="main-content" tabindex="-1">
       <section class="ek-hero">
         <div class="ek-wrap ek-hero-grid">
-          <div class="ek-hero-copy">
+          <div>
             <p class="ek-eyebrow">STRATEGY. TECHNOLOGY. TRUST.</p>
             <h1>บริษัทที่ปรึกษา AI, Data และ<br>Digital Transformation<br><em>สำหรับองค์กรในไทย</em></h1>
             <p class="ek-hero-description">Elite Knight ช่วยองค์กรวางกลยุทธ์ Data, AI, Cybersecurity และการเปลี่ยนผ่านสู่ดิจิทัลอย่างเป็นระบบ</p>
@@ -295,7 +295,7 @@
           </div>
           <figure class="ek-hero-figure">
             <picture>
-              <source type="image/webp" srcset="assets/img/hero-home-480.webp 480w, assets/img/hero-home-768.webp 768w, assets/img/hero-home-960.webp 960w" sizes="(max-width: 1023px) 420px, 45vw">
+              <source type="image/webp" srcset="assets/img/hero-home-480.webp 480w, assets/img/hero-home-768.webp 768w, assets/img/hero-home-960.webp 960w" sizes="(max-width: 767.98px) min(420px, calc(100vw - 40px)), (max-width: 1023.98px) calc(45vw - 42px), min(513px, calc(45vw - 56px))">
               <img class="rounded" src="assets/img/hero-home.jpg" width="960" height="720" alt="ทีมงานร่วมประชุมวางแผนกลยุทธ์ดิจิทัลในสำนักงาน" loading="eager" fetchpriority="high" decoding="async">
             </picture>
           </figure>
@@ -321,38 +321,38 @@
               </div>
             </div>
             <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="รายชื่อหน่วยงาน เลื่อนดูได้">
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/nia.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักข่าวกรองแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-mark">สขช.</span><span class="ek-client-name">สำนักข่าวกรองแห่งชาติ</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mof-ops.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงการคลัง" loading="lazy" decoding="async"><span class="ek-client-mark">สป.กค.</span><span class="ek-client-name">สำนักงานปลัดกระทรวงการคลัง</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mot-ops.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงคมนาคม" loading="lazy" decoding="async"><span class="ek-client-mark">สป.คค.</span><span class="ek-client-name">สำนักงานปลัดกระทรวงคมนาคม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dlt.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ กรมการขนส่งทางบก กระทรวงคมนาคม" loading="lazy" decoding="async"><span class="ek-client-mark">ขบ.</span><span class="ek-client-name">กรมการขนส่งทางบก กระทรวงคมนาคม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dit.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ กรมการค้าภายใน กระทรวงพาณิชย์" loading="lazy" decoding="async"><span class="ek-client-mark">คน.</span><span class="ek-client-name">กรมการค้าภายใน กระทรวงพาณิชย์</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mdes-ops.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม" loading="lazy" decoding="async"><span class="ek-client-mark">สป.ดศ.</span><span class="ek-client-name">สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/onde.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-mark">สดช.</span><span class="ek-client-name">สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/cad.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์" loading="lazy" decoding="async"><span class="ek-client-mark">ตส.</span><span class="ek-client-name">กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/culture-ops.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงวัฒนธรรม" loading="lazy" decoding="async"><span class="ek-client-mark">สป.วธ.</span><span class="ek-client-name">สำนักงานปลัดกระทรวงวัฒนธรรม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/industry-ops.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงอุตสาหกรรม" loading="lazy" decoding="async"><span class="ek-client-mark">สป.อก.</span><span class="ek-client-name">สำนักงานปลัดกระทรวงอุตสาหกรรม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/bma.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ กรุงเทพมหานคร" loading="lazy" decoding="async"><span class="ek-client-mark">กทม.</span><span class="ek-client-name">กรุงเทพมหานคร</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/nrct.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานการวิจัยแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-mark">วช.</span><span class="ek-client-name">สำนักงานการวิจัยแห่งชาติ</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/osmep.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม" loading="lazy" decoding="async"><span class="ek-client-mark">สสว.</span><span class="ek-client-name">สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tpqi.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-mark">สคช.</span><span class="ek-client-name">สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dga.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-mark">DGA</span><span class="ek-client-name">สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/gistda.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-mark">GISTDA</span><span class="ek-client-name">สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/depa.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานส่งเสริมเศรษฐกิจดิจิทัล" loading="lazy" decoding="async"><span class="ek-client-mark">depa</span><span class="ek-client-name">สำนักงานส่งเสริมเศรษฐกิจดิจิทัล</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/hsri.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สถาบันวิจัยระบบสาธารณสุข" loading="lazy" decoding="async"><span class="ek-client-mark">สวรส.</span><span class="ek-client-name">สถาบันวิจัยระบบสาธารณสุข</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/media-fund.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์" loading="lazy" decoding="async"><span class="ek-client-mark">กองทุนสื่อ</span><span class="ek-client-name">สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/pawnshop.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ สำนักงานธนานุเคราะห์" loading="lazy" decoding="async"><span class="ek-client-mark">สธค.</span><span class="ek-client-name">สำนักงานธนานุเคราะห์</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/pat.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ การท่าเรือแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-mark">กทท.</span><span class="ek-client-name">การท่าเรือแห่งประเทศไทย</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/egat.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-mark">กฟผ.</span><span class="ek-client-name">การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mwa.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ การประปานครหลวง" loading="lazy" decoding="async"><span class="ek-client-mark">กปน.</span><span class="ek-client-name">การประปานครหลวง</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tat.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ การท่องเที่ยวแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-mark">ททท.</span><span class="ek-client-name">การท่องเที่ยวแห่งประเทศไทย</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/farmers-market.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ องค์การตลาดเพื่อเกษตรกร" loading="lazy" decoding="async"><span class="ek-client-mark">อ.ต.ก.</span><span class="ek-client-name">องค์การตลาดเพื่อเกษตรกร</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/wma.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ องค์การจัดการน้ำเสีย" loading="lazy" decoding="async"><span class="ek-client-mark">อจน.</span><span class="ek-client-name">องค์การจัดการน้ำเสีย</span></li>
-              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tpc.webp?v=20261219-logos-1" width="160" height="80" alt="ตราสัญลักษณ์ บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด" loading="lazy" decoding="async"><span class="ek-client-mark">TPC</span><span class="ek-client-name">บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/nia.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักข่าวกรองแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-name">สำนักข่าวกรองแห่งชาติ</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mof-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงการคลัง" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงการคลัง</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mot-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงคมนาคม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงคมนาคม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dlt.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ กรมการขนส่งทางบก กระทรวงคมนาคม" loading="lazy" decoding="async"><span class="ek-client-name">กรมการขนส่งทางบก กระทรวงคมนาคม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dit.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ กรมการค้าภายใน กระทรวงพาณิชย์" loading="lazy" decoding="async"><span class="ek-client-name">กรมการค้าภายใน กระทรวงพาณิชย์</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mdes-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/onde.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/cad.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์" loading="lazy" decoding="async"><span class="ek-client-name">กรมตรวจบัญชีสหกรณ์ กระทรวงเกษตรและสหกรณ์</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/culture-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงวัฒนธรรม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงวัฒนธรรม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/industry-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงอุตสาหกรรม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงอุตสาหกรรม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/bma.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ กรุงเทพมหานคร" loading="lazy" decoding="async"><span class="ek-client-name">กรุงเทพมหานคร</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/nrct.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานการวิจัยแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานการวิจัยแห่งชาติ</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/osmep.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tpqi.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-name">สถาบันคุณวุฒิวิชาชีพ (องค์การมหาชน)</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/dga.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน)</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/gistda.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน)</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/depa.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานส่งเสริมเศรษฐกิจดิจิทัล" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานส่งเสริมเศรษฐกิจดิจิทัล</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/hsri.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สถาบันวิจัยระบบสาธารณสุข" loading="lazy" decoding="async"><span class="ek-client-name">สถาบันวิจัยระบบสาธารณสุข</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/media-fund.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานกองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/pawnshop.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานธนานุเคราะห์" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานธนานุเคราะห์</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/pat.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ การท่าเรือแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-name">การท่าเรือแห่งประเทศไทย</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/egat.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-name">การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mwa.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ การประปานครหลวง" loading="lazy" decoding="async"><span class="ek-client-name">การประปานครหลวง</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tat.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ การท่องเที่ยวแห่งประเทศไทย" loading="lazy" decoding="async"><span class="ek-client-name">การท่องเที่ยวแห่งประเทศไทย</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/farmers-market.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ องค์การตลาดเพื่อเกษตรกร" loading="lazy" decoding="async"><span class="ek-client-name">องค์การตลาดเพื่อเกษตรกร</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/wma.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ องค์การจัดการน้ำเสีย" loading="lazy" decoding="async"><span class="ek-client-name">องค์การจัดการน้ำเสีย</span></li>
+              <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tpc.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด" loading="lazy" decoding="async"><span class="ek-client-name">บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด</span></li>
             </ul>
           </div>
         </div>
       </section>
-      <section class="ek-proof" aria-label="Company experience">
+      <section class="ek-proof" aria-label="ประสบการณ์ของบริษัท">
         <div class="ek-wrap ek-proof-grid">
           <div>
             <p class="ek-eyebrow">สร้างจากประสบการณ์</p>
@@ -466,7 +466,7 @@
           </div>
         </div>
       </section>
-      <section class="ek-section ek-insights">
+      <section class="ek-section">
         <div class="ek-wrap">
           <div class="ek-section-heading">
             <div>
@@ -500,7 +500,7 @@
         </div>
       </section>
     </main>
-    <footer class="bg-slate-950 py-12 text-slate-300">
+    <footer class="text-slate-300">
       <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
@@ -530,7 +530,7 @@
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
+    <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
@@ -540,6 +540,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261219-standards-7" defer></script>
+    <script src="assets/site.js?v=20261220-standards-3" defer></script>
   </body>
 </html>

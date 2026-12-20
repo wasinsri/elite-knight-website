@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261219-standards-7">
+    <link rel="stylesheet" href="assets/site.css?v=20261220-standards-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -131,13 +131,13 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Home",
+                "name": "หน้าแรก",
                 "item": "https://www.ek.co.th/"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Services",
+                "name": "บริการ",
                 "item": "https://www.ek.co.th/services.html"
               },
               {
@@ -161,11 +161,11 @@
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="44" height="44" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
+        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link active text-sm font-semibold" href="services.html" aria-current="page">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -180,7 +180,7 @@
           <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาโจทย์ธุรกิจ</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" aria-label="เลือกภาษา">
+          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
@@ -188,7 +188,7 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="page-hero py-24 text-white">
+      <section class="page-hero">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
             <ol>
@@ -198,16 +198,16 @@
             </ol>
           </nav>
           <div class="ek-hero-grid">
-            <div class="ek-hero-copy">
+            <div>
               <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">Data &amp; AI Consulting</p>
               <h1 class="max-w-5xl text-4xl font-bold tracking-tight md:text-6xl">ที่ปรึกษา Data &amp; AI สำหรับองค์กรที่ต้องการสร้างคุณค่าจากข้อมูลอย่างน่าเชื่อถือ</h1>
               <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">Elite Knight ช่วยองค์กรวางกลยุทธ์ข้อมูล พัฒนา use case ด้าน AI ออกแบบ data platform และสร้าง governance เพื่อให้การใช้ข้อมูลและ AI ขยายผลได้จริง</p>
               <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a class="rounded ek-btn px-6 py-3 text-center font-bold ek-text-ink hover:bg-teal-300" href="contact.html">ขอปรึกษาเบื้องต้น</a>
-                <a class="rounded border ek-hero-secondary px-6 py-3 text-center font-bold text-white hover:bg-white/10" href="services.html">ดูบริการทั้งหมด</a>
+                <a class="rounded ek-btn px-6 py-3 text-center font-bold" href="contact.html">ขอปรึกษาเบื้องต้น</a>
+                <a class="rounded border ek-hero-secondary px-6 py-3 text-center font-bold" href="services.html">ดูบริการทั้งหมด</a>
               </div>
             </div>
-            <figure>
+            <figure class="ek-hero-figure">
               <picture>
                 <source type="image/webp" srcset="assets/img/hero-data-ai-480.webp 480w, assets/img/hero-data-ai-768.webp 768w, assets/img/hero-data-ai-1080.webp 1080w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(45vw - 31.5px), (max-width: 1264px) calc(45vw - 56px), 513px">
                 <img class="w-full rounded" src="assets/img/hero-data-ai.jpg" width="1080" height="900" alt="หน้าจอวิเคราะห์ข้อมูลแสดงแผนภาพการกระจายและกราฟเปรียบเทียบผลของแบบจำลอง" loading="eager" fetchpriority="high" decoding="async">
@@ -346,12 +346,12 @@
             <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/data-governance-ai.html">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a>
             <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/ai-transformation-use-case.html">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</a>
             <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</a>
-            <a class="rounded ek-btn px-4 py-2 text-sm font-bold ek-text-ink hover:bg-teal-300" href="contact.html">ติดต่อ Elite Knight</a>
+            <a class="rounded ek-btn px-4 py-2 text-sm font-bold" href="contact.html">ติดต่อ Elite Knight</a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="bg-slate-950 py-12 text-slate-300">
+    <footer class="text-slate-300">
       <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
@@ -381,7 +381,7 @@
         </div>
       </div>
     </footer>
-    <section class="cookie-banner" data-cookie-banner role="region" aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
+    <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
         <div class="flex shrink-0 gap-3">
@@ -391,6 +391,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261219-standards-7" defer></script>
+    <script src="assets/site.js?v=20261220-standards-3" defer></script>
   </body>
 </html>

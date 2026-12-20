@@ -25,6 +25,8 @@
     }
   }
 
+  const isEnglish = document.documentElement.lang === "en";
+  const say = (th, en) => (isEnglish ? en : th);
   const mobileMenuButton = document.querySelector("[data-mobile-menu-button]");
   const mobileMenu = document.querySelector("[data-mobile-menu]");
   const cookieBanner = document.querySelector("[data-cookie-banner]");
@@ -63,7 +65,6 @@
     if (selectedCategory !== "all" && !Object.prototype.hasOwnProperty.call(categoryPages, selectedCategory)) {
       selectedCategory = "all";
     }
-    const language = document.documentElement.lang === "en" ? "en" : "th";
     const update = () => {
       const term = insightSearch.value.trim().toLocaleLowerCase();
       const isLatestView = selectedCategory === "all" && !term;
@@ -77,12 +78,12 @@
       });
       if (insightSectionKicker) {
         insightSectionKicker.textContent = isLatestView && !showAllLatest
-          ? (language === "en" ? "Latest 15 Articles" : "บทความล่าสุด 15 เรื่อง")
-          : (language === "en" ? "All Articles" : "บทความทั้งหมด");
+          ? say("บทความล่าสุด 15 เรื่อง", "Latest 15 Articles")
+          : say("บทความทั้งหมด", "All Articles");
       }
-      insightResults.textContent = language === "en" ? `${count} article${count === 1 ? "" : "s"} found` : `พบบทความ ${count} รายการ`;
+      insightResults.textContent = isEnglish ? `${count} article${count === 1 ? "" : "s"} found` : `พบบทความ ${count} รายการ`;
       showAllButton.hidden = !isLatestView || showAllLatest || cards.length <= latestLimit;
-      showAllButton.textContent = language === "en" ? "View all articles" : "ดูบทความทั้งหมด";
+      showAllButton.textContent = say("ดูบทความทั้งหมด", "View all articles");
       insightFilterButtons.forEach((button) => {
         const active = button.dataset.insightFilter === selectedCategory;
         button.setAttribute("aria-pressed", String(active));
@@ -91,7 +92,7 @@
       overviewLink.hidden = !categoryPage;
       if (categoryPage) {
         overviewLink.href = categoryPage;
-        overviewLink.textContent = language === "en" ? "View category overview →" : "ดูภาพรวมหมวด →";
+        overviewLink.textContent = say("ดูภาพรวมหมวด →", "View category overview →");
       }
     };
     insightSearch.addEventListener("input", update);
@@ -167,10 +168,6 @@
     document.head.appendChild(analytics);
   }
 
-  function startAnalytics() {
-    loadAnalytics();
-  }
-
   function hasAnalyticsConsent() {
     return !window[disableKey] && safeStorageGet(consentKey) === "accepted";
   }
@@ -180,7 +177,7 @@
     const syncConsent = (choice) => {
       window[disableKey] = choice !== "accepted";
       cookieBanner.hidden = choice === "accepted" || choice === "declined";
-      if (choice === "accepted" && document.readyState === "complete") startAnalytics();
+      if (choice === "accepted" && document.readyState === "complete") loadAnalytics();
     };
     const restoreConsent = () => syncConsent(safeStorageGet(consentKey));
     const choose = (choice) => {
@@ -191,7 +188,7 @@
     };
 
     restoreConsent();
-    window.addEventListener("load", startAnalytics, { once: true });
+    window.addEventListener("load", loadAnalytics, { once: true });
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) restoreConsent();
     });
@@ -241,7 +238,9 @@
   if (document.body.classList.contains("ek-article")) {
     const marks = [25, 50, 75, 100];
     const fired = new Set();
-    const onScroll = () => {
+    let scrollTicking = false;
+    const checkScroll = () => {
+      scrollTicking = false;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       if (max <= 0) return;
@@ -253,6 +252,12 @@
         }
       });
       if (fired.size === marks.length) window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(checkScroll);
+      else checkScroll();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -266,8 +271,6 @@
 
   if (contactForm) {
     const status = contactForm.querySelector("[data-form-status]");
-    const isEnglish = document.documentElement.lang === "en";
-    const say = (th, en) => (isEnglish ? en : th);
 
     const messages = {
       required: say("กรุณากรอกข้อมูลในช่องนี้", "This field is required."),
@@ -359,9 +362,13 @@
       ].join("\r\n");
       const link = (message) => "mailto:info@ek.co.th?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines(message));
       const full = fieldValue("message");
+      let chars = Array.from(full);
       let message = full;
       const cutNote = say(" ... (ข้อความยาวเกิน กรุณาวางฉบับเต็มต่อท้าย)", " ... (shortened; please paste the full text)");
-      while (link(message + cutNote).length > 6000 && message.length > 40) message = message.slice(0, Math.floor(message.length * 0.9));
+      while (link(message + cutNote).length > 6000 && chars.length > 40) {
+        chars = chars.slice(0, Math.floor(chars.length * 0.9));
+        message = chars.join("");
+      }
       if (message !== full) message += cutNote;
       return link(message);
     };
@@ -430,12 +437,11 @@
      banner is open so the two never overlap. Clicks are tracked by the tel: handler above. */
   (() => {
     if (document.querySelector(".ek-call-fab")) return;
-    const isEnglish = document.documentElement.lang === "en";
     const fab = document.createElement("a");
     fab.className = "ek-call-fab";
     fab.href = "tel:+66636641555";
-    fab.setAttribute("aria-label", isEnglish ? "Call Elite Knight on 063-664-1555" : "โทรหา Elite Knight ที่ 063-664-1555");
-    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>' + (isEnglish ? "Call us" : "โทรหาเรา") + "</span>";
+    fab.setAttribute("aria-label", say("โทรหา Elite Knight ที่ 063-664-1555", "Call Elite Knight on 063-664-1555"));
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>' + say("โทรหาเรา", "Call us") + "</span>";
     document.body.appendChild(fab);
     const sync = () => { fab.hidden = Boolean(cookieBanner && !cookieBanner.hidden); };
     sync();
@@ -452,9 +458,10 @@
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
     };
+    const scrollBehavior = () => (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
     const step = () => Math.max(track.clientWidth * 0.8, 160);
-    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
-    next.addEventListener("click", () => track.scrollBy({ left: step() }));
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
@@ -478,13 +485,12 @@
     if (!sidebar || !inlineToc || sidebar.dataset.ready) return;
     sidebar.dataset.ready = "true";
 
-    const isEnglish = document.documentElement.lang === "en";
     const card = document.createElement("div");
     card.className = "ek-sticky-toc";
 
     const title = document.createElement("span");
     title.className = "ek-sticky-toc-title";
-    title.textContent = isEnglish ? "On this page" : "สารบัญบทความ";
+    title.textContent = say("สารบัญบทความ", "On this page");
     card.appendChild(title);
 
     const list = document.createElement("ol");
@@ -494,7 +500,7 @@
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = srcLink.getAttribute("href");
-      const label = srcLink.textContent.trim().replace(/^\d+[\.\)]\s*/, "");
+      const label = srcLink.textContent.trim().replace(/^\d+[.)]\s*/, "");
       a.textContent = `${idx + 1}. ${label}`;
       li.appendChild(a);
       list.appendChild(li);
@@ -506,7 +512,7 @@
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#article-faq-heading";
-      a.textContent = isEnglish ? "Frequently asked questions" : "คำถามที่พบบ่อย (FAQ)";
+      a.textContent = say("คำถามที่พบบ่อย (FAQ)", "Frequently asked questions");
       li.appendChild(a);
       list.appendChild(li);
       tocLinks.push(a);
@@ -519,21 +525,24 @@
     const topLink = document.createElement("a");
     topLink.href = "#main-content";
     topLink.className = "ek-sidebar-btn";
-    topLink.textContent = isEnglish ? "Back to top ↑" : "กลับขึ้นด้านบน ↑";
+    topLink.textContent = say("กลับขึ้นด้านบน ↑", "Back to top ↑");
 
     actions.append(topLink);
     card.appendChild(actions);
     sidebar.appendChild(card);
 
     const headings = tocLinks
-      .map((a) => mainCol.querySelector(a.getAttribute("href")))
+      .map((a) => {
+        const href = a.getAttribute("href") || "";
+        const id = href.startsWith("#") ? href.slice(1) : "";
+        return (id && document.getElementById?.(id)) || mainCol.querySelector(href);
+      })
       .filter(Boolean);
     if (!headings.length) return;
 
     const setActive = (id) => {
       tocLinks.forEach((a) => {
         const isCurrent = a.getAttribute("href") === `#${id}`;
-        a.classList.toggle("is-active", isCurrent);
         if (isCurrent) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
       });
