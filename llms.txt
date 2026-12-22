@@ -79,3 +79,5 @@ Contact: Mobile +66 63 664 1555; email [info@ek.co.th](mailto:info@ek.co.th).
 - [Cookie policy](https://www.ek.co.th/cookie-policy.html): Information about website cookies.
 - [Privacy policy](https://www.ek.co.th/privacy-policy.html): How contact and analytics data are collected, used, and protected.
 - [XML sitemap](https://www.ek.co.th/sitemap.xml): Complete index of public HTML pages in Thai and English.
+
+- [Reduce Rework with Cause Analysis](https://www.ek.co.th/articles/management-consulting-rework-root-cause.html): Evidence-based process improvement. English: https://www.ek.co.th/en/articles/management-consulting-rework-root-cause.html
