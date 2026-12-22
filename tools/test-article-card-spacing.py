@@ -13,7 +13,7 @@ def main() -> None:
         ".ek-site [data-insights-grid] { align-items: stretch; }",
         ".ek-site [data-insights-grid] .article-card { height: 100%; }",
         ".ek-site [data-insights-grid] .article-card > div { flex: 1; }",
-        ".ek-site [data-insights-grid] .article-card-actions { margin-top: auto; padding-top: 1.5rem; }",
+        ".article-card-actions { margin-top: auto; padding-top: 1.25rem; }",
     )
     for rule in expected_rules:
         assert rule in css, f"missing article-card spacing rule: {rule}"

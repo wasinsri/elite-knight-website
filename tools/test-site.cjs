@@ -47,6 +47,7 @@ function openPage({ lang = "th", nodes = {}, choice, readyState = "complete", ar
   }
   controls["mobile-menu"].hidden = true;
   nodes[".ek-call-fab"] = element();
+  nodes["[data-contact-form]"] = null;
   Object.assign(document, {
     readyState,
     body: Object.assign(element(), { classList: { contains: (name) => article && name === "ek-article" } }),
@@ -156,22 +157,29 @@ for (const lang of ["th", "en"]) {
     const filters = Array.from(html.matchAll(/data-insight-filter="([^"]+)"/g), ([, category]) => {
       const button = element();
       button.dataset.insightFilter = category;
+      button.textContent = category;
       return button;
     });
+    const featured = element();
+    const heading = element();
     const { window } = openPage({ lang, nodes: {
       "[data-insights-grid]": grid, "[data-insight-search]": search,
       "[data-insight-results]": results, "[data-insight-filter]": filters,
-      "[data-insights-show-all]": showAll, "[data-insight-overview]": element()
+      "[data-insights-show-all]": showAll, "[data-insight-featured]": featured, "[data-insight-heading]": heading
     } });
     const visible = () => cards.filter(card => !card.hidden);
-    assert.equal(visible().length, 15);
-    assert.equal(visible()[0], cards[0]);
+    // The newest article sits in the featured block, so the grid starts with the second.
+    assert.deepEqual(visible(), cards.slice(1, 13));
+    assert.equal(featured.hidden, false);
+    assert.match(results.textContent, new RegExp(`13 .*${cards.length} `));
     assert.equal(html.slice(html.indexOf("featured-insight"), html.indexOf("data-insights-grid")).match(/href="articles\/(.*?)\.html"/)[1], cards[0].slug);
     showAll.click();
-    assert.equal(visible().length, cards.length);
+    assert.deepEqual(visible(), cards.slice(1));
     search.value = cards.at(-1).querySelector(".article-title-link").textContent.toUpperCase();
     search.dispatchEvent(new Event("input"));
     assert.deepEqual(visible(), [cards.at(-1)]);
+    assert.equal(featured.hidden, true);
+    assert.equal(heading.textContent, lang === "th" ? "ผลการค้นหา" : "Search results");
     search.value = "";
     for (const button of filters) {
       const category = button.dataset.insightFilter;
@@ -184,6 +192,19 @@ for (const lang of ["th", "en"]) {
     }
   });
 }
+
+test("category pages show nine articles until the reader asks for the rest", () => {
+  const link = element();
+  const cards = Array.from({ length: 11 }, () => Object.assign(element(), { querySelector: () => link }));
+  const button = Object.assign(element(), { hidden: true });
+  openPage({ nodes: { "[data-category-show-all]": button, "[data-category-articles] .article-card": cards } });
+  assert.equal(cards.filter(card => !card.hidden).length, 9);
+  assert.equal(button.hidden, false);
+  button.click();
+  assert.equal(cards.filter(card => !card.hidden).length, 11);
+  assert.equal(button.hidden, true);
+  assert.ok(link.focused);
+});
 
 test("article sidebar is filled from the inline contents list, on desktop, once", () => {
   const media = Object.assign(new EventTarget(), { matches: false });

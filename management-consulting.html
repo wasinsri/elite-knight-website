@@ -22,11 +22,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20260922-ux-3">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20260922-ux-3">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20260922-ux-3">
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261220-standards-3">
+    <link rel="stylesheet" href="assets/site.css?v=20261222-uxui-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -160,14 +161,15 @@
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight home"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span><span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link active text-sm font-semibold" href="services.html" aria-current="page">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
+          <a class="ek-btn ek-nav-cta" href="contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="management-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/management-consulting.html" hreflang="en" lang="en">EN</a>
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="management-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/management-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
@@ -178,18 +180,18 @@
           <a class="nav-link active font-semibold" href="services.html" aria-current="page">บริการ</a>
           <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
-          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาโจทย์ธุรกิจ</a>
-          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="ek-btn mobile-menu-cta" href="contact.html">ปรึกษาทีมงาน</a>
+          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="อ่านหน้านี้เป็นภาษาไทย" href="management-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="Read this page in English" href="en/management-consulting.html" hreflang="en" lang="en">EN</a>
+            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="management-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/management-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-wrap">
           <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
             <ol>
               <li><a href="index.html">หน้าแรก</a></li>
@@ -199,12 +201,12 @@
           </nav>
           <div class="ek-hero-grid">
             <div>
-              <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">Management Consulting</p>
-              <h1 class="max-w-5xl text-4xl font-bold tracking-tight md:text-6xl">ที่ปรึกษา Management Consulting สำหรับกลยุทธ์ องค์กร การดำเนินงาน และผลลัพธ์ทางธุรกิจ</h1>
-              <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">เราช่วยผู้บริหารกำหนดทิศทางธุรกิจ ออกแบบ operating model ปรับกระบวนการ และสร้างระบบวัดผลที่ขับเคลื่อนการตัดสินใจ</p>
-              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a class="rounded ek-btn px-6 py-3 text-center font-bold" href="contact.html">ขอปรึกษาเบื้องต้น</a>
-                <a class="rounded border ek-hero-secondary px-6 py-3 text-center font-bold" href="services.html">ดูบริการทั้งหมด</a>
+              <p class="ek-eyebrow">Management Consulting</p>
+              <h1>ที่ปรึกษา Management Consulting สำหรับกลยุทธ์ องค์กร การดำเนินงาน และผลลัพธ์ทางธุรกิจ</h1>
+              <p class="ek-hero-lead">เราช่วยผู้บริหารกำหนดทิศทางธุรกิจ ออกแบบ operating model ปรับกระบวนการ และสร้างระบบวัดผลที่ขับเคลื่อนการตัดสินใจ</p>
+              <div class="ek-actions">
+                <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
+                <a class="ek-btn ek-btn-secondary" href="services.html">ดูบริการทั้งหมด</a>
               </div>
             </div>
             <figure class="ek-hero-figure">
@@ -216,10 +218,10 @@
           </div>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="outcomes-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="section-kicker">ผลลัพธ์ที่ได้</p>
-          <h2 id="outcomes-heading" class="mt-4 max-w-3xl text-3xl font-bold ek-text-ink">บริการนี้ช่วยให้องค์กรเห็นทิศทางชัด วัดผลได้ และขยายผลได้จริง</h2>
+      <section class="ek-section" aria-labelledby="outcomes-heading">
+        <div class="ek-wrap">
+          <p class="ek-eyebrow">ผลลัพธ์ที่ได้</p>
+          <h2 id="outcomes-heading">บริการนี้ช่วยให้องค์กรเห็นทิศทางชัด วัดผลได้ และขยายผลได้จริง</h2>
           <ul class="mt-10 grid gap-5 md:grid-cols-2">
             <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">กลยุทธ์องค์กรและลำดับความสำคัญเชิงกลยุทธ์</strong></li>
             <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">รูปแบบการทำงานและการออกแบบโครงสร้างองค์กร</strong></li>
@@ -228,12 +230,12 @@
           </ul>
         </div>
       </section>
-      <section class="soft-grid py-20" aria-labelledby="fit-heading">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <section class="ek-section ek-soft" aria-labelledby="fit-heading">
+        <div class="ek-wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p class="section-kicker">เหมาะกับองค์กรแบบไหน</p>
-            <h2 id="fit-heading" class="mt-4 text-3xl font-bold ek-text-ink">เหมาะกับผู้บริหารที่ต้องการตัดสินใจเรื่องกลยุทธ์ โครงสร้าง และผลการดำเนินงาน ด้วยข้อมูลที่ชัด</h2>
-            <p class="mt-5 leading-7 ek-text-muted">เราช่วยจัดระเบียบโจทย์ธุรกิจ ออกแบบรูปแบบการทำงาน และทำให้ระบบวัดผลเชื่อมกับการประชุม การตัดสินใจ และความรับผิดชอบจริง</p>
+            <p class="ek-eyebrow">เหมาะกับองค์กรแบบไหน</p>
+            <h2 id="fit-heading">เหมาะกับผู้บริหารที่ต้องการตัดสินใจเรื่องกลยุทธ์ โครงสร้าง และผลการดำเนินงาน ด้วยข้อมูลที่ชัด</h2>
+            <p class="ek-section-lead">เราช่วยจัดระเบียบโจทย์ธุรกิจ ออกแบบรูปแบบการทำงาน และทำให้ระบบวัดผลเชื่อมกับการประชุม การตัดสินใจ และความรับผิดชอบจริง</p>
           </div>
           <ul class="list-disc space-y-3 pl-6 text-lg leading-8 ek-text-muted">
             <li>กลยุทธ์มีหลายทิศทางหรือลำดับความสำคัญยังไม่ชัด ทำให้ทีมขับเคลื่อนไม่พร้อมกัน</li>
@@ -242,116 +244,159 @@
           </ul>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="scope-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <section class="ek-section" aria-labelledby="scope-heading">
+        <div class="ek-wrap">
           <div class="max-w-3xl">
-            <p class="section-kicker">สิ่งที่เราช่วยทำ</p>
-            <h2 id="scope-heading" class="mt-4 text-3xl font-bold ek-text-ink">จากโจทย์ที่คลุมเครือสู่แผนงานที่ทีมบริหารใช้ตัดสินใจได้</h2>
-            <p class="mt-5 leading-7 ek-text-muted">เริ่มได้จากการประเมินหรือเวิร์กช็อปสั้น ๆ แล้วต่อยอดเป็นแผนงาน กลไกกำกับดูแล และการติดตามการส่งมอบ ตามความพร้อมขององค์กร</p>
+            <p class="ek-eyebrow">สิ่งที่เราช่วยทำ</p>
+            <h2 id="scope-heading">จากโจทย์ที่คลุมเครือสู่แผนงานที่ทีมบริหารใช้ตัดสินใจได้</h2>
+            <p class="ek-section-lead">เริ่มได้จากการประเมินหรือเวิร์กช็อปสั้น ๆ แล้วต่อยอดเป็นแผนงาน กลไกกำกับดูแล และการติดตามการส่งมอบ ตามความพร้อมขององค์กร</p>
           </div>
           <ul class="mt-10 grid gap-5 md:grid-cols-2">
             <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Strategy Clarification</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ช่วยผู้บริหารกำหนดทางเลือกเชิงกลยุทธ์ ลำดับความสำคัญ ผลลัพธ์เป้าหมาย และสิ่งที่ต้องแลกเมื่อตัดสินใจ</p>
+              <h3>Strategy Clarification</h3>
+              <p class="ek-text-body ek-text-muted">ช่วยผู้บริหารกำหนดทางเลือกเชิงกลยุทธ์ ลำดับความสำคัญ ผลลัพธ์เป้าหมาย และสิ่งที่ต้องแลกเมื่อตัดสินใจ</p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Operating Model Design</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ออกแบบบทบาท โครงสร้าง กลไกกำกับดูแล ผู้รับผิดชอบ (RACI) อำนาจการตัดสินใจ และการทำงานข้ามหน่วยงาน</p>
+              <h3>Operating Model Design</h3>
+              <p class="ek-text-body ek-text-muted">ออกแบบบทบาท โครงสร้าง กลไกกำกับดูแล ผู้รับผิดชอบ (RACI) อำนาจการตัดสินใจ และการทำงานข้ามหน่วยงาน</p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Performance Management</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">กำหนด KPI/OKR แดชบอร์ด รอบทบทวน และการติดตามงาน ที่เชื่อมกับผลลัพธ์จริง</p>
+              <h3>Performance Management</h3>
+              <p class="ek-text-body ek-text-muted">กำหนด KPI/OKR แดชบอร์ด รอบทบทวน และการติดตามงาน ที่เชื่อมกับผลลัพธ์จริง</p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Operational Improvement</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">วิเคราะห์ต้นทุน จุดคอขวดในกระบวนการ และโอกาสปรับปรุง เพื่อสร้างแผนเพิ่มประสิทธิภาพที่ลงมือได้</p>
+              <h3>Operational Improvement</h3>
+              <p class="ek-text-body ek-text-muted">วิเคราะห์ต้นทุน จุดคอขวดในกระบวนการ และโอกาสปรับปรุง เพื่อสร้างแผนเพิ่มประสิทธิภาพที่ลงมือได้</p>
             </li>
           </ul>
         </div>
       </section>
-      <section class="soft-grid py-20" aria-labelledby="approach-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <section class="ek-section ek-soft" aria-labelledby="approach-heading">
+        <div class="ek-wrap">
           <div class="max-w-3xl">
-            <p class="section-kicker">แนวทางการทำงาน</p>
-            <h2 id="approach-heading" class="mt-4 text-3xl font-bold ek-text-ink">ทำงานแบบมีโครงสร้าง เห็นภาพเร็ว และเหลือสิ่งที่ทีมใช้ต่อได้จริง</h2>
+            <p class="ek-eyebrow">แนวทางการทำงาน</p>
+            <h2 id="approach-heading">ทำงานแบบมีโครงสร้าง เห็นภาพเร็ว และเหลือสิ่งที่ทีมใช้ต่อได้จริง</h2>
           </div>
-          <figure class="ek-flow-figure">
-            <img src="assets/img/approach-management.svg" width="960" height="100" alt="ไดอะแกรมแนวทางการทำงาน 4 ขั้น: Frame, Diagnose, Design, Embed" loading="lazy" decoding="async">
-          </figure>
           <ol class="mt-10 grid gap-5 md:grid-cols-4">
             <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">1</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ตั้งโจทย์ (Frame)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ทำความเข้าใจโจทย์ธุรกิจ เป้าหมาย ข้อจำกัด และข้อมูลที่มีอยู่</p>
+              <h3>ตั้งโจทย์ (Frame)</h3>
+              <p class="ek-text-body ek-text-muted">ทำความเข้าใจโจทย์ธุรกิจ เป้าหมาย ข้อจำกัด และข้อมูลที่มีอยู่</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>นิยามโจทย์และขอบเขตที่ตกลงร่วมกัน</span></p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">2</span>
-              <h3 class="mt-4 font-bold ek-text-ink">วิเคราะห์ (Diagnose)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">วิเคราะห์สถานะปัจจุบันจากข้อมูล การสัมภาษณ์ เวิร์กช็อป และการเทียบเคียงที่เหมาะสม</p>
+              <h3>วิเคราะห์ (Diagnose)</h3>
+              <p class="ek-text-body ek-text-muted">วิเคราะห์สถานะปัจจุบันจากข้อมูล การสัมภาษณ์ เวิร์กช็อป และการเทียบเคียงที่เหมาะสม</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>ผลวิเคราะห์สถานะปัจจุบัน</span></p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">3</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ออกแบบ (Design)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ออกแบบทางเลือก รูปแบบเป้าหมาย และแผนปฏิบัติการ พร้อมผู้รับผิดชอบและจุดตัดสินใจ</p>
+              <h3>ออกแบบ (Design)</h3>
+              <p class="ek-text-body ek-text-muted">ออกแบบทางเลือก รูปแบบเป้าหมาย และแผนปฏิบัติการ พร้อมผู้รับผิดชอบและจุดตัดสินใจ</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>รูปแบบเป้าหมายและแผนปฏิบัติการ</span></p>
             </li>
             <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">4</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ฝังสู่การทำงาน (Embed)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ช่วยวางรอบการบริหาร แดชบอร์ด และกลไกติดตามผล ให้เกิดการใช้งานต่อเนื่อง</p>
+              <h3>ฝังสู่การทำงาน (Embed)</h3>
+              <p class="ek-text-body ek-text-muted">ช่วยวางรอบการบริหาร แดชบอร์ด และกลไกติดตามผล ให้เกิดการใช้งานต่อเนื่อง</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>แดชบอร์ดและรอบการติดตามผล</span></p>
             </li>
           </ol>
         </div>
       </section>
-      <section class="ek-dark py-16 text-white" aria-labelledby="deliverables-heading">
-        <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+      <section class="ek-section ek-dark" aria-labelledby="deliverables-heading">
+        <div class="ek-wrap grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p class="section-kicker ek-text-mint">สิ่งที่ส่งมอบ</p>
-            <h2 id="deliverables-heading" class="mt-4 text-3xl font-bold">เอกสารและเครื่องมือที่ช่วยให้ทีมเดินหน้าต่อได้ ไม่ใช่แค่รายงานสรุป</h2>
-            <p class="mt-5 leading-7 ek-text-on-dark">แต่ละงานสามารถปรับขอบเขตให้เหมาะกับระยะเวลา งบประมาณ และระดับความพร้อมขององค์กรได้</p>
+            <p class="ek-eyebrow">สิ่งที่ส่งมอบ</p>
+            <h2 id="deliverables-heading">เอกสารและเครื่องมือที่ช่วยให้ทีมเดินหน้าต่อได้ ไม่ใช่แค่รายงานสรุป</h2>
+            <p class="ek-section-lead">แต่ละงานสามารถปรับขอบเขตให้เหมาะกับระยะเวลา งบประมาณ และระดับความพร้อมขององค์กรได้</p>
           </div>
           <ul class="grid gap-3 sm:grid-cols-2">
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">แผนที่ลำดับความสำคัญเชิงกลยุทธ์</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">พิมพ์เขียวรูปแบบการทำงานขององค์กร</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">ตารางผู้รับผิดชอบ (RACI) และการออกแบบอำนาจการตัดสินใจ</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">การออกแบบ KPI/OKR และแดชบอร์ด</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">แผนงานเพิ่มประสิทธิภาพการดำเนินงาน</li>
+            <li class="rounded border ek-dark-box p-4 text-sm leading-6 ek-text-on-dark">แผนที่ลำดับความสำคัญเชิงกลยุทธ์</li>
+            <li class="rounded border ek-dark-box p-4 text-sm leading-6 ek-text-on-dark">พิมพ์เขียวรูปแบบการทำงานขององค์กร</li>
+            <li class="rounded border ek-dark-box p-4 text-sm leading-6 ek-text-on-dark">ตารางผู้รับผิดชอบ (RACI) และการออกแบบอำนาจการตัดสินใจ</li>
+            <li class="rounded border ek-dark-box p-4 text-sm leading-6 ek-text-on-dark">การออกแบบ KPI/OKR และแดชบอร์ด</li>
+            <li class="rounded border ek-dark-box p-4 text-sm leading-6 ek-text-on-dark">แผนงานเพิ่มประสิทธิภาพการดำเนินงาน</li>
           </ul>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="faq-heading">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8">
-          <p class="section-kicker">FAQ</p>
-          <h2 id="faq-heading" class="mt-4 text-3xl font-bold ek-text-ink">คำถามที่พบบ่อย</h2>
-          <div class="mt-8 grid gap-4">
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">Management Consulting ของ Elite Knight ต่างจากที่ปรึกษา IT อย่างไร</summary>
-              <p class="mt-3 leading-7 ek-text-muted">เรามองทั้งกลยุทธ์ operating model กระบวนการ governance และเทคโนโลยี เพื่อให้การเปลี่ยนแปลงสร้างผลลัพธ์ทางธุรกิจจริง</p>
+      <section class="ek-section" aria-labelledby="faq-heading">
+        <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <p class="ek-eyebrow">FAQ</p>
+          <h2 id="faq-heading">คำถามที่พบบ่อย</h2>
+          <div class="ek-faq">
+            <details>
+              <summary class="ek-summary">Management Consulting ของ Elite Knight ต่างจากที่ปรึกษา IT อย่างไร</summary>
+              <p class="ek-section-lead">เรามองทั้งกลยุทธ์ operating model กระบวนการ governance และเทคโนโลยี เพื่อให้การเปลี่ยนแปลงสร้างผลลัพธ์ทางธุรกิจจริง</p>
             </details>
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">ควรทำ operating model เมื่อใด</summary>
-              <p class="mt-3 leading-7 ek-text-muted">เมื่อกลยุทธ์เปลี่ยน มีโครงการ transformation หลายด้าน หรือบทบาทการตัดสินใจและความรับผิดชอบระหว่างหน่วยงานยังไม่ชัด</p>
+            <details>
+              <summary class="ek-summary">ควรทำ operating model เมื่อใด</summary>
+              <p class="ek-section-lead">เมื่อกลยุทธ์เปลี่ยน มีโครงการ transformation หลายด้าน หรือบทบาทการตัดสินใจและความรับผิดชอบระหว่างหน่วยงานยังไม่ชัด</p>
             </details>
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">สามารถเริ่มจาก workshop สั้น ๆ ได้หรือไม่</summary>
-              <p class="mt-3 leading-7 ek-text-muted">ได้ โดยมักเริ่มจาก executive alignment, problem framing หรือ current-state assessment ก่อนขยายเป็น roadmap</p>
+            <details>
+              <summary class="ek-summary">สามารถเริ่มจาก workshop สั้น ๆ ได้หรือไม่</summary>
+              <p class="ek-section-lead">ได้ โดยมักเริ่มจาก executive alignment, problem framing หรือ current-state assessment ก่อนขยายเป็น roadmap</p>
             </details>
           </div>
         </div>
       </section>
-      <section class="ek-dark py-16 text-white" aria-labelledby="related-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 id="related-heading" class="text-2xl font-bold">อ่านต่อและวางแผนขั้นถัดไป</h2>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="management-pmo-insights.html">บทความทั้งหมดด้าน Management &amp; PMO</a>
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="about.html">about</a>
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="services.html">services</a>
-            <a class="rounded ek-btn px-4 py-2 text-sm font-bold" href="contact.html">ติดต่อ Elite Knight</a>
+      <section class="ek-section ek-soft" aria-labelledby="related-heading">
+        <div class="ek-wrap">
+          <div class="ek-section-heading">
+            <h2 id="related-heading">บทความที่เกี่ยวข้อง</h2>
+            <a class="ek-text-link" href="management-pmo-insights.html"><span>บทความทั้งหมดด้าน Management &amp; PMO</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="ek-card-grid">
+            <article class="article-card">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมผู้บริหารออกแบบ Operating Model และแผนกลยุทธ์" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="p-6">
+                <p class="article-meta">Management Consulting</p>
+                <h3><a class="article-title-link" href="articles/operating-model-strategy-execution.html">Operating Model คืออะไร และช่วยให้องค์กรขับเคลื่อนกลยุทธ์ได้อย่างไร</a></h3>
+                <p class="article-card-summary">วิธีเชื่อมกลยุทธ์ โครงสร้าง governance กระบวนการ KPI และเทคโนโลยีให้เกิดผลลัพธ์ทางธุรกิจจริง</p>
+                <div class="article-card-actions">
+                  <a class="ek-btn ek-btn-secondary" href="articles/operating-model-strategy-execution.html">อ่านบทความ</a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card">
+              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ทีมงานร่วมรับฟังการนำเสนอ" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="p-6">
+                <p class="article-meta">Management Consulting</p>
+                <h3><a class="article-title-link" href="articles/management-consulting-rework-root-cause.html">Management Consulting: ลดงานแก้ซ้ำด้วยหลักฐานสาเหตุ</a></h3>
+                <p class="article-card-summary">แนวทางลดงานแก้ซ้ำสำหรับองค์กรไทย ตั้งนิยามปัญหา แยกสาเหตุจากข้อสันนิษฐาน ทดลองปรับกระบวนการ และติดตามผลที่ยืนยันได้ก่อนขยายการเปลี่ยนแปลงไปทั้งองค์กร</p>
+                <div class="article-card-actions">
+                  <a class="ek-btn ek-btn-secondary" href="articles/management-consulting-rework-root-cause.html">อ่านบทความ</a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card">
+              <img src="https://images.unsplash.com/photo-1523958203904-cdcb402031fd?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="ผู้ร่วมประชุมทบทวนเอกสารและจดบันทึกบนโต๊ะทำงาน" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1523958203904-cdcb402031fd?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1523958203904-cdcb402031fd?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1523958203904-cdcb402031fd?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="p-6">
+                <p class="article-meta">Management Consulting</p>
+                <h3><a class="article-title-link" href="articles/shared-services-operating-model.html">บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน</a></h3>
+                <p class="article-card-summary">ออกแบบบริการส่วนกลางสำหรับองค์กรไทยให้มีเจ้าของ ขอบเขตงาน ระดับบริการ และต้นทุนที่ตรวจสอบได้ พร้อมแนวทางทดลองก่อนรวมงานหลายหน่วยเข้าสู่ศูนย์เดียว</p>
+                <div class="article-card-actions">
+                  <a class="ek-btn ek-btn-secondary" href="articles/shared-services-operating-model.html">อ่านบทความ</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="ek-contact-band">
+        <div class="ek-wrap">
+          <div class="ek-contact-band-inner">
+            <div>
+              <p class="ek-eyebrow">ก้าวต่อไป</p>
+              <h2>เริ่มต้นด้วยโจทย์ของคุณ</h2>
+              <p>ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร</p>
+            </div>
+            <div class="ek-actions">
+              <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
+            </div>
           </div>
         </div>
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -359,8 +404,8 @@
           </div>
           <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
           <div class="mt-2 flex gap-3">
-            <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
-            <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
+            <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
+            <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
         <div class="grid gap-2 text-sm">
@@ -390,6 +435,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261220-standards-3" defer></script>
+    <script src="assets/site.js?v=20261222-uxui-1" defer></script>
   </body>
 </html>
