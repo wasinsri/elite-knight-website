@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -214,12 +214,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/cybersecurity-exception-management.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="cybersecurity-exception-management.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -233,8 +232,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/cybersecurity-exception-management.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="cybersecurity-exception-management.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -245,7 +244,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -254,14 +253,19 @@
                 <li><span aria-current="page">Cybersecurity Exceptions with an Exit Plan</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Cybersecurity</p>
-            <h1>Cybersecurity Exceptions with an Exit Plan</h1>
-            <p class="ek-hero-lead">A practical cybersecurity exception process for Thai enterprises: assign risk ownership, temporary controls, expiry dates, and evidence for closure.</p>
-            <p class="ek-article-date">Published <time datetime="2026-12-03">3 December 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Cybersecurity</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Cybersecurity Exceptions with an Exit Plan</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A practical cybersecurity exception process for Thai enterprises: assign risk ownership, temporary controls, expiry dates, and evidence for closure.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-12-03">3 December 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="Key takeaways">
                 <p>Key takeaways</p>
@@ -282,15 +286,9 @@
               </nav>
               <h2 id="temporary-exceptions-can-become-permanent-exposure">Temporary exceptions can become permanent exposure</h2>
               <p>Legacy applications, urgent partner connections, and devices that cannot yet meet policy may lead an enterprise to request a security exception. The problem is not necessarily the request itself, but approval without an owner, review date, or exit condition. The exception then survives long after the original business circumstances change. An exception process should show leaders what they are accepting, within which boundary, and how normal requirements will eventually be restored. This article proposes a practical approach for Cybersecurity Consulting buyers in Thai enterprises. It emphasizes traceable decisions and follow-through. Approval records a conditional acceptance of exposure; it does not remove the underlying technical weakness or guarantee that an incident will not occur.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Capture the boundary and business reason</strong></li>
-                  <li><strong>Evaluate exposure and temporary safeguards together</strong></li>
-                  <li><strong>Distinguish advice from risk acceptance</strong></li>
-                  <li><strong>Make expiry lead to an actual decision</strong></li>
-                  <li><strong>Close with evidence and review the portfolio</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Cybersecurity Exceptions with an Exit Plan"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Capture the boundary and business reason</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Evaluate exposure and temporary safeguards together</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Distinguish advice from risk acceptance</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Make expiry lead to an actual decision</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Close with evidence and review the portfolio</div></foreignObject></svg>
               </figure>
               <h2 id="capture-the-boundary-and-business-reason">Capture the boundary and business reason</h2>
               <p>A request should identify the unmet requirement, affected systems and data, service owner, and why compliance is currently impractical. Separate a genuine technical limitation from convenience: an application lacking a required authentication capability differs from a team that has not scheduled deployment. Describe alternatives and their operational consequences. A broad phrase such as business critical is not a substitute for explaining what would stop, who would be affected, and when a decision is needed. Link the request to an existing asset or service record so it can be found after ownership or supplier changes. Keep passwords and unnecessary sensitive technical details out of the register. Record references to controlled evidence instead of copying everything into a widely accessible form.</p>
@@ -306,35 +304,32 @@
               </aside>
               <h2 id="close-with-evidence-and-review-the-portfolio">Close with evidence and review the portfolio</h2>
               <p>Before closing, verify that the requirement is implemented, the system is retired, or the specific exposure has genuinely ended. Retain test evidence, confirmation, and closure date. Check which temporary safeguards can be removed and which remain useful. An executive view should show significant exposure, approaching expiry, overdue items, and repeated renewals rather than a count alone. Pilot the process with one critical service group using existing work management tools. When engaging a consultant, request assessment criteria, evidence examples, approval boundaries, and a handover enabling internal follow-up. The desired outcome is a clear decision about what may be accepted temporarily and what must be resolved, with accountable owners and review dates that remain visible.</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Plan your security exception process</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../cybersecurity-consulting.html">Cybersecurity</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Plan your security exception process</h2>
+                <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950">Cybersecurity</a> <a href="../contact.html" class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">How is an exception different from an incident?</summary>
-                    <p>An exception authorizes a conditional deviation from a requirement. Incidents follow the response process; an approved exception does not remove incident reporting duties.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How is an exception different from an incident?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">An exception authorizes a conditional deviation from a requirement. Incidents follow the response process; an approved exception does not remove incident reporting duties.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Must the chief executive approve every request?</summary>
-                    <p>No. Use authority proportionate to policy and consequences. Approvers need to understand the residual exposure and be authorized to accept it.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Must the chief executive approve every request?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">No. Use authority proportionate to policy and consequences. Approvers need to understand the residual exposure and be authorized to accept it.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How long should approval last?</summary>
-                    <p>Base duration on remediation work, service importance, and remaining exposure, with early review triggers rather than one universal period.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How long should approval last?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Base duration on remediation work, service importance, and remaining exposure, with early review triggers rather than one universal period.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Can an expired item simply be renewed?</summary>
-                    <p>Reassess current safeguards and consequences, explain delayed remediation, and obtain an authorized decision. Renewal should not be automatic.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Can an expired item simply be renewed?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Reassess current safeguards and consequences, explain delayed remediation, and obtain an authorized decision. Renewal should not be automatic.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">What should a consultant deliver?</summary>
-                    <p>Request an owned register, assessment criteria, approval route, exit plans, closure evidence, and a handover enabling internal ongoing management.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">What should a consultant deliver?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Request an owned register, assessment criteria, approval route, exit plans, closure evidence, and a handover enabling internal ongoing management.</p>
                   </details>
                 </div>
               </section>
@@ -347,19 +342,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-exception-management.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -398,6 +387,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

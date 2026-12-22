@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -223,12 +223,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/customer-journey-operating-model.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="customer-journey-operating-model.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -242,8 +241,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/customer-journey-operating-model.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="customer-journey-operating-model.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -254,7 +253,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -263,14 +262,19 @@
                 <li><span aria-current="page">Customer Journey Operating Model: Improving Experience Continuously</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Digital Excellence</p>
-            <h1>Customer Journey Operating Model: Improving Experience Continuously</h1>
-            <p class="ek-hero-lead">A one-time journey map does not improve customer experience. Organizations need an operating model that enables cross-functional teams to see, decide, and improve together.</p>
-            <p class="ek-article-date">Published <time datetime="2026-09-22">22 September 2026</time></p>
+            <p class="mt-6 text-sm font-bold uppercase tracking-[.25em] ek-hero-kicker">Digital Excellence</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Customer Journey Operating Model: Improving Experience Continuously</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A one-time journey map does not improve customer experience. Organizations need an operating model that enables cross-functional teams to see, decide, and improve together.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-09-22">22 September 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?text=Customer+Journey+Operating+Model%3A+Improving+Experience+Continuously&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>Many organizations produce beautiful customer journey maps and see no improvement in the experience, because no one holds cross-functional decision rights, no shared measures exist, and no review cadence turns findings into fixes. The operating model is what fills that gap.</p>
               <aside class="ek-takeaways" aria-label="Key takeaways">
@@ -300,15 +304,9 @@
               </nav>
               <h2 id="what-is-a-customer-journey-operating-model">What is a customer journey operating model?</h2>
               <p>It organizes work around the customer path rather than around internal departments. It has four parts: a journey owner with real decision rights, shared measures every function accepts, a regular cross-team review cadence, and a funding mechanism that follows the journey rather than the reporting line. Remove any one of them and the journey map becomes a reference document with no effect on daily work.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Which journey should you start with, and how do you scope it?</strong></li>
-                  <li><strong>How much authority does a journey owner need?</strong></li>
-                  <li><strong>How do you get every function onto the same numbers?</strong></li>
-                  <li><strong>What review cadence actually produces decisions?</strong></li>
-                  <li><strong>How do you connect portfolio and budget to the journey?</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Customer Journey Operating Model: Improving Experience Continuously"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Which journey should you start with, and how do you scope it?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How much authority does a journey owner need?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you get every function onto the same numbers?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What review cadence actually produces decisions?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">How do you connect portfolio and budget to the journey?</div></foreignObject></svg>
               </figure>
               <h2 id="which-journey-to-start-with">Which journey should you start with, and how do you scope it?</h2>
               <p>Start with the single journey that carries the most revenue or service cost and has a repeated, measurable customer complaint attached to it. Starting several at once spreads effort so thin that no journey improves enough to prove the model works.</p>
@@ -425,35 +423,32 @@
               </aside>
               <h2 id="conclusion">Conclusion</h2>
               <p>A customer journey operating model is not a restructuring exercise. It is four questions answered clearly for the journeys that matter most: who owns the outcome, which numbers everyone uses, when the reviews happen and what they must produce, and whether funding follows the customer path. Once those are settled, improving the experience becomes measurable routine work rather than a programme that ends and goes quiet.</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Design digital change that keeps delivering</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../digital-transformation-consulting.html">Explore Digital Transformation Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 class="text-2xl font-bold text-white" id="article-cta-heading">Design digital change that keeps delivering</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../digital-transformation-consulting.html">Explore Digital Transformation Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">Which function should the journey owner sit in?</summary>
-                    <p>In the unit that carries the business result for that path, such as retail banking for account opening, rather than a support function like IT or the PMO, because the owner must live with the numbers that change.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Which function should the journey owner sit in?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">In the unit that carries the business result for that path, such as retail banking for account opening, rather than a support function like IT or the PMO, because the owner must live with the numbers that change.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Which KPIs belong at the journey level?</summary>
-                    <p>At least four: customer completion rate, end-to-end elapsed time, repeat contact rate, and cost per journey, with context-specific measures such as first-pass identity verification added on top.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Which KPIs belong at the journey level?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">At least four: customer completion rate, end-to-end elapsed time, repeat contact rate, and cost per journey, with context-specific measures such as first-pass identity verification added on top.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Do all journeys need to change at once?</summary>
-                    <p>No. Start with the single journey carrying the most revenue or cost, prove the operating model there, then scale using the same lessons and measure definitions.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Do all journeys need to change at once?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">No. Start with the single journey carrying the most revenue or cost, prove the operating model there, then scale using the same lessons and measure definitions.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How is this different from journey mapping?</summary>
-                    <p>A journey map is a picture of the current or intended path. The operating model defines who stays accountable, which data is used, when reviews happen, and how funding flows. The map is an input to the model, not a substitute for it.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How is this different from journey mapping?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">A journey map is a picture of the current or intended path. The operating model defines who stays accountable, which data is used, when reviews happen, and how funding flows. The map is an input to the model, not a substitute for it.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How long before results appear?</summary>
-                    <p>Leading indicators such as repeat contact rate typically move within one to two quarters; cost and revenue effects usually follow one to two quarters later, depending on how often customers use that path.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How long before results appear?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Leading indicators such as repeat contact rate typically move within one to two quarters; cost and revenue effects usually follow one to two quarters later, depending on how often customers use that path.</p>
                   </details>
                 </div>
               </section>
@@ -466,19 +461,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?text=Customer+Journey+Operating+Model%3A+Improving+Experience+Continuously&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcustomer-journey-operating-model.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -517,6 +506,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -226,12 +226,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/ai-governance-assurance-metrics.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="ai-governance-assurance-metrics.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -245,8 +244,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/ai-governance-assurance-metrics.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="ai-governance-assurance-metrics.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -257,7 +256,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -266,14 +265,19 @@
                 <li><span aria-current="page">AI Governance Metrics: Executive Measures for Accountable AI</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">AI Governance</p>
-            <h1>AI Governance Metrics: Executive Measures for Accountable AI</h1>
-            <p class="ek-hero-lead">A practical guide for leaders to govern AI model changes and monitor performance after launch, so value, risk, and accountability stay aligned.</p>
-            <p class="ek-article-date">Published <time datetime="2026-11-11">11 November 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">AI Governance</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">AI Governance Metrics: Executive Measures for Accountable AI</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A practical guide for leaders to govern AI model changes and monitor performance after launch, so value, risk, and accountability stay aligned.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-11-11">11 November 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=AI%20Model%20Governance%3A%20How%20to%20Govern%20Change%20and%20Ongoing%20Monitoring&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>Many Thai enterprises have already published an AI governance policy and formed an oversight committee, yet when executives or audit committees ask the most basic question—whether controls actually work in daily operations—teams struggle to answer with evidence. Counting published policies or training attendance shows activity, not whether risk is under control.</p>
               <p>This article outlines a practical set of AI governance assurance metrics that connect control evidence, risk exposure, and business accountability. The goal is to give senior leaders a concise scorecard they can use to approve scaling, allocate remediation capacity, or pause unsafe deployments.</p>
@@ -295,14 +299,9 @@
                   <li><a href="#cadence-and-90-day-rollout">Reporting cadence and a 90-day launch plan</a></li>
                 </ol>
               </nav>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Connecting AI governance controls to executive assurance decisions">
                 <figcaption class="ek-diagram-caption">Connecting AI governance controls to executive assurance decisions</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Register AI systems and risk tiers</strong></li>
-                  <li><strong>Capture control execution evidence</strong></li>
-                  <li><strong>Evaluate thresholds and overdue waivers</strong></li>
-                  <li><strong>Brief executives for action</strong></li>
-                </ol>
+                <svg viewBox="0 0 800 140" width="800" height="140" role="img" aria-label="Four stages of AI governance assurance metrics: inventory registration, control evidence, threshold checks, and executive decisions"><path d="M 190 70 L 206 70 M 199 64 L 206 70 L 199 76" fill="none" stroke="var(--ek-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 390 70 L 406 70 M 399 64 L 406 70 L 399 76" fill="none" stroke="var(--ek-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 590 70 L 606 70 M 599 64 L 606 70 L 599 76" fill="none" stroke="var(--ek-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="14" width="180" height="112" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.5"/><circle cx="34" cy="38" r="12" fill="var(--ek-accent)"/><text x="34" y="42" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">01</text><foreignObject x="24" y="58" width="152" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Register AI systems and risk tiers</div></foreignObject><rect x="210" y="14" width="180" height="112" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.5"/><circle cx="234" cy="38" r="12" fill="var(--ek-accent)"/><text x="234" y="42" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">02</text><foreignObject x="224" y="58" width="152" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Capture control execution evidence</div></foreignObject><rect x="410" y="14" width="180" height="112" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.5"/><circle cx="434" cy="38" r="12" fill="var(--ek-accent)"/><text x="434" y="42" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">03</text><foreignObject x="424" y="58" width="152" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Evaluate thresholds and overdue waivers</div></foreignObject><rect x="610" y="14" width="180" height="112" rx="8" fill="var(--ek-deep)" stroke="var(--ek-deep)" stroke-width="1.5"/><circle cx="634" cy="38" r="12" fill="var(--ek-teal-400)"/><text x="634" y="42" text-anchor="middle" fill="var(--ek-deep)" font-size="11" font-weight="700">04</text><foreignObject x="624" y="58" width="152" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Brief executives for action</div></foreignObject></svg>
               </figure>
               <h2 id="why-activity-counts-fail-executives">Why activity counts fail executive oversight</h2>
               <p>Reporting that an organization has issued AI guidelines or trained 90 percent of staff proves communication occurred, not that customer records are protected from unapproved tools or that credit-scoring models remain within agreed risk limits. Activity counts often create false confidence just as adoption accelerates across business units.</p>
@@ -362,36 +361,33 @@
                 <div class="ek-callout-title">Key point for executives</div>
                 <div class="ek-callout-body">A strong AI governance report drives a clear executive decision within the first fifteen minutes of a meeting, rather than spending an hour debating unverified numbers.</div>
               </aside>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Build AI governance metrics executives can act on</h2>
-                <p>Elite Knight helps organizations design assurance scorecards, risk thresholds, and audit-ready evidence aligned with ISO/IEC 42001.</p>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../data-ai-consulting.html">Explore Data &amp; AI Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Build AI governance metrics executives can act on</h2>
+                <p class="mt-4 ek-text-on-dark">Elite Knight helps organizations design assurance scorecards, risk thresholds, and audit-ready evidence aligned with ISO/IEC 42001.</p>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">Explore Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">How do AI governance metrics differ from model accuracy metrics?</summary>
-                    <p>Model accuracy metrics evaluate the technical output quality of an individual model. AI governance metrics evaluate enterprise-wide assurance—whether approvals, risk controls, privacy safeguards, and ownership operate reliably across all AI systems.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How do AI governance metrics differ from model accuracy metrics?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Model accuracy metrics evaluate the technical output quality of an individual model. AI governance metrics evaluate enterprise-wide assurance—whether approvals, risk controls, privacy safeguards, and ownership operate reliably across all AI systems.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How many AI governance metrics should executives review?</summary>
-                    <p>Start with six to eight core metrics spanning inventory coverage, pre-release control pass rates, overdue exceptions, and incident response. That keeps the executive view on one page without drowning leaders in technical telemetry.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How many AI governance metrics should executives review?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Start with six to eight core metrics spanning inventory coverage, pre-release control pass rates, overdue exceptions, and incident response. That keeps the executive view on one page without drowning leaders in technical telemetry.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Do organizations with only a few AI systems still need assurance metrics?</summary>
-                    <p>Yes. Defining ownership, thresholds, and evidence habits while managing two or three systems is far easier than retrofitting governance after dozens of business units adopt AI tools independently.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Do organizations with only a few AI systems still need assurance metrics?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Yes. Defining ownership, thresholds, and evidence habits while managing two or three systems is far easier than retrofitting governance after dozens of business units adopt AI tools independently.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How often should AI governance metrics be reported?</summary>
-                    <p>Operational teams should review control evidence and exceptions monthly so issues close on time. Executive and risk committees typically review quarterly, with immediate escalation whenever a metric hits a red threshold.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How often should AI governance metrics be reported?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Operational teams should review control evidence and exceptions monthly so issues close on time. Executive and risk committees typically review quarterly, with immediate escalation whenever a metric hits a red threshold.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How do these metrics support ISO/IEC 42001 readiness?</summary>
-                    <p>ISO/IEC 42001 requires ongoing monitoring, measurement, and evaluation of the AI management system. Tying each executive metric to verifiable workflow records provides direct evidence for internal audits and certification reviews.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How do these metrics support ISO/IEC 42001 readiness?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ISO/IEC 42001 requires ongoing monitoring, measurement, and evaluation of the AI management system. Tying each executive metric to verifiable workflow records provides direct evidence for internal audits and certification reviews.</p>
                   </details>
                 </div>
               </section>
@@ -404,19 +400,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=AI%20Model%20Governance%3A%20How%20to%20Govern%20Change%20and%20Ongoing%20Monitoring&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -455,6 +445,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

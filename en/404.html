@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="/assets/site.css?v=20261222-layout-1">
     <link rel="alternate" hreflang="th" href="https://www.ek.co.th/404.html">
     <link rel="alternate" hreflang="en" href="https://www.ek.co.th/en/404.html">
     <link rel="alternate" hreflang="x-default" href="https://www.ek.co.th/404.html">
@@ -24,7 +24,7 @@
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="/en/index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home">
           <img class="brand-mark" src="/assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
           <span>
@@ -39,7 +39,6 @@
           <a class="nav-link text-sm font-semibold" href="/en/services.html">Services</a>
           <a class="nav-link text-sm font-semibold" href="/en/insights.html">Insights</a>
           <a class="nav-link text-sm font-semibold" href="/en/contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="/en/contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -53,8 +52,8 @@
           <a class="nav-link font-semibold" href="/en/services.html">Services</a>
           <a class="nav-link font-semibold" href="/en/insights.html">Insights</a>
           <a class="nav-link font-semibold" href="/en/contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="/en/contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="/en/contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -63,28 +62,28 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="ek-section ek-soft flex min-h-[68vh] items-center" aria-labelledby="not-found-title">
-        <div class="ek-wrap grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <section class="data-mesh flex min-h-[68vh] items-center py-20" aria-labelledby="not-found-title">
+        <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
           <div aria-hidden="true">
             <p class="text-[8rem] font-bold leading-none text-teal-700 md:text-[12rem]">404</p>
             <div class="mt-5 h-2 w-32 bg-teal-500">
             </div>
           </div>
           <div>
-            <p class="ek-eyebrow">Page not found</p>
-            <h1 id="not-found-title">The page you are looking for may have moved or does not exist</h1>
-            <p class="ek-hero-lead">Return to the home page, explore our insights, or contact us for further information.</p>
-            <div class="ek-actions">
-              <a class="ek-btn" href="/en/index.html">Back to Home</a>
-              <a class="ek-btn ek-btn-secondary" href="/en/insights.html">Explore Insights</a>
-              <a class="ek-btn ek-btn-secondary" href="/en/contact.html">Talk to our team</a>
+            <p class="section-kicker">Page not found</p>
+            <h1 id="not-found-title" class="mt-4 max-w-3xl text-4xl font-bold ek-text-ink md:text-6xl">The page you are looking for may have moved or does not exist</h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 ek-text-muted">Return to the home page, explore our insights, or contact us for further information.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a class="rounded ek-btn px-6 py-3 font-bold text-white hover:bg-teal-800" href="/en/index.html">Back to Home</a>
+              <a class="rounded border border-slate-400 bg-white px-6 py-3 font-bold text-slate-800 hover:border-teal-700 hover:text-teal-800" href="/en/insights.html">Explore Insights</a>
+              <a class="rounded border border-slate-400 bg-white px-6 py-3 font-bold text-slate-800 hover:border-teal-700 hover:text-teal-800" href="/en/contact.html">Talk to our team</a>
             </div>
           </div>
         </div>
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="/assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -123,6 +122,6 @@
         </div>
       </div>
     </section>
-    <script src="/assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="/assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -207,12 +207,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/cyber-recovery-business-acceptance.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="cyber-recovery-business-acceptance.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -226,8 +225,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/cyber-recovery-business-acceptance.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="cyber-recovery-business-acceptance.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -238,7 +237,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -247,14 +246,19 @@
                 <li><span aria-current="page">Cyber Recovery: Proving Business Readiness</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Cybersecurity</p>
-            <h1>Cyber Recovery: Proving Business Readiness</h1>
-            <p class="ek-hero-lead">A practical recovery test for Thai enterprises: define business targets, validate data, and assign authority to resume services.</p>
-            <p class="ek-article-date">Published <time datetime="2026-11-20">20 November 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Cybersecurity</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Cyber Recovery: Proving Business Readiness</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A practical recovery test for Thai enterprises: define business targets, validate data, and assign authority to resume services.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-11-20">20 November 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="Key takeaways">
                 <p>Key takeaways</p>
@@ -272,15 +276,9 @@
               </nav>
               <h2 id="step-0">Start with the service that must return</h2>
               <p>A successful daily backup does not show whether an organization can accept orders, dispatch goods, or support customers after an outage. Start a recovery test with one critical business transaction, then trace the applications, people, and suppliers it depends on. The service owner should select the scope according to business impact rather than the easiest servers to restore. A distributor might test order entry, stock checks, and dispatch documentation while postponing management reports. A running database with incorrect stock balances can create further losses. Agree what a successful recovery means and who can accept the result before the exercise starts. This article proposes a practical management approach, not a guarantee of recovery or a certification checklist.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Agree time and data tolerances</strong></li>
-                  <li><strong>Design a bounded recovery exercise</strong></li>
-                  <li><strong>Validate complete transactions</strong></li>
-                  <li><strong>Turn evidence into decisions</strong></li>
-                  <li><strong>Start with a manageable delivery cycle</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Cyber Recovery: Proving Business Readiness"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Agree time and data tolerances</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Design a bounded recovery exercise</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Validate complete transactions</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Turn evidence into decisions</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Start with a manageable delivery cycle</div></foreignObject></svg>
               </figure>
               <h2 id="step-1">Agree time and data tolerances</h2>
               <p>Ask the service owner to define the recovery time objective, or RTO, and recovery point objective, or RPO, in business terms. What backlog would a two-hour interruption create? Where could staff reconstruct transactions lost from the previous thirty minutes? Those figures are discussion examples, not universal targets. Include peak trading periods, financial closing, and supplier availability. Define the start and end of the recovery clock explicitly: infrastructure readiness and a completed user transaction are different milestones. If current capability cannot meet the target, report the gap with investment options or a temporary working procedure. Do not change the target after the exercise merely to obtain a passing result. Record the conditions under which a limited service would be acceptable.</p>
@@ -297,35 +295,32 @@
               <h2 id="step-5">Start with a manageable delivery cycle</h2>
               <p>A practical starting cycle is to select one critical service, map its dependencies, and hold a short workshop to agree targets and acceptance authority. Prepare the test environment and check readiness before running the exercise. Afterwards, review findings with business teams and prioritize gaps by impact. There is no need to promise that every system will be tested in the first cycle. A cybersecurity consultant can design acceptance criteria, coordinate participants, and independently examine evidence, while the service owner remains accountable for risk acceptance and resumption. Specify deliverables as a test plan, verifiable transaction results, a remediation register, and a retest. Buying meeting hours or a large report alone does not establish recovery capability.</p>
               <p><a href="https://csrc.nist.gov/Topics/Security-and-Privacy/security-programs-and-operations/contingency-planning">NIST: Contingency planning</a></p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Plan a critical-service recovery test</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../cybersecurity-consulting.html">Cybersecurity Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 class="text-2xl font-bold text-white" id="article-cta-heading">Plan a critical-service recovery test</h2>
+                <a class="mt-6 inline-flex rounded px-5 py-3 text-sm font-bold bg-teal-400 text-slate-950 hover:bg-teal-300" href="../cybersecurity-consulting.html">Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded px-5 py-3 text-sm font-bold border border-white/60 text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">Do backups remove the need for testing?</summary>
-                    <p>Yes. Backup completion does not establish that data, dependent systems, and business transactions can be restored. Recover from a selected copy and have users validate the agreed outcomes.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Do backups remove the need for testing?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Yes. Backup completion does not establish that data, dependent systems, and business transactions can be restored. Recover from a selected copy and have users validate the agreed outcomes.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Who authorizes service resumption?</summary>
-                    <p>Name a service owner to accept business outcomes using IT and security evidence. Any remaining limitation needs explicit acceptance by someone authorized to take that risk.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Who authorizes service resumption?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Name a service owner to accept business outcomes using IT and security evidence. Any remaining limitation needs explicit acceptance by someone authorized to take that risk.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How often should recovery be tested?</summary>
-                    <p>Set the cadence according to service criticality and change. Consider retesting after major system, supplier, or backup changes and after significant deficiencies are corrected.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How often should recovery be tested?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Set the cadence according to service criticality and change. Consider retesting after major system, supplier, or backup changes and after significant deficiencies are corrected.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Must production stop for a recovery test?</summary>
-                    <p>Not always. Start in an isolated environment and explain the limits of the evidence. An exercise affecting live services requires an approved plan and suitable stop conditions.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Must production stop for a recovery test?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Not always. Start in an isolated environment and explain the limits of the evidence. An exercise affecting live services requires an approved plan and suitable stop conditions.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">What evidence should a consultant deliver?</summary>
-                    <p>Request a service-based test plan, timestamps, transaction validation, untested assumptions, and owned corrective actions. Agree the retest criteria and schedule as part of delivery.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">What evidence should a consultant deliver?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Request a service-based test plan, timestamps, transaction validation, untested assumptions, and owned corrective actions. Agree the retest criteria and schedule as part of delivery.</p>
                   </details>
                 </div>
               </section>
@@ -338,19 +333,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcyber-recovery-business-acceptance.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -389,6 +378,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

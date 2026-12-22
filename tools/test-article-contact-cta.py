@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify every article CTA starts with the site-wide contact button."""
+"""Verify every article CTA ends with a localized contact button."""
 
 from pathlib import Path
 import re
@@ -42,8 +42,8 @@ def main() -> None:
                 failures.append(
                     f"{article.relative_to(ROOT)}: contact label is {visible_label!r}, expected {expected_label!r}"
                 )
-            if not links or links[0] != contact_links[0]:
-                failures.append(f"{article.relative_to(ROOT)}: contact button must be the first CTA action")
+            if not links or links[-1] != contact_links[0]:
+                failures.append(f"{article.relative_to(ROOT)}: contact button must be the final CTA action")
 
     if failures:
         raise AssertionError("\n".join(failures))

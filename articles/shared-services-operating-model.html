@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -208,12 +208,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="shared-services-operating-model.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/shared-services-operating-model.html" hreflang="en" lang="en">EN</a>
@@ -227,8 +226,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="shared-services-operating-model.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/shared-services-operating-model.html" hreflang="en" lang="en">EN</a>
@@ -239,7 +238,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -248,14 +247,19 @@
                 <li><span aria-current="page">บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Management Consulting</p>
-            <h1>บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน</h1>
-            <p class="ek-hero-lead">ออกแบบบริการส่วนกลางสำหรับองค์กรไทยให้มีเจ้าของ ขอบเขตงาน ระดับบริการ และต้นทุนที่ตรวจสอบได้ พร้อมแนวทางทดลองก่อนรวมงานหลายหน่วยเข้าสู่ศูนย์เดียว</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-12-07">7 ธันวาคม 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Management Consulting</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">บริการส่วนกลางที่ตอบโจทย์ธุรกิจ: เริ่มจากรูปแบบการทำงาน</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">ออกแบบบริการส่วนกลางสำหรับองค์กรไทยให้มีเจ้าของ ขอบเขตงาน ระดับบริการ และต้นทุนที่ตรวจสอบได้ พร้อมแนวทางทดลองก่อนรวมงานหลายหน่วยเข้าสู่ศูนย์เดียว</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-12-07">7 ธันวาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>การรวมงานจัดซื้อ บุคคล บัญชี หรือสนับสนุนระบบไว้ส่วนกลางอาจช่วยลดความซ้ำซ้อน แต่การเปลี่ยนผังองค์กรเพียงอย่างเดียวไม่ทำให้บริการดีขึ้น บทความนี้เสนอกรอบสำหรับผู้บริหารที่ต้องตัดสินใจว่างานใดควรรวม และจะรักษาความคล่องตัวของหน่วยธุรกิจอย่างไร</p>
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
@@ -275,14 +279,9 @@
                   <li><a href="#sec-6-govern-through-service-outcomes">ให้ผู้บริหารตัดสินจากผลบริการจริง</a></li>
                 </ol>
               </nav>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ลำดับการออกแบบบริการส่วนกลาง">
                 <figcaption class="ek-diagram-caption">ลำดับการออกแบบบริการส่วนกลาง</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>สำรวจงาน</strong></li>
-                  <li><strong>กำหนดบริการ</strong></li>
-                  <li><strong>ทดลอง</strong></li>
-                  <li><strong>ทบทวนผล</strong></li>
-                </ol>
+                <svg viewBox="0 0 720 140" width="720" height="140" role="img" aria-label="สำรวจงาน กำหนดบริการ ทดลอง และทบทวนผล"><rect x="5" y="24" width="158" height="90" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="2"/><text x="84" y="51" text-anchor="middle" fill="var(--ek-accent)" font-size="16" font-weight="700">1</text><text x="84" y="82" text-anchor="middle" fill="var(--ek-slate-900)" font-size="14">สำรวจงาน</text><path d="M 166 68 L 182 68 M 177 63 L 182 68 L 177 73" fill="none" stroke="var(--ek-accent)" stroke-width="2"/><rect x="185" y="24" width="158" height="90" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="2"/><text x="264" y="51" text-anchor="middle" fill="var(--ek-accent)" font-size="16" font-weight="700">2</text><text x="264" y="82" text-anchor="middle" fill="var(--ek-slate-900)" font-size="14">กำหนดบริการ</text><path d="M 346 68 L 362 68 M 357 63 L 362 68 L 357 73" fill="none" stroke="var(--ek-accent)" stroke-width="2"/><rect x="365" y="24" width="158" height="90" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="2"/><text x="444" y="51" text-anchor="middle" fill="var(--ek-accent)" font-size="16" font-weight="700">3</text><text x="444" y="82" text-anchor="middle" fill="var(--ek-slate-900)" font-size="14">ทดลอง</text><path d="M 526 68 L 542 68 M 537 63 L 542 68 L 537 73" fill="none" stroke="var(--ek-accent)" stroke-width="2"/><rect x="545" y="24" width="158" height="90" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="2"/><text x="624" y="51" text-anchor="middle" fill="var(--ek-accent)" font-size="16" font-weight="700">4</text><text x="624" y="82" text-anchor="middle" fill="var(--ek-slate-900)" font-size="14">ทบทวนผล</text></svg>
               </figure>
               <h2 id="sec-1-start-with-the-internal-customer-s-problem">1. เริ่มจากปัญหาของผู้ใช้บริการภายใน</h2>
               <p>ก่อนตัดสินใจตั้งศูนย์บริการส่วนกลาง ให้ติดตามงานจริงจากผู้ขอจนถึงผลลัพธ์ เช่น สาขาต้องการพนักงานเริ่มงานทันวันเปิดร้าน ไม่ได้ต้องการเพียงเลขรับเรื่องจากฝ่ายบุคคล เก็บปริมาณงาน ระยะเวลารอ จำนวนครั้งที่ส่งกลับแก้ และจุดที่ต้องตามงานนอกระบบ แยกตามประเภทคำขอและช่วงที่มีงานสูง เพราะค่าเฉลี่ยรวมอาจซ่อนปัญหาของสาขาขนาดเล็กหรือช่วงปิดบัญชี สัมภาษณ์ทั้งผู้ขอและผู้ปฏิบัติงานเพื่อแยกสาเหตุจากเอกสารไม่ครบ กติกาไม่ชัด หรือกำลังคนไม่พอ ใช้ข้อมูลนี้ตั้งเป้าร่วมกันก่อนพูดถึงการลดคน มิฉะนั้นองค์กรอาจย้ายคอขวดไปส่วนกลางโดยไม่ได้แก้ต้นเหตุ</p>
@@ -331,35 +330,32 @@
               <p>ตั้งวงทบทวนที่มีเจ้าของบริการและผู้แทนหน่วยธุรกิจร่วมกันดูปัญหาและตัดสินใจปรับขอบเขต ไม่เปลี่ยนการประชุมเป็นเพียงรายงานว่าปิดเรื่องได้กี่รายการ งานที่ปิดเร็วแต่ผู้ใช้ยังทำงานต่อไม่ได้ไม่ใช่ผลลัพธ์ที่ดี ให้ตรวจตัวอย่างคำขอจริงและติดตามมาตรการแก้ไขจนเห็นผล ที่ปรึกษาการบริหารช่วยวิเคราะห์กิจกรรม ออกแบบอำนาจตัดสินใจ และตรวจความสมเหตุสมผลของประโยชน์ที่คาดหวังได้ แต่ผู้บริหารต้องเป็นเจ้าของการเปลี่ยนแปลงและการยอมรับความเสี่ยงเอง เมื่อขยายบริการ ให้ทบทวนกำลังคน ความรู้ที่ต้องรักษา และความเสี่ยงจากการพึ่งศูนย์เดียว เพื่อให้บริการส่วนกลางเติบโตตามธุรกิจอย่างมีหลักฐานรองรับ</p>
               <p>แนวคิดการเริ่มจากผู้ใช้และความรับผิดชอบด้านผลบริการสอดคล้องกับหลักการออกแบบบริการส่วนกลางของรัฐบาลสหราชอาณาจักร ใช้เป็นแนวเทียบเคียงและปรับให้เหมาะกับบริบทองค์กรไทย</p>
               <p><a href="https://www.gov.uk/government/publications/a-shared-services-strategy-for-government/design-principles-summary">อ่านหลักการออกแบบบริการส่วนกลางจาก GOV.UK</a></p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">ออกแบบบริการส่วนกลางให้ตอบโจทย์ธุรกิจ</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../management-consulting.html">บริการที่ปรึกษาการบริหาร</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ออกแบบบริการส่วนกลางให้ตอบโจทย์ธุรกิจ</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../management-consulting.html">บริการที่ปรึกษาการบริหาร</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">บริการส่วนกลางเหมาะกับองค์กรขนาดใด</summary>
-                    <p>ไม่มีจำนวนพนักงานตายตัว ให้ดูปริมาณงานซ้ำ ความคล้ายของกระบวนการ และความพร้อมด้านข้อมูล หากงานน้อยหรือแตกต่างมาก อาจเริ่มจากมาตรฐานร่วมโดยยังไม่ย้ายทีม</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">บริการส่วนกลางเหมาะกับองค์กรขนาดใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่มีจำนวนพนักงานตายตัว ให้ดูปริมาณงานซ้ำ ความคล้ายของกระบวนการ และความพร้อมด้านข้อมูล หากงานน้อยหรือแตกต่างมาก อาจเริ่มจากมาตรฐานร่วมโดยยังไม่ย้ายทีม</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">บริการส่วนกลางต้องจ้างบริษัทภายนอกหรือไม่</summary>
-                    <p>ไม่จำเป็น องค์กรอาจใช้ทีมภายใน ผู้ให้บริการภายนอก หรือรูปแบบผสม โดยต้องกำหนดเจ้าของบริการ อำนาจตัดสินใจ และการเข้าถึงข้อมูลให้เหมาะกับแต่ละแบบ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">บริการส่วนกลางต้องจ้างบริษัทภายนอกหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น องค์กรอาจใช้ทีมภายใน ผู้ให้บริการภายนอก หรือรูปแบบผสม โดยต้องกำหนดเจ้าของบริการ อำนาจตัดสินใจ และการเข้าถึงข้อมูลให้เหมาะกับแต่ละแบบ</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรเริ่มจากระบบใหม่หรือออกแบบกระบวนการก่อน</summary>
-                    <p>ควรตกลงปัญหา ขอบเขตบริการ และความรับผิดชอบก่อน แล้วจึงเลือกเครื่องมือที่รองรับ การซื้อระบบก่อนอาจทำให้ต้องปรับงานตามข้อจำกัดที่ไม่ตรงความต้องการ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรเริ่มจากระบบใหม่หรือออกแบบกระบวนการก่อน</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ควรตกลงปัญหา ขอบเขตบริการ และความรับผิดชอบก่อน แล้วจึงเลือกเครื่องมือที่รองรับ การซื้อระบบก่อนอาจทำให้ต้องปรับงานตามข้อจำกัดที่ไม่ตรงความต้องการ</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">จะรู้ได้อย่างไรว่าการรวมงานคุ้มค่า</summary>
-                    <p>เทียบต้นทุนรวมและคุณภาพกับข้อมูลก่อนเปลี่ยน รวมภาระที่ยังอยู่กับสาขา ค่าเปลี่ยนผ่าน และข้อผิดพลาด ไม่ดูเฉพาะงบประมาณของทีมส่วนกลางที่ลดลง</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">จะรู้ได้อย่างไรว่าการรวมงานคุ้มค่า</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เทียบต้นทุนรวมและคุณภาพกับข้อมูลก่อนเปลี่ยน รวมภาระที่ยังอยู่กับสาขา ค่าเปลี่ยนผ่าน และข้อผิดพลาด ไม่ดูเฉพาะงบประมาณของทีมส่วนกลางที่ลดลง</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">หากทดลองแล้วบริการช้าลงควรทำอย่างไร</summary>
-                    <p>แยกเวลารอและเวลาทำงาน ตรวจข้อมูลเข้า กติกา และกำลังคน แล้วแก้สาเหตุก่อนขยาย หากผลกระทบเกินเกณฑ์ที่ตกลง ให้ใช้แผนสำรองและทบทวนขอบเขตบริการ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">หากทดลองแล้วบริการช้าลงควรทำอย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">แยกเวลารอและเวลาทำงาน ตรวจข้อมูลเข้า กติกา และกำลังคน แล้วแก้สาเหตุก่อนขยาย หากผลกระทบเกินเกณฑ์ที่ตกลง ให้ใช้แผนสำรองและทบทวนขอบเขตบริการ</p>
                   </details>
                 </div>
               </section>
@@ -372,19 +368,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fshared-services-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -423,6 +413,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

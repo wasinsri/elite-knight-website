@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -207,12 +207,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="strategic-pmo-portfolio-capacity.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/strategic-pmo-portfolio-capacity.html" hreflang="en" lang="en">EN</a>
@@ -226,8 +225,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="strategic-pmo-portfolio-capacity.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/strategic-pmo-portfolio-capacity.html" hreflang="en" lang="en">EN</a>
@@ -238,7 +237,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -247,14 +246,19 @@
                 <li><span aria-current="page">จัดพอร์ตโครงการให้พอดีกับกำลังคน</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Strategic PMO</p>
-            <h1>จัดพอร์ตโครงการให้พอดีกับกำลังคน</h1>
-            <p class="ek-hero-lead">แนวทาง Strategic PMO สำหรับองค์กรไทย จัดลำดับโครงการตามกำลังคนที่มีจริง เปิดเผยคอขวด และตัดสินใจเลื่อนงานอย่างมีหลักฐาน</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-11-25">25 พฤศจิกายน 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Strategic PMO</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">จัดพอร์ตโครงการให้พอดีกับกำลังคน</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">แนวทาง Strategic PMO สำหรับองค์กรไทย จัดลำดับโครงการตามกำลังคนที่มีจริง เปิดเผยคอขวด และตัดสินใจเลื่อนงานอย่างมีหลักฐาน</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-11-25">25 พฤศจิกายน 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -272,15 +276,9 @@
               </nav>
               <h2 id="an-approved-budget-does-not-create-capacity">งบประมาณอนุมัติไม่ได้แปลว่าทีมพร้อม</h2>
               <p>องค์กรอาจอนุมัติโครงการหลายเรื่องพร้อมกันเพราะแต่ละเรื่องมีเหตุผลทางธุรกิจที่ดี แต่ทุกโครงการกลับต้องใช้ผู้เชี่ยวชาญกลุ่มเดียวกัน ทั้งฝ่ายข้อมูล ฝ่ายความปลอดภัย และเจ้าของกระบวนการ เมื่อไม่มีใครมองภาพรวม กำหนดส่งจึงชนกันและงานค้างสะสม การบริหารพอร์ตโครงการหรือ Portfolio Management จึงต้องพิจารณากำลังทำงานจริงควบคู่กับงบประมาณ Strategic PMO ช่วยเชื่อมความต้องการของผู้สนับสนุนแต่ละโครงการเข้ากับข้อจำกัดร่วม เพื่อให้ผู้บริหารเลือกว่าจะเริ่มอะไร เลื่อนอะไร และต้องยอมรับผลกระทบใด บทความนี้เสนอวิธีเริ่มจากแผนระยะใกล้ที่ตรวจสอบได้ โดยไม่ต้องรอให้ระบบบริหารทรัพยากรสมบูรณ์ทั้งองค์กรก่อน</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>มองกำลังทำงานเป็นทักษะและช่วงเวลา</strong></li>
-                  <li><strong>รวมความต้องการโดยไม่สร้างความแม่นยำลวง</strong></li>
-                  <li><strong>นำทางเลือกให้ผู้บริหารตัดสินใจ</strong></li>
-                  <li><strong>จำกัดงานที่เปิดพร้อมกันและทบทวนเป็นรอบ</strong></li>
-                  <li><strong>เริ่มทดลองกับคอขวดหนึ่งกลุ่ม</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="จัดพอร์ตโครงการให้พอดีกับกำลังคน"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">มองกำลังทำงานเป็นทักษะและช่วงเวลา</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">รวมความต้องการโดยไม่สร้างความแม่นยำลวง</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">นำทางเลือกให้ผู้บริหารตัดสินใจ</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">จำกัดงานที่เปิดพร้อมกันและทบทวนเป็นรอบ</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เริ่มทดลองกับคอขวดหนึ่งกลุ่ม</div></foreignObject></svg>
               </figure>
               <h2 id="describe-capacity-by-skill-and-time-window">มองกำลังทำงานเป็นทักษะและช่วงเวลา</h2>
               <p>เริ่มจากกลุ่มทักษะที่จำเป็นต่อการส่งมอบ เช่น ผู้วิเคราะห์กระบวนการ ผู้ตรวจสถาปัตยกรรม และผู้ทดสอบงานธุรกิจ แล้วแบ่งช่วงเวลาที่ใช้วางแผนให้เหมาะกับธรรมชาติของงาน อย่านับจำนวนคนทั้งหมดเป็นกำลังว่าง เพราะทีมยังมีงานบริการประจำ การลา การแก้เหตุขัดข้อง และภาระกำกับดูแล ให้หัวหน้าทีมยืนยันเวลาที่พร้อมช่วยโครงการหลังหักงานเหล่านี้ พร้อมระบุความไม่แน่นอน หากไม่สามารถประมาณเป็นชั่วโมงได้อย่างน่าเชื่อถือ อาจเริ่มด้วยจำนวนช่วงเวลาทำงานที่ทีมตกลงร่วมกัน โดยต้องใช้หน่วยเดียวกันเมื่อเปรียบเทียบความต้องการกับกำลังที่มี การเห็นผู้เชี่ยวชาญเพียงคนเดียวในหลายแผนพร้อมกันควรเป็นสัญญาณให้ตรวจสอบทันที ไม่ใช่สมมติว่าเขาจะสลับงานได้โดยไม่มีต้นทุน</p>
@@ -296,35 +294,32 @@
               </aside>
               <h2 id="pilot-with-one-constrained-skill-group">เริ่มทดลองกับคอขวดหนึ่งกลุ่ม</h2>
               <p>เลือกกลุ่มทักษะที่หลายโครงการต้องพึ่งพาและรวบรวมแผนระยะใกล้จากทุกโครงการที่เกี่ยวข้อง ให้หัวหน้าทีมตรวจภาระจริง แล้วจัดประชุมผู้สนับสนุนเพื่อเลือกแผนที่ทำได้ร่วมกัน สิ่งส่งมอบรอบแรกควรมีรายการความต้องการ กำลังที่ยืนยันแล้ว สมมติฐาน ทางเลือกที่ตัดสินใจ และวันทบทวน หลังใช้แผนให้ตรวจว่างานเสร็จตามลำดับหรือไม่ และความคลาดเคลื่อนเกิดจากประมาณผิด งานแทรก หรือการตัดสินใจล่าช้า หากใช้ที่ปรึกษา Strategic PMO ให้ขอวิธีเก็บข้อมูลและการถ่ายทอดให้ทีมดำเนินต่อได้ พร้อมบทบาทผู้บริหารในการคลี่คลายความขัดแย้ง เป้าหมายคือให้การอนุมัติโครงการสัมพันธ์กับความสามารถส่งมอบที่อธิบายได้ ไม่ใช่เพิ่มแบบฟอร์มอีกชุดที่ไม่มีใครใช้ตัดสินใจ</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">วางแผนพอร์ตโครงการให้ส่งมอบได้จริง</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../strategic-pmo-consulting.html">บริการที่ปรึกษา Strategic PMO</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 class="text-2xl font-bold text-white" id="article-cta-heading">วางแผนพอร์ตโครงการให้ส่งมอบได้จริง</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../strategic-pmo-consulting.html">บริการที่ปรึกษา Strategic PMO</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">ต้องมีระบบบริหารทรัพยากรก่อนหรือไม่</summary>
-                    <p>ไม่จำเป็น เริ่มจากรายการงานและกำลังที่หัวหน้าทีมยืนยันด้วยหน่วยเดียวกันได้ก่อน เครื่องมือช่วยรวมข้อมูล แต่ไม่แทนการตกลงลำดับงานร่วมกัน</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ต้องมีระบบบริหารทรัพยากรก่อนหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น เริ่มจากรายการงานและกำลังที่หัวหน้าทีมยืนยันด้วยหน่วยเดียวกันได้ก่อน เครื่องมือช่วยรวมข้อมูล แต่ไม่แทนการตกลงลำดับงานร่วมกัน</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรวางแผนละเอียดแค่ไหน</summary>
-                    <p>ละเอียดพอให้เห็นว่าทักษะใดขาดในช่วงใด เริ่มจากระยะใกล้ที่ทีมยืนยันได้และระบุความไม่แน่นอน ก่อนขยายความละเอียดเมื่อมีข้อมูลจริง</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรวางแผนละเอียดแค่ไหน</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ละเอียดพอให้เห็นว่าทักษะใดขาดในช่วงใด เริ่มจากระยะใกล้ที่ทีมยืนยันได้และระบุความไม่แน่นอน ก่อนขยายความละเอียดเมื่อมีข้อมูลจริง</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">การจ้างผู้ขายช่วยแก้คอขวดได้เสมอหรือไม่</summary>
-                    <p>ไม่เสมอ เพราะยังมีงานตรวจรับ อนุมัติ และเตรียมข้อมูลภายใน ควรประเมินภาระเหล่านี้รวมถึงเวลาที่ใช้ถ่ายทอดความรู้ด้วย</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">การจ้างผู้ขายช่วยแก้คอขวดได้เสมอหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่เสมอ เพราะยังมีงานตรวจรับ อนุมัติ และเตรียมข้อมูลภายใน ควรประเมินภาระเหล่านี้รวมถึงเวลาที่ใช้ถ่ายทอดความรู้ด้วย</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ใครควรตัดสินใจเลื่อนโครงการ</summary>
-                    <p>ให้ผู้มีอำนาจรับผิดชอบผลกระทบข้ามหน่วยงานตัดสินจากหลักฐาน โดยรับข้อมูลจากผู้สนับสนุนและหัวหน้าทีม และบันทึกผลต่อโครงการอื่นให้ชัด</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ใครควรตัดสินใจเลื่อนโครงการ</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ให้ผู้มีอำนาจรับผิดชอบผลกระทบข้ามหน่วยงานตัดสินจากหลักฐาน โดยรับข้อมูลจากผู้สนับสนุนและหัวหน้าทีม และบันทึกผลต่อโครงการอื่นให้ชัด</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรขออะไรจากที่ปรึกษา Strategic PMO</summary>
-                    <p>ขอแผนความต้องการและกำลังที่ตรวจสอบได้ วิธีตัดสินใจเมื่อเกินกำลัง รายการข้อตกลง และการถ่ายทอดให้ทีมติดตามแผนต่อเองได้</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรขออะไรจากที่ปรึกษา Strategic PMO</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ขอแผนความต้องการและกำลังที่ตรวจสอบได้ วิธีตัดสินใจเมื่อเกินกำลัง รายการข้อตกลง และการถ่ายทอดให้ทีมติดตามแผนต่อเองได้</p>
                   </details>
                 </div>
               </section>
@@ -337,19 +332,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstrategic-pmo-portfolio-capacity.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -388,6 +377,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

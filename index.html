@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -245,7 +245,7 @@
   <body class="ek-site ek-home">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก">
           <img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
           <span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span>
@@ -257,7 +257,6 @@
           <a class="nav-link text-sm font-semibold" href="services.html">บริการ</a>
           <a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="index.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/index.html" hreflang="en" lang="en">EN</a>
@@ -271,8 +270,8 @@
           <a class="nav-link font-semibold" href="services.html">บริการ</a>
           <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="index.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/index.html" hreflang="en" lang="en">EN</a>
@@ -288,14 +287,11 @@
             <h1>บริษัทที่ปรึกษา AI, Data และ<br>Digital Transformation<br><em>สำหรับองค์กรในไทย</em></h1>
             <p class="ek-hero-description">Elite Knight ช่วยองค์กรวางกลยุทธ์ Data, AI, Cybersecurity และการเปลี่ยนผ่านสู่ดิจิทัลอย่างเป็นระบบ</p>
             <div class="ek-actions">
-              <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
-              <a class="ek-btn ek-btn-secondary" href="#preview-services">ดูบริการที่ปรึกษา</a>
+              <a href="contact.html" class="ek-button"><span>ปรึกษาทีมงาน</span><span aria-hidden="true">↗</span></a><a href="#preview-services" class="ek-secondary"><span>ดูบริการที่ปรึกษา</span><span aria-hidden="true">↗</span></a>
             </div>
-            <ul class="ek-hero-facts">
-              <li><strong>มากกว่า 10 ปี</strong> <span>ประสบการณ์ด้านเทคโนโลยี</span></li>
-              <li><strong>27 หน่วยงาน</strong> <span>ที่เคยร่วมงานกับเรา</span></li>
-              <li><strong>16 มาตรฐาน</strong> <span>และกรอบงานที่ใช้ให้คำปรึกษา</span></li>
-            </ul>
+            <div class="ek-hero-note">
+              <span class="ek-note-rule"></span><span>ความเข้าใจธุรกิจ · มาตรฐานสากล · การส่งมอบอย่างเป็นระบบ</span>
+            </div>
           </div>
           <figure class="ek-hero-figure">
             <picture>
@@ -305,22 +301,26 @@
           </figure>
         </div>
       </section>
-      <section class="ek-clients" aria-labelledby="clients-heading">
-        <div class="ek-wrap">
-          <div class="ek-clients-head">
-            <h2 id="clients-heading" class="ek-clients-label">หน่วยงานที่เคยร่วมงานกับเรา</h2>
-            <div class="ek-clients-nav">
-                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="เลื่อนไปทางซ้าย">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="เลื่อนไปทางขวา">›</button>
-              </div>
-          </div>
-          <ul class="ek-sectors-list" aria-label="องค์กรที่เราให้บริการ">
+      <section class="ek-sectors" aria-labelledby="sectors-heading">
+        <div class="ek-wrap ek-sectors-inner">
+          <p id="sectors-heading" class="ek-sectors-label">องค์กรที่เราให้บริการ</p>
+          <ul class="ek-sectors-list">
             <li>ภาครัฐและรัฐวิสาหกิจ</li>
             <li>สถาบันการเงินและประกัน</li>
             <li>การศึกษาและสาธารณสุข</li>
             <li>ค้าปลีกและบริการ</li>
             <li>อุตสาหกรรมและพลังงาน</li>
           </ul>
-          <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="รายชื่อหน่วยงาน เลื่อนดูได้">
+        </div>
+        <div class="ek-wrap">
+          <div class="ek-clients">
+            <div class="ek-clients-head">
+              <p class="ek-clients-label">หน่วยงานที่เคยร่วมงานกับเรา</p>
+              <div class="ek-clients-nav">
+                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="เลื่อนไปทางซ้าย">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="เลื่อนไปทางขวา">›</button>
+              </div>
+            </div>
+            <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="รายชื่อหน่วยงาน เลื่อนดูได้">
               <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/nia.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักข่าวกรองแห่งชาติ" loading="lazy" decoding="async"><span class="ek-client-name">สำนักข่าวกรองแห่งชาติ</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mof-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงการคลัง" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงการคลัง</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/mot-ops.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ สำนักงานปลัดกระทรวงคมนาคม" loading="lazy" decoding="async"><span class="ek-client-name">สำนักงานปลัดกระทรวงคมนาคม</span></li>
@@ -349,6 +349,23 @@
               <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/wma.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ องค์การจัดการน้ำเสีย" loading="lazy" decoding="async"><span class="ek-client-name">องค์การจัดการน้ำเสีย</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="assets/img/clients/tpc.webp?v=20261219-logos-1" width="200" height="100" alt="ตราสัญลักษณ์ บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด" loading="lazy" decoding="async"><span class="ek-client-name">บริษัท ไทยแลนด์ พริวิเลจ คาร์ด จำกัด</span></li>
             </ul>
+          </div>
+        </div>
+      </section>
+      <section class="ek-proof" aria-label="ประสบการณ์ของบริษัท">
+        <div class="ek-wrap ek-proof-grid">
+          <div>
+            <p class="ek-eyebrow">สร้างจากประสบการณ์</p>
+            <p class="ek-proof-title">เทคโนโลยีกว่า 10 ปี</p>
+          </div>
+          <div>
+            <p class="ek-eyebrow">เข้าใจบริบทองค์กร</p>
+            <p class="ek-proof-title">ภาครัฐและภาคธุรกิจ</p>
+          </div>
+          <div>
+            <p class="ek-eyebrow">เชื่อมความเชี่ยวชาญ</p>
+            <p class="ek-proof-title">กลยุทธ์ ถึงการส่งมอบ</p>
+          </div>
         </div>
       </section>
       <section id="preview-services" class="ek-section">
@@ -474,21 +491,17 @@
       </section>
       <section class="ek-contact-band">
         <div class="ek-wrap">
-          <div class="ek-contact-band-inner">
-            <div>
-              <p class="ek-eyebrow">ก้าวต่อไป</p>
-              <h2>เริ่มต้นด้วยโจทย์ของคุณ</h2>
-              <p>ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร</p>
-            </div>
-            <div class="ek-actions">
-              <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
-            </div>
+          <div>
+            <p class="ek-eyebrow">LET’S MOVE FORWARD</p>
+            <h2>เริ่มต้นด้วยโจทย์ของคุณ</h2>
+            <p>ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร</p>
           </div>
+          <a href="contact.html" class="ek-button"><span>ปรึกษาทีมงาน</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -527,6 +540,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -218,12 +218,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="identity-access-management-enterprise.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/identity-access-management-enterprise.html" hreflang="en" lang="en">EN</a>
@@ -237,8 +236,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="identity-access-management-enterprise.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/identity-access-management-enterprise.html" hreflang="en" lang="en">EN</a>
@@ -249,7 +248,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -258,14 +257,19 @@
                 <li><span aria-current="page">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Cybersecurity Consulting</p>
-            <h1>Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</h1>
-            <p class="ek-hero-lead">ลดบัญชีค้างและสิทธิ์เกินจำเป็น โดยเชื่อมการยืนยันตัวตน การอนุมัติสิทธิ์ และความรับผิดชอบทางธุรกิจเข้าด้วยกัน</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-10-22">22 ตุลาคม 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Cybersecurity Consulting</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">ลดบัญชีค้างและสิทธิ์เกินจำเป็น โดยเชื่อมการยืนยันตัวตน การอนุมัติสิทธิ์ และความรับผิดชอบทางธุรกิจเข้าด้วยกัน</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-10-22">22 ตุลาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -288,72 +292,63 @@
                 </ol>
               </nav>
               <h2 id="the-iam-gaps-that-stay-hidden-on-an-ordinary-day">ปัญหา IAM ที่มองไม่เห็นในวันปกติ</h2>
-              <p>เมื่อพนักงานย้ายทีม ผู้รับเหมาจบงาน หรือระบบใหม่เปิดใช้ บัญชีและสิทธิ์มักไม่เปลี่ยนตามทันที บางคนเก็บสิทธิ์จากบทบาทเดิม บัญชีคู่ค้าคงอยู่เกินสัญญา และบัญชีผู้ดูแลถูกใช้ทำงานประจำ เมื่อเกิดเหตุการณ์ ความยากไม่ได้อยู่แค่การหาว่าใครล็อกอิน แต่ต้องรู้ว่าใครมีสิทธิ์เข้าถึงอะไร ใครอนุมัติ และยังจำเป็นต่อหน้าที่หรือไม่</p>
-              <p>Identity and Access Management (IAM) คือความสามารถในการจัดการตัวตน การพิสูจน์ว่าเป็นใคร และการกำหนดว่าตัวตนนั้นทำอะไรได้บ้าง ครอบคลุมพนักงาน ผู้รับเหมา คู่ค้า ผู้ดูแลระบบ แอปพลิเคชัน และ service identity ไม่ใช่แค่การติดตั้ง single sign-on หรือซื้อระบบยืนยันตัวตน แต่เป็นการทำให้สิทธิ์สอดคล้องกับงานและความเสี่ยงตลอดวงจรชีวิต</p>
-              <figure class="ek-diagram-card">
+              <p class="mt-5 leading-8 text-slate-700">เมื่อพนักงานย้ายทีม ผู้รับเหมาจบงาน หรือระบบใหม่เปิดใช้ บัญชีและสิทธิ์มักไม่เปลี่ยนตามทันที บางคนเก็บสิทธิ์จากบทบาทเดิม บัญชีคู่ค้าคงอยู่เกินสัญญา และบัญชีผู้ดูแลถูกใช้ทำงานประจำ เมื่อเกิดเหตุการณ์ ความยากไม่ได้อยู่แค่การหาว่าใครล็อกอิน แต่ต้องรู้ว่าใครมีสิทธิ์เข้าถึงอะไร ใครอนุมัติ และยังจำเป็นต่อหน้าที่หรือไม่</p>
+              <p class="mt-5 leading-8 text-slate-700">Identity and Access Management (IAM) คือความสามารถในการจัดการตัวตน การพิสูจน์ว่าเป็นใคร และการกำหนดว่าตัวตนนั้นทำอะไรได้บ้าง ครอบคลุมพนักงาน ผู้รับเหมา คู่ค้า ผู้ดูแลระบบ แอปพลิเคชัน และ service identity ไม่ใช่แค่การติดตั้ง single sign-on หรือซื้อระบบยืนยันตัวตน แต่เป็นการทำให้สิทธิ์สอดคล้องกับงานและความเสี่ยงตลอดวงจรชีวิต</p>
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>เริ่มจากทำบัญชีตัวตนและระบบที่เข้าถึง</strong></li>
-                  <li><strong>ออกแบบสิทธิ์ให้สัมพันธ์กับหน้าที่และความเสี่ยง</strong></li>
-                  <li><strong>จัดการวงจรชีวิตพนักงานและบุคคลภายนอก</strong></li>
-                  <li><strong>ปกป้องบัญชีสิทธิ์สูงและตัวตนที่ไม่ใช่มนุษย์</strong></li>
-                  <li><strong>วางการอนุมัติและการทบทวนที่ทำได้จริง</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Identity and Access Management (IAM): วางระบบตัวตนและสิทธิ์ให้ปลอดภัยสำหรับองค์กรไทย"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เริ่มจากทำบัญชีตัวตนและระบบที่เข้าถึง</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบสิทธิ์ให้สัมพันธ์กับหน้าที่และความเสี่ยง</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">จัดการวงจรชีวิตพนักงานและบุคคลภายนอก</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ปกป้องบัญชีสิทธิ์สูงและตัวตนที่ไม่ใช่มนุษย์</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">วางการอนุมัติและการทบทวนที่ทำได้จริง</div></foreignObject></svg>
               </figure>
               <h2 id="start-with-an-inventory-of-identities-and-resources">เริ่มจากทำบัญชีตัวตนและระบบที่เข้าถึง</h2>
-              <p>รวบรวมแหล่งตัวตนและระบบสำคัญก่อนเลือกเครื่องมือใหม่ ระบุระบบ HR หรือทะเบียนคู่ค้าที่เป็นแหล่งข้อมูลตั้งต้น ระบบ identity provider แอป SaaS ระบบภายใน โครงสร้าง cloud ฐานข้อมูล และบัญชี local ที่ไม่เชื่อมศูนย์กลาง จากนั้นจับคู่บัญชีกับบุคคลหรือเจ้าของที่รับผิดชอบ สถานะการจ้าง ทีม วัตถุประสงค์ และระดับสิทธิ์ที่มี</p>
-              <p>อย่าจำกัดการสำรวจไว้ที่บัญชีพนักงาน บัญชี service, API keys, automation, shared accounts และบัญชีฉุกเฉินมีผลต่อระบบมากและมักไม่มีผู้รับผิดชอบชัดเจน สำหรับแต่ละรายการให้บันทึกเจ้าของทางธุรกิจ เจ้าของทางเทคนิค เหตุผลที่ต้องมี วิธีเก็บ credential วันทบทวน และขั้นตอนยกเลิก หากไม่ทราบเจ้าของ ให้จัดเป็นความเสี่ยงที่ต้องแก้ ไม่ใช่ปล่อยไว้เป็นข้อยกเว้นถาวร</p>
+              <p class="mt-5 leading-8 text-slate-700">รวบรวมแหล่งตัวตนและระบบสำคัญก่อนเลือกเครื่องมือใหม่ ระบุระบบ HR หรือทะเบียนคู่ค้าที่เป็นแหล่งข้อมูลตั้งต้น ระบบ identity provider แอป SaaS ระบบภายใน โครงสร้าง cloud ฐานข้อมูล และบัญชี local ที่ไม่เชื่อมศูนย์กลาง จากนั้นจับคู่บัญชีกับบุคคลหรือเจ้าของที่รับผิดชอบ สถานะการจ้าง ทีม วัตถุประสงค์ และระดับสิทธิ์ที่มี</p>
+              <p class="mt-5 leading-8 text-slate-700">อย่าจำกัดการสำรวจไว้ที่บัญชีพนักงาน บัญชี service, API keys, automation, shared accounts และบัญชีฉุกเฉินมีผลต่อระบบมากและมักไม่มีผู้รับผิดชอบชัดเจน สำหรับแต่ละรายการให้บันทึกเจ้าของทางธุรกิจ เจ้าของทางเทคนิค เหตุผลที่ต้องมี วิธีเก็บ credential วันทบทวน และขั้นตอนยกเลิก หากไม่ทราบเจ้าของ ให้จัดเป็นความเสี่ยงที่ต้องแก้ ไม่ใช่ปล่อยไว้เป็นข้อยกเว้นถาวร</p>
               <h2 id="design-access-around-duties-and-risk">ออกแบบสิทธิ์ให้สัมพันธ์กับหน้าที่และความเสี่ยง</h2>
-              <p>เริ่มจากบทบาทงานและกิจกรรมที่ต้องทำ ไม่เริ่มจากรายชื่อคนแล้วให้สิทธิ์ทีละระบบ สร้าง access package หรือ role สำหรับงานที่เกิดซ้ำ โดยระบุระบบ ข้อมูล และสิทธิ์ขั้นต่ำที่จำเป็น แยกสิทธิ์อ่าน แก้ไข อนุมัติ และดูแลระบบออกจากกัน เพื่อหลีกเลี่ยงการรวมอำนาจไว้กับบัญชีเดียวโดยไม่จำเป็น</p>
-              <p>Role-Based Access Control (RBAC) ช่วยจัดกลุ่มสิทธิ์ตามหน้าที่ แต่ไม่ควรสร้าง role จำนวนมากจนบริหารไม่ไหว หรือรวมคนที่มีความเสี่ยงต่างกันไว้ในชุดเดียว บางกรณีต้องเพิ่มเงื่อนไขตามบริบท เช่น สถานที่ อุปกรณ์ ความอ่อนไหวของข้อมูล เวลา หรือสถานะคำขอ การออกแบบที่ดีทำให้ผู้อนุมัติเห็นเหตุผลและผลกระทบของสิทธิ์ได้ ไม่ใช่ต้องเดาความหมายจากชื่อกลุ่มทางเทคนิค</p>
+              <p class="mt-5 leading-8 text-slate-700">เริ่มจากบทบาทงานและกิจกรรมที่ต้องทำ ไม่เริ่มจากรายชื่อคนแล้วให้สิทธิ์ทีละระบบ สร้าง access package หรือ role สำหรับงานที่เกิดซ้ำ โดยระบุระบบ ข้อมูล และสิทธิ์ขั้นต่ำที่จำเป็น แยกสิทธิ์อ่าน แก้ไข อนุมัติ และดูแลระบบออกจากกัน เพื่อหลีกเลี่ยงการรวมอำนาจไว้กับบัญชีเดียวโดยไม่จำเป็น</p>
+              <p class="mt-5 leading-8 text-slate-700">Role-Based Access Control (RBAC) ช่วยจัดกลุ่มสิทธิ์ตามหน้าที่ แต่ไม่ควรสร้าง role จำนวนมากจนบริหารไม่ไหว หรือรวมคนที่มีความเสี่ยงต่างกันไว้ในชุดเดียว บางกรณีต้องเพิ่มเงื่อนไขตามบริบท เช่น สถานที่ อุปกรณ์ ความอ่อนไหวของข้อมูล เวลา หรือสถานะคำขอ การออกแบบที่ดีทำให้ผู้อนุมัติเห็นเหตุผลและผลกระทบของสิทธิ์ได้ ไม่ใช่ต้องเดาความหมายจากชื่อกลุ่มทางเทคนิค</p>
               <h2 id="control-employee-and-external-user-lifecycles">จัดการวงจรชีวิตพนักงานและบุคคลภายนอก</h2>
-              <p>ทำให้การรับเข้า เปลี่ยนบทบาท และออกจากองค์กรเป็นเหตุการณ์ที่กระตุ้นการเปลี่ยนสิทธิ์อย่างสม่ำเสมอ เชื่อมข้อมูลเริ่มงาน วันสิ้นสุดสัญญา หน่วยงาน ผู้บังคับบัญชา และตำแหน่งเข้ากับ workflow ขอสิทธิ์ เมื่อมีการย้ายทีม ให้ทบทวนทั้งการเพิ่มสิทธิ์ใหม่และการถอนสิทธิ์เดิม หากทำเพียงเพิ่ม สิทธิ์จะสะสมจนเกิด entitlement creep</p>
-              <p>ผู้รับเหมาและคู่ค้าควรมี sponsor ภายใน ขอบเขตระบบและข้อมูลที่อนุญาต วันหมดอายุ และวิธีต่ออายุที่ตรวจสอบได้ หลีกเลี่ยงบัญชีถาวรที่แชร์กันระหว่างทีม ให้ใช้ตัวตนเฉพาะบุคคลเมื่อทำได้ และจัดให้การสิ้นสุดสัญญาปิดบัญชีและ session ที่เกี่ยวข้องโดยอัตโนมัติในระบบความเสี่ยงสูง</p>
+              <p class="mt-5 leading-8 text-slate-700">ทำให้การรับเข้า เปลี่ยนบทบาท และออกจากองค์กรเป็นเหตุการณ์ที่กระตุ้นการเปลี่ยนสิทธิ์อย่างสม่ำเสมอ เชื่อมข้อมูลเริ่มงาน วันสิ้นสุดสัญญา หน่วยงาน ผู้บังคับบัญชา และตำแหน่งเข้ากับ workflow ขอสิทธิ์ เมื่อมีการย้ายทีม ให้ทบทวนทั้งการเพิ่มสิทธิ์ใหม่และการถอนสิทธิ์เดิม หากทำเพียงเพิ่ม สิทธิ์จะสะสมจนเกิด entitlement creep</p>
+              <p class="mt-5 leading-8 text-slate-700">ผู้รับเหมาและคู่ค้าควรมี sponsor ภายใน ขอบเขตระบบและข้อมูลที่อนุญาต วันหมดอายุ และวิธีต่ออายุที่ตรวจสอบได้ หลีกเลี่ยงบัญชีถาวรที่แชร์กันระหว่างทีม ให้ใช้ตัวตนเฉพาะบุคคลเมื่อทำได้ และจัดให้การสิ้นสุดสัญญาปิดบัญชีและ session ที่เกี่ยวข้องโดยอัตโนมัติในระบบความเสี่ยงสูง</p>
               <h2 id="protect-privileged-and-non-human-identities">ปกป้องบัญชีสิทธิ์สูงและตัวตนที่ไม่ใช่มนุษย์</h2>
-              <p>บัญชีผู้ดูแลระบบมีผลกระทบสูงกว่าบัญชีทั่วไป จึงควรแยกบัญชีใช้งานประจำออกจากบัญชี admin ใช้การยืนยันตัวตนที่แข็งแรงตามความเสี่ยง จัดเก็บ credential ใน vault จำกัดเวลาการยกระดับสิทธิ์เมื่อเหมาะสม และบันทึก session ที่สำคัญ แนวทาง NIST Zero Trust ย้ำว่าไม่ควรเชื่อถือบัญชีหรืออุปกรณ์เพียงเพราะอยู่ในเครือข่ายหรือเป็นขององค์กร แต่ต้องประเมินตัวตนและสิทธิ์ก่อนเข้าถึงทรัพยากร</p>
-              <p>การยืนยันตัวตนหลายปัจจัย (MFA) เป็นมาตรการสำคัญ แต่ไม่ทดแทนการกำหนดสิทธิ์ขั้นต่ำ การปิดบัญชีเมื่อหมดความจำเป็น หรือการติดตามการใช้สิทธิ์ เลือก assurance ให้เหมาะกับประเภทผู้ใช้และทรัพยากร โดยเฉพาะผู้ดูแลระบบและระบบสำคัญ ควรพิจารณาวิธีที่ทนต่อ phishing สำหรับกรณีเสี่ยงสูง พร้อมวางทางกู้คืนบัญชีที่ไม่เปิดช่องให้ผู้โจมตีเลี่ยงการควบคุม</p>
+              <p class="mt-5 leading-8 text-slate-700">บัญชีผู้ดูแลระบบมีผลกระทบสูงกว่าบัญชีทั่วไป จึงควรแยกบัญชีใช้งานประจำออกจากบัญชี admin ใช้การยืนยันตัวตนที่แข็งแรงตามความเสี่ยง จัดเก็บ credential ใน vault จำกัดเวลาการยกระดับสิทธิ์เมื่อเหมาะสม และบันทึก session ที่สำคัญ แนวทาง NIST Zero Trust ย้ำว่าไม่ควรเชื่อถือบัญชีหรืออุปกรณ์เพียงเพราะอยู่ในเครือข่ายหรือเป็นขององค์กร แต่ต้องประเมินตัวตนและสิทธิ์ก่อนเข้าถึงทรัพยากร</p>
+              <p class="mt-5 leading-8 text-slate-700">การยืนยันตัวตนหลายปัจจัย (MFA) เป็นมาตรการสำคัญ แต่ไม่ทดแทนการกำหนดสิทธิ์ขั้นต่ำ การปิดบัญชีเมื่อหมดความจำเป็น หรือการติดตามการใช้สิทธิ์ เลือก assurance ให้เหมาะกับประเภทผู้ใช้และทรัพยากร โดยเฉพาะผู้ดูแลระบบและระบบสำคัญ ควรพิจารณาวิธีที่ทนต่อ phishing สำหรับกรณีเสี่ยงสูง พร้อมวางทางกู้คืนบัญชีที่ไม่เปิดช่องให้ผู้โจมตีเลี่ยงการควบคุม</p>
               <h2 id="make-approval-and-access-reviews-operational">วางการอนุมัติและการทบทวนที่ทำได้จริง</h2>
-              <p>คำขอสิทธิ์ควรระบุระบบ ข้อมูล บทบาท ระยะเวลา เหตุผลทางธุรกิจ และผู้รับผิดชอบการอนุมัติ เส้นทางอนุมัติแตกต่างได้ตามความเสี่ยง เช่น สิทธิ์อ่านข้อมูลทั่วไปอาจอนุมัติโดยผู้จัดการ ส่วนสิทธิ์เข้าถึงข้อมูลอ่อนไหวหรือสิทธิ์ admin ต้องผ่านเจ้าของข้อมูลหรือผู้ดูแลระบบที่กำหนด อย่าให้ทุกคำขอต้องผ่านคณะกรรมการเดียวจนงานล่าช้าและผู้ใช้หาทางเลี่ยง</p>
-              <p>ทบทวนสิทธิ์โดยแสดงข้อมูลที่ผู้อนุมัติเข้าใจ ได้แก่ ชื่อระบบ ความเสี่ยง วันที่ได้รับสิทธิ์ การใช้งานล่าสุด และเหตุผลที่ยังต้องใช้ แบ่งรายการเป็นชุดที่จัดการได้และให้เจ้าของรับรองหรือเพิกถอนอย่างชัดเจน หากไม่มีการตอบรับ ให้ยกระดับและตัดสินตามกติกาที่กำหนด ไม่ควรถือว่าความเงียบคือการอนุมัติ</p>
+              <p class="mt-5 leading-8 text-slate-700">คำขอสิทธิ์ควรระบุระบบ ข้อมูล บทบาท ระยะเวลา เหตุผลทางธุรกิจ และผู้รับผิดชอบการอนุมัติ เส้นทางอนุมัติแตกต่างได้ตามความเสี่ยง เช่น สิทธิ์อ่านข้อมูลทั่วไปอาจอนุมัติโดยผู้จัดการ ส่วนสิทธิ์เข้าถึงข้อมูลอ่อนไหวหรือสิทธิ์ admin ต้องผ่านเจ้าของข้อมูลหรือผู้ดูแลระบบที่กำหนด อย่าให้ทุกคำขอต้องผ่านคณะกรรมการเดียวจนงานล่าช้าและผู้ใช้หาทางเลี่ยง</p>
+              <p class="mt-5 leading-8 text-slate-700">ทบทวนสิทธิ์โดยแสดงข้อมูลที่ผู้อนุมัติเข้าใจ ได้แก่ ชื่อระบบ ความเสี่ยง วันที่ได้รับสิทธิ์ การใช้งานล่าสุด และเหตุผลที่ยังต้องใช้ แบ่งรายการเป็นชุดที่จัดการได้และให้เจ้าของรับรองหรือเพิกถอนอย่างชัดเจน หากไม่มีการตอบรับ ให้ยกระดับและตัดสินตามกติกาที่กำหนด ไม่ควรถือว่าความเงียบคือการอนุมัติ</p>
               <aside class="ek-callout" aria-label="ประเด็นสำคัญสำหรับผู้บริหาร">
                 <div class="ek-callout-title">ประเด็นสำคัญสำหรับผู้บริหาร</div>
                 <div class="ek-callout-body">ผู้รับเหมาและคู่ค้าควรมี sponsor ภายใน ขอบเขตระบบและข้อมูลที่อนุญาต วันหมดอายุ และวิธีต่ออายุที่ตรวจสอบได้ หลีกเลี่ยงบัญชีถาวรที่แชร์กันระหว่างทีม ให้ใช้ตัวตนเฉพาะบุคคลเมื่อทำได้</div>
               </aside>
               <h2 id="a-90-day-launch-and-practical-measures">แผนเริ่มต้น 90 วันและตัวชี้วัด</h2>
-              <p>วัน 1–30 เลือกขอบเขตที่มีความเสี่ยงและผลกระทบชัด เช่น ระบบการเงิน ข้อมูลลูกค้า หรือบัญชีผู้ดูแล ทำ inventory แบบพอใช้ ระบุแหล่งข้อมูลตัวตน เจ้าของระบบ และช่องว่าง joiner-mover-leaver เก็บ baseline ของบัญชีค้าง สิทธิ์ admin และเวลาที่ใช้อนุมัติ จากนั้นตกลงหลักการและผู้มีอำนาจตัดสินใจร่วมกับธุรกิจ เทคโนโลยี และ security</p>
-              <p>วัน 31–60 ออกแบบ role หรือ access package สำหรับงานที่เกิดซ้ำ ปรับคำขอและการอนุมัติ ทดลองถอนสิทธิ์จากการย้ายทีมและจบสัญญา ทบทวนบัญชีผู้ดูแลกับ service account และทดสอบการกู้คืนเมื่อ MFA หรือ identity provider ใช้งานไม่ได้ ทดลองกับกลุ่มจำกัด เก็บเหตุที่ workflow ติดขัดและผลกระทบต่อการทำงานก่อนขยาย</p>
-              <p>วัน 61–90 เชื่อมเหตุการณ์ต้นทางให้เป็นอัตโนมัติในระบบที่พร้อม ขยาย access review ตามความเสี่ยง และจัดทำ dashboard ให้เจ้าของเห็นรายการค้างและข้อยกเว้น ตัวชี้วัดที่มีประโยชน์ ได้แก่ เวลาปิดบัญชีหลังสิ้นสุดงาน สัดส่วนสิทธิ์สูงที่มีเจ้าของ จำนวนบัญชีไม่มีเจ้าของ บัญชี inactive ที่ยังเปิดอยู่ อัตราคำขอที่อนุมัติครบหลักฐาน และเวลาที่ใช้ทำ access review</p>
-              <p>อ่านแนวทางอ้างอิง: <a href="https://csrc.nist.gov/pubs/sp/800/63/4/final" target="_blank" rel="noopener noreferrer">NIST SP 800-63-4</a>, <a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener noreferrer">NIST SP 800-207</a>, <a href="https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf" target="_blank" rel="noopener noreferrer">CISA IAM Best Practices</a></p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">ประเมิน IAM และความเสี่ยงด้านสิทธิ์ขององค์กร</h2>
-                <p>เริ่มจากบัญชี ระบบสำคัญ และกระบวนการเปลี่ยนสิทธิ์ แล้วจัดทำแผนที่เหมาะกับทีมธุรกิจและเทคโนโลยี</p>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../cybersecurity-consulting.html">ดูบริการ Cybersecurity Consulting</a>
-                </div>
+              <p class="mt-5 leading-8 text-slate-700">วัน 1–30 เลือกขอบเขตที่มีความเสี่ยงและผลกระทบชัด เช่น ระบบการเงิน ข้อมูลลูกค้า หรือบัญชีผู้ดูแล ทำ inventory แบบพอใช้ ระบุแหล่งข้อมูลตัวตน เจ้าของระบบ และช่องว่าง joiner-mover-leaver เก็บ baseline ของบัญชีค้าง สิทธิ์ admin และเวลาที่ใช้อนุมัติ จากนั้นตกลงหลักการและผู้มีอำนาจตัดสินใจร่วมกับธุรกิจ เทคโนโลยี และ security</p>
+              <p class="mt-5 leading-8 text-slate-700">วัน 31–60 ออกแบบ role หรือ access package สำหรับงานที่เกิดซ้ำ ปรับคำขอและการอนุมัติ ทดลองถอนสิทธิ์จากการย้ายทีมและจบสัญญา ทบทวนบัญชีผู้ดูแลกับ service account และทดสอบการกู้คืนเมื่อ MFA หรือ identity provider ใช้งานไม่ได้ ทดลองกับกลุ่มจำกัด เก็บเหตุที่ workflow ติดขัดและผลกระทบต่อการทำงานก่อนขยาย</p>
+              <p class="mt-5 leading-8 text-slate-700">วัน 61–90 เชื่อมเหตุการณ์ต้นทางให้เป็นอัตโนมัติในระบบที่พร้อม ขยาย access review ตามความเสี่ยง และจัดทำ dashboard ให้เจ้าของเห็นรายการค้างและข้อยกเว้น ตัวชี้วัดที่มีประโยชน์ ได้แก่ เวลาปิดบัญชีหลังสิ้นสุดงาน สัดส่วนสิทธิ์สูงที่มีเจ้าของ จำนวนบัญชีไม่มีเจ้าของ บัญชี inactive ที่ยังเปิดอยู่ อัตราคำขอที่อนุมัติครบหลักฐาน และเวลาที่ใช้ทำ access review</p>
+              <p class="mt-8 leading-7 text-slate-700">อ่านแนวทางอ้างอิง: <a href="https://csrc.nist.gov/pubs/sp/800/63/4/final" target="_blank" rel="noopener noreferrer">NIST SP 800-63-4</a>, <a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener noreferrer">NIST SP 800-207</a>, <a href="https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf" target="_blank" rel="noopener noreferrer">CISA IAM Best Practices</a></p>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ประเมิน IAM และความเสี่ยงด้านสิทธิ์ขององค์กร</h2>
+                <p class="mt-4 ek-text-on-dark">เริ่มจากบัญชี ระบบสำคัญ และกระบวนการเปลี่ยนสิทธิ์ แล้วจัดทำแผนที่เหมาะกับทีมธุรกิจและเทคโนโลยี</p>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../cybersecurity-consulting.html">ดูบริการ Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">IAM ครอบคลุมอะไรบ้าง</summary>
-                    <p>IAM ครอบคลุมการจัดการตัวตน การยืนยันว่าเป็นใคร การอนุมัติสิทธิ์ และการติดตามสิทธิ์ตลอดวงจรชีวิตของพนักงาน ผู้รับเหมา คู่ค้า ผู้ดูแลระบบ และ service identity</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">IAM ครอบคลุมอะไรบ้าง</summary>
+                    <p class="mt-3 leading-7 text-slate-700">IAM ครอบคลุมการจัดการตัวตน การยืนยันว่าเป็นใคร การอนุมัติสิทธิ์ และการติดตามสิทธิ์ตลอดวงจรชีวิตของพนักงาน ผู้รับเหมา คู่ค้า ผู้ดูแลระบบ และ service identity</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรเริ่มแก้บัญชีประเภทใดก่อน</summary>
-                    <p>เริ่มจากบัญชีผู้ดูแลระบบ บัญชีที่เข้าถึงข้อมูลสำคัญ บัญชีไม่มีเจ้าของ บัญชีคู่ค้าที่ใกล้หมดสัญญา และบัญชี service ที่มีสิทธิ์กว้าง โดยพิจารณาผลกระทบหากถูกใช้โดยมิชอบ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรเริ่มแก้บัญชีประเภทใดก่อน</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เริ่มจากบัญชีผู้ดูแลระบบ บัญชีที่เข้าถึงข้อมูลสำคัญ บัญชีไม่มีเจ้าของ บัญชีคู่ค้าที่ใกล้หมดสัญญา และบัญชี service ที่มีสิทธิ์กว้าง โดยพิจารณาผลกระทบหากถูกใช้โดยมิชอบ</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">เปิดใช้ MFA แล้วถือว่าจัดการ IAM ครบหรือไม่</summary>
-                    <p>ไม่ครบ MFA ช่วยพิสูจน์ตัวตน แต่ยังต้องกำหนดสิทธิ์ขั้นต่ำ ถอนสิทธิ์เมื่อหมดความจำเป็น ปกป้องบัญชี privileged และทบทวนว่าการเข้าถึงยังเหมาะกับหน้าที่หรือไม่</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">เปิดใช้ MFA แล้วถือว่าจัดการ IAM ครบหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่ครบ MFA ช่วยพิสูจน์ตัวตน แต่ยังต้องกำหนดสิทธิ์ขั้นต่ำ ถอนสิทธิ์เมื่อหมดความจำเป็น ปกป้องบัญชี privileged และทบทวนว่าการเข้าถึงยังเหมาะกับหน้าที่หรือไม่</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรทบทวนสิทธิ์บ่อยแค่ไหน</summary>
-                    <p>กำหนดรอบตามความเสี่ยงและเพิ่มการทบทวนเมื่อมีการย้ายทีม จบสัญญา เปลี่ยนเจ้าของระบบ หรือพบเหตุการณ์ผิดปกติ สิทธิ์ชั่วคราวควรมีวันหมดอายุชัดเจน</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรทบทวนสิทธิ์บ่อยแค่ไหน</summary>
+                    <p class="mt-3 leading-7 text-slate-700">กำหนดรอบตามความเสี่ยงและเพิ่มการทบทวนเมื่อมีการย้ายทีม จบสัญญา เปลี่ยนเจ้าของระบบ หรือพบเหตุการณ์ผิดปกติ สิทธิ์ชั่วคราวควรมีวันหมดอายุชัดเจน</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">จะเริ่ม IAM โดยยังไม่มีแพลตฟอร์มใหม่ได้หรือไม่</summary>
-                    <p>ได้ เริ่มจาก inventory และระบบที่มีอยู่ เลือก use case เสี่ยงสูง ทดลอง workflow ขอและถอนสิทธิ์ วัด baseline แล้วค่อยจัดลำดับการเชื่อมต่อหรือซื้อเครื่องมือจากช่องว่างที่พบ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">จะเริ่ม IAM โดยยังไม่มีแพลตฟอร์มใหม่ได้หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ได้ เริ่มจาก inventory และระบบที่มีอยู่ เลือก use case เสี่ยงสูง ทดลอง workflow ขอและถอนสิทธิ์ วัด baseline แล้วค่อยจัดลำดับการเชื่อมต่อหรือซื้อเครื่องมือจากช่องว่างที่พบ</p>
                   </details>
                 </div>
               </section>
@@ -366,19 +361,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -417,6 +406,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

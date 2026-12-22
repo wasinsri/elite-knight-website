@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -225,12 +225,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/iso-iec-42001-ai-management-system.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="iso-iec-42001-ai-management-system.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -244,8 +243,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/iso-iec-42001-ai-management-system.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="iso-iec-42001-ai-management-system.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -256,7 +255,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -265,14 +264,19 @@
                 <li><span aria-current="page">ISO/IEC 42001: A new standard for trustworthy enterprise AI</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">AI Governance</p>
-            <h1>ISO/IEC 42001: A new standard for trustworthy enterprise AI</h1>
-            <p class="ek-hero-lead">A management system standard for organizations that want to use AI safely, transparently, fairly, and accountably.</p>
-            <p class="ek-article-date">Published <time datetime="2026-05-28">28 May 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">AI Governance</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">ISO/IEC 42001: A new standard for trustworthy enterprise AI</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A management system standard for organizations that want to use AI safely, transparently, fairly, and accountably.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-05-28">28 May 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+42001+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>AI is rapidly changing how organizations work, from data analysis and customer service to risk detection and executive decision support. As AI enters more critical processes, organizations increasingly need to know whether it is safe, transparent, fair, and auditable.</p>
               <p>This is why ISO/IEC 42001 is becoming important in business.</p>
@@ -307,15 +311,9 @@
                 <li>Can the organization explain AI decisions to regulators, customers, or auditors?</li>
               </ul>
               <p>ISO/IEC 42001 helps organizations answer these questions through a management system rather than ad hoc controls. It addresses AI governance, risk management, impact assessment, lifecycle management, and oversight of relevant providers and third parties.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Is ISO/IEC 42001 only an IT responsibility?</strong></li>
-                  <li><strong>How do organizations benefit from ISO/IEC 42001?</strong></li>
-                  <li><strong>How do you get started with ISO/IEC 42001?</strong></li>
-                  <li><strong>What does ISO/IEC 42001 mean for Thai organizations?</strong></li>
-                  <li><strong>Conclusion</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ISO/IEC 42001: A new standard for trustworthy enterprise AI"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Is ISO/IEC 42001 only an IT responsibility?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do organizations benefit from ISO/IEC 42001?</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you get started with ISO/IEC 42001?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">What does ISO/IEC 42001 mean for Thai organizations?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Conclusion</div></foreignObject></svg>
               </figure>
               <h2 id="iso-iec-42001-is-not-solely-an-it-responsibility">Is ISO/IEC 42001 only an IT responsibility?</h2>
               <p>AI governance is often assumed to belong only to IT or data science teams. In reality, AI affects legal compliance, privacy, cybersecurity, ethics, risk management, customer experience, and organizational reputation.</p>
@@ -357,35 +355,32 @@
               <h2 id="conclusion">Conclusion</h2>
               <p>AI creates real organizational value when risk management and trust develop alongside innovation.</p>
               <p>For executives, the question may no longer be whether to use AI, as the answer increasingly points to yes. The more important question is:</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Build a Data &amp; AI roadmap that creates value with effective governance</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../data-ai-consulting.html">Explore Data &amp; AI Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Build a Data &amp; AI roadmap that creates value with effective governance</h2>
+                <a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">What Is ISO/IEC 42001?</summary>
-                    <p>ISO/IEC 42001 is an AI management system standard that helps organizations govern AI opportunities and risks systematically.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">What Is ISO/IEC 42001?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ISO/IEC 42001 is an AI management system standard that helps organizations govern AI opportunities and risks systematically.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Which Organizations Is ISO/IEC 42001 Suitable For?</summary>
-                    <p>It suits organizations using or expanding AI in important processes that need transparency, security, and auditability.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Which Organizations Is ISO/IEC 42001 Suitable For?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">It suits organizations using or expanding AI in important processes that need transparency, security, and auditability.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How Should an Organization Prepare for ISO/IEC 42001?</summary>
-                    <p>Start with an AI use case inventory, risk classification, policy, governance structure, and AI risk and impact assessment.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How Should an Organization Prepare for ISO/IEC 42001?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Start with an AI use case inventory, risk classification, policy, governance structure, and AI risk and impact assessment.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Does ISO/IEC 42001 have to run alongside ISO/IEC 27001?</summary>
-                    <p>It is not required, though the two fit well because they share a clause structure. An organization with an ISMS can reuse its risk assessment, internal audit, and management review processes, so the added burden is far smaller than building a second system. An organization with neither should decide whether its main exposure is data or AI decision-making, and start there.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Does ISO/IEC 42001 have to run alongside ISO/IEC 27001?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">It is not required, though the two fit well because they share a clause structure. An organization with an ISMS can reuse its risk assessment, internal audit, and management review processes, so the added burden is far smaller than building a second system. An organization with neither should decide whether its main exposure is data or AI decision-making, and start there.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How long does ISO/IEC 42001 certification take?</summary>
-                    <p>Organizations already running another management system typically need nine to fifteen months from start to certification audit. The longest stretches are completing the AI inventory and generating at least one full cycle of process evidence. Organizations with no management system should allow roughly six months more.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How long does ISO/IEC 42001 certification take?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Organizations already running another management system typically need nine to fifteen months from start to certification audit. The longest stretches are completing the AI inventory and generating at least one full cycle of process evidence. Organizations with no management system should allow roughly six months more.</p>
                   </details>
                 </div>
               </section>
@@ -398,19 +393,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+42001+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -449,6 +438,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

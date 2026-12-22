@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -207,12 +207,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/ai-pilot-scale-decision.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="ai-pilot-scale-decision.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -226,8 +225,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/ai-pilot-scale-decision.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="ai-pilot-scale-decision.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -238,7 +237,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -247,14 +246,19 @@
                 <li><span aria-current="page">AI Pilots: Decide When to Scale</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">AI Consulting</p>
-            <h1>AI Pilots: Decide When to Scale</h1>
-            <p class="ek-hero-lead">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
-            <p class="ek-article-date">Published <time datetime="2026-11-30">30 November 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">AI Consulting</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">AI Pilots: Decide When to Scale</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-11-30">30 November 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="Key takeaways">
                 <p>Key takeaways</p>
@@ -275,15 +279,9 @@
               </nav>
               <h2 id="agree-the-decision-before-the-experiment">Agree the decision before the experiment</h2>
               <p>AI pilots often end with an impressive demonstration but no clear answer about enterprise rollout. The team may never have agreed what it needed to prove. Define the decision, decision maker, and minimum evidence when framing the experiment. A knowledge assistant, for example, may need to show that employees find correct answers faster while retaining existing access restrictions, rather than merely answering prepared questions. This article offers a practical framework for executives and AI Consulting buyers in Thai enterprises. It distinguishes demonstration capability from operational readiness and gives the next investment decision explicit, verifiable conditions. The framework is a proposal to adapt to the use case, not a universal scoring standard.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Compare with the current way of working</strong></li>
-                  <li><strong>Assess quality alongside consequences</strong></li>
-                  <li><strong>Include operating costs and accountable owners</strong></li>
-                  <li><strong>Distinguish enthusiasm from sustained use</strong></li>
-                  <li><strong>Make an evidence-based scale, adapt, or stop decision</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="AI Pilots: Decide When to Scale"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Compare with the current way of working</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Assess quality alongside consequences</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Include operating costs and accountable owners</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Distinguish enthusiasm from sustained use</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Make an evidence-based scale, adapt, or stop decision</div></foreignObject></svg>
               </figure>
               <h2 id="compare-with-the-current-way-of-working">Compare with the current way of working</h2>
               <p>Choose representative tasks and establish how the current process performs. Compare like-for-like work and include time spent reviewing, correcting, and handing off the output. Measuring only AI generation time can conceal additional human effort. Include successful cases, errors, and situations where the system should decline to answer. Domain specialists should help define correctness. Avoid selecting only questions already familiar to the development team, and separate decision evaluation cases from examples used to tune the solution. If a reliable pre-pilot baseline is missing, explain that limitation and gather a further comparison period. Do not claim a percentage saving unsupported by comparable observations.</p>
@@ -299,35 +297,32 @@
               </aside>
               <h2 id="make-an-evidence-based-scale-adapt-or-stop-decision">Make an evidence-based scale, adapt, or stop decision</h2>
               <p>Prepare a decision record showing agreed criteria, observed results, limitations, and options. A scaling decision should name the next team, eligible work, and additional checks because the next user group may have different data and requirements. An adapt-and-retest decision needs a specific question to resolve and a review date. Stopping can also be a valuable outcome if the problem has a simpler solution or the benefit does not justify operational effort. When buying AI consulting, request evaluation criteria, test cases, documented results, decision options, and an operational handover plan. Record conditions, owners, and follow-up dates when approving the next step so the experiment leads to an actionable commitment.</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Define your AI pilot decision criteria</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../data-ai-consulting.html">AI Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Define your AI pilot decision criteria</h2>
+                <a href="../data-ai-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950">AI Consulting</a> <a href="../contact.html" class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">What score is needed to scale?</summary>
-                    <p>There is no universal score. Agree criteria before reviewing results, based on task consequences, acceptable quality, and required controls.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">What score is needed to scale?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">There is no universal score. Agree criteria before reviewing results, based on task consequences, acceptable quality, and required controls.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How does a demonstration differ from evaluation?</summary>
-                    <p>A demonstration shows a capability. Evaluation examines representative cases, failures, and limits to support a decision under intended operating conditions.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How does a demonstration differ from evaluation?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">A demonstration shows a capability. Evaluation examines representative cases, failures, and limits to support a decision under intended operating conditions.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Who should participate in the decision?</summary>
-                    <p>Include process and service owners, data and technology teams, and accountable risk specialists, with a clearly authorized decision maker.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Who should participate in the decision?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Include process and service owners, data and technology teams, and accountable risk specialists, with a clearly authorized decision maker.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Should a pilot stop without time savings?</summary>
-                    <p>Consider other agreed benefits such as quality or service access alongside cost. If evidence is incomplete, define the question and conditions for a further test.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Should a pilot stop without time savings?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Consider other agreed benefits such as quality or service access alongside cost. If evidence is incomplete, define the question and conditions for a further test.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Is evaluation still needed after scaling?</summary>
-                    <p>Continue monitoring according to risk and change. Users, data, and AI services can evolve, requiring an accountable review owner and conditions for temporary suspension.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Is evaluation still needed after scaling?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Continue monitoring according to risk and change. Users, data, and AI services can evolve, requiring an accountable review owner and conditions for temporary suspension.</p>
                   </details>
                 </div>
               </section>
@@ -340,19 +335,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -391,6 +380,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

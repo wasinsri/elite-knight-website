@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -245,7 +245,7 @@
   <body class="ek-site ek-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home">
           <img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
           <span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span>
@@ -257,7 +257,6 @@
           <a class="nav-link text-sm font-semibold" href="services.html">Services</a>
           <a class="nav-link text-sm font-semibold" href="insights.html">Insights</a>
           <a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -271,8 +270,8 @@
           <a class="nav-link font-semibold" href="services.html">Services</a>
           <a class="nav-link font-semibold" href="insights.html">Insights</a>
           <a class="nav-link font-semibold" href="contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -288,14 +287,11 @@
             <h1>AI, Data &amp; Digital<br>Transformation Consulting<br><em>for organizations in Thailand</em></h1>
             <p class="ek-hero-description">Elite Knight helps organizations shape Data, AI, cybersecurity, and digital transformation strategies that deliver measurable progress.</p>
             <div class="ek-actions">
-              <a class="ek-btn" href="contact.html">Talk to our team</a>
-              <a class="ek-btn ek-btn-secondary" href="#preview-services">View consulting services</a>
+              <a href="contact.html" class="ek-button"><span>Talk to our team</span><span aria-hidden="true">↗</span></a><a href="#preview-services" class="ek-secondary"><span>View consulting services</span><span aria-hidden="true">↗</span></a>
             </div>
-            <ul class="ek-hero-facts">
-              <li><strong>10+ years</strong> <span>of technology experience</span></li>
-              <li><strong>27 organizations</strong> <span>we have worked with</span></li>
-              <li><strong>16 standards</strong> <span>and frameworks we apply</span></li>
-            </ul>
+            <div class="ek-hero-note">
+              <span class="ek-note-rule"></span><span>Business understanding · Global standards · Disciplined delivery</span>
+            </div>
           </div>
           <figure class="ek-hero-figure">
             <picture>
@@ -305,22 +301,26 @@
           </figure>
         </div>
       </section>
-      <section class="ek-clients" aria-labelledby="clients-heading">
-        <div class="ek-wrap">
-          <div class="ek-clients-head">
-            <h2 id="clients-heading" class="ek-clients-label">Organizations we have worked with</h2>
-            <div class="ek-clients-nav">
-                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="Scroll left">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="Scroll right">›</button>
-              </div>
-          </div>
-          <ul class="ek-sectors-list" aria-label="Who we work with">
+      <section class="ek-sectors" aria-labelledby="sectors-heading">
+        <div class="ek-wrap ek-sectors-inner">
+          <p id="sectors-heading" class="ek-sectors-label">Who we work with</p>
+          <ul class="ek-sectors-list">
             <li>Government &amp; state enterprises</li>
             <li>Financial services &amp; insurance</li>
             <li>Education &amp; healthcare</li>
             <li>Retail &amp; services</li>
             <li>Manufacturing &amp; energy</li>
           </ul>
-          <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="Client list, scrollable">
+        </div>
+        <div class="ek-wrap">
+          <div class="ek-clients">
+            <div class="ek-clients-head">
+              <p class="ek-clients-label">Organizations we have worked with</p>
+              <div class="ek-clients-nav">
+                <button type="button" class="ek-clients-btn" data-clients-prev aria-label="Scroll left">‹</button><button type="button" class="ek-clients-btn" data-clients-next aria-label="Scroll right">›</button>
+              </div>
+            </div>
+            <ul class="ek-clients-track" data-clients-track tabindex="0" aria-label="Client list, scrollable">
               <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/nia.webp?v=20261219-logos-1" width="200" height="100" alt="National Intelligence Agency logo" loading="lazy" decoding="async"><span class="ek-client-name">National Intelligence Agency</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mof-ops.webp?v=20261219-logos-1" width="200" height="100" alt="Office of the Permanent Secretary, Ministry of Finance logo" loading="lazy" decoding="async"><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Finance</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/mot-ops.webp?v=20261219-logos-1" width="200" height="100" alt="Office of the Permanent Secretary, Ministry of Transport logo" loading="lazy" decoding="async"><span class="ek-client-name">Office of the Permanent Secretary, Ministry of Transport</span></li>
@@ -349,6 +349,23 @@
               <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/wma.webp?v=20261219-logos-1" width="200" height="100" alt="Wastewater Management Authority logo" loading="lazy" decoding="async"><span class="ek-client-name">Wastewater Management Authority</span></li>
               <li class="ek-client"><img class="ek-client-logo" src="../assets/img/clients/tpc.webp?v=20261219-logos-1" width="200" height="100" alt="Thailand Privilege Card Co., Ltd. logo" loading="lazy" decoding="async"><span class="ek-client-name">Thailand Privilege Card Co., Ltd.</span></li>
             </ul>
+          </div>
+        </div>
+      </section>
+      <section class="ek-proof" aria-label="Company experience">
+        <div class="ek-wrap ek-proof-grid">
+          <div>
+            <p class="ek-eyebrow">Built on experience</p>
+            <p class="ek-proof-title">10+ years in technology</p>
+          </div>
+          <div>
+            <p class="ek-eyebrow">Organizational understanding</p>
+            <p class="ek-proof-title">Public &amp; private sectors</p>
+          </div>
+          <div>
+            <p class="ek-eyebrow">Connected expertise</p>
+            <p class="ek-proof-title">Strategy through delivery</p>
+          </div>
         </div>
       </section>
       <section id="preview-services" class="ek-section">
@@ -474,21 +491,17 @@
       </section>
       <section class="ek-contact-band">
         <div class="ek-wrap">
-          <div class="ek-contact-band-inner">
-            <div>
-              <p class="ek-eyebrow">Next step</p>
-              <h2>Let’s start with your challenge</h2>
-              <p>Find an approach that fits your goals and your organization.</p>
-            </div>
-            <div class="ek-actions">
-              <a class="ek-btn" href="contact.html">Talk to our team</a>
-            </div>
+          <div>
+            <p class="ek-eyebrow">LET’S MOVE FORWARD</p>
+            <h2>Let’s start with your challenge</h2>
+            <p>Find an approach that fits your goals and your organization.</p>
           </div>
+          <a href="contact.html" class="ek-button"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -527,6 +540,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

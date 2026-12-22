@@ -37,12 +37,12 @@
   const insightFilterButtons = document.querySelectorAll("[data-insight-filter]");
   const insightGrid = document.querySelector("[data-insights-grid]");
   const insightResults = document.querySelector("[data-insight-results]");
-  const insightHeading = document.querySelector("[data-insight-heading]");
-  const insightFeatured = document.querySelector("[data-insight-featured]");
+  const insightSectionKicker = document.querySelector('section[aria-labelledby="article-list"] .section-kicker');
 
   function initializeInsights() {
     const showAllButton = document.querySelector("[data-insights-show-all]");
-    if (!insightGrid || !insightSearch || !insightResults || !showAllButton) return;
+    const overviewLink = document.querySelector("[data-insight-overview]");
+    if (!insightGrid || !insightSearch || !insightResults || !showAllButton || !overviewLink) return;
     // Cards are written newest first; each carries its categories in data-categories.
     const cards = [...insightGrid.querySelectorAll(".article-card")];
     const articles = cards.map((card) => {
@@ -52,13 +52,17 @@
         .join(" ").toLocaleLowerCase();
       return { card, text, categories: (card.dataset.categories || "").split(" ").filter(Boolean) };
     });
-    // The newest article is shown in the featured block above the grid, so the default
-    // view leaves it out of the grid and lists the next twelve.
-    const latestLimit = 12;
+    const latestLimit = 15;
     let showAllLatest = false;
-    const categoryNames = new Map([...insightFilterButtons].map((button) => [button.dataset.insightFilter, (button.textContent || "").trim()]));
+    const categoryPages = {
+      "data-ai": "data-ai-insights.html",
+      governance: "governance-insights.html",
+      cybersecurity: "cybersecurity-insights.html",
+      "digital-excellence": "digital-excellence-insights.html",
+      "management-pmo": "management-pmo-insights.html"
+    };
     let selectedCategory = new URLSearchParams(window.location.search).get("category") || "all";
-    if (selectedCategory !== "all" && !categoryNames.has(selectedCategory)) {
+    if (selectedCategory !== "all" && !Object.prototype.hasOwnProperty.call(categoryPages, selectedCategory)) {
       selectedCategory = "all";
     }
     const update = () => {
@@ -68,25 +72,28 @@
       articles.forEach(({ card, categories, text }, index) => {
         const matchesCategory = selectedCategory === "all" || categories.includes(selectedCategory);
         const matchesSearch = !term || text.includes(term);
-        const inLatest = index > 0 && (showAllLatest || index <= latestLimit);
-        const visible = matchesCategory && matchesSearch && (!isLatestView || inLatest);
+        const visible = matchesCategory && matchesSearch && (!isLatestView || showAllLatest || index < latestLimit);
         if (card.hidden === visible) card.hidden = !visible;
         if (visible) count += 1;
       });
-      if (insightFeatured) insightFeatured.hidden = !isLatestView;
-      if (insightHeading) {
-        if (!isLatestView) insightHeading.textContent = term ? say("ผลการค้นหา", "Search results") : categoryNames.get(selectedCategory);
-        else insightHeading.textContent = showAllLatest ? say("บทความทั้งหมด", "All articles") : say("บทความล่าสุด", "Latest articles");
+      if (insightSectionKicker) {
+        insightSectionKicker.textContent = isLatestView && !showAllLatest
+          ? say("บทความล่าสุด 15 เรื่อง", "Latest 15 Articles")
+          : say("บทความทั้งหมด", "All Articles");
       }
-      const shown = isLatestView ? count + 1 : count;
-      insightResults.textContent = isLatestView
-        ? say(`แสดง ${shown} จาก ${cards.length} บทความ`, `Showing ${shown} of ${cards.length} articles`)
-        : say(`พบ ${shown} บทความ`, `${shown} article${shown === 1 ? "" : "s"} found`);
-      showAllButton.hidden = !isLatestView || showAllLatest || cards.length <= latestLimit + 1;
+      insightResults.textContent = isEnglish ? `${count} article${count === 1 ? "" : "s"} found` : `พบบทความ ${count} รายการ`;
+      showAllButton.hidden = !isLatestView || showAllLatest || cards.length <= latestLimit;
+      showAllButton.textContent = say("ดูบทความทั้งหมด", "View all articles");
       insightFilterButtons.forEach((button) => {
         const active = button.dataset.insightFilter === selectedCategory;
         button.setAttribute("aria-pressed", String(active));
       });
+      const categoryPage = categoryPages[selectedCategory];
+      overviewLink.hidden = !categoryPage;
+      if (categoryPage) {
+        overviewLink.href = categoryPage;
+        overviewLink.textContent = say("ดูภาพรวมหมวด →", "View category overview →");
+      }
     };
     insightSearch.addEventListener("input", update);
     showAllButton.addEventListener("click", () => {
@@ -107,21 +114,6 @@
       });
     });
     update();
-  }
-
-  /* Category overviews list the nine newest articles first; the button shows the rest. */
-  function initializeCategoryList() {
-    const button = document.querySelector("[data-category-show-all]");
-    const cards = [...document.querySelectorAll("[data-category-articles] .article-card")];
-    const firstView = 9;
-    if (!button || cards.length <= firstView) return;
-    cards.slice(firstView).forEach((card) => { card.hidden = true; });
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      cards.forEach((card) => { card.hidden = false; });
-      button.hidden = true;
-      cards[firstView].querySelector(".article-title-link")?.focus();
-    });
   }
 
   if (mobileMenuButton && mobileMenu) {
@@ -221,7 +213,6 @@
   }
 
   initializeInsights();
-  initializeCategoryList();
 
   /* Conversion tracking. A loaded tag may outlive the visitor’s consent. */
   function ekTrack(name, params) {
@@ -445,13 +436,12 @@
   /* Mobile call button. Shown below 768px (CSS) and hidden while the cookie
      banner is open so the two never overlap. Clicks are tracked by the tel: handler above. */
   (() => {
-    // The contact page already shows the number, and the button would cover the form.
-    if (document.querySelector(".ek-call-fab") || contactForm) return;
+    if (document.querySelector(".ek-call-fab")) return;
     const fab = document.createElement("a");
     fab.className = "ek-call-fab";
     fab.href = "tel:+66636641555";
     fab.setAttribute("aria-label", say("โทรหา Elite Knight ที่ 063-664-1555", "Call Elite Knight on 063-664-1555"));
-    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>' + say("โทรหาเรา", "Call us") + "</span>";
     document.body.appendChild(fab);
     const sync = () => { fab.hidden = Boolean(cookieBanner && !cookieBanner.hidden); };
     sync();

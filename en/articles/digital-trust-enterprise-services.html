@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -257,12 +257,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-trust-enterprise-services.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="digital-trust-enterprise-services.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -276,8 +275,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/digital-trust-enterprise-services.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="digital-trust-enterprise-services.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -288,7 +287,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -297,14 +296,19 @@
                 <li><span aria-current="page">What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Digital Trust</p>
-            <h1>What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust</h1>
-            <p class="ek-hero-lead">Turn trust from a promise into a capability that can be measured, designed, and governed.</p>
-            <p class="ek-article-date">Published <time datetime="2026-09-20">20 September 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Digital Trust</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">Turn trust from a promise into a capability that can be measured, designed, and governed.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-09-20">20 September 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=What%20Is%20Digital%20Trust%3F%20Five%20Pillars%20of%20Trusted%20Enterprise%20Services&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>As services, payments, and data move online, customers judge more than features. They judge whether data is cared for, services are available, and the organization will communicate and take responsibility when something goes wrong. That is the core of digital trust.</p>
               <aside class="ek-takeaways" aria-label="Key takeaways">
@@ -329,15 +333,9 @@
               </nav>
               <h2 id="what-is-digital-trust">What is digital trust?</h2>
               <p>Digital trust is the confidence customers, employees, partners, and regulators have that an organization uses technology and data safely, reliably, transparently, and responsibly. It is not a project for security or compliance alone; it is a property of the service and operating model.</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Which five pillars make up digital trust?</strong></li>
-                  <li><strong>Where should design start? With the customer journey, not a control checklist</strong></li>
-                  <li><strong>Which measures connect trust to business outcomes?</strong></li>
-                  <li><strong>How do you start in the first 90 days?</strong></li>
-                  <li><strong>A Thai scenario: when tighter security costs you customers</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="What Is Digital Trust? Five Pillars of Enterprise Services Customers Trust"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Which five pillars make up digital trust?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Where should design start? With the customer journey, not a control checklist</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Which measures connect trust to business outcomes?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">How do you start in the first 90 days?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">A Thai scenario: when tighter security costs you customers</div></foreignObject></svg>
               </figure>
               <h2 id="five-pillars-to-design-together">Which five pillars make up digital trust?</h2>
               <h3 id="pillar-security">Pillar 1: Security</h3>
@@ -473,35 +471,32 @@
                   </tbody>
                 </table>
               </div>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Strengthen enterprise Cybersecurity and Digital Trust</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../cybersecurity-consulting.html">Explore Cybersecurity Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Strengthen enterprise Cybersecurity and Digital Trust</h2>
+                <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">Explore Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">How does digital trust differ from cybersecurity?</summary>
-                    <p>Cybersecurity is a protection foundation. Digital trust additionally covers privacy, continuity, transparency, user experience, and accountability.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How does digital trust differ from cybersecurity?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Cybersecurity is a protection foundation. Digital trust additionally covers privacy, continuity, transparency, user experience, and accountability.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Who should own digital trust?</summary>
-                    <p>The executive service owner should be accountable for outcomes, working with business, technology, security, privacy, risk, and customer-experience teams.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Who should own digital trust?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">The executive service owner should be accountable for outcomes, working with business, technology, security, privacy, risk, and customer-experience teams.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How is digital trust measured in numbers?</summary>
-                    <p>Measure behaviour and response time, not satisfaction surveys alone. Workable metrics are critical journey completion rate, time to fulfil a data subject request, actual service recovery time, and the share of critical services with every pillar owned.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How is digital trust measured in numbers?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Measure behaviour and response time, not satisfaction surveys alone. Workable metrics are critical journey completion rate, time to fulfil a data subject request, actual service recovery time, and the share of critical services with every pillar owned.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Where should a mid-sized organization start?</summary>
-                    <p>Pick the single journey that drives revenue or draws the most complaints, then map its data, stakeholders, and trust-loss points within three weeks. One journey delivers faster than writing an organization-wide trust framework first.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Where should a mid-sized organization start?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Pick the single journey that drives revenue or draws the most complaints, then map its data, stakeholders, and trust-loss points within three weeks. One journey delivers faster than writing an organization-wide trust framework first.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Is ISO/IEC 27001 a prerequisite?</summary>
-                    <p>Certification is not a prerequisite, though the standard's structure is a useful way to organise controls and evidence. Many organizations close gaps on critical journeys first, then decide on certification once the management system is demonstrably working.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Is ISO/IEC 27001 a prerequisite?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Certification is not a prerequisite, though the standard's structure is a useful way to organise controls and evidence. Many organizations close gaps on critical journeys first, then decide on certification once the management system is demonstrably working.</p>
                   </details>
                 </div>
               </section>
@@ -514,19 +509,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=What%20Is%20Digital%20Trust%3F%20Five%20Pillars%20of%20Trusted%20Enterprise%20Services&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -565,6 +554,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

@@ -123,7 +123,7 @@ def check_no_cdn() -> None:
 COMPONENT_PREFIXES = (
     "article-", "accordion-", "brand-", "footer-", "nav-", "share-",
     "cookie-", "lang-", "map-", "mint-", "page-", "section-", "skip-", "social-",
-    "glass-", "table-wrap", "active", "sr-only",
+    "soft-", "data-mesh", "glass-", "table-wrap", "active", "sr-only",
 )
 
 
@@ -339,7 +339,8 @@ def check_article_layout() -> None:
         page for page in PAGES
         if page.startswith(("articles/", "en/articles/"))
     ]
-    required_outer_classes = {"mx-auto", "max-w-4xl", "px-5", "py-16", "md:px-8"}
+    required_outer_classes = {"mx-auto", "max-w-4xl", "px-5", "py-16", "lg:px-8"}
+    required_share_classes = {"mb-10", "flex", "flex-wrap", "gap-3"}
 
     for page in article_pages:
         src = SOURCES[page]
@@ -411,10 +412,18 @@ def check_article_layout() -> None:
         if share_count != 3:
             err(page, f"expected exactly 3 article share buttons, found {share_count}")
         if 'class="share-button"' in hero:
-            err(page, "article share buttons must be in the ek-share row, not the hero")
+            err(page, "article share buttons must be below the hero")
 
-        if not re.search(r'</div>\s*<div class="ek-share" role="group" aria-label="[^"]+">\s*<p>[^<]+</p>(?:\s*<a class="share-button"[^>]*>[^<]+</a>){3}\s*</div>\s*</div>\s*<aside class="ek-article-sidebar"', after_hero):
-            err(page, "the share row (ek-share) closes ek-article-main, after article-prose")
+        share_wrapper = re.search(
+            r'<div\b[^>]*class="([^"]*)"[^>]*>\s*<a\b[^>]*class="share-button"',
+            after_hero,
+            re.S | re.I,
+        )
+        share_classes = set(share_wrapper.group(1).split()) if share_wrapper else set()
+        if not required_share_classes.issubset(share_classes):
+            err(page, "share buttons must use the standard mb-10 flex-wrap wrapper")
+        if prose_matches and share_wrapper and share_wrapper.start() > prose_matches[0].start():
+            err(page, "share buttons must appear before article-prose")
 
         language = "en" if page.startswith("en/") else "th"
         if src.count('class="ek-takeaways"') != 1:
@@ -631,8 +640,8 @@ def check_article_page(page: str, language: str) -> None:
         panel = re.search(r'<nav\b[^>]*class="' + css_class + r'"[^>]*>(.*?)</nav>', source, re.S)
         if not panel or not re.search(r'<' + list_tag + r'\b', panel.group(1)) or '<li' not in panel.group(1):
             err(page, f'{css_class} must use the template {list_tag}/li structure')
-    if 'class="ek-diagram-card"' not in source or 'class="ek-flow"' not in source:
-        err(page, 'article must include a step diagram (.ek-diagram-card with an ol.ek-flow list)')
+    if 'class="ek-diagram-card"' not in source or '<svg' not in source:
+        err(page, 'article must include an inline SVG visual diagram (.ek-diagram-card)')
     if 'class="ek-callout"' not in source:
         err(page, 'article must include an executive callout box (.ek-callout)')
     takeaways = re.search(r'<aside class="ek-takeaways".*?</aside>', source, re.S)
@@ -641,12 +650,12 @@ def check_article_page(page: str, language: str) -> None:
     if 'class="ek-breadcrumb"' not in source:
         err(page, 'article hero must include the template breadcrumb')
     for detail in re.findall(r'<details\b.*?</details>', source, re.S):
-        if not re.match(r'<details>\s*<summary class="ek-summary">', detail):
+        if not re.search(r'<details\b[^>]*class="[^"]*\bp-5\b', detail) or not re.search(r'<summary\b[^>]*class="[^"]*cursor-pointer', detail):
             err(page, 'FAQ items must retain the template card and summary styling')
     cta = re.search(r'<section\b[^>]*class="[^"]*article-cta[^\"]*"[^>]*>(.*?)</section>', source, re.S)
     if cta:
         links = re.findall(r'<a\b([^>]*)>', cta.group(1))
-        if len(links) != 2 or any('ek-btn' not in attrs for attrs in links):
+        if len(links) != 2 or any('inline-flex' not in attrs for attrs in links):
             err(page, 'article CTA must contain two styled template buttons')
 
     visible_questions = [strip_tags(value) for value in visible_tag_values(source, "summary", language)]
@@ -727,8 +736,13 @@ def check_card_reading_buttons() -> None:
             if article not in SOURCES:
                 err(page, f"missing article {article}")
                 continue
-            if "share-button" in card:
-                err(page, f"cards carry one reading button only; sharing belongs on the article page ({target})")
+            shares = [urlparse(html.unescape(a.get("href", ""))) for a, _ in links
+                      if "share-button" in a.get("class", "").split()]
+            networks = {"www.linkedin.com": "url", "www.facebook.com": "u", "x.com": "url"}
+            if len(shares) != 3 or {u.netloc for u in shares} != set(networks):
+                err(page, f"expected LinkedIn, Facebook and X links for {target}")
+            elif any(parse_qs(u.query).get(networks[u.netloc]) != [public_url(article)] for u in shares):
+                err(page, f"incorrect localized share link for {target}")
             if card.count('class="article-card-actions"') != 1:
                 err(page, f"missing shared actions row for {target}")
             image = re.search(r"<img\b[^>]*>", card)
@@ -751,7 +765,7 @@ def check_card_reading_buttons() -> None:
             if re.sub(r'\s+', '', label) != expected_label:
                 err(page, f'article card {number}: reading label must be อ่านบทความ / Read article')
             classes = attrs.get('class', '').split()
-            if not label or 'hidden' in attrs or 'hidden' in classes or classes != ['ek-btn', 'ek-btn-secondary']:
+            if not label or 'hidden' in attrs or 'hidden' in classes or 'inline-flex' not in classes:
                 err(page, f'article card {number}: reading link needs visible standard button styling for {target}')
             expected_prefix = 'articles/'
             if not target or not target.startswith(expected_prefix):
@@ -1067,22 +1081,21 @@ SKIP_LINK = {
     "en": '<a class="skip-link" href="#main-content">Skip to main content</a>',
 }
 EMPTY_VALUE_ALLOWED = {"alt", "value"}
+H1_CLASS = {
+    "article": "text-4xl font-bold tracking-tight md:text-6xl",
+    "category": "mt-4 text-4xl font-bold md:text-6xl",
+    "service": "max-w-5xl text-4xl font-bold tracking-tight md:text-6xl",
+    "hub": "max-w-4xl text-4xl font-bold tracking-tight md:text-6xl",
+    "404": "mt-4 max-w-3xl text-4xl font-bold ek-text-ink md:text-6xl",
+    "home": None,
+}
 PRIORITY_IMAGE_REQUIRED = {"home", "service", "services"}
-PRIORITY_IMAGE_PAGES = {"about.html", "en/about.html"}
 CONTACT_LABEL = {"th": "ปรึกษาทีมงาน", "en": "Talk to our team"}
-RETIRED_CLASSES = {"ek-button", "ek-secondary", "section-kicker", "ek-hero-kicker", "ek-hero-secondary", "soft-grid", "data-mesh", "text-slate-300"}
 MAX_ARTICLE_LINE = 1500
 ARTICLE_LABELS = {
     "th": {"toc": "สารบัญบทความ", "takeaways": "สรุปสาระสำคัญ", "callout": "ประเด็นสำคัญสำหรับผู้บริหาร", "published": "เผยแพร่", "updated": "ปรับปรุง"},
     "en": {"toc": "On this page", "takeaways": "Key takeaways", "callout": "Key point for executives", "published": "Published", "updated": "Updated"},
 }
-CARD_SHAPE = re.compile(
-    r'<article class="article-card"(?: data-categories="[^"]+")?>\s*'
-    r'<img src="[^"]+" width="900" height="506" alt="[^"]+" (?:loading="lazy"|loading="eager" fetchpriority="high") decoding="async" srcset="[^"]+" sizes="[^"]+">\s*'
-    r'<div class="p-6">\s*<p class="article-meta">[^<]+</p>\s*'
-    r'<h3><a class="article-title-link" href="[^"]+">[^<]+</a></h3>\s*'
-    r'<p class="article-card-summary">[^<]+</p>\s*'
-    r'<div class="article-card-actions">\s*<a class="ek-btn ek-btn-secondary" href="[^"]+">[^<]+</a>\s*</div>\s*</div>\s*</article>')
 ARTICLE_KEYS = [
     "@type", "@id", "mainEntityOfPage", "headline", "description", "image", "datePublished", "dateModified",
     "author", "publisher", "articleSection", "inLanguage", "wordCount", "about", "mentions",
@@ -1314,14 +1327,14 @@ def check_code_standards() -> None:
             err(page, "skip link must match the standard markup")
         if normalized_footer(src) != reference_footer[language]:
             err(page, f"footer differs from the standard footer in {'en/index.html' if language == 'en' else 'index.html'}")
-        if parsed.h1_class:
-            err(page, "write <h1> without classes; .page-hero, .ek-hero and the 404 section style it")
+        if kind in H1_CLASS and H1_CLASS[kind] is not None and parsed.h1_class != H1_CLASS[kind]:
+            err(page, f'<h1> class for {kind} pages must be "{H1_CLASS[kind]}"')
 
         # the one image that may load with high priority
         priority = [img for img in parsed.images if img.get("fetchpriority") == "high"]
         if len(priority) > 1:
             err(page, "only one image per page may use fetchpriority=\"high\"")
-        if (kind in PRIORITY_IMAGE_REQUIRED or page in PRIORITY_IMAGE_PAGES or page.endswith("/insights.html") or page == "insights.html") and len(priority) != 1:
+        if kind in PRIORITY_IMAGE_REQUIRED and len(priority) != 1:
             err(page, "the hero image must use loading=\"eager\" fetchpriority=\"high\"")
         for img in parsed.images:
             if img.get("decoding") != "async":
@@ -1392,7 +1405,7 @@ def check_code_standards() -> None:
 
 
 def check_page_components() -> None:
-    """One button, eyebrow, card, contact label and article block across the site (22 Dec 2026)."""
+    """One contact label, one header and one set of article labels across the site (22 Dec 2026)."""
     root = re.search(r":root \{(.*?)\}", CSS, re.S)
     tokens = set(re.findall(r"(--ek-[\w-]+)\s*:", root.group(1) if root else "")) | {"--ek-ring"}
     for page, src in [("assets/site.css", CSS), *SOURCES.items()]:
@@ -1401,32 +1414,18 @@ def check_page_components() -> None:
     header_reference = {}
     for page, src in SOURCES.items():
         language = "en" if page.startswith("en/") else "th"
-        kind = page_type(page)
         main = src[src.find("<main"):src.find("</main>")]
-        used = {token for value in re.findall(r'class="([^"]*)"', main) for token in value.split()}
-        for name in sorted(used & RETIRED_CLASSES):
-            err(page, f'class "{name}" is retired; use the page components (ek-btn, ek-eyebrow, ek-section, ek-article-date)')
-        for tag, value in re.findall(r'<(a|button)\b[^>]*class="([^"]*\bek-btn\b[^"]*)"', main):
-            if value not in ("ek-btn", "ek-btn ek-btn-secondary"):
-                err(page, f'buttons are "ek-btn" or "ek-btn ek-btn-secondary" with no other class: {value}')
-        for href, label in re.findall(r'<a\b[^>]*href="([^"]*contact\.html)"[^>]*>(.*?)</a>', main, re.S):
+        for label in re.findall(r'<a\b[^>]*href="[^"]*contact\.html"[^>]*>(.*?)</a>', main, re.S):
             if re.sub(r"[↗\s]+", " ", html.unescape(re.sub(r"<[^>]+>", "", label))).strip() != CONTACT_LABEL[language]:
                 err(page, f"links to the contact page are labelled {CONTACT_LABEL[language]!r}")
         header = src[src.find("<header class=\"glass-nav"):src.find("</header>")]
-        if header.count(f">{CONTACT_LABEL[language]}</a>") != 2:
-            err(page, f"the desktop and mobile menus each need the {CONTACT_LABEL[language]!r} button")
+        if header.count(f">{CONTACT_LABEL[language]}</a>") != 1:
+            err(page, f"the mobile menu needs the {CONTACT_LABEL[language]!r} button")
         shape = re.sub(r'(?:href|src)="[^"]*"| aria-current="page"| active(?=[ "])|lang-(?:in)?active|\s+', "", header)
         reference = header_reference.setdefault(language, shape)
         if shape != reference:
             err(page, "header differs from the standard header")
-        cards = re.findall(r'<article class="article-card".*?</article>', main, re.S)
-        for number, card in enumerate(cards, 1):
-            if not CARD_SHAPE.fullmatch(card):
-                err(page, f"article card {number} differs from the standard card markup; copy an existing card")
-        needs_band = kind in {"home", "service", "services", "category"} or Path(page).name in {"about.html", "insights.html"}
-        if main.count('<section class="ek-contact-band">') != int(needs_band):
-            err(page, "contact band: exactly one on home, about, services, service, Insights and category pages, none elsewhere")
-        if kind != "article":
+        if page_type(page) != "article":
             continue
         words = ARTICLE_LABELS[language]
         for name in re.findall(r'\sid="([^A-Za-z"][^"]*)"', main):
@@ -1437,20 +1436,20 @@ def check_page_components() -> None:
             err(page, f'the contents list needs aria-label {words["toc"]!r}')
         if 'og:image:width" content="1200"' not in src or 'og:image:height" content="630"' not in src:
             err(page, "the article share image (og:image, twitter:image, JSON-LD image) is 1200x630")
-        if any(len(line) > MAX_ARTICLE_LINE for line in main.split("\n")):
+        if any(len(line) > MAX_ARTICLE_LINE for line in re.sub(r"<svg\b.*?</svg>", "", main, flags=re.S).split("\n")):
             err(page, f"a line in <main> is over {MAX_ARTICLE_LINE} characters; write one block element per line")
         date = r"\d{1,2} \S+ \d{4}"
-        if not re.search(rf'<p class="ek-article-date">{words["published"]} <time datetime="[\d-]+">{date}</time>(?: · {words["updated"]} {date})?</p>', main):
-            err(page, f'article date line must read "{words["published"]} <day month year>"')
+        if not re.search(rf'<p class="mt-5 text-sm font-bold ek-hero-kicker">{words["published"]} <time datetime="[\d-]+">{date}</time>(?: · {words["updated"]} {date})?</p>', main):
+            err(page, f'article date line must read "{words["published"]} <day month year>" with class "mt-5 text-sm font-bold ek-hero-kicker"')
         if f'<aside class="ek-takeaways" aria-label="{words["takeaways"]}">' not in main or f'<p>{words["takeaways"]}</p>' not in main:
             err(page, f'the summary panel is titled {words["takeaways"]!r}')
         if not re.search(rf'<aside class="ek-callout" aria-label="{words["callout"]}">\s*<div class="ek-callout-title">{words["callout"]}</div>\s*<div class="ek-callout-body">', main):
             err(page, f'the executive callout is titled {words["callout"]!r} and uses ek-callout-title / ek-callout-body')
-        if len(re.findall(r'<ol class="ek-flow">(?:\s*<li><strong>[^<]+</strong>(?: <span>[^<]+</span>)?</li>){3,5}\s*</ol>', main)) != 1:
-            err(page, "the step diagram is one ol.ek-flow with three to five steps, not an SVG")
-        cta = re.search(r'<section class="article-cta" aria-labelledby="article-cta-heading">.*?</section>', main, re.S)
-        if not cta or not re.search(r'<div class="ek-actions">\s*<a class="ek-btn" href="\.\./contact\.html">[^<]+</a>\s*<a class="ek-btn ek-btn-secondary" href="[^"]+">[^<]+</a>\s*</div>', cta[0]):
-            err(page, "article CTA: contact button first (primary), then the service link (secondary)")
+        if len(re.findall(r'<figure class="ek-diagram-card" tabindex="0" aria-label="[^"]+">\s*<figcaption class="ek-diagram-caption">[^<]+</figcaption>\s*<svg\b', main)) != 1:
+            err(page, 'one step diagram: figure.ek-diagram-card with tabindex="0" and an aria-label equal to the caption, figcaption.ek-diagram-caption, then the SVG')
+        cta = re.search(r'<section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">.*?</section>', main, re.S)
+        if not cta or not re.fullmatch(r'<section[^>]*>\s*<h2[^>]*>[^<]+</h2>\s*(?:<p class="mt-4 ek-text-on-dark">[^<]+</p>\s*)?<a\b[^>]*>[^<]+</a>\s*<a\b[^>]*href="\.\./contact\.html"[^>]*>[^<]+</a>\s*</section>', cta[0]):
+            err(page, "article CTA: heading, optional ek-text-on-dark paragraph, service link, then the contact link")
         for wrapper in re.findall(r'<div class="table-wrap"[^>]*>', main):
             if not re.search(r' tabindex="0" role="region" aria-label="[^"]+"', wrapper):
                 err(page, 'table-wrap needs tabindex="0" role="region" and an aria-label equal to the caption')

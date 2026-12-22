@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -279,12 +279,11 @@
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link active text-sm font-semibold" href="services.html" aria-current="page">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="services.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/services.html" hreflang="en" lang="en">EN</a>
@@ -298,8 +297,8 @@
           <a class="nav-link active font-semibold" href="services.html" aria-current="page">บริการ</a>
           <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="services.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/services.html" hreflang="en" lang="en">EN</a>
@@ -309,15 +308,15 @@
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="ek-wrap">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="ek-hero-grid">
             <div class="self-start">
-              <p class="ek-eyebrow">บริการ</p>
-              <h1>บริการที่ปรึกษา AI, Data, Cybersecurity และ Digital Transformation สำหรับองค์กรไทย</h1>
-              <p class="ek-hero-lead">ทีมที่ปรึกษาที่ช่วยองค์กรไทยตั้งแต่วางกลยุทธ์ จัดลำดับสิ่งที่ควรทำ ไปจนถึงกำกับให้เกิดผลจริง ครอบคลุม 5 ด้านที่เชื่อมถึงกัน</p>
-              <div class="ek-actions">
-                <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
-                <a class="ek-btn ek-btn-secondary" href="#services-heading">ดูบริการทั้ง 5 ด้าน</a>
+              <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">บริการ</p>
+              <h1 class="max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">บริการที่ปรึกษา AI, Data, Cybersecurity และ Digital Transformation สำหรับองค์กรไทย</h1>
+              <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">ทีมที่ปรึกษาที่ช่วยองค์กรไทยตั้งแต่วางกลยุทธ์ จัดลำดับสิ่งที่ควรทำ ไปจนถึงกำกับให้เกิดผลจริง ครอบคลุม 5 ด้านที่เชื่อมถึงกัน</p>
+              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a class="rounded ek-btn px-6 py-3 text-center font-bold" href="contact.html">ปรึกษาทีมงาน</a>
+                <a class="rounded border ek-hero-secondary px-6 py-3 text-center font-bold" href="#services-heading">ดูบริการทั้ง 5 ด้าน</a>
               </div>
             </div>
             <figure class="ek-hero-figure">
@@ -329,16 +328,25 @@
           </div>
         </div>
       </section>
-      <section class="ek-section" aria-labelledby="services-heading">
-        <div class="ek-wrap">
+      <section class="bg-white py-20" aria-labelledby="services-heading">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="mb-10 max-w-3xl">
-            <p class="ek-eyebrow">บริการทั้งหมด</p>
-            <h2 id="services-heading">เลือกด้านที่ตรงกับโจทย์ แล้วเปิดดูบริการย่อย</h2>
+            <p class="section-kicker">บริการทั้งหมด</p>
+            <h2 id="services-heading" class="mt-4 text-3xl font-bold ek-text-ink">เลือกด้านที่ตรงกับโจทย์ หรือเปิดดูบริการย่อยด้านล่าง</h2>
           </div>
+          <nav class="ek-service-jump" aria-label="หน้าบริการแต่ละด้าน">
+            <ul>
+              <li><a class="ek-jump-card" href="data-ai-consulting.html"><span class="ek-jump-num">01</span><span class="ek-jump-name">Data &amp; AI</span><span class="ek-jump-desc">เปลี่ยนข้อมูลให้เป็นการตัดสินใจ</span><span class="ek-jump-link"><span>ดูหน้าบริการ</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="cybersecurity-consulting.html"><span class="ek-jump-num">02</span><span class="ek-jump-name">Cybersecurity &amp; Digital Trust</span><span class="ek-jump-desc">สร้างความเชื่อมั่นให้ธุรกิจดิจิทัล</span><span class="ek-jump-link"><span>ดูหน้าบริการ</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="digital-transformation-consulting.html"><span class="ek-jump-num">03</span><span class="ek-jump-name">Digital Transformation</span><span class="ek-jump-desc">เชื่อมแผนดิจิทัลกับการลงมือทำ</span><span class="ek-jump-link"><span>ดูหน้าบริการ</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="management-consulting.html"><span class="ek-jump-num">04</span><span class="ek-jump-name">Management Consulting</span><span class="ek-jump-desc">ออกแบบองค์กรให้พร้อมเติบโต</span><span class="ek-jump-link"><span>ดูหน้าบริการ</span> <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="ek-jump-card" href="strategic-pmo-consulting.html"><span class="ek-jump-num">05</span><span class="ek-jump-name">Strategic PMO</span><span class="ek-jump-desc">ทำให้โครงการขับเคลื่อนกลยุทธ์</span><span class="ek-jump-link"><span>ดูหน้าบริการ</span> <span aria-hidden="true">↗</span></span></a></li>
+            </ul>
+          </nav>
           <div class="space-y-5 ek-service-list">
             <article class="mint-card rounded">
-              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-1"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><span class="block text-sm font-medium text-teal-700">01</span><span class="mt-2 block ek-accordion-title font-medium ek-text-ink">Data &amp; AI</span><span class="mt-2 block text-sm leading-6 ek-text-muted ek-accordion-desc">บริการด้านข้อมูล ปัญญาประดิษฐ์ และการใช้ข้อมูลเพื่อสร้างมูลค่าทางธุรกิจ</span></span><span class="accordion-chevron ek-accordion-title text-teal-700" aria-hidden="true">⌄</span></button></h3>
-              <div id="service-panel-1" class="accordion-panel border-t border-slate-200 p-6" hidden>
+              <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="true" aria-controls="service-panel-1"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><span class="block text-sm font-medium text-teal-700">01</span><span class="mt-2 block ek-accordion-title font-medium ek-text-ink">Data &amp; AI</span><span class="mt-2 block text-sm leading-6 ek-text-muted ek-accordion-desc">บริการด้านข้อมูล ปัญญาประดิษฐ์ และการใช้ข้อมูลเพื่อสร้างมูลค่าทางธุรกิจ</span></span><span class="accordion-chevron ek-accordion-title text-teal-700" aria-hidden="true">⌄</span></button></h3>
+              <div id="service-panel-1" class="accordion-panel border-t border-slate-200 p-6">
                 <ul class="grid gap-4 md:grid-cols-2">
                   <li><strong>Data Strategy &amp; Data Roadmap</strong>
                     <p>วางกลยุทธ์ข้อมูล แผนพัฒนาระบบข้อมูล และลำดับความสำคัญของ use cases</p>
@@ -371,8 +379,10 @@
                     <p>วางกรอบการใช้ AI อย่างปลอดภัย โปร่งใส ตรวจสอบได้ และสอดคล้องกับกฎหมาย/นโยบายองค์กร</p>
                   </li>
                 </ul>
+                <div class="mt-6">
+                  <a class="inline-flex rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="data-ai-consulting.html">ดูรายละเอียดบริการ ที่ปรึกษา Data &amp; AI</a>
+                </div>
               </div>
-              <p class="ek-service-more"><a class="ek-text-link" href="data-ai-consulting.html"><span>ดูรายละเอียดบริการ Data &amp; AI</span><span aria-hidden="true">↗</span></a></p>
             </article>
             <article class="mint-card rounded">
               <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-2"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 5 6v5.5c0 4 3 7.7 7 9.5 4-1.8 7-5.5 7-9.5V6l-7-3Z"/><path d="m9.2 11.8 2 2 3.6-3.6"/></svg></span><span><span class="block text-sm font-medium text-teal-700">02</span><span class="mt-2 block ek-accordion-title font-medium ek-text-ink">Cybersecurity &amp; Digital Trust</span><span class="mt-2 block text-sm leading-6 ek-text-muted ek-accordion-desc">บริการด้านความมั่นคงปลอดภัยไซเบอร์ ความน่าเชื่อถือดิจิทัล และการบริหารความเสี่ยงเทคโนโลยี</span></span><span class="accordion-chevron ek-accordion-title text-teal-700" aria-hidden="true">⌄</span></button></h3>
@@ -409,8 +419,10 @@
                     <p>ประเมินความเสี่ยงคู่ค้า vendor, outsourcing, technology partners และ ecosystem security</p>
                   </li>
                 </ul>
+                <div class="mt-6">
+                  <a class="inline-flex rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="cybersecurity-consulting.html">ดูรายละเอียดบริการ ที่ปรึกษา Cybersecurity</a>
+                </div>
               </div>
-              <p class="ek-service-more"><a class="ek-text-link" href="cybersecurity-consulting.html"><span>ดูรายละเอียดบริการ Cybersecurity</span><span aria-hidden="true">↗</span></a></p>
             </article>
             <article class="mint-card rounded">
               <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-3"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 17.5 9 11l4 4 8-8.5"/><path d="M15 6.5h6v6"/><path d="M3 21h18"/></svg></span><span><span class="block text-sm font-medium text-teal-700">03</span><span class="mt-2 block ek-accordion-title font-medium ek-text-ink">Digital Transformation</span><span class="mt-2 block text-sm leading-6 ek-text-muted ek-accordion-desc">บริการด้านการยกระดับความสามารถดิจิทัล การส่งมอบโครงการ และการปรับปรุงกระบวนการทำงาน</span></span><span class="accordion-chevron ek-accordion-title text-teal-700" aria-hidden="true">⌄</span></button></h3>
@@ -447,8 +459,10 @@
                     <p>พัฒนาทักษะดิจิทัลให้ผู้บริหาร ทีมงาน และหน่วยธุรกิจ</p>
                   </li>
                 </ul>
+                <div class="mt-6">
+                  <a class="inline-flex rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="digital-transformation-consulting.html">ดูรายละเอียดบริการ ที่ปรึกษา Digital Transformation</a>
+                </div>
               </div>
-              <p class="ek-service-more"><a class="ek-text-link" href="digital-transformation-consulting.html"><span>ดูรายละเอียดบริการ Digital Transformation</span><span aria-hidden="true">↗</span></a></p>
             </article>
             <aside class="ek-inline-cta">
               <div>
@@ -456,7 +470,7 @@
                 <p>เล่าโจทย์ให้เราฟัง แล้วเราจะช่วยชี้ว่าเรื่องใดควรทำก่อน และต้องใช้ความเชี่ยวชาญด้านใดบ้าง</p>
               </div>
               <div class="ek-inline-cta-actions">
-                <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a><a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+                <a class="ek-button" href="contact.html"><span>ปรึกษาทีมงาน</span><span aria-hidden="true">↗</span></a><a class="ek-secondary" href="tel:+66636641555"><span>โทร 063-664-1555</span></a>
               </div>
             </aside>
             <article class="mint-card rounded">
@@ -494,8 +508,10 @@
                     <p>ที่ปรึกษาเชิงกลยุทธ์สำหรับผู้บริหารระดับสูงในประเด็นสำคัญขององค์กร</p>
                   </li>
                 </ul>
+                <div class="mt-6">
+                  <a class="inline-flex rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="management-consulting.html">ดูรายละเอียดบริการ ที่ปรึกษา Management Consulting</a>
+                </div>
               </div>
-              <p class="ek-service-more"><a class="ek-text-link" href="management-consulting.html"><span>ดูรายละเอียดบริการ Management Consulting</span><span aria-hidden="true">↗</span></a></p>
             </article>
             <article class="mint-card rounded">
               <h3><button class="accordion-trigger flex w-full items-center justify-between gap-5 p-6 text-left" type="button" data-accordion-button aria-expanded="false" aria-controls="service-panel-5"><span class="ek-service-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><span><span class="block text-sm font-medium text-teal-700">05</span><span class="mt-2 block ek-accordion-title font-medium ek-text-ink">Strategic PMO</span><span class="mt-2 block text-sm leading-6 ek-text-muted ek-accordion-desc">บริการจัดตั้งและบริหารสำนักงานบริหารโครงการเชิงกลยุทธ์ เพื่อให้แผนงานสำคัญส่งมอบผลลัพธ์ได้จริง</span></span><span class="accordion-chevron ek-accordion-title text-teal-700" aria-hidden="true">⌄</span></button></h3>
@@ -532,53 +548,51 @@
                     <p>พัฒนามาตรฐาน เครื่องมือ template และทักษะ project/program management ให้ทีมภายใน</p>
                   </li>
                 </ul>
+                <div class="mt-6">
+                  <a class="inline-flex rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="strategic-pmo-consulting.html">ดูรายละเอียดบริการ ที่ปรึกษา Strategic PMO</a>
+                </div>
               </div>
-              <p class="ek-service-more"><a class="ek-text-link" href="strategic-pmo-consulting.html"><span>ดูรายละเอียดบริการ Strategic PMO</span><span aria-hidden="true">↗</span></a></p>
             </article>
           </div>
         </div>
       </section>
-      <section class="ek-section ek-soft" aria-labelledby="services-faq-heading">
-        <div class="mx-auto max-w-4xl px-5 md:px-8">
-          <p class="ek-eyebrow">FAQ</p>
-          <h2 id="services-faq-heading">คำถามที่พบบ่อยเกี่ยวกับบริการที่ปรึกษาดิจิทัล</h2>
-          <div class="ek-faq">
-            <details>
-              <summary class="ek-summary">บริษัทที่ปรึกษา Digital Transformation ช่วยองค์กรอย่างไร</summary>
-              <p class="ek-section-lead">ช่วยแปลงเป้าหมายธุรกิจเป็น roadmap, portfolio, operating model, governance และแผน adoption ที่ส่งมอบผลลัพธ์ได้จริง</p>
+      <section class="soft-grid py-20" aria-labelledby="services-faq-heading">
+        <div class="mx-auto max-w-4xl px-5 lg:px-8">
+          <p class="section-kicker">FAQ</p>
+          <h2 id="services-faq-heading" class="mt-4 text-3xl font-bold ek-text-ink">คำถามที่พบบ่อยเกี่ยวกับบริการที่ปรึกษาดิจิทัล</h2>
+          <div class="mt-8 grid gap-4">
+            <details class="rounded border border-slate-200 bg-white p-5">
+              <summary class="cursor-pointer font-bold ek-text-ink">บริษัทที่ปรึกษา Digital Transformation ช่วยองค์กรอย่างไร</summary>
+              <p class="mt-3 leading-7 ek-text-muted">ช่วยแปลงเป้าหมายธุรกิจเป็น roadmap, portfolio, operating model, governance และแผน adoption ที่ส่งมอบผลลัพธ์ได้จริง</p>
             </details>
-            <details>
-              <summary class="ek-summary">Elite Knight ให้บริการ AI Consulting เรื่องใดบ้าง</summary>
-              <p class="ek-section-lead">ครอบคลุม data strategy, data governance, AI use case development, Generative AI, MLOps และ AI governance</p>
+            <details class="rounded border border-slate-200 bg-white p-5">
+              <summary class="cursor-pointer font-bold ek-text-ink">Elite Knight ให้บริการ AI Consulting เรื่องใดบ้าง</summary>
+              <p class="mt-3 leading-7 ek-text-muted">ครอบคลุม data strategy, data governance, AI use case development, Generative AI, MLOps และ AI governance</p>
             </details>
-            <details>
-              <summary class="ek-summary">Strategic PMO เหมาะกับองค์กรแบบใด</summary>
-              <p class="ek-section-lead">เหมาะกับองค์กรที่มีโครงการ transformation หลายด้าน ต้องบริหาร portfolio, budget, resource, dependency และ benefits realization</p>
+            <details class="rounded border border-slate-200 bg-white p-5">
+              <summary class="cursor-pointer font-bold ek-text-ink">Strategic PMO เหมาะกับองค์กรแบบใด</summary>
+              <p class="mt-3 leading-7 ek-text-muted">เหมาะกับองค์กรที่มีโครงการ transformation หลายด้าน ต้องบริหาร portfolio, budget, resource, dependency และ benefits realization</p>
             </details>
-            <details>
-              <summary class="ek-summary">Cybersecurity Consulting ควรเริ่มจากอะไร</summary>
-              <p class="ek-section-lead">ควรเริ่มจาก risk assessment และ maturity review เพื่อจัดลำดับ roadmap ตามความเสี่ยงและเป้าหมายธุรกิจ</p>
+            <details class="rounded border border-slate-200 bg-white p-5">
+              <summary class="cursor-pointer font-bold ek-text-ink">Cybersecurity Consulting ควรเริ่มจากอะไร</summary>
+              <p class="mt-3 leading-7 ek-text-muted">ควรเริ่มจาก risk assessment และ maturity review เพื่อจัดลำดับ roadmap ตามความเสี่ยงและเป้าหมายธุรกิจ</p>
             </details>
           </div>
         </div>
       </section>
       <section class="ek-contact-band">
         <div class="ek-wrap">
-          <div class="ek-contact-band-inner">
-            <div>
-              <p class="ek-eyebrow">ก้าวต่อไป</p>
-              <h2>เริ่มต้นด้วยโจทย์ของคุณ</h2>
-              <p>ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร</p>
-            </div>
-            <div class="ek-actions">
-              <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
-            </div>
+          <div>
+            <p class="ek-eyebrow">LET’S MOVE FORWARD</p>
+            <h2>เริ่มต้นด้วยโจทย์ของคุณ</h2>
+            <p>ร่วมวางแนวทางที่เหมาะกับเป้าหมายและบริบทขององค์กร</p>
           </div>
+          <a href="contact.html" class="ek-button"><span>ปรึกษาทีมงาน</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -617,6 +631,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

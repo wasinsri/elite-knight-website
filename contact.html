@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -105,12 +105,11 @@
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="services.html">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link active text-sm font-semibold" href="contact.html" aria-current="page">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="contact.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/contact.html" hreflang="en" lang="en">EN</a>
@@ -124,8 +123,8 @@
           <a class="nav-link font-semibold" href="services.html">บริการ</a>
           <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
           <a class="nav-link active font-semibold" href="contact.html" aria-current="page">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="contact.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/contact.html" hreflang="en" lang="en">EN</a>
@@ -135,26 +134,26 @@
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="ek-wrap">
-          <p class="ek-eyebrow">ติดต่อเรา</p>
-          <h1>ปรึกษา AI, Data และ Digital Transformation กับ Elite Knight</h1>
-          <p class="ek-hero-lead">พูดคุยกับทีม Elite Knight เพื่อประเมินโอกาส วางกรอบโครงการ หรือเริ่มต้นแผนงานเชิงกลยุทธ์</p>
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">ติดต่อเรา</p>
+          <h1 class="max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">ปรึกษา AI, Data และ Digital Transformation กับ Elite Knight</h1>
+          <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">พูดคุยกับทีม Elite Knight เพื่อประเมินโอกาส วางกรอบโครงการ หรือเริ่มต้นแผนงานเชิงกลยุทธ์</p>
         </div>
       </section>
-      <section class="ek-section ek-soft" aria-labelledby="contact-form-heading">
-        <div class="ek-wrap">
+      <section class="data-mesh py-20" aria-labelledby="contact-form-heading">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="ek-contact-grid">
             <div class="mint-card rounded p-7">
-              <p class="ek-eyebrow">ส่งข้อความถึงเรา</p>
-              <h2 id="contact-form-heading">เล่าโจทย์ของคุณให้เราฟัง</h2>
-              <p class="ek-section-lead">กรอกแบบฟอร์มด้านล่าง ทีมงานจะติดต่อกลับภายในวันทำการถัดไป หรือโทรหาเราได้โดยตรงที่ 063-664-1555</p>
+              <p class="section-kicker">ส่งข้อความถึงเรา</p>
+              <h2 id="contact-form-heading" class="mt-4 text-3xl font-bold ek-text-ink">เล่าโจทย์ของคุณให้เราฟัง</h2>
+              <p class="mt-4 ek-text-muted">กรอกแบบฟอร์มด้านล่าง ทีมงานจะติดต่อกลับภายในวันทำการถัดไป หรือโทรหาเราได้โดยตรงที่ 063-664-1555</p>
               <div class="mt-7">
                 <form class="ek-form" data-contact-form novalidate><div class="ek-field"><span class="ek-label-row"><label for="cf-name">ชื่อ - นามสกุล</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-name" name="name" type="text" autocomplete="name" required aria-required="true"><p class="ek-error" id="cf-name-error" data-error-for="cf-name" aria-live="polite"></p></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-email">อีเมลที่ทำงาน</label><span class="ek-required" aria-hidden="true"> *</span></span><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true"><p class="ek-error" id="cf-email-error" data-error-for="cf-email" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-phone">เบอร์ติดต่อ</label> <span class="ek-hint">(ไม่บังคับ)</span></span><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="ek-error" id="cf-phone-error" data-error-for="cf-phone" aria-live="polite"></p></div></div><div class="ek-form-row"><div class="ek-field"><span class="ek-label-row"><label for="cf-company">บริษัท / หน่วยงาน</label> <span class="ek-hint">(ไม่บังคับ)</span></span><input id="cf-company" name="company" type="text" autocomplete="organization"><p class="ek-error" id="cf-company-error" data-error-for="cf-company" aria-live="polite"></p></div><div class="ek-field"><span class="ek-label-row"><label for="cf-topic">เรื่องที่สนใจ</label><span class="ek-required" aria-hidden="true"> *</span></span><select id="cf-topic" name="topic" required aria-required="true"><option value="">เลือกหัวข้อ</option><option value="data-ai">Data &amp; AI</option><option value="cybersecurity">Cybersecurity &amp; Digital Trust</option><option value="digital-excellence">Digital Excellence &amp; Delivery</option><option value="management">Management Consulting</option><option value="pmo">Strategic PMO</option><option value="other">อื่น ๆ</option></select><p class="ek-error" id="cf-topic-error" data-error-for="cf-topic" aria-live="polite"></p></div></div><div class="ek-field"><span class="ek-label-row"><label for="cf-message">รายละเอียดโจทย์</label><span class="ek-required" aria-hidden="true"> *</span></span><p class="ek-hint" id="cf-message-hint">บอกบริบท เป้าหมาย และกรอบเวลาที่ต้องการ จะช่วยให้เราเตรียมคำตอบได้ตรงขึ้น</p><textarea id="cf-message" name="message" rows="6" required aria-required="true" aria-describedby="cf-message-hint"></textarea><p class="ek-error" id="cf-message-error" data-error-for="cf-message" aria-live="polite"></p></div><div class="ek-field"><div class="ek-consent"><input id="cf-consent" name="consent" type="checkbox" required aria-required="true"><label for="cf-consent">ข้าพเจ้ายินยอมให้ บริษัท เอลีท ไนท์ จำกัด เก็บและใช้ข้อมูลที่กรอกไว้เพื่อติดต่อกลับตามคำขอนี้</label></div><p class="ek-hint">อ่านวิธีที่เราดูแลข้อมูลของคุณได้ใน <a class="font-bold text-teal-700" href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a></p><p class="ek-error" id="cf-consent-error" data-error-for="cf-consent" aria-live="polite"></p></div><p class="ek-hint">ช่องที่มี * จำเป็นต้องกรอก</p><button type="submit">ส่งข้อความ</button><p class="ek-form-status" data-form-status role="status" aria-live="polite"></p></form>
               </div>
             </div>
             <aside class="mint-card rounded p-7" aria-labelledby="contact-details">
-              <p class="ek-eyebrow">ข้อมูลติดต่อ</p>
-              <h2 id="contact-details">บริษัท เอลีท ไนท์ จำกัด</h2>
+              <p class="section-kicker">ข้อมูลติดต่อ</p>
+              <h2 id="contact-details" class="mt-4 text-3xl font-bold ek-text-ink">บริษัท เอลีท ไนท์ จำกัด</h2>
               <address class="mt-6 space-y-4 not-italic ek-text-muted">
                 <p><strong>Mobile:</strong> <a class="text-teal-700 hover:text-teal-900" href="tel:+66636641555">063-664-1555</a></p>
                 <p><strong>Email:</strong> <a class="text-teal-700 hover:text-teal-900" href="mailto:info@ek.co.th">info@ek.co.th</a></p>
@@ -165,14 +164,14 @@
           </div>
         </div>
       </section>
-      <section class="ek-section" aria-labelledby="map-heading">
-        <div class="ek-wrap">
+      <section class="bg-white py-20" aria-labelledby="map-heading">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p class="ek-eyebrow">แผนที่บริษัท</p>
-              <h2 id="map-heading">เยี่ยมชม Elite Knight Co., Ltd.</h2>
+              <p class="section-kicker">แผนที่บริษัท</p>
+              <h2 id="map-heading" class="mt-4 text-3xl font-bold ek-text-ink">เยี่ยมชม Elite Knight Co., Ltd.</h2>
             </div>
-            <a class="ek-btn" href="https://maps.app.goo.gl/rFnGLZcroc1BzL1r7" target="_blank" rel="noopener noreferrer">เปิดใน Google Maps</a>
+            <a class="w-fit rounded ek-btn px-5 py-3 text-sm font-bold text-white hover:bg-teal-800" href="https://maps.app.goo.gl/rFnGLZcroc1BzL1r7" target="_blank" rel="noopener noreferrer">เปิดใน Google Maps</a>
           </div>
           <div class="overflow-hidden rounded border border-slate-200 shadow-sm">
             <iframe class="map-frame" title="Elite Knight Co., Ltd. map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=13.7909189%2C100.3389068&amp;z=17&amp;output=embed"></iframe>
@@ -181,7 +180,7 @@
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -220,6 +219,6 @@
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

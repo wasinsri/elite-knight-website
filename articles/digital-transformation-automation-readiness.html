@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -208,12 +208,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-transformation-automation-readiness.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-transformation-automation-readiness.html" hreflang="en" lang="en">EN</a>
@@ -227,8 +226,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-transformation-automation-readiness.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-transformation-automation-readiness.html" hreflang="en" lang="en">EN</a>
@@ -239,7 +238,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -248,14 +247,19 @@
                 <li><span aria-current="page">Digital Transformation: ปรับกระบวนการก่อนลงทุนระบบอัตโนมัติ</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Digital Excellence</p>
-            <h1>Digital Transformation: ปรับกระบวนการก่อนลงทุนระบบอัตโนมัติ</h1>
-            <p class="ek-hero-lead">แนวทางประเมินความพร้อมกระบวนการสำหรับองค์กรไทยก่อนลงทุนระบบอัตโนมัติ ตรวจความชัดเจนของกติกา คุณภาพข้อมูล ข้อยกเว้น และภาระดูแล เพื่อเลือกงานที่คุ้มค่าต่อการทดลอง</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-12-18">18 ธันวาคม 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Digital Excellence</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Digital Transformation: ปรับกระบวนการก่อนลงทุนระบบอัตโนมัติ</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">แนวทางประเมินความพร้อมกระบวนการสำหรับองค์กรไทยก่อนลงทุนระบบอัตโนมัติ ตรวจความชัดเจนของกติกา คุณภาพข้อมูล ข้อยกเว้น และภาระดูแล เพื่อเลือกงานที่คุ้มค่าต่อการทดลอง</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-12-18">18 ธันวาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -274,13 +278,9 @@
                   <li><a href="#assign-ongoing-ownership-after-launch">แต่งตั้งเจ้าของดูแลหลังเปิดใช้งาน</a></li>
                 </ol>
               </nav>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="จากปัญหางานสู่การทดลองที่มีเกณฑ์ตัดสินใจ">
                 <figcaption class="ek-diagram-caption">จากปัญหางานสู่การทดลองที่มีเกณฑ์ตัดสินใจ</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>เข้าใจงาน</strong></li>
-                  <li><strong>ปรับกติกา</strong></li>
-                  <li><strong>ทดลองและวัดผล</strong></li>
-                </ol>
+                <svg viewBox="0 0 720 130" width="720" height="130" role="img" aria-label="เข้าใจงาน ปรับกติกา ทดลองและวัดผล"><rect x="5" y="20" width="210" height="85" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)"/><text x="110" y="70" text-anchor="middle" fill="var(--ek-slate-900)" font-size="16">เข้าใจงาน</text><path d="M 217 63 L 240 63 L 234 57 M 240 63 L 234 69" fill="none" stroke="var(--ek-accent)"/><rect x="245" y="20" width="210" height="85" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)"/><text x="350" y="70" text-anchor="middle" fill="var(--ek-slate-900)" font-size="16">ปรับกติกา</text><path d="M 457 63 L 480 63 L 474 57 M 480 63 L 474 69" fill="none" stroke="var(--ek-accent)"/><rect x="485" y="20" width="210" height="85" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)"/><text x="590" y="70" text-anchor="middle" fill="var(--ek-slate-900)" font-size="16">ทดลองและวัดผล</text></svg>
               </figure>
               <h2 id="start-with-the-outcome-and-the-actual-work-problem">เริ่มจากผลลัพธ์ที่ต้องการและปัญหางานจริง</h2>
               <p>การเปลี่ยนผ่านดิจิทัลไม่ควรเริ่มจากการเลือกเครื่องมืออัตโนมัติแล้วค่อยหางานให้ระบบทำ ผู้บริหารควรระบุว่าต้องการลดเวลารอ ลดข้อผิดพลาด หรือเพิ่มความสามารถในการรองรับงานอย่างไร เลือกกระบวนการหนึ่งรายการและติดตามตั้งแต่ผู้ขอเริ่มงานจนได้รับผลลัพธ์ เช่น การเปิดบัญชีผู้ขายที่ต้องผ่านหลายฝ่าย เก็บเวลารอ เวลาทำงานจริง จำนวนครั้งที่ส่งกลับ และภาระติดตามงาน แยกตามประเภทและความซับซ้อน เพราะค่าเฉลี่ยอาจซ่อนคอขวดที่เกิดเฉพาะบางกรณี หากเวลาส่วนใหญ่หมดไปกับการรอผู้มีอำนาจตัดสินใจ การเร่งกรอกข้อมูลเพียงขั้นเดียวอาจไม่ทำให้ผลลัพธ์ปลายทางเร็วขึ้น</p>
@@ -324,35 +324,32 @@
                 <div class="ek-callout-body">วัดผลตลอดกระบวนการและรวมงานแก้ไขด้วย การทำขั้นตอนหนึ่งเร็วขึ้นอาจไม่ลดเวลาที่ผู้ใช้ต้องรอ</div>
               </aside>
               <p><a href="https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem">แนวคิดการแก้ปัญหาผู้ใช้ตลอดเส้นทาง: GOV.UK Service Standard</a></p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">ประเมินความพร้อมก่อนทำงานอัตโนมัติ</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../digital-transformation-consulting.html">ดูบริการ Digital Transformation</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ประเมินความพร้อมก่อนทำงานอัตโนมัติ</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../digital-transformation-consulting.html">ดูบริการ Digital Transformation</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">งานปริมาณมากเหมาะกับอัตโนมัติเสมอหรือไม่</summary>
-                    <p>ไม่เสมอไป ต้องดูความชัดเจนของกติกา ข้อมูล ข้อยกเว้น และผลกระทบ หากงานส่วนใหญ่ต้องใช้วิจารณญาณ อาจเริ่มจากช่วยเตรียมข้อมูลแทนทำงานทั้งหมด</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">งานปริมาณมากเหมาะกับอัตโนมัติเสมอหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่เสมอไป ต้องดูความชัดเจนของกติกา ข้อมูล ข้อยกเว้น และผลกระทบ หากงานส่วนใหญ่ต้องใช้วิจารณญาณ อาจเริ่มจากช่วยเตรียมข้อมูลแทนทำงานทั้งหมด</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรปรับกระบวนการก่อนเลือกเครื่องมือหรือไม่</summary>
-                    <p>ควรเข้าใจปัญหาและตกลงกระบวนการเป้าหมายก่อน เพื่อให้เลือกเครื่องมือที่รองรับงานจริงและไม่ลงทุนทำขั้นตอนที่ไม่จำเป็นให้เร็วขึ้น</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรปรับกระบวนการก่อนเลือกเครื่องมือหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ควรเข้าใจปัญหาและตกลงกระบวนการเป้าหมายก่อน เพื่อให้เลือกเครื่องมือที่รองรับงานจริงและไม่ลงทุนทำขั้นตอนที่ไม่จำเป็นให้เร็วขึ้น</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ข้อยกเว้นต้องถูกทำอัตโนมัติทั้งหมดหรือไม่</summary>
-                    <p>ไม่จำเป็น ให้ระบุกรณีที่ส่งต่อคนและข้อมูลที่ต้องใช้ตัดสินใจ พร้อมติดตามข้อยกเว้นที่เกิดซ้ำเพื่อปรับกระบวนการตามหลักฐาน</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ข้อยกเว้นต้องถูกทำอัตโนมัติทั้งหมดหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น ให้ระบุกรณีที่ส่งต่อคนและข้อมูลที่ต้องใช้ตัดสินใจ พร้อมติดตามข้อยกเว้นที่เกิดซ้ำเพื่อปรับกระบวนการตามหลักฐาน</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรวัดความคุ้มค่าจากอะไร</summary>
-                    <p>ดูเวลารวม คุณภาพ งานแก้ไข และภาระดูแล เทียบกับข้อมูลก่อนเปลี่ยน รวมค่าเชื่อมต่อ ฝึกอบรม และงานคนที่ยังเหลืออยู่ด้วย</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรวัดความคุ้มค่าจากอะไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ดูเวลารวม คุณภาพ งานแก้ไข และภาระดูแล เทียบกับข้อมูลก่อนเปลี่ยน รวมค่าเชื่อมต่อ ฝึกอบรม และงานคนที่ยังเหลืออยู่ด้วย</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ทดลองแล้วควรขยายทันทีหรือไม่</summary>
-                    <p>ให้ตรวจเกณฑ์ที่ตกลงไว้ทั้งงานปกติและข้อยกเว้น ยืนยันคนดูแลและแผนทดแทนก่อน แล้วขยายตามความพร้อมและผลทดสอบ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ทดลองแล้วควรขยายทันทีหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ให้ตรวจเกณฑ์ที่ตกลงไว้ทั้งงานปกติและข้อยกเว้น ยืนยันคนดูแลและแผนทดแทนก่อน แล้วขยายตามความพร้อมและผลทดสอบ</p>
                   </details>
                 </div>
               </section>
@@ -365,19 +362,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-automation-readiness.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -416,6 +407,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

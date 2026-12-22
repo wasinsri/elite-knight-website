@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -207,12 +207,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-transformation-service-handover.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-transformation-service-handover.html" hreflang="en" lang="en">EN</a>
@@ -226,8 +225,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-transformation-service-handover.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-transformation-service-handover.html" hreflang="en" lang="en">EN</a>
@@ -238,7 +237,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -247,14 +246,19 @@
                 <li><span aria-current="page">ส่งมอบระบบใหม่อย่างไรให้ทีมปฏิบัติการรับช่วงได้จริง</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Digital Excellence</p>
-            <h1>ส่งมอบระบบใหม่อย่างไรให้ทีมปฏิบัติการรับช่วงได้จริง</h1>
-            <p class="ek-hero-lead">แนวทางรับช่วงระบบใหม่สำหรับองค์กรไทย กำหนดเจ้าของบริการ หลักฐานความพร้อม และเงื่อนไขจบการดูแลพิเศษหลังเปิดใช้</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-12-04">4 ธันวาคม 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Digital Excellence</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">ส่งมอบระบบใหม่อย่างไรให้ทีมปฏิบัติการรับช่วงได้จริง</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">แนวทางรับช่วงระบบใหม่สำหรับองค์กรไทย กำหนดเจ้าของบริการ หลักฐานความพร้อม และเงื่อนไขจบการดูแลพิเศษหลังเปิดใช้</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-12-04">4 ธันวาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">LinkedIn</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">Facebook</a>
+              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -275,15 +279,9 @@
               </nav>
               <h2 id="sec-1-separate-contract-acceptance-from-service-readiness">1. แยกการตรวจรับงานออกจากความพร้อมให้บริการ</h2>
               <p>โครงการเปลี่ยนผ่านดิจิทัลอาจส่งมอบฟังก์ชันครบตามสัญญา แต่ทีมประจำยังแก้ปัญหาเองไม่ได้ หากนับการลงนามตรวจรับเป็นจุดสิ้นสุดเพียงอย่างเดียว ภาระจะย้ายไปอยู่กับพนักงานหน้าบ้านและลูกค้า สำหรับองค์กรไทยที่มีหลายสาขาหรือผู้ให้บริการภายนอก ควรแยกการตรวจรับตามสัญญาออกจากการยืนยันความพร้อมให้บริการ แล้วเชื่อมทั้งสองเรื่องด้วยหลักฐานเดียวกัน เช่น ผลทดสอบงานสำคัญ ผู้รับผิดชอบเหตุขัดข้อง และขั้นตอนทำงานทดแทน ระบุให้ชัดว่าใครมีอำนาจรับงานที่ยังมีข้อจำกัด และใครตัดสินใจเลื่อนเปิดใช้ อย่าอาศัยเพียงรายงานว่าพัฒนาครบแล้ว เพราะรายงานนั้นไม่ได้พิสูจน์ว่าธุรกิจเดินต่อได้ในวันที่ทีมโครงการไม่อยู่</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>แต่งตั้งเจ้าของบริการและขอบเขตการรับผิดชอบ</strong></li>
-                  <li><strong>ส่งมอบหลักฐานที่ทีมประจำหยิบใช้ได้</strong></li>
-                  <li><strong>ทดสอบให้ผู้รับช่วงลงมือทำด้วยตนเอง</strong></li>
-                  <li><strong>กำหนดช่วงดูแลพิเศษให้มีเงื่อนไขจบ</strong></li>
-                  <li><strong>ใช้จุดตัดสินใจที่ตรวจสอบย้อนหลังได้</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="ส่งมอบระบบใหม่อย่างไรให้ทีมปฏิบัติการรับช่วงได้จริง"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แต่งตั้งเจ้าของบริการและขอบเขตการรับผิดชอบ</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ส่งมอบหลักฐานที่ทีมประจำหยิบใช้ได้</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ทดสอบให้ผู้รับช่วงลงมือทำด้วยตนเอง</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">กำหนดช่วงดูแลพิเศษให้มีเงื่อนไขจบ</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ใช้จุดตัดสินใจที่ตรวจสอบย้อนหลังได้</div></foreignObject></svg>
               </figure>
               <h2 id="sec-2-name-the-service-owner-and-decision-boundaries">2. แต่งตั้งเจ้าของบริการและขอบเขตการรับผิดชอบ</h2>
               <p>เริ่มจากบริการที่ผู้ใช้ได้รับ ไม่ใช่รายชื่อระบบเพียงอย่างเดียว เช่น การรับคำสั่งซื้อครอบคลุมหน้าเว็บ การชำระเงิน คลังสินค้า และทีมตอบคำถาม แต่งตั้งเจ้าของบริการหนึ่งคนให้รับผิดชอบภาพรวม พร้อมผู้รับผิดชอบแต่ละส่วน กำหนดว่าเหตุใดส่งถึงทีมใด ใครสื่อสารกับสาขา และใครอนุมัติค่าใช้จ่ายเร่งด่วน เมื่อมีผู้ขายหลายราย ต้องมีผู้ประสานเหตุที่ติดตามจนบริการกลับมา ไม่ปล่อยให้ผู้ใช้ไล่เปิดเรื่องเองทีละบริษัท ทบทวนความพร้อมของคนสำรองและช่วงเวลาที่ติดต่อได้จริง รวมถึงวันหยุดหรือช่วงปิดบัญชี ข้อตกลงเหล่านี้ต้องได้รับการยอมรับจากผู้รับงาน ก่อนระบุว่าการส่งมอบเสร็จสมบูรณ์</p>
@@ -300,35 +298,32 @@
               <h2 id="sec-6-close-with-an-evidence-based-ownership-decision">6. ใช้จุดตัดสินใจที่ตรวจสอบย้อนหลังได้</h2>
               <p>ก่อนยุติทีมโครงการ ให้เจ้าของบริการ ผู้แทนธุรกิจ ทีมเทคโนโลยี และผู้ดูแลความปลอดภัยตามความเกี่ยวข้องร่วมตรวจหลักฐาน ตัดสินใจรับช่วง รับช่วงโดยมีเงื่อนไข หรือเลื่อน โดยบันทึกเหตุผลและผู้ยอมรับความเสี่ยง สำหรับการรับช่วงแบบมีเงื่อนไข ต้องมีวันครบกำหนดและผู้ติดตาม อย่าเขียนเพียงว่าแก้ไขภายหลัง ผู้บริหารควรเห็นตัวชี้วัดสั้น ๆ เช่น สัดส่วนเหตุที่ทีมประจำแก้ได้ งานค้างเกินกำหนด และเวลาที่ธุรกิจต้องทำงานทดแทน ที่ปรึกษาการเปลี่ยนผ่านดิจิทัลช่วยตั้งเกณฑ์และท้าทายหลักฐานได้ แต่ผู้รับผิดชอบธุรกิจยังต้องตัดสินใจรับความเสี่ยงเอง เริ่มกับบริการสำคัญหนึ่งรายการ ปรับจากผลซ้อมจริง แล้วใช้โครงเดียวกันกับโครงการถัดไป</p>
               <p>แนวคิดเรื่องการเตรียมทีมรับช่วงและเกณฑ์จบช่วงดูแลพิเศษสอดคล้องกับแนวทางของ Microsoft Learn สำหรับ Dynamics 365 โดยองค์กรควรปรับเกณฑ์ให้เหมาะกับบริการของตน <a href="https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/transition-to-support-checklist">อ่านแนวทางการส่งต่อทีมสนับสนุนจาก Microsoft Learn</a></p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">วางแผนส่งมอบบริการดิจิทัล</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../digital-transformation-consulting.html">บริการที่ปรึกษาการเปลี่ยนผ่านดิจิทัล</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">วางแผนส่งมอบบริการดิจิทัล</h2>
+                <a href="../digital-transformation-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950">บริการที่ปรึกษาการเปลี่ยนผ่านดิจิทัล</a> <a href="../contact.html" class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">การตรวจรับตามสัญญาเท่ากับการรับช่วงบริการหรือไม่</summary>
-                    <p>ไม่เท่ากัน การตรวจรับยืนยันเงื่อนไขสัญญา ส่วนการรับช่วงต้องพิสูจน์ว่าทีมประจำดูแลบริการได้ ควรกำหนดหลักฐานและผู้อนุมัติแยกกันให้ชัด</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">การตรวจรับตามสัญญาเท่ากับการรับช่วงบริการหรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่เท่ากัน การตรวจรับยืนยันเงื่อนไขสัญญา ส่วนการรับช่วงต้องพิสูจน์ว่าทีมประจำดูแลบริการได้ ควรกำหนดหลักฐานและผู้อนุมัติแยกกันให้ชัด</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรเริ่มเตรียมส่งมอบเมื่อใด</summary>
-                    <p>เริ่มเมื่อออกแบบบริการและความรับผิดชอบ ไม่ควรรอพัฒนาเสร็จ เพราะกำลังคน สิทธิ์เข้าถึง และการฝึกซ้อมต้องใช้เวลาเตรียมพร้อม</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรเริ่มเตรียมส่งมอบเมื่อใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เริ่มเมื่อออกแบบบริการและความรับผิดชอบ ไม่ควรรอพัฒนาเสร็จ เพราะกำลังคน สิทธิ์เข้าถึง และการฝึกซ้อมต้องใช้เวลาเตรียมพร้อม</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">มีข้อบกพร่องค้างอยู่ยังรับช่วงได้หรือไม่</summary>
-                    <p>ได้เมื่อผู้มีอำนาจยอมรับผลกระทบ มีมาตรการบรรเทา เจ้าของงาน และวันติดตามชัดเจน หากกระทบงานสำคัญจนควบคุมไม่ได้ ควรเลื่อนและแก้ก่อน</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">มีข้อบกพร่องค้างอยู่ยังรับช่วงได้หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ได้เมื่อผู้มีอำนาจยอมรับผลกระทบ มีมาตรการบรรเทา เจ้าของงาน และวันติดตามชัดเจน หากกระทบงานสำคัญจนควบคุมไม่ได้ ควรเลื่อนและแก้ก่อน</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ช่วงดูแลพิเศษหลังเปิดใช้ควรนานเท่าใด</summary>
-                    <p>ไม่มีระยะเดียวที่เหมาะกับทุกบริการ ให้กำหนดจากความเสี่ยง รอบธุรกิจ และความสามารถทีมประจำ พร้อมเกณฑ์จบและกระบวนการอนุมัติต่อเวลา</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ช่วงดูแลพิเศษหลังเปิดใช้ควรนานเท่าใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่มีระยะเดียวที่เหมาะกับทุกบริการ ให้กำหนดจากความเสี่ยง รอบธุรกิจ และความสามารถทีมประจำ พร้อมเกณฑ์จบและกระบวนการอนุมัติต่อเวลา</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรติดตามอะไรหลังส่งมอบเสร็จ</summary>
-                    <p>ติดตามเหตุขัดข้อง งานแก้ไขค้าง ภาระงานทดแทน และผลต่อผู้ใช้ พร้อมเจ้าของทบทวน เพื่อให้ปัญหาที่พบภายหลังกลับเข้าสู่การปรับปรุงบริการ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรติดตามอะไรหลังส่งมอบเสร็จ</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ติดตามเหตุขัดข้อง งานแก้ไขค้าง ภาระงานทดแทน และผลต่อผู้ใช้ พร้อมเจ้าของทบทวน เพื่อให้ปัญหาที่พบภายหลังกลับเข้าสู่การปรับปรุงบริการ</p>
                   </details>
                 </div>
               </section>
@@ -341,19 +336,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">LinkedIn</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">Facebook</a>
-              <a class="share-button" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-transformation-service-handover.html">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -392,6 +381,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

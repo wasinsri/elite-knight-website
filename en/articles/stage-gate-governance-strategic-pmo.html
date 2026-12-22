@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -222,12 +222,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">Home</a><a class="nav-link text-sm font-semibold" href="../about.html">About</a><a class="nav-link text-sm font-semibold" href="../services.html">Services</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/stage-gate-governance-strategic-pmo.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="stage-gate-governance-strategic-pmo.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -241,8 +240,8 @@
           <a class="nav-link font-semibold" href="../services.html">Services</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">Insights</a>
           <a class="nav-link font-semibold" href="../contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../../articles/stage-gate-governance-strategic-pmo.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="stage-gate-governance-strategic-pmo.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -253,7 +252,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="Breadcrumb">
               <ol>
                 <li><a href="../index.html">Home</a></li>
@@ -262,14 +261,19 @@
                 <li><span aria-current="page">Stage-Gate Governance: Make Evidence-Based Decisions to Continue, Adapt, or Stop</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Strategic PMO</p>
-            <h1>Stage-Gate Governance: Make Evidence-Based Decisions to Continue, Adapt, or Stop</h1>
-            <p class="ek-hero-lead">A portfolio governance framework that helps executives decide with evidence on value, risk, and readiness instead of allowing every initiative to continue because money has already been spent.</p>
-            <p class="ek-article-date">Published <time datetime="2026-10-28">28 October 2026</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Strategic PMO</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Stage-Gate Governance: Make Evidence-Based Decisions to Continue, Adapt, or Stop</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">A portfolio governance framework that helps executives decide with evidence on value, risk, and readiness instead of allowing every initiative to continue because money has already been spent.</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">Published <time datetime="2026-10-28">28 October 2026</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="Share this article">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=Stage-Gate%20Governance%3A%20Make%20Evidence-Based%20Decisions%20to%20Continue%2C%20Adapt%2C%20or%20Stop&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>Many enterprises have a growing project list but rarely stop an initiative when costs rise, schedules slip, or the business case changes. A Strategic PMO can use Stage-Gate Governance to review evidence and redirect capital and executive attention.</p>
               <aside class="ek-takeaways" aria-label="Key takeaways">
@@ -296,15 +300,9 @@
               <h2 id="point-1">1. Stage-Gate is not another document approval process</h2>
               <p>Stage-Gate Governance sets decision points across an initiative lifecycle to test the business case, expected outcomes, risk, and readiness for the next commitment. Each gate ends with a clear choice: continue, continue with conditions, reshape, pause, or stop.</p>
               <p>If a gate only checks document completeness, projects pass because slides look polished rather than because evidence is strong. A Strategic PMO should ask questions that reveal reality: are customers using the outcome, have cost assumptions changed, which dependencies undermine the schedule, and is there an owner for operations after delivery?</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="Framework overview (5 steps)">
                 <figcaption class="ek-diagram-caption">Framework overview (5 steps)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>Start with a testable investment thesis</strong></li>
-                  <li><strong>Scale gates to risk and funding exposure</strong></li>
-                  <li><strong>Build a concise evidence pack that supports a decision</strong></li>
-                  <li><strong>Make decision rights explicit</strong></li>
-                  <li><strong>Connect gates to portfolio and funding decisions</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Stage-Gate Governance: Make Evidence-Based Decisions to Continue, Adapt, or Stop"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Start with a testable investment thesis</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Scale gates to risk and funding exposure</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Build a concise evidence pack that supports a decision</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Make decision rights explicit</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">Connect gates to portfolio and funding decisions</div></foreignObject></svg>
               </figure>
               <h2 id="point-2">2. Start with a testable investment thesis</h2>
               <p>Before approval, write a concise investment thesis: which problem is worth solving, who benefits, which business outcome should change, and what evidence would justify more or less funding. Separate outcomes from outputs—for example, reducing application turnaround time rather than merely installing a new platform.</p>
@@ -333,35 +331,32 @@
               </aside>
               <h2 id="conclusion-good-gates-move-investment-with-the-evidence">Conclusion: Good gates move investment with the evidence</h2>
               <p>Effective Stage-Gate Governance creates moments for action on evidence. With a testable investment thesis, concise evidence, explicit decision rights, and staged funding, a Strategic PMO can back work that creates value and reshape or stop work when assumptions change.</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Design Stage-Gate Governance for your portfolio</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">Talk to our team</a>
-                  <a class="ek-btn ek-btn-secondary" href="../strategic-pmo-consulting.html">Explore Strategic PMO Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">Design Stage-Gate Governance for your portfolio</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../strategic-pmo-consulting.html">Explore Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">Talk to our team</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">Frequently asked questions</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">Is Stage-Gate Governance suitable for Agile initiatives?</summary>
-                    <p>Yes. Gates should govern investment, risk, and outcomes without prescribing daily delivery methods. Agile teams can continue working in short iterations and use real adoption data as gate evidence.</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Is Stage-Gate Governance suitable for Agile initiatives?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Yes. Gates should govern investment, risk, and outcomes without prescribing daily delivery methods. Agile teams can continue working in short iterations and use real adoption data as gate evidence.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How many gates should an initiative have?</summary>
-                    <p>There is no fixed number. Scale gates to funding exposure, risk, reversibility, and service impact. Four or five major gates are often enough, and smaller initiatives can combine them.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How many gates should an initiative have?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">There is no fixed number. Scale gates to funding exposure, risk, reversibility, and service impact. Four or five major gates are often enough, and smaller initiatives can combine them.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">Who should approve at a gate?</summary>
-                    <p>Authority must match the decision: the sponsor owns outcomes, finance approves funding, and the relevant risk owner accepts material risk. The Strategic PMO prepares evidence and facilitates the decision without replacing those owners.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Who should approve at a gate?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Authority must match the decision: the sponsor owns outcomes, finance approves funding, and the relevant risk owner accepts material risk. The Strategic PMO prepares evidence and facilitates the decision without replacing those owners.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How can gates avoid slowing delivery?</summary>
-                    <p>Schedule gates in advance, use concise evidence packs, set clear criteria, and require pre-reading. Measure decision lead time and remove information that never influences a decision.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How can gates avoid slowing delivery?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Schedule gates in advance, use concise evidence packs, set clear criteria, and require pre-reading. Measure decision lead time and remove information that never influences a decision.</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">How should Stage-Gate Governance be measured?</summary>
-                    <p>Track decision time, the proportion of initiatives reshaped or stopped when evidence changes, timely condition closure, forecast accuracy, and realized portfolio benefits—not the number of documents or meetings.</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">How should Stage-Gate Governance be measured?</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Track decision time, the proportion of initiatives reshaped or stopped when evidence changes, timely condition closure, forecast accuracy, and realized portfolio benefits—not the number of documents or meetings.</p>
                   </details>
                 </div>
               </section>
@@ -374,19 +369,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="Share this article">
-              <p>Share this article</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=Stage-Gate%20Governance%3A%20Make%20Evidence-Based%20Decisions%20to%20Continue%2C%20Adapt%2C%20or%20Stop&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="On this page"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -425,6 +414,6 @@
         </div>
       </div>
     </section>
-    <script src="../../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

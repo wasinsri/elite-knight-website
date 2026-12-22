@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -218,12 +218,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-contracts-thailand.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-contracts-thailand.html" hreflang="en" lang="en">EN</a>
@@ -237,8 +236,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-contracts-thailand.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-contracts-thailand.html" hreflang="en" lang="en">EN</a>
@@ -249,7 +248,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -258,14 +257,19 @@
                 <li><span aria-current="page">Data Contract สำหรับองค์กรไทย: ลดปัญหาข้อมูลคลาดเคลื่อนระหว่างทีม</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Data &amp; AI</p>
-            <h1>Data Contract สำหรับองค์กรไทย: ลดปัญหาข้อมูลคลาดเคลื่อนระหว่างทีม</h1>
-            <p class="ek-hero-lead">ข้อตกลงข้อมูลช่วยให้ทีมเข้าใจนิยาม คุณภาพ และเวลาส่งมอบตรงกัน ก่อนนำข้อมูลไปใช้ตัดสินใจ</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-11-04">4 พฤศจิกายน 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Data &amp; AI</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Data Contract สำหรับองค์กรไทย: ลดปัญหาข้อมูลคลาดเคลื่อนระหว่างทีม</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">ข้อตกลงข้อมูลช่วยให้ทีมเข้าใจนิยาม คุณภาพ และเวลาส่งมอบตรงกัน ก่อนนำข้อมูลไปใช้ตัดสินใจ</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-11-04">4 พฤศจิกายน 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=Data%20Contracts%20for%20Thai%20Enterprises&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -292,15 +296,9 @@
               </nav>
               <h2 id="what-is-a-data-contract">Data Contract คืออะไร</h2>
               <p>เมื่อรายงานจากฝ่ายขาย การเงิน และทีมข้อมูลแสดงตัวเลขไม่ตรงกัน การถกเถียงมักเริ่มจากคำถามง่าย ๆ ว่า “ยอดขาย” หมายถึงยอดก่อนหรือหลังคืนสินค้า ใช้วันที่สั่งซื้อหรือวันที่รับชำระ และข้อมูลอัปเดตเมื่อใด ความไม่ชัดเจนสร้างงานแก้ซ้ำ ทำให้ผู้บริหารลังเลกับตัวเลข และทำให้ทีมเสียเวลาอธิบายความหมายแทนการตัดสินใจ Data Contract คือข้อตกลงที่ช่วยให้ผู้ผลิตและผู้ใช้ข้อมูลเข้าใจตรงกันตั้งแต่ต้น ไม่ใช่เพียงคำอธิบายในพจนานุกรมข้อมูล แต่เป็นความคาดหวังร่วมกันเกี่ยวกับความหมาย คุณภาพ การส่งมอบ และการเปลี่ยนแปลง</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>เริ่มจากการตัดสินใจ ไม่ใช่เอกสาร</strong></li>
-                  <li><strong>นิยามและโครงสร้างที่ทุกทีมเข้าใจ</strong></li>
-                  <li><strong>คุณภาพที่วัดและจัดการได้</strong></li>
-                  <li><strong>กำหนดการส่งมอบตามความต้องการ</strong></li>
-                  <li><strong>บริหารเวอร์ชันและการเปลี่ยนแปลง</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Data Contract สำหรับองค์กรไทย: ลดปัญหาข้อมูลคลาดเคลื่อนระหว่างทีม"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เริ่มจากการตัดสินใจ ไม่ใช่เอกสาร</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">นิยามและโครงสร้างที่ทุกทีมเข้าใจ</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">คุณภาพที่วัดและจัดการได้</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">กำหนดการส่งมอบตามความต้องการ</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">บริหารเวอร์ชันและการเปลี่ยนแปลง</div></foreignObject></svg>
               </figure>
               <h2 id="start-with-a-decision-not-a-document">เริ่มจากการตัดสินใจ ไม่ใช่เอกสาร</h2>
               <p>อย่าเริ่มทำสัญญาทุกชุดข้อมูลพร้อมกัน ให้เลือกข้อมูลที่ใช้ตัดสินใจสำคัญ มีผู้ใช้หลายทีม หรือเกิดปัญหาซ้ำ เช่น ยอดขายสุทธิ สถานะคำสั่งซื้อ หรือข้อมูลลูกค้าที่ใช้จัดสรรบริการ ตามรอยข้อมูลจากระบบต้นทางไปยังรายงาน แล้วจดว่าจุดใดมีการกรอง คำนวณ รวม หรือเปลี่ยนนิยาม ถามผู้ใช้ว่าต้องตัดสินใจอะไร ต้องใช้ข้อมูลเมื่อใด และข้อผิดพลาดแบบใดมีผลกระทบ ถามผู้ผลิตว่าข้อมูลมาจากไหน ข้อจำกัดคืออะไร และอัปเดตได้บ่อยเพียงใด การเริ่มจากปัญหาจริงป้องกันไม่ให้ข้อกำหนดกลายเป็นภาระที่ไม่มีผู้ใช้</p>
@@ -324,35 +322,32 @@
               </aside>
               <h2 id="conclusion">สรุป</h2>
               <p>Data Contract เชื่อมความหมาย คุณภาพ การส่งมอบ และการเปลี่ยนแปลงเข้ากับการตัดสินใจทางธุรกิจ เริ่มจากข้อมูลที่สำคัญ ระบุเจ้าของทั้งสองฝั่ง ใช้กฎที่ตรวจสอบได้ และทบทวนจากเหตุการณ์จริงก่อนขยาย การทำอย่างเป็นขั้นตอนช่วยลดความเข้าใจคลาดเคลื่อน ทำให้ข้อมูลไว้ใจได้ และสร้างพื้นฐานที่แข็งแรงให้ analytics และ AI</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">วางแผน Data &amp; AI ที่สร้างคุณค่าและกำกับดูแลได้</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section aria-labelledby="article-faq-heading" class="mt-12 border-t border-slate-200 pt-10">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">Data Contract คืออะไร</summary>
-                    <p>ข้อตกลงระหว่างผู้ผลิตและผู้ใช้ข้อมูลเกี่ยวกับความหมาย คุณภาพ การส่งมอบ เจ้าของ และการเปลี่ยนแปลง</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Data Contract คืออะไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ข้อตกลงระหว่างผู้ผลิตและผู้ใช้ข้อมูลเกี่ยวกับความหมาย คุณภาพ การส่งมอบ เจ้าของ และการเปลี่ยนแปลง</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ต่างจาก Data Dictionary อย่างไร</summary>
-                    <p>Dictionary อธิบายฟิลด์ ส่วน Contract รวมความคาดหวังด้านบริการ คุณภาพ ผู้รับผิดชอบ และวิธีจัดการการเปลี่ยนแปลง</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ต่างจาก Data Dictionary อย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">Dictionary อธิบายฟิลด์ ส่วน Contract รวมความคาดหวังด้านบริการ คุณภาพ ผู้รับผิดชอบ และวิธีจัดการการเปลี่ยนแปลง</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรเริ่มจากข้อมูลชุดใด</summary>
-                    <p>เริ่มจากข้อมูลที่กระทบการตัดสินใจสูง มีผู้ใช้หลายทีม หรือเกิดปัญหาคุณภาพซ้ำ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรเริ่มจากข้อมูลชุดใด</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เริ่มจากข้อมูลที่กระทบการตัดสินใจสูง มีผู้ใช้หลายทีม หรือเกิดปัญหาคุณภาพซ้ำ</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ต้องซื้อเครื่องมือใหม่หรือไม่</summary>
-                    <p>ไม่จำเป็น เริ่มจากรูปแบบที่ทีมดูแลได้และการตรวจพื้นฐาน แล้วเพิ่มระบบอัตโนมัติเมื่อมีความจำเป็น</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ต้องซื้อเครื่องมือใหม่หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น เริ่มจากรูปแบบที่ทีมดูแลได้และการตรวจพื้นฐาน แล้วเพิ่มระบบอัตโนมัติเมื่อมีความจำเป็น</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ใครเป็นเจ้าของข้อตกลง</summary>
-                    <p>ควรมีเจ้าของฝั่งผู้ผลิตและตัวแทนผู้ใช้ โดยทีมเทคนิคช่วยดูแลการทดสอบและการส่งมอบ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ใครเป็นเจ้าของข้อตกลง</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ควรมีเจ้าของฝั่งผู้ผลิตและตัวแทนผู้ใช้ โดยทีมเทคนิคช่วยดูแลการทดสอบและการส่งมอบ</p>
                   </details>
                 </div>
               </section>
@@ -365,19 +360,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=Data%20Contracts%20for%20Thai%20Enterprises&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -416,6 +405,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

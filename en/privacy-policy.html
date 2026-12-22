@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -105,12 +105,11 @@
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="Main navigation">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
         <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
-          <a class="ek-btn ek-nav-cta" href="contact.html">Talk to our team</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../privacy-policy.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="privacy-policy.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -124,8 +123,8 @@
           <a class="nav-link font-semibold" href="services.html">Services</a>
           <a class="nav-link font-semibold" href="insights.html">Insights</a>
           <a class="nav-link font-semibold" href="contact.html">Contact</a>
-          <a class="ek-btn mobile-menu-cta" href="contact.html">Talk to our team</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">Call 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Talk to our team</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../privacy-policy.html" hreflang="th" lang="th">TH</a>
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="privacy-policy.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -135,22 +134,22 @@
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="ek-wrap">
-          <p class="ek-eyebrow">Privacy Policy</p>
-          <h1>How we handle your personal data</h1>
-          <p class="ek-hero-lead">This page explains how Elite Knight Co., Ltd. collects, uses, and protects the personal data of people who contact us or use this website.</p>
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">Privacy Policy</p>
+          <h1 class="max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">How we handle your personal data</h1>
+          <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">This page explains how Elite Knight Co., Ltd. collects, uses, and protects the personal data of people who contact us or use this website.</p>
         </div>
       </section>
-      <section class="ek-section">
-        <div class="mx-auto max-w-4xl px-5 md:px-8">
+      <section class="bg-white py-20">
+        <div class="mx-auto max-w-4xl px-5 lg:px-8">
           <div class="space-y-8 ek-text-muted">
             <p class="ek-text-body font-bold ek-text-muted">Last updated: 19 December 2026</p>
             <section aria-labelledby="privacy-controller">
-              <h2 id="privacy-controller">Data controller</h2>
+              <h2 id="privacy-controller" class="text-2xl font-bold ek-text-ink">Data controller</h2>
               <p class="mt-3 leading-7">Elite Knight Co., Ltd., 1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170, is the controller of personal data collected through www.ek.co.th and the company&#x27;s contact channels.</p>
             </section>
             <section aria-labelledby="privacy-data">
-              <h2 id="privacy-data">Data we collect</h2>
+              <h2 id="privacy-data" class="text-2xl font-bold ek-text-ink">Data we collect</h2>
               <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
                 <li class="leading-7">Details you give us when you get in touch: name, email address, phone number, company or organization, topic of interest, and whatever you write in the contact form, an email, or tell us by phone.</li>
                 <li class="leading-7">Website usage data: if you accept cookies, Google Analytics records information such as pages viewed, time on site, device and browser type, and approximate location, which we see as aggregate statistics.</li>
@@ -159,7 +158,7 @@
               <p class="mt-3 leading-7">We do not intend to collect sensitive personal data. Please do not send it through the form or by email.</p>
             </section>
             <section aria-labelledby="privacy-purpose">
-              <h2 id="privacy-purpose">Purposes and legal bases</h2>
+              <h2 id="privacy-purpose" class="text-2xl font-bold ek-text-ink">Purposes and legal bases</h2>
               <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
                 <li class="leading-7">To answer your enquiry, provide service information, and prepare proposals you ask for, based on your consent and on steps taken at your request before entering into a contract.</li>
                 <li class="leading-7">To analyze usage and improve the website, based on the consent you give in the cookie notice.</li>
@@ -168,7 +167,7 @@
               <p class="mt-3 leading-7">We do not use details sent through the contact form for marketing messages unless you give separate consent.</p>
             </section>
             <section aria-labelledby="privacy-sharing">
-              <h2 id="privacy-sharing">Sharing and third-party providers</h2>
+              <h2 id="privacy-sharing" class="text-2xl font-bold ek-text-ink">Sharing and third-party providers</h2>
               <p class="mt-3 leading-7">We do not sell personal data. We share it only as needed with providers that make the website and our communication work:</p>
               <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
                 <li class="leading-7">Our email provider, to receive and answer your messages.</li>
@@ -179,11 +178,11 @@
               <p class="mt-3 leading-7">Some providers may store or process data outside Thailand under their own privacy policies. We may also disclose data when required by law or by an order of a competent authority.</p>
             </section>
             <section aria-labelledby="privacy-retention">
-              <h2 id="privacy-retention">Retention</h2>
+              <h2 id="privacy-retention" class="text-2xl font-bold ek-text-ink">Retention</h2>
               <p class="mt-3 leading-7">We keep contact details for as long as needed to answer your enquiry and follow up on related work. If we enter into a contract, we keep data for the period required by law or by that contract. When data is no longer needed, we delete or anonymize it.</p>
             </section>
             <section aria-labelledby="privacy-rights">
-              <h2 id="privacy-rights">Your rights</h2>
+              <h2 id="privacy-rights" class="text-2xl font-bold ek-text-ink">Your rights</h2>
               <p class="mt-3 leading-7">Under Thailand&#x27;s Personal Data Protection Act B.E. 2562 (2019), you have the right to:</p>
               <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
                 <li class="leading-7">Access your data and obtain a copy.</li>
@@ -197,19 +196,19 @@
               <p class="mt-3 leading-7">Send requests to info@ek.co.th. We will respond within the period set by law and may ask for information to verify your identity.</p>
             </section>
             <section aria-labelledby="privacy-security">
-              <h2 id="privacy-security">Data security</h2>
+              <h2 id="privacy-security" class="text-2xl font-bold ek-text-ink">Data security</h2>
               <p class="mt-3 leading-7">The website is served over an encrypted connection (HTTPS). We limit access to contact details to people who need them to answer your enquiry, and we apply appropriate technical and organizational measures against unauthorized access, use, or disclosure.</p>
             </section>
             <section aria-labelledby="privacy-cookies">
-              <h2 id="privacy-cookies">Cookies</h2>
+              <h2 id="privacy-cookies" class="text-2xl font-bold ek-text-ink">Cookies</h2>
               <p class="mt-3 leading-7">The website remembers your language and cookie choices in your browser and uses analytics cookies only with your consent. You can withdraw consent and stop analytics at any time in our <a class="font-bold text-teal-700" href="cookie-policy.html">Cookie Policy</a>.</p>
             </section>
             <section aria-labelledby="privacy-changes">
-              <h2 id="privacy-changes">Changes to this policy</h2>
+              <h2 id="privacy-changes" class="text-2xl font-bold ek-text-ink">Changes to this policy</h2>
               <p class="mt-3 leading-7">We may update this policy when our services or the law change. The latest version is published on this page with its revision date.</p>
             </section>
             <section aria-labelledby="privacy-contact">
-              <h2 id="privacy-contact">Contact us</h2>
+              <h2 id="privacy-contact" class="text-2xl font-bold ek-text-ink">Contact us</h2>
               <p class="mt-3 leading-7">For questions about this policy or to exercise your rights, contact <a class="font-bold text-teal-700" href="mailto:info@ek.co.th">info@ek.co.th</a> or call <a class="font-bold text-teal-700" href="tel:+66636641555">063-664-1555</a> during office hours, Monday to Friday, 9:00 AM to 5:30 PM.</p>
             </section>
           </div>
@@ -217,7 +216,7 @@
       </section>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -256,6 +255,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>

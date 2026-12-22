@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-uxui-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -222,12 +222,11 @@
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8" aria-label="เมนูหลัก">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
         <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
         <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
         <div class="hidden items-center gap-7 lg:flex">
           <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn ek-nav-cta" href="../contact.html">ปรึกษาทีมงาน</a>
           <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="stage-gate-governance-strategic-pmo.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/stage-gate-governance-strategic-pmo.html" hreflang="en" lang="en">EN</a>
@@ -241,8 +240,8 @@
           <a class="nav-link font-semibold" href="../services.html">บริการ</a>
           <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
           <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <a class="ek-btn mobile-menu-cta" href="../contact.html">ปรึกษาทีมงาน</a>
-          <a class="ek-btn ek-btn-secondary" href="tel:+66636641555">โทร 063-664-1555</a>
+          <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
+          <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
           <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
             <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="stage-gate-governance-strategic-pmo.html" hreflang="th" lang="th" aria-current="page">TH</a>
             <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/stage-gate-governance-strategic-pmo.html" hreflang="en" lang="en">EN</a>
@@ -253,7 +252,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 md:px-8">
+          <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -262,14 +261,19 @@
                 <li><span aria-current="page">Stage-Gate Governance: ตัดสินใจเดินหน้า ปรับ หรือหยุดโครงการอย่างมีหลักฐาน</span></li>
               </ol>
             </nav>
-            <p class="ek-eyebrow">Strategic PMO</p>
-            <h1>Stage-Gate Governance: ตัดสินใจเดินหน้า ปรับ หรือหยุดโครงการอย่างมีหลักฐาน</h1>
-            <p class="ek-hero-lead">กรอบกำกับ Portfolio ที่ช่วยผู้บริหารตัดสินใจจากคุณค่า ความเสี่ยง ความพร้อม และหลักฐานที่ตรวจสอบได้ แทนการปล่อยให้ทุกโครงการเดินหน้าต่อเพราะเริ่มลงทุนไปแล้ว</p>
-            <p class="ek-article-date">เผยแพร่ <time datetime="2026-10-28">28 ตุลาคม 2569</time></p>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Strategic PMO</p>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Stage-Gate Governance: ตัดสินใจเดินหน้า ปรับ หรือหยุดโครงการอย่างมีหลักฐาน</h1>
+            <p class="mt-6 text-lg leading-8 ek-hero-lead">กรอบกำกับ Portfolio ที่ช่วยผู้บริหารตัดสินใจจากคุณค่า ความเสี่ยง ความพร้อม และหลักฐานที่ตรวจสอบได้ แทนการปล่อยให้ทุกโครงการเดินหน้าต่อเพราะเริ่มลงทุนไปแล้ว</p>
+            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-10-28">28 ตุลาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 md:px-8 ek-article-has-sidebar">
+        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
           <div class="ek-article-main">
+            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="share-button" href="https://x.com/intent/post?text=Stage-Gate%20Governance%3A%20%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%20%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%AB%E0%B8%A2%E0%B8%B8%E0%B8%94%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%90%E0%B8%B2%E0%B8%99&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
             <div class="article-prose space-y-6">
               <p>หลายองค์กรมีโครงการจำนวนมาก แต่แทบไม่มีโครงการใดถูกหยุด แม้ต้นทุนเพิ่ม กำหนดการเลื่อน หรือเหตุผลทางธุรกิจเปลี่ยนไป ปัญหาไม่ได้อยู่ที่ทีมขาดความพยายาม แต่อยู่ที่ระบบตัดสินใจไม่มีจังหวะทบทวนหลักฐาน บทความนี้เสนอ Stage-Gate Governance ที่ Strategic PMO ใช้จัดสรรทุนและความสนใจของผู้บริหารอย่างมีวินัย</p>
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
@@ -296,15 +300,9 @@
               <h2 id="point-1">1. Stage-Gate ไม่ใช่ขั้นตอนอนุมัติเอกสารเพิ่ม</h2>
               <p>Stage-Gate Governance คือจังหวะตัดสินใจที่กำหนดไว้ล่วงหน้าตลอดอายุโครงการ เพื่อทบทวนว่าเหตุผลทางธุรกิจยังถูกต้อง ผลลัพธ์ที่คาดหวังยังมีคุณค่า ความเสี่ยงอยู่ในระดับยอมรับได้ และทีมพร้อมรับผิดชอบช่วงถัดไปหรือไม่ จุดสำคัญคือทุก Gate ต้องนำไปสู่คำตัดสินที่ชัดเจน ได้แก่ เดินหน้า เดินหน้าแบบมีเงื่อนไข ปรับขอบเขต พัก หรือหยุด</p>
               <p>หาก Gate มีไว้เพียงตรวจว่าเอกสารครบหรือไม่ โครงการจะผ่านด้วยความสวยงามของสไลด์มากกว่าคุณภาพของหลักฐาน Strategic PMO จึงควรออกแบบคำถามที่บังคับให้เห็นความจริง เช่น ลูกค้าใช้ผลลัพธ์หรือยัง สมมติฐานต้นทุนเปลี่ยนไปหรือไม่ มีข้อพึ่งพาใดทำให้กำหนดการไม่น่าเชื่อถือ และองค์กรมีคนดูแลหลังส่งมอบหรือไม่</p>
-              <figure class="ek-diagram-card">
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <ol class="ek-flow">
-                  <li><strong>เริ่มด้วย Investment Thesis ที่ทดสอบได้</strong></li>
-                  <li><strong>ออกแบบ Gate ตามความเสี่ยงและวงเงิน</strong></li>
-                  <li><strong>กำหนด Evidence Pack ที่สั้นแต่ตัดสินใจได้</strong></li>
-                  <li><strong>ทำ Decision Rights ให้ชัดเจน</strong></li>
-                  <li><strong>เชื่อม Gate กับ Portfolio และงบประมาณ</strong></li>
-                </ol>
+                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Stage-Gate Governance: ตัดสินใจเดินหน้า ปรับ หรือหยุดโครงการอย่างมีหลักฐาน"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เริ่มด้วย Investment Thesis ที่ทดสอบได้</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบ Gate ตามความเสี่ยงและวงเงิน</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">กำหนด Evidence Pack ที่สั้นแต่ตัดสินใจได้</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ทำ Decision Rights ให้ชัดเจน</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เชื่อม Gate กับ Portfolio และงบประมาณ</div></foreignObject></svg>
               </figure>
               <h2 id="point-2">2. เริ่มด้วย Investment Thesis ที่ทดสอบได้</h2>
               <p>ก่อนอนุมัติโครงการ ให้เขียน Investment Thesis สั้น ๆ ว่าปัญหาใดมีมูลค่าพอจะแก้ กลุ่มผู้ใช้ใดจะได้รับประโยชน์ ผลลัพธ์ทางธุรกิจใดควรเปลี่ยน และหลักฐานอะไรจะทำให้ผู้บริหารเพิ่มหรือลดเงินลงทุน แยกผลลัพธ์ออกจากสิ่งส่งมอบ เช่น ลดเวลาพิจารณาคำขอ ไม่ใช่เพียงติดตั้งระบบใหม่</p>
@@ -333,35 +331,32 @@
               </aside>
               <h2 id="conclusion-good-gates-move-investment-with-the-evidence">สรุป: Gate ที่ดีทำให้เงินลงทุนเคลื่อนตามหลักฐาน</h2>
               <p>Stage-Gate Governance ที่มีประสิทธิผลไม่ได้เพิ่มชั้นอนุมัติ แต่สร้างจังหวะที่องค์กรกล้าตัดสินใจจากข้อมูลจริง เมื่อ Investment Thesis วัดได้ Evidence Pack กระชับ สิทธิ์ตัดสินใจชัด และงบประมาณแบ่งเป็นช่วง Strategic PMO จะช่วยให้ Portfolio เดินหน้าเฉพาะงานที่ยังสร้างคุณค่า พร้อมหยุดหรือปรับทิศงานที่สมมติฐานเปลี่ยนโดยไม่ลงโทษทีม</p>
-              <section class="article-cta" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">ออกแบบ Stage-Gate Governance สำหรับ Portfolio ของคุณ</h2>
-                <div class="ek-actions">
-                  <a class="ek-btn" href="../contact.html">ปรึกษาทีมงาน</a>
-                  <a class="ek-btn ek-btn-secondary" href="../strategic-pmo-consulting.html">ดูบริการ Strategic PMO Consulting</a>
-                </div>
+              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ออกแบบ Stage-Gate Governance สำหรับ Portfolio ของคุณ</h2>
+                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../strategic-pmo-consulting.html">ดูบริการ Strategic PMO Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
+              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="ek-faq">
-                  <details>
-                    <summary class="ek-summary">Stage-Gate Governance เหมาะกับโครงการ Agile หรือไม่</summary>
-                    <p>เหมาะ หาก Gate ใช้ตัดสินใจเรื่องเงินลงทุน ความเสี่ยง และผลลัพธ์ โดยไม่กำหนดวิธีทำงานรายวัน ทีม Agile ยังส่งมอบเป็นรอบสั้นได้ และนำข้อมูลการใช้งานจริงมาเป็นหลักฐานของ Gate</p>
+                <div class="mt-6 grid gap-4">
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">Stage-Gate Governance เหมาะกับโครงการ Agile หรือไม่</summary>
+                    <p class="mt-3 leading-7 text-slate-700">เหมาะ หาก Gate ใช้ตัดสินใจเรื่องเงินลงทุน ความเสี่ยง และผลลัพธ์ โดยไม่กำหนดวิธีทำงานรายวัน ทีม Agile ยังส่งมอบเป็นรอบสั้นได้ และนำข้อมูลการใช้งานจริงมาเป็นหลักฐานของ Gate</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรมีกี่ Gate ในหนึ่งโครงการ</summary>
-                    <p>ไม่มีจำนวนตายตัว ให้กำหนดตามวงเงิน ความเสี่ยง ความย้อนกลับได้ และผลกระทบต่อบริการ โดยทั่วไป 4–5 Gate หลักเพียงพอ และโครงการขนาดเล็กสามารถรวม Gate ได้</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรมีกี่ Gate ในหนึ่งโครงการ</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ไม่มีจำนวนตายตัว ให้กำหนดตามวงเงิน ความเสี่ยง ความย้อนกลับได้ และผลกระทบต่อบริการ โดยทั่วไป 4–5 Gate หลักเพียงพอ และโครงการขนาดเล็กสามารถรวม Gate ได้</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ใครควรเป็นผู้อนุมัติที่ Gate</summary>
-                    <p>ผู้มีอำนาจต้องตรงกับคำตัดสิน เช่น Sponsor รับผิดชอบผลลัพธ์ การเงินอนุมัติวงเงิน และเจ้าของความเสี่ยงยอมรับความเสี่ยงสำคัญ Strategic PMO เตรียมหลักฐานและอำนวยการตัดสินใจ แต่ไม่ควรแทนเจ้าของทั้งหมด</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ใครควรเป็นผู้อนุมัติที่ Gate</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ผู้มีอำนาจต้องตรงกับคำตัดสิน เช่น Sponsor รับผิดชอบผลลัพธ์ การเงินอนุมัติวงเงิน และเจ้าของความเสี่ยงยอมรับความเสี่ยงสำคัญ Strategic PMO เตรียมหลักฐานและอำนวยการตัดสินใจ แต่ไม่ควรแทนเจ้าของทั้งหมด</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">จะป้องกันไม่ให้ Gate ทำให้โครงการช้าลงอย่างไร</summary>
-                    <p>กำหนดปฏิทินล่วงหน้า ใช้ Evidence Pack สั้น มีเกณฑ์ชัด และให้ผู้ตัดสินใจอ่านข้อมูลก่อนประชุม วัด decision lead time และยกเลิกข้อมูลที่ไม่เคยใช้ตัดสินใจ</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">จะป้องกันไม่ให้ Gate ทำให้โครงการช้าลงอย่างไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">กำหนดปฏิทินล่วงหน้า ใช้ Evidence Pack สั้น มีเกณฑ์ชัด และให้ผู้ตัดสินใจอ่านข้อมูลก่อนประชุม วัด decision lead time และยกเลิกข้อมูลที่ไม่เคยใช้ตัดสินใจ</p>
                   </details>
-                  <details>
-                    <summary class="ek-summary">ควรวัดผล Stage-Gate Governance ด้วยอะไร</summary>
-                    <p>ติดตามเวลาตัดสินใจ สัดส่วนโครงการที่ปรับหรือหยุดเมื่อหลักฐานเปลี่ยน การปิดเงื่อนไขตรงเวลา ความแม่นยำของประมาณการ และประโยชน์ที่เกิดจริงใน Portfolio ไม่วัดจากจำนวนเอกสารหรือการประชุม</p>
+                  <details class="rounded border border-slate-200 bg-white p-5">
+                    <summary class="cursor-pointer font-bold text-slate-950">ควรวัดผล Stage-Gate Governance ด้วยอะไร</summary>
+                    <p class="mt-3 leading-7 text-slate-700">ติดตามเวลาตัดสินใจ สัดส่วนโครงการที่ปรับหรือหยุดเมื่อหลักฐานเปลี่ยน การปิดเงื่อนไขตรงเวลา ความแม่นยำของประมาณการ และประโยชน์ที่เกิดจริงใน Portfolio ไม่วัดจากจำนวนเอกสารหรือการประชุม</p>
                   </details>
                 </div>
               </section>
@@ -374,19 +369,13 @@
                 </ul>
               </nav>
             </div>
-            <div class="ek-share" role="group" aria-label="แชร์บทความนี้">
-              <p>แชร์บทความนี้</p>
-              <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a class="share-button" href="https://x.com/intent/post?text=Stage-Gate%20Governance%3A%20%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%20%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%AB%E0%B8%A2%E0%B8%B8%E0%B8%94%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%90%E0%B8%B2%E0%B8%99&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fstage-gate-governance-strategic-pmo.html" target="_blank" rel="noopener noreferrer">X</a>
-            </div>
           </div>
           <aside class="ek-article-sidebar" aria-label="สารบัญบทความ"></aside>
         </div>
       </article>
     </main>
     <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
         <div>
           <div class="flex items-center gap-3">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
@@ -425,6 +414,6 @@
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-uxui-1" defer></script>
+    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
   </body>
 </html>
