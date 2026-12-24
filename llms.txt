@@ -81,3 +81,5 @@ Contact: Mobile +66 63 664 1555; email [info@ek.co.th](mailto:info@ek.co.th).
 - [XML sitemap](https://www.ek.co.th/sitemap.xml): Complete index of public HTML pages in Thai and English.
 
 - [Reduce Rework with Cause Analysis](https://www.ek.co.th/articles/management-consulting-rework-root-cause.html): Evidence-based process improvement. English: https://www.ek.co.th/en/articles/management-consulting-rework-root-cause.html
+
+- [Strategic PMO: Scope Change Control](https://www.ek.co.th/articles/strategic-pmo-scope-change-control.html): Scope decisions and portfolio tradeoffs. English: https://www.ek.co.th/en/articles/strategic-pmo-scope-change-control.html
