@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -159,37 +159,37 @@
   </head>
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link active text-sm font-semibold" href="services.html" aria-current="page">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="about.html">เกี่ยวกับเรา</a><a class="nav-link active ek-nav-link" href="services.html" aria-current="page">บริการ</a><a class="nav-link ek-nav-link" href="insights.html">คลังความรู้</a><a class="nav-link ek-nav-link" href="contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link active font-semibold" href="services.html" aria-current="page">บริการ</a>
-          <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="index.html">หน้าแรก</a>
+          <a class="nav-link" href="about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link active" href="services.html" aria-current="page">บริการ</a>
+          <a class="nav-link" href="insights.html">คลังความรู้</a>
+          <a class="nav-link" href="contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-ai-consulting.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/data-ai-consulting.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-container">
           <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
             <ol>
               <li><a href="index.html">หน้าแรก</a></li>
@@ -199,172 +199,172 @@
           </nav>
           <div class="ek-hero-grid">
             <div>
-              <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">Data &amp; AI</p>
-              <h1 class="max-w-5xl text-4xl font-bold tracking-tight md:text-6xl">ที่ปรึกษา Data &amp; AI สำหรับองค์กรที่ต้องการสร้างคุณค่าจากข้อมูลอย่างน่าเชื่อถือ</h1>
-              <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">Elite Knight ช่วยองค์กรวางกลยุทธ์ข้อมูล พัฒนา use case ด้าน AI ออกแบบ data platform และสร้าง governance เพื่อให้การใช้ข้อมูลและ AI ขยายผลได้จริง</p>
-              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a class="rounded ek-btn px-6 py-3 text-center font-bold" href="contact.html">ปรึกษาทีมงาน</a>
-                <a class="rounded border ek-hero-secondary px-6 py-3 text-center font-bold" href="services.html">ดูบริการทั้งหมด</a>
+              <p class="ek-hero-kicker ek-hero-kicker-top ek-text-body">Data &amp; AI</p>
+              <h1>ที่ปรึกษา Data &amp; AI สำหรับองค์กรที่ต้องการสร้างคุณค่าจากข้อมูลอย่างน่าเชื่อถือ</h1>
+              <p class="ek-hero-lead">Elite Knight ช่วยองค์กรวางกลยุทธ์ข้อมูล พัฒนา use case ด้าน AI ออกแบบ data platform และสร้าง governance เพื่อให้การใช้ข้อมูลและ AI ขยายผลได้จริง</p>
+              <div class="ek-hero-actions">
+                <a class="ek-btn ek-btn-lg" href="contact.html">ปรึกษาทีมงาน</a>
+                <a class="ek-btn ek-btn-secondary ek-btn-lg" href="services.html">ดูบริการทั้งหมด</a>
               </div>
             </div>
             <figure class="ek-hero-figure">
               <picture>
                 <source type="image/webp" srcset="assets/img/hero-data-ai-480.webp 480w, assets/img/hero-data-ai-768.webp 768w, assets/img/hero-data-ai-1080.webp 1080w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(45vw - 31.5px), (max-width: 1264px) calc(45vw - 56px), 513px">
-                <img class="w-full rounded" src="assets/img/hero-data-ai.jpg" width="1080" height="900" alt="หน้าจอวิเคราะห์ข้อมูลแสดงแผนภาพการกระจายและกราฟเปรียบเทียบผลของแบบจำลอง" loading="eager" fetchpriority="high" decoding="async">
+                <img class="ek-image-rounded" src="assets/img/hero-data-ai.jpg" width="1080" height="900" alt="หน้าจอวิเคราะห์ข้อมูลแสดงแผนภาพการกระจายและกราฟเปรียบเทียบผลของแบบจำลอง" loading="eager" fetchpriority="high" decoding="async">
               </picture>
             </figure>
           </div>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="outcomes-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <section class="ek-band" aria-labelledby="outcomes-heading">
+        <div class="ek-container">
           <p class="section-kicker">ผลลัพธ์ที่ได้</p>
-          <h2 id="outcomes-heading" class="mt-4 max-w-3xl text-3xl font-bold ek-text-ink">บริการนี้ช่วยให้องค์กรเห็นทิศทางชัด วัดผลได้ และขยายผลได้จริง</h2>
-          <ul class="mt-10 grid gap-5 md:grid-cols-2">
-            <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">กลยุทธ์ข้อมูลและแผนงานที่เชื่อมกับเป้าหมายธุรกิจ</strong></li>
-            <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">ธรรมาภิบาลข้อมูลที่ใช้งานได้จริง ทั้งเจ้าของข้อมูล คุณภาพ และบัญชีรายการข้อมูล</strong></li>
-            <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">ชุดโจทย์ AI ที่จัดลำดับตามคุณค่า ความพร้อมของข้อมูล และความเป็นไปได้</strong></li>
-            <li class="rounded border border-slate-200 bg-white p-5"><strong class="ek-text-ink">การกำกับดูแล Generative AI งานวิเคราะห์ และโมเดล ที่พร้อมขยายผลทั้งองค์กร</strong></li>
+          <h2 id="outcomes-heading" class="ek-section-title-narrow">บริการนี้ช่วยให้องค์กรเห็นทิศทางชัด วัดผลได้ และขยายผลได้จริง</h2>
+          <ul class="ek-grid-2">
+            <li class="ek-tile"><strong>กลยุทธ์ข้อมูลและแผนงานที่เชื่อมกับเป้าหมายธุรกิจ</strong></li>
+            <li class="ek-tile"><strong>ธรรมาภิบาลข้อมูลที่ใช้งานได้จริง ทั้งเจ้าของข้อมูล คุณภาพ และบัญชีรายการข้อมูล</strong></li>
+            <li class="ek-tile"><strong>ชุดโจทย์ AI ที่จัดลำดับตามคุณค่า ความพร้อมของข้อมูล และความเป็นไปได้</strong></li>
+            <li class="ek-tile"><strong>การกำกับดูแล Generative AI งานวิเคราะห์ และโมเดล ที่พร้อมขยายผลทั้งองค์กร</strong></li>
           </ul>
         </div>
       </section>
-      <section class="soft-grid py-20" aria-labelledby="fit-heading">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <section class="ek-band soft-grid" aria-labelledby="fit-heading">
+        <div class="ek-container ek-split">
           <div>
             <p class="section-kicker">เหมาะกับองค์กรแบบไหน</p>
-            <h2 id="fit-heading" class="mt-4 text-3xl font-bold ek-text-ink">เหมาะกับองค์กรที่อยากใช้ข้อมูลและ AI อย่างมั่นใจ ไม่ใช่แค่ทดลองเครื่องมือ</h2>
-            <p class="mt-5 leading-7 ek-text-muted">เราช่วยเชื่อมโจทย์ธุรกิจ คุณภาพข้อมูล การกำกับดูแล และการนำไปใช้จริง เพื่อให้ AI สร้างผลลัพธ์ที่ตรวจสอบได้และขยายผลได้</p>
+            <h2 id="fit-heading">เหมาะกับองค์กรที่อยากใช้ข้อมูลและ AI อย่างมั่นใจ ไม่ใช่แค่ทดลองเครื่องมือ</h2>
+            <p class="ek-lead-text ek-text-muted">เราช่วยเชื่อมโจทย์ธุรกิจ คุณภาพข้อมูล การกำกับดูแล และการนำไปใช้จริง เพื่อให้ AI สร้างผลลัพธ์ที่ตรวจสอบได้และขยายผลได้</p>
           </div>
-          <ul class="list-disc space-y-3 pl-6 text-lg leading-8 ek-text-muted">
+          <ul class="ek-bullets ek-text-muted">
             <li>มีข้อมูลกระจายหลายระบบ แต่ยังไม่มีแหล่งข้อมูลกลางที่เชื่อถือได้หรือเจ้าของข้อมูลที่ชัดเจน</li>
             <li>ต้องการเริ่มใช้ Generative AI หรืองานวิเคราะห์ข้อมูล แต่กังวลเรื่องความเสี่ยง คุณภาพข้อมูล และการควบคุม</li>
             <li>ต้องการเลือกโจทย์ AI ที่คุ้มค่า ทำได้จริง และเชื่อมกับ KPI ของธุรกิจ</li>
           </ul>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="scope-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <div class="max-w-3xl">
+      <section class="ek-band" aria-labelledby="scope-heading">
+        <div class="ek-container">
+          <div class="ek-measure">
             <p class="section-kicker">สิ่งที่เราช่วยทำ</p>
-            <h2 id="scope-heading" class="mt-4 text-3xl font-bold ek-text-ink">จากโจทย์ที่คลุมเครือสู่แผนงานที่ทีมบริหารใช้ตัดสินใจได้</h2>
-            <p class="mt-5 leading-7 ek-text-muted">เริ่มได้จากการประเมินหรือเวิร์กช็อปสั้น ๆ แล้วต่อยอดเป็นแผนงาน กลไกกำกับดูแล และการติดตามการส่งมอบ ตามความพร้อมขององค์กร</p>
+            <h2 id="scope-heading">จากโจทย์ที่คลุมเครือสู่แผนงานที่ทีมบริหารใช้ตัดสินใจได้</h2>
+            <p class="ek-lead-text ek-text-muted">เริ่มได้จากการประเมินหรือเวิร์กช็อปสั้น ๆ แล้วต่อยอดเป็นแผนงาน กลไกกำกับดูแล และการติดตามการส่งมอบ ตามความพร้อมขององค์กร</p>
           </div>
-          <ul class="mt-10 grid gap-5 md:grid-cols-2">
-            <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Data &amp; AI Strategy</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">กำหนดวิสัยทัศน์ เป้าหมาย โจทย์ที่ควรทำ และแผนงาน ให้ข้อมูลกับ AI เชื่อมกับรายได้ ต้นทุน ความเสี่ยง และประสบการณ์ลูกค้า</p>
+          <ul class="ek-grid-2">
+            <li class="ek-tile">
+              <h3>Data &amp; AI Strategy</h3>
+              <p class="ek-text-body ek-text-muted">กำหนดวิสัยทัศน์ เป้าหมาย โจทย์ที่ควรทำ และแผนงาน ให้ข้อมูลกับ AI เชื่อมกับรายได้ ต้นทุน ความเสี่ยง และประสบการณ์ลูกค้า</p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">Data Governance Foundation</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">กำหนดเจ้าของข้อมูล นโยบาย มาตรฐานคุณภาพ บัญชีรายการข้อมูล และรูปแบบการทำงาน เพื่อให้ข้อมูลพร้อมใช้และเชื่อถือได้</p>
+            <li class="ek-tile">
+              <h3>Data Governance Foundation</h3>
+              <p class="ek-text-body ek-text-muted">กำหนดเจ้าของข้อมูล นโยบาย มาตรฐานคุณภาพ บัญชีรายการข้อมูล และรูปแบบการทำงาน เพื่อให้ข้อมูลพร้อมใช้และเชื่อถือได้</p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">AI Governance &amp; Responsible AI</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">วางหลักการกำกับดูแล AI การจัดการความเสี่ยงของโมเดล ขั้นตอนอนุมัติ และแนวทางใช้ Generative AI ในองค์กร</p>
+            <li class="ek-tile">
+              <h3>AI Governance &amp; Responsible AI</h3>
+              <p class="ek-text-body ek-text-muted">วางหลักการกำกับดูแล AI การจัดการความเสี่ยงของโมเดล ขั้นตอนอนุมัติ และแนวทางใช้ Generative AI ในองค์กร</p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5">
-              <h3 class="font-bold ek-text-ink">AI Use Case Portfolio</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">จัดลำดับโจทย์ AI ตามคุณค่า ความเป็นไปได้ ความพร้อมของข้อมูล ความเสี่ยง และโอกาสที่ผู้ใช้จะนำไปใช้ เพื่อเลือกเรื่องที่ควรเริ่มก่อน</p>
+            <li class="ek-tile">
+              <h3>AI Use Case Portfolio</h3>
+              <p class="ek-text-body ek-text-muted">จัดลำดับโจทย์ AI ตามคุณค่า ความเป็นไปได้ ความพร้อมของข้อมูล ความเสี่ยง และโอกาสที่ผู้ใช้จะนำไปใช้ เพื่อเลือกเรื่องที่ควรเริ่มก่อน</p>
             </li>
           </ul>
         </div>
       </section>
-      <section class="soft-grid py-20" aria-labelledby="approach-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <div class="max-w-3xl">
+      <section class="ek-band soft-grid" aria-labelledby="approach-heading">
+        <div class="ek-container">
+          <div class="ek-measure">
             <p class="section-kicker">แนวทางการทำงาน</p>
-            <h2 id="approach-heading" class="mt-4 text-3xl font-bold ek-text-ink">ทำงานแบบมีโครงสร้าง เห็นภาพเร็ว และเหลือสิ่งที่ทีมใช้ต่อได้จริง</h2>
+            <h2 id="approach-heading">ทำงานแบบมีโครงสร้าง เห็นภาพเร็ว และเหลือสิ่งที่ทีมใช้ต่อได้จริง</h2>
           </div>
           <figure class="ek-flow-figure">
             <img src="assets/img/approach-data-ai.svg" width="960" height="100" alt="ไดอะแกรมแนวทางการทำงาน 4 ขั้น: Discover, Prioritize, Design, Enable" loading="lazy" decoding="async">
           </figure>
-          <ol class="mt-10 grid gap-5 md:grid-cols-4">
-            <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">1</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ค้นหาโจทย์ (Discover)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ทำความเข้าใจเป้าหมายธุรกิจ ปัญหาที่เจอ ระบบข้อมูล และความพร้อมของทีม</p>
+          <ol class="ek-grid-4">
+            <li class="ek-tile"><span class="ek-step-number">1</span>
+              <h3>ค้นหาโจทย์ (Discover)</h3>
+              <p class="ek-text-body ek-text-muted">ทำความเข้าใจเป้าหมายธุรกิจ ปัญหาที่เจอ ระบบข้อมูล และความพร้อมของทีม</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>สรุปสถานะปัจจุบันและรายการโจทย์</span></p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">2</span>
-              <h3 class="mt-4 font-bold ek-text-ink">จัดลำดับ (Prioritize)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ประเมินโจทย์ AI ด้วยคุณค่าทางธุรกิจ ความพร้อมของข้อมูล ความซับซ้อน และข้อกำหนดด้านการกำกับดูแล</p>
+            <li class="ek-tile"><span class="ek-step-number">2</span>
+              <h3>จัดลำดับ (Prioritize)</h3>
+              <p class="ek-text-body ek-text-muted">ประเมินโจทย์ AI ด้วยคุณค่าทางธุรกิจ ความพร้อมของข้อมูล ความซับซ้อน และข้อกำหนดด้านการกำกับดูแล</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>รายการโจทย์ AI ที่จัดลำดับแล้ว</span></p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">3</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ออกแบบ (Design)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ออกแบบแผนงาน รูปแบบการทำงาน กลไกกำกับดูแล และแผนทดลองหรือขยายผล</p>
+            <li class="ek-tile"><span class="ek-step-number">3</span>
+              <h3>ออกแบบ (Design)</h3>
+              <p class="ek-text-body ek-text-muted">ออกแบบแผนงาน รูปแบบการทำงาน กลไกกำกับดูแล และแผนทดลองหรือขยายผล</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>แผนงานและรูปแบบการกำกับดูแล</span></p>
             </li>
-            <li class="rounded border border-slate-200 bg-white p-5"><span class="inline-flex h-9 w-9 items-center justify-center rounded bg-teal-50 text-sm font-bold text-teal-800">4</span>
-              <h3 class="mt-4 font-bold ek-text-ink">ส่งต่อให้ทีม (Enable)</h3>
-              <p class="mt-3 ek-text-body leading-6 ek-text-muted">ถ่ายทอดแนวทางให้ทีมทำต่อได้ พร้อมตัวชี้วัดและรอบการติดตามของผู้บริหาร</p>
+            <li class="ek-tile"><span class="ek-step-number">4</span>
+              <h3>ส่งต่อให้ทีม (Enable)</h3>
+              <p class="ek-text-body ek-text-muted">ถ่ายทอดแนวทางให้ทีมทำต่อได้ พร้อมตัวชี้วัดและรอบการติดตามของผู้บริหาร</p>
               <p class="ek-step-output"><span class="ek-step-output-label">สิ่งที่ได้รับ</span><span>ตัวชี้วัด คู่มือ และรอบการติดตามผล</span></p>
             </li>
           </ol>
         </div>
       </section>
-      <section class="ek-dark py-16 text-white" aria-labelledby="deliverables-heading">
-        <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+      <section class="ek-band ek-dark" aria-labelledby="deliverables-heading">
+        <div class="ek-container ek-split-dark">
           <div>
             <p class="section-kicker ek-text-mint">สิ่งที่ส่งมอบ</p>
-            <h2 id="deliverables-heading" class="mt-4 text-3xl font-bold">เอกสารและเครื่องมือที่ช่วยให้ทีมเดินหน้าต่อได้ ไม่ใช่แค่รายงานสรุป</h2>
-            <p class="mt-5 leading-7 ek-text-on-dark">แต่ละงานสามารถปรับขอบเขตให้เหมาะกับระยะเวลา งบประมาณ และระดับความพร้อมขององค์กรได้</p>
+            <h2 id="deliverables-heading">เอกสารและเครื่องมือที่ช่วยให้ทีมเดินหน้าต่อได้ ไม่ใช่แค่รายงานสรุป</h2>
+            <p class="ek-lead-text ek-text-on-dark">แต่ละงานสามารถปรับขอบเขตให้เหมาะกับระยะเวลา งบประมาณ และระดับความพร้อมขององค์กรได้</p>
           </div>
-          <ul class="grid gap-3 sm:grid-cols-2">
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">รายงานประเมินระดับความพร้อมด้าน Data &amp; AI</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">ชุด AI use case ที่จัดลำดับตามคุณค่าและความพร้อม</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">รูปแบบการกำกับดูแลข้อมูล พร้อมบทบาทและเจ้าของข้อมูล</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">คู่มือกำกับดูแล AI และแนวทางการใช้งานอย่างรับผิดชอบ</li>
-            <li class="rounded border ek-dark-box ek-dark-alt p-4 text-sm leading-6 ek-text-on-dark">แผนงานดำเนินการและแดชบอร์ดสำหรับผู้บริหาร</li>
+          <ul class="ek-framework-list">
+            <li class="ek-dark-box ek-dark-alt ek-framework-item ek-text-on-dark">รายงานประเมินระดับความพร้อมด้าน Data &amp; AI</li>
+            <li class="ek-dark-box ek-dark-alt ek-framework-item ek-text-on-dark">ชุด AI use case ที่จัดลำดับตามคุณค่าและความพร้อม</li>
+            <li class="ek-dark-box ek-dark-alt ek-framework-item ek-text-on-dark">รูปแบบการกำกับดูแลข้อมูล พร้อมบทบาทและเจ้าของข้อมูล</li>
+            <li class="ek-dark-box ek-dark-alt ek-framework-item ek-text-on-dark">คู่มือกำกับดูแล AI และแนวทางการใช้งานอย่างรับผิดชอบ</li>
+            <li class="ek-dark-box ek-dark-alt ek-framework-item ek-text-on-dark">แผนงานดำเนินการและแดชบอร์ดสำหรับผู้บริหาร</li>
           </ul>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="faq-heading">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8">
+      <section class="ek-band" aria-labelledby="faq-heading">
+        <div class="ek-container-narrow">
           <p class="section-kicker">FAQ</p>
-          <h2 id="faq-heading" class="mt-4 text-3xl font-bold ek-text-ink">คำถามที่พบบ่อย</h2>
-          <div class="mt-8 grid gap-4">
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">Data Governance สำคัญต่อ AI อย่างไร</summary>
-              <p class="mt-3 leading-7 ek-text-muted">Data Governance ทำให้ข้อมูลมีเจ้าของ คุณภาพ มาตรฐาน และสิทธิ์การใช้งานที่ชัดเจน ซึ่งเป็นฐานของ AI ที่เชื่อถือได้และตรวจสอบได้</p>
+          <h2 id="faq-heading">คำถามที่พบบ่อย</h2>
+          <div class="ek-faq-list ek-faq-list-spaced">
+            <details>
+              <summary class="ek-text-ink">Data Governance สำคัญต่อ AI อย่างไร</summary>
+              <p class="ek-faq-answer ek-text-muted">Data Governance ทำให้ข้อมูลมีเจ้าของ คุณภาพ มาตรฐาน และสิทธิ์การใช้งานที่ชัดเจน ซึ่งเป็นฐานของ AI ที่เชื่อถือได้และตรวจสอบได้</p>
             </details>
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">ควรเริ่ม AI Transformation จากอะไร</summary>
-              <p class="mt-3 leading-7 ek-text-muted">ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ</p>
+            <details>
+              <summary class="ek-text-ink">ควรเริ่ม AI Transformation จากอะไร</summary>
+              <p class="ek-faq-answer ek-text-muted">ควรเริ่มจาก business use case ที่มีคุณค่าชัดเจน จากนั้นประเมิน data readiness, feasibility, governance และ adoption ก่อนเลือกเครื่องมือ</p>
             </details>
-            <details class="rounded border border-slate-200 bg-white p-5">
-              <summary class="cursor-pointer font-bold ek-text-ink">Elite Knight ช่วยเรื่อง Generative AI อย่างไร</summary>
-              <p class="mt-3 leading-7 ek-text-muted">เราช่วยคัดเลือก use case ออกแบบ governance และพัฒนาแนวทางใช้งาน เช่น knowledge assistant, document intelligence และ workflow automation</p>
+            <details>
+              <summary class="ek-text-ink">Elite Knight ช่วยเรื่อง Generative AI อย่างไร</summary>
+              <p class="ek-faq-answer ek-text-muted">เราช่วยคัดเลือก use case ออกแบบ governance และพัฒนาแนวทางใช้งาน เช่น knowledge assistant, document intelligence และ workflow automation</p>
             </details>
           </div>
         </div>
       </section>
-      <section class="ek-dark py-16 text-white" aria-labelledby="related-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 id="related-heading" class="text-2xl font-bold">อ่านต่อและวางแผนขั้นถัดไป</h2>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="data-ai-insights.html">บทความทั้งหมดด้าน Data &amp; AI</a>
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/data-governance-ai.html">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a>
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/ai-transformation-use-case.html">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</a>
-            <a class="rounded border border-teal-400/70 px-4 py-2 text-sm font-bold text-teal-100 hover:bg-white/10" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</a>
-            <a class="rounded ek-btn px-4 py-2 text-sm font-bold" href="contact.html">ปรึกษาทีมงาน</a>
+      <section class="ek-band ek-dark" aria-labelledby="related-heading">
+        <div class="ek-container">
+          <h2 id="related-heading">อ่านต่อและวางแผนขั้นถัดไป</h2>
+          <div class="ek-related-services">
+            <a class="ek-btn ek-btn-outline" href="data-ai-insights.html">บทความทั้งหมดด้าน Data &amp; AI</a>
+            <a class="ek-btn ek-btn-outline" href="articles/data-governance-ai.html">Data Governance ที่ดีคือจุดเริ่มต้นของ AI ที่เชื่อถือได้</a>
+            <a class="ek-btn ek-btn-outline" href="articles/ai-transformation-use-case.html">AI Transformation ต้องเริ่มจาก Use Case ไม่ใช่แค่เครื่องมือ AI</a>
+            <a class="ek-btn ek-btn-outline" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: มาตรฐานใหม่ขององค์กรที่ต้องการใช้ AI อย่างน่าเชื่อถือ</a>
+            <a class="ek-btn" href="contact.html">ปรึกษาทีมงาน</a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="index.html">หน้าแรก</a>
           <a href="about.html">เกี่ยวกับเรา</a>
           <a href="services.html">บริการ</a>
@@ -373,7 +373,7 @@
           <a href="cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -382,15 +382,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

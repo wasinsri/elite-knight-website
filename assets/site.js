@@ -27,119 +27,38 @@
 
   const isEnglish = document.documentElement.lang === "en";
   const say = (th, en) => (isEnglish ? en : th);
-  const mobileMenuButton = document.querySelector("[data-mobile-menu-button]");
-  const mobileMenu = document.querySelector("[data-mobile-menu]");
+  const isArticle = document.body.classList.contains("ek-article");
   const cookieBanner = document.querySelector("[data-cookie-banner]");
-  const cookieAccept = document.querySelector("[data-cookie-accept]");
-  const cookieDecline = document.querySelector("[data-cookie-decline]");
-  const accordionButtons = document.querySelectorAll("[data-accordion-button]");
-  const insightSearch = document.querySelector("[data-insight-search]");
-  const insightFilterButtons = document.querySelectorAll("[data-insight-filter]");
-  const insightGrid = document.querySelector("[data-insights-grid]");
-  const insightResults = document.querySelector("[data-insight-results]");
-  const insightSectionKicker = document.querySelector('section[aria-labelledby="article-list"] .section-kicker');
 
-  function initializeInsights() {
-    const showAllButton = document.querySelector("[data-insights-show-all]");
-    const overviewLink = document.querySelector("[data-insight-overview]");
-    if (!insightGrid || !insightSearch || !insightResults || !showAllButton || !overviewLink) return;
-    // Cards are written newest first; each carries its categories in data-categories.
-    const cards = [...insightGrid.querySelectorAll(".article-card")];
-    const articles = cards.map((card) => {
-      const title = card.querySelector(".article-title-link");
-      const summary = card.querySelector("h3 + p")?.textContent || "";
-      const text = [title.textContent, summary, card.querySelector(".article-meta")?.textContent]
-        .join(" ").toLocaleLowerCase();
-      return { card, text, categories: (card.dataset.categories || "").split(" ").filter(Boolean) };
-    });
-    const latestLimit = 15;
-    let showAllLatest = false;
-    const categoryPages = {
-      "data-ai": "data-ai-insights.html",
-      governance: "governance-insights.html",
-      cybersecurity: "cybersecurity-insights.html",
-      "digital-excellence": "digital-excellence-insights.html",
-      "management-pmo": "management-pmo-insights.html"
-    };
-    let selectedCategory = new URLSearchParams(window.location.search).get("category") || "all";
-    if (selectedCategory !== "all" && !Object.prototype.hasOwnProperty.call(categoryPages, selectedCategory)) {
-      selectedCategory = "all";
-    }
-    const update = () => {
-      const term = insightSearch.value.trim().toLocaleLowerCase();
-      const isLatestView = selectedCategory === "all" && !term;
-      let count = 0;
-      articles.forEach(({ card, categories, text }, index) => {
-        const matchesCategory = selectedCategory === "all" || categories.includes(selectedCategory);
-        const matchesSearch = !term || text.includes(term);
-        const visible = matchesCategory && matchesSearch && (!isLatestView || showAllLatest || index < latestLimit);
-        if (card.hidden === visible) card.hidden = !visible;
-        if (visible) count += 1;
-      });
-      if (insightSectionKicker) {
-        insightSectionKicker.textContent = isLatestView && !showAllLatest
-          ? say("บทความล่าสุด 15 เรื่อง", "Latest 15 Articles")
-          : say("บทความทั้งหมด", "All Articles");
-      }
-      insightResults.textContent = isEnglish ? `${count} article${count === 1 ? "" : "s"} found` : `พบบทความ ${count} รายการ`;
-      showAllButton.hidden = !isLatestView || showAllLatest || cards.length <= latestLimit;
-      showAllButton.textContent = say("ดูบทความทั้งหมด", "View all articles");
-      insightFilterButtons.forEach((button) => {
-        const active = button.dataset.insightFilter === selectedCategory;
-        button.setAttribute("aria-pressed", String(active));
-      });
-      const categoryPage = categoryPages[selectedCategory];
-      overviewLink.hidden = !categoryPage;
-      if (categoryPage) {
-        overviewLink.href = categoryPage;
-        overviewLink.textContent = say("ดูภาพรวมหมวด →", "View category overview →");
-      }
-    };
-    insightSearch.addEventListener("input", update);
-    showAllButton.addEventListener("click", () => {
-      showAllLatest = true;
-      update();
-      const navHeight = document.querySelector(".ek-nav")?.getBoundingClientRect().height || 0;
-      window.scrollTo({ top: insightGrid.getBoundingClientRect().top + window.scrollY - navHeight - 16, behavior: "instant" });
-    });
-    insightFilterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedCategory = button.dataset.insightFilter;
-        showAllLatest = false;
-        const url = new URL(window.location);
-        if (selectedCategory === "all") url.searchParams.delete("category");
-        else url.searchParams.set("category", selectedCategory);
-        window.history.replaceState({}, "", url);
-        update();
-      });
-    });
-    update();
-  }
-
-  if (mobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener("click", () => {
-      mobileMenu.hidden = !mobileMenu.hidden;
-      mobileMenuButton.setAttribute("aria-expanded", String(!mobileMenu.hidden));
+  function initializeMobileMenu() {
+    const button = document.querySelector("[data-mobile-menu-button]");
+    const menu = document.querySelector("[data-mobile-menu]");
+    if (!button || !menu) return;
+    button.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      button.setAttribute("aria-expanded", String(!menu.hidden));
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !mobileMenu.hidden) {
+      if (event.key === "Escape" && !menu.hidden) {
         event.preventDefault();
-        mobileMenu.hidden = true;
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.focus();
+        menu.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        button.focus();
       }
     });
   }
 
-  accordionButtons.forEach((button) => {
-    const panel = document.getElementById(button.getAttribute("aria-controls"));
-    if (!panel) return;
-    button.addEventListener("click", () => {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!expanded));
-      panel.hidden = expanded;
+  function initializeAccordions() {
+    document.querySelectorAll("[data-accordion-button]").forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      if (!panel) return;
+      button.addEventListener("click", () => {
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+      });
     });
-  });
+  }
 
   // Consent is checked again at load time and before each event, including after a tab restore.
   const consentKey = "ekCookieConsent";
@@ -172,7 +91,10 @@
     return !window[disableKey] && safeStorageGet(consentKey) === "accepted";
   }
 
-  if (cookieBanner && cookieAccept && cookieDecline) {
+  function initializeConsent() {
+    const cookieAccept = document.querySelector("[data-cookie-accept]");
+    const cookieDecline = document.querySelector("[data-cookie-decline]");
+    if (!cookieBanner || !cookieAccept || !cookieDecline) return;
     let returnFocus = null;
     const syncConsent = (choice) => {
       window[disableKey] = choice !== "accepted";
@@ -212,8 +134,6 @@
     });
   }
 
-  initializeInsights();
-
   /* Conversion tracking. A loaded tag may outlive the visitor’s consent. */
   function ekTrack(name, params) {
     if (!hasAnalyticsConsent() || typeof window.gtag !== "function") return;
@@ -222,20 +142,23 @@
   // The one deliberate global: lets a page record an event without its own script logic.
   window.ekTrack = ekTrack;
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest && event.target.closest("a[href]");
-    if (!link) return;
-    const href = link.getAttribute("href") || "";
-    if (href.startsWith("mailto:")) {
-      ekTrack("contact_email_click", { link_url: href, page_path: location.pathname });
-    } else if (href.startsWith("tel:")) {
-      ekTrack("contact_phone_click", { link_url: href, page_path: location.pathname });
-    } else if (link.classList.contains("share-button")) {
-      ekTrack("article_share", { method: link.dataset.shareNetwork || link.hostname, page_path: location.pathname });
-    }
-  });
+  function initializeClickTracking() {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest && event.target.closest("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("mailto:")) {
+        ekTrack("contact_email_click", { link_url: href, page_path: location.pathname });
+      } else if (href.startsWith("tel:")) {
+        ekTrack("contact_phone_click", { link_url: href, page_path: location.pathname });
+      } else if (link.classList.contains("share-button")) {
+        ekTrack("article_share", { method: link.dataset.shareNetwork || link.hostname, page_path: location.pathname });
+      }
+    });
+  }
 
-  if (document.body.classList.contains("ek-article")) {
+  function initializeScrollTracking() {
+    if (!isArticle) return;
     const marks = [25, 50, 75, 100];
     const fired = new Set();
     let scrollTicking = false;
@@ -262,14 +185,78 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  function initializeInsights() {
+    const insightSearch = document.querySelector("[data-insight-search]");
+    const insightFilterButtons = document.querySelectorAll("[data-insight-filter]");
+    const insightGrid = document.querySelector("[data-insights-grid]");
+    const insightResults = document.querySelector("[data-insight-results]");
+    const overviewLink = document.querySelector("[data-insight-overview]");
+    if (!insightGrid || !insightSearch || !insightResults || !overviewLink) return;
+    // "All" shows every article. Cards are written newest first; each carries its categories in data-categories.
+    const cards = [...insightGrid.querySelectorAll(".article-card")];
+    const articles = cards.map((card) => {
+      const title = card.querySelector(".article-title-link");
+      const summary = card.querySelector("h3 + p")?.textContent || "";
+      const text = [title.textContent, summary, card.querySelector(".article-meta")?.textContent]
+        .join(" ").toLocaleLowerCase();
+      return { card, text, categories: (card.dataset.categories || "").split(" ").filter(Boolean) };
+    });
+    const categoryPages = {
+      "data-ai": "data-ai-insights.html",
+      governance: "governance-insights.html",
+      cybersecurity: "cybersecurity-insights.html",
+      "digital-excellence": "digital-excellence-insights.html",
+      "management-pmo": "management-pmo-insights.html"
+    };
+    let selectedCategory = new URLSearchParams(window.location.search).get("category") || "all";
+    if (selectedCategory !== "all" && !Object.prototype.hasOwnProperty.call(categoryPages, selectedCategory)) {
+      selectedCategory = "all";
+    }
+    const update = () => {
+      const term = insightSearch.value.trim().toLocaleLowerCase();
+      let count = 0;
+      articles.forEach(({ card, categories, text }) => {
+        const matchesCategory = selectedCategory === "all" || categories.includes(selectedCategory);
+        const matchesSearch = !term || text.includes(term);
+        const visible = matchesCategory && matchesSearch;
+        if (card.hidden === visible) card.hidden = !visible;
+        if (visible) count += 1;
+      });
+      insightResults.textContent = isEnglish ? `${count} article${count === 1 ? "" : "s"} found` : `พบบทความ ${count} รายการ`;
+      insightFilterButtons.forEach((button) => {
+        const active = button.dataset.insightFilter === selectedCategory;
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const categoryPage = categoryPages[selectedCategory];
+      overviewLink.hidden = !categoryPage;
+      if (categoryPage) {
+        overviewLink.href = categoryPage;
+        overviewLink.textContent = say("ดูภาพรวมหมวด →", "View category overview →");
+      }
+    };
+    insightSearch.addEventListener("input", update);
+    insightFilterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.insightFilter;
+        if (selectedCategory === "all") insightSearch.value = "";
+        const url = new URL(window.location);
+        if (selectedCategory === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", selectedCategory);
+        window.history.replaceState({}, "", url);
+        update();
+      });
+    });
+    update();
+  }
+
   /* Contact form.
      With data-endpoint="<url>" on the <form> the fields are POSTed to that form
      provider (add data-access-key="<key>" if the provider needs one, e.g. Web3Forms).
      Without an endpoint the form still delivers: it opens the visitor's email app
      with the validated answers addressed to info@ek.co.th, and says so up front. */
-  const contactForm = document.querySelector("[data-contact-form]");
-
-  if (contactForm) {
+  function initializeContactForm() {
+    const contactForm = document.querySelector("[data-contact-form]");
+    if (!contactForm) return;
     const status = contactForm.querySelector("[data-form-status]");
 
     const messages = {
@@ -435,7 +422,7 @@
 
   /* Mobile call button. Shown below 768px (CSS) and hidden while the cookie
      banner is open so the two never overlap. Clicks are tracked by the tel: handler above. */
-  (() => {
+  function initializeCallButton() {
     if (document.querySelector(".ek-call-fab")) return;
     const fab = document.createElement("a");
     fab.className = "ek-call-fab";
@@ -446,37 +433,38 @@
     const sync = () => { fab.hidden = Boolean(cookieBanner && !cookieBanner.hidden); };
     sync();
     if (cookieBanner) new MutationObserver(sync).observe(cookieBanner, { attributes: true, attributeFilter: ["hidden"] });
-  })();
+  }
 
   /* Client logo row: prev/next buttons scroll the track by about one view. */
-  document.querySelectorAll("[data-clients-track]").forEach((track) => {
-    const root = track.closest(".ek-clients");
-    const prev = root && root.querySelector("[data-clients-prev]");
-    const next = root && root.querySelector("[data-clients-next]");
-    if (!prev || !next) return;
-    const update = () => {
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    };
-    const scrollBehavior = () => (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-    const step = () => Math.max(track.clientWidth * 0.8, 160);
-    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
-    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-  });
+  function initializeClientLogos() {
+    document.querySelectorAll("[data-clients-track]").forEach((track) => {
+      const root = track.closest(".ek-clients");
+      const prev = root && root.querySelector("[data-clients-prev]");
+      const next = root && root.querySelector("[data-clients-next]");
+      if (!prev || !next) return;
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      const scrollBehavior = () => (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+      const step = () => Math.max(track.clientWidth * 0.8, 160);
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    });
+  }
 
-  /* Article Reading UX: Desktop Sticky TOC with active heading highlight (no progress bar). */
-  (() => {
-    if (!document.body.classList.contains("ek-article")) return;
-    if (!window.matchMedia) return;
+  /* Article contents column: sticky on desktop, with the active heading highlighted. */
+  function initializeArticleReading() {
+    if (!isArticle || !window.matchMedia) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
-    if (desktop.matches) initializeArticleSidebar();
-    else desktop.addEventListener?.("change", initializeArticleSidebar, { once: true });
-  })();
+    if (desktop.matches) fillArticleSidebar();
+    else desktop.addEventListener?.("change", fillArticleSidebar, { once: true });
+  }
 
-  function initializeArticleSidebar() {
+  function fillArticleSidebar() {
     // The column and its empty <aside> are in the page; only the list is built here,
     // from the inline contents list, so each article keeps one source for its headings.
     const sidebar = document.querySelector(".ek-article-sidebar");
@@ -561,4 +549,24 @@
       headings.forEach((h) => observer.observe(h));
     }
   }
+
+  // Each feature starts on its own, so an error in one never stops the others.
+  [
+    initializeMobileMenu,
+    initializeAccordions,
+    initializeConsent,
+    initializeInsights,
+    initializeClickTracking,
+    initializeScrollTracking,
+    initializeContactForm,
+    initializeCallButton,
+    initializeClientLogos,
+    initializeArticleReading
+  ].forEach((initialize) => {
+    try {
+      initialize();
+    } catch (error) {
+      console.error(`${initialize.name}:`, error);
+    }
+  });
 })();

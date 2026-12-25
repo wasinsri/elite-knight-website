@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -256,30 +256,30 @@
   </head>
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-trust-enterprise-services.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-trust-enterprise-services.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="../index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="../index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link ek-nav-link" href="../services.html">บริการ</a><a class="nav-link active ek-nav-link" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link ek-nav-link" href="../contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-trust-enterprise-services.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-trust-enterprise-services.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="../index.html">หน้าแรก</a>
+          <a class="nav-link" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link" href="../services.html">บริการ</a>
+          <a class="nav-link active" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link" href="../contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-trust-enterprise-services.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-trust-enterprise-services.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="digital-trust-enterprise-services.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/digital-trust-enterprise-services.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
@@ -287,7 +287,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+          <div class="ek-container-narrow">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -296,20 +296,20 @@
                 <li><span aria-current="page">Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Digital Trust</p>
-            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น</h1>
-            <p class="mt-6 text-lg leading-8 ek-hero-lead">เปลี่ยนความเชื่อมั่นจากคำสัญญาให้เป็นความสามารถที่วัดผล ออกแบบ และกำกับดูแลได้</p>
-            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-09-20">20 กันยายน 2569</time></p>
+            <p class="ek-hero-kicker ek-hero-kicker-top">Digital Trust</p>
+            <h1>Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น</h1>
+            <p class="ek-hero-lead">เปลี่ยนความเชื่อมั่นจากคำสัญญาให้เป็นความสามารถที่วัดผล ออกแบบ และกำกับดูแลได้</p>
+            <p class="ek-hero-kicker ek-article-date">เผยแพร่ <time datetime="2026-09-20">20 กันยายน 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+        <div class="ek-article-shell ek-article-has-sidebar">
           <div class="ek-article-main">
-            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+            <div class="ek-share-row" role="group" aria-label="แชร์บทความนี้">
               <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">Facebook</a>
               <a class="share-button" href="https://x.com/intent/post?text=Digital%20Trust%20%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%3A%205%20%E0%B9%80%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B4%E0%B8%88%E0%B8%B4%E0%B8%97%E0%B8%B1%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%B1%E0%B9%88%E0%B8%99&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdigital-trust-enterprise-services.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <div class="article-prose space-y-6">
+            <div class="article-prose">
               <p>เมื่อบริการ การชำระเงิน และข้อมูลย้ายสู่ช่องทางดิจิทัล ลูกค้าไม่ได้ตัดสินองค์กรจากฟังก์ชันเพียงอย่างเดียว แต่ตัดสินจากความมั่นใจว่าข้อมูลจะได้รับการดูแล บริการจะพร้อมใช้ และเมื่อเกิดปัญหาองค์กรจะสื่อสารและรับผิดชอบอย่างไร นี่คือหัวใจของ Digital Trust.</p>
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -335,7 +335,32 @@
               <p>Digital Trust คือความเชื่อมั่นของลูกค้า พนักงาน คู่ค้า และผู้กำกับดูแลว่าองค์กรจะใช้เทคโนโลยีและข้อมูลอย่างปลอดภัย น่าเชื่อถือ โปร่งใส และรับผิดชอบ จึงไม่ใช่โครงการของทีม Security หรือ Compliance เพียงทีมเดียว แต่เป็นคุณสมบัติของบริการและวิธีดำเนินธุรกิจ.</p>
               <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Digital Trust คืออะไร: 5 เสาหลักของบริการดิจิทัลที่ลูกค้าเชื่อมั่น"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Digital Trust มีเสาหลักอะไรบ้าง?</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มออกแบบจากอะไร? เริ่มจาก customer journey ไม่ใช่รายการ control</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรวัดความเชื่อมั่นด้วยตัวชี้วัดใด?</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มต้นอย่างไรใน 90 วันแรก?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ตัวอย่างสถานการณ์: เมื่อการเพิ่มความปลอดภัยทำให้ลูกค้าหายไป</div></foreignObject></svg>
+                <svg viewBox="0 0 656 160" width="656" height="160" role="img" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน): Digital Trust มีเสาหลักอะไรบ้าง? ควรเริ่มออกแบบจากอะไร? เริ่มจาก customer journey ไม่ใช่รายการ control ควรวัดความเชื่อมั่นด้วยตัวชี้วัดใด? ควรเริ่มต้นอย่างไรใน 90 วันแรก? ตัวอย่างสถานการณ์: เมื่อการเพิ่มความปลอดภัยทำให้ลูกค้าหายไป">
+                  <rect x="2" y="2" width="119.2" height="156" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="21" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="21" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">1</text>
+                  <foreignObject x="9" y="44" width="105.2" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Digital Trust มีเสาหลักอะไรบ้าง?</div></foreignObject>
+                  <path d="M 123.2 80 H 133.2 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="135.2" y="2" width="119.2" height="156" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="154.2" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="154.2" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">2</text>
+                  <foreignObject x="142.2" y="44" width="105.2" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มออกแบบจากอะไร? เริ่มจาก customer journey ไม่ใช่รายการ control</div></foreignObject>
+                  <path d="M 256.4 80 H 266.4 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="268.4" y="2" width="119.2" height="156" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="287.4" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="287.4" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">3</text>
+                  <foreignObject x="275.4" y="44" width="105.2" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรวัดความเชื่อมั่นด้วยตัวชี้วัดใด?</div></foreignObject>
+                  <path d="M 389.6 80 H 399.6 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="401.6" y="2" width="119.2" height="156" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="420.6" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="420.6" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">4</text>
+                  <foreignObject x="408.6" y="44" width="105.2" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ควรเริ่มต้นอย่างไรใน 90 วันแรก?</div></foreignObject>
+                  <path d="M 522.8 80 H 532.8 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="534.8" y="2" width="119.2" height="156" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/>
+                  <circle cx="553.8" cy="24" r="12" fill="var(--ek-teal-500)"/>
+                  <text x="553.8" y="28.5" text-anchor="middle" fill="var(--ek-slate-900)" font-size="13" font-weight="700">5</text>
+                  <foreignObject x="541.8" y="44" width="105.2" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ตัวอย่างสถานการณ์: เมื่อการเพิ่มความปลอดภัยทำให้ลูกค้าหายไป</div></foreignObject>
+                </svg>
               </figure>
               <h2 id="five-pillars-to-design-together">Digital Trust มีเสาหลักอะไรบ้าง?</h2>
               <h3 id="pillar-security">เสาที่ 1 ความมั่นคงปลอดภัย</h3>
@@ -471,32 +496,32 @@
                   </tbody>
                 </table>
               </div>
-              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ยกระดับ Cybersecurity และ Digital Trust ขององค์กร</h2>
-                <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการ Cybersecurity Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
+              <section class="article-cta ek-dark" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading">ยกระดับ Cybersecurity และ Digital Trust ขององค์กร</h2>
+                <a class="ek-btn" href="../cybersecurity-consulting.html">ดูบริการ Cybersecurity Consulting</a> <a class="ek-btn ek-btn-secondary" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="mt-6 grid gap-4">
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">Digital Trust ต่างจาก Cybersecurity อย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">Cybersecurity เป็นรากฐานด้านการปกป้อง ส่วน Digital Trust ครอบคลุมเพิ่มถึงความเป็นส่วนตัว ความต่อเนื่อง ความโปร่งใส ประสบการณ์ผู้ใช้ และความรับผิดชอบ.</p>
+                <div class="ek-faq-list">
+                  <details>
+                    <summary>Digital Trust ต่างจาก Cybersecurity อย่างไร</summary>
+                    <p class="ek-faq-answer">Cybersecurity เป็นรากฐานด้านการปกป้อง ส่วน Digital Trust ครอบคลุมเพิ่มถึงความเป็นส่วนตัว ความต่อเนื่อง ความโปร่งใส ประสบการณ์ผู้ใช้ และความรับผิดชอบ.</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ใครควรเป็นเจ้าของ Digital Trust</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ผู้บริหารเจ้าของบริการควรรับผิดชอบผลลัพธ์ โดยทำงานร่วมกับทีมธุรกิจ เทคโนโลยี Security, Privacy, Risk และ Customer Experience.</p>
+                  <details>
+                    <summary>ใครควรเป็นเจ้าของ Digital Trust</summary>
+                    <p class="ek-faq-answer">ผู้บริหารเจ้าของบริการควรรับผิดชอบผลลัพธ์ โดยทำงานร่วมกับทีมธุรกิจ เทคโนโลยี Security, Privacy, Risk และ Customer Experience.</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">Digital Trust วัดเป็นตัวเลขได้อย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">วัดผ่านพฤติกรรมและเวลาตอบสนอง ไม่ใช่แบบสอบถามความพึงพอใจอย่างเดียว ตัวชี้วัดที่ใช้ได้จริงคืออัตราสำเร็จของ journey สำคัญ เวลาตอบคำขอใช้สิทธิข้อมูลส่วนบุคคล เวลาฟื้นตัวจริงของบริการ และสัดส่วนบริการสำคัญที่มีเจ้าภาพครบทุกเสาหลัก</p>
+                  <details>
+                    <summary>Digital Trust วัดเป็นตัวเลขได้อย่างไร</summary>
+                    <p class="ek-faq-answer">วัดผ่านพฤติกรรมและเวลาตอบสนอง ไม่ใช่แบบสอบถามความพึงพอใจอย่างเดียว ตัวชี้วัดที่ใช้ได้จริงคืออัตราสำเร็จของ journey สำคัญ เวลาตอบคำขอใช้สิทธิข้อมูลส่วนบุคคล เวลาฟื้นตัวจริงของบริการ และสัดส่วนบริการสำคัญที่มีเจ้าภาพครบทุกเสาหลัก</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">องค์กรขนาดกลางควรเริ่มจากอะไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">เลือก journey เดียวที่สร้างรายได้หรือมีข้อร้องเรียนมากที่สุด แล้วทำแผนที่ข้อมูล ผู้เกี่ยวข้อง และจุดที่ความเชื่อมั่นอาจสูญหายในสามสัปดาห์แรก การเริ่มจาก journey เดียวให้ผลเร็วกว่าการเขียนกรอบ Digital Trust ทั้งองค์กรก่อน</p>
+                  <details>
+                    <summary>องค์กรขนาดกลางควรเริ่มจากอะไร</summary>
+                    <p class="ek-faq-answer">เลือก journey เดียวที่สร้างรายได้หรือมีข้อร้องเรียนมากที่สุด แล้วทำแผนที่ข้อมูล ผู้เกี่ยวข้อง และจุดที่ความเชื่อมั่นอาจสูญหายในสามสัปดาห์แรก การเริ่มจาก journey เดียวให้ผลเร็วกว่าการเขียนกรอบ Digital Trust ทั้งองค์กรก่อน</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ต้องได้ ISO/IEC 27001 ก่อนหรือไม่</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็นต้องได้ใบรับรองก่อน แต่ควรใช้โครงสร้างของมาตรฐานเป็นแนวทางจัดระเบียบมาตรการและหลักฐาน องค์กรจำนวนมากเริ่มจากการปิดช่องว่างใน journey สำคัญ แล้วจึงตัดสินใจเรื่องการรับรองเมื่อเห็นว่าระบบบริหารทำงานได้จริง</p>
+                  <details>
+                    <summary>ต้องได้ ISO/IEC 27001 ก่อนหรือไม่</summary>
+                    <p class="ek-faq-answer">ไม่จำเป็นต้องได้ใบรับรองก่อน แต่ควรใช้โครงสร้างของมาตรฐานเป็นแนวทางจัดระเบียบมาตรการและหลักฐาน องค์กรจำนวนมากเริ่มจากการปิดช่องว่างใน journey สำคัญ แล้วจึงตัดสินใจเรื่องการรับรองเมื่อเห็นว่าระบบบริหารทำงานได้จริง</p>
                   </details>
                 </div>
               </section>
@@ -514,20 +539,20 @@
         </div>
       </article>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="../index.html">หน้าแรก</a>
           <a href="../about.html">เกี่ยวกับเรา</a>
           <a href="../services.html">บริการ</a>
@@ -536,7 +561,7 @@
           <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -545,15 +570,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

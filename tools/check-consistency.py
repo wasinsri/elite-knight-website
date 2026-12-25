@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -29,11 +30,17 @@ warnings: list[str] = []
 
 
 parser = ArgumentParser(description="Check the Elite Knight static site.")
-parser.add_argument(
+article_mode = parser.add_mutually_exclusive_group()
+article_mode.add_argument(
     "--article",
     nargs=2,
     metavar=("THAI_ARTICLE", "ENGLISH_ARTICLE"),
     help="Validate one new Thai/English article pair for editorial length and FAQ parity.",
+)
+article_mode.add_argument(
+    "--base",
+    metavar="GIT_REF",
+    help="Apply the new-article checks to every article added since this Git ref.",
 )
 ARGS = parser.parse_args()
 
@@ -339,8 +346,8 @@ def check_article_layout() -> None:
         page for page in PAGES
         if page.startswith(("articles/", "en/articles/"))
     ]
-    required_outer_classes = {"mx-auto", "max-w-4xl", "px-5", "py-16", "lg:px-8"}
-    required_share_classes = {"mb-10", "flex", "flex-wrap", "gap-3"}
+    required_outer_classes = {"ek-article-shell", "ek-article-has-sidebar"}
+    required_share_classes = {"ek-share-row"}
 
     for page in article_pages:
         src = SOURCES[page]
@@ -384,8 +391,8 @@ def check_article_layout() -> None:
         expected_label = "related articles" if page.startswith("en/") else "บทความที่เกี่ยวข้อง"
         if [caption for caption in captions if caption in related_labels] != [expected_label]:
             err(page, "use exactly one localized Related articles title; remove duplicate Read more / Related reading sections")
-        if article.count("max-w-4xl") != 2:
-            err(page, "article must use max-w-4xl only for the hero and outer content wrapper")
+        if article.count('class="ek-container-narrow"') != 1 or article.count("ek-article-shell") != 1:
+            err(page, "article needs one ek-container-narrow in the hero and one ek-article-shell around the content")
         hero_match = re.search(
             r'<header\b[^>]*class="[^"]*\bpage-hero\b[^"]*"[^>]*>.*?</header>',
             article,
@@ -400,13 +407,11 @@ def check_article_layout() -> None:
         outer_match = re.match(r'\s*<div\b[^>]*class="([^"]*)"', after_hero, re.S | re.I)
         outer_classes = set(outer_match.group(1).split()) if outer_match else set()
         if not required_outer_classes.issubset(outer_classes):
-            err(page, "article body must start with the standard max-w-4xl py-16 content wrapper")
+            err(page, "article body must start with <div class=\"ek-article-shell ek-article-has-sidebar\">")
 
         prose_matches = list(re.finditer(r'class="([^"]*\barticle-prose\b[^"]*)"', after_hero))
         if len(prose_matches) != 1:
             err(page, f"expected exactly 1 article-prose wrapper, found {len(prose_matches)}")
-        elif "space-y-6" not in prose_matches[0].group(1).split():
-            err(page, "article-prose wrapper must include space-y-6")
 
         share_count = article.count('class="share-button"')
         if share_count != 3:
@@ -421,7 +426,7 @@ def check_article_layout() -> None:
         )
         share_classes = set(share_wrapper.group(1).split()) if share_wrapper else set()
         if not required_share_classes.issubset(share_classes):
-            err(page, "share buttons must use the standard mb-10 flex-wrap wrapper")
+            err(page, "share buttons must use the standard ek-share-row wrapper")
         if prose_matches and share_wrapper and share_wrapper.start() > prose_matches[0].start():
             err(page, "share buttons must appear before article-prose")
 
@@ -609,7 +614,12 @@ def editorial_characters(source: str, language: str) -> int:
     editorial = re.sub(r'<nav\b[^>]*class="[^"]*ek-related[^"]*"[^>]*>.*?</nav>', "", editorial, flags=re.S | re.I)
     editorial = re.sub(r'<(?:nav|script|style)\b[^>]*>.*?</(?:nav|script|style)>', "", editorial, flags=re.S | re.I)
     text = []
-    for tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "summary"):
+    for tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "summary"):
+        # A paragraph inside a list item is counted with its list item.
+        if tag == "p":
+            without_lists = re.sub(r"<li\b[^>]*>.*?</li>", "", editorial, flags=re.S | re.I)
+            text.extend(visible_tag_values(without_lists, tag, language))
+            continue
         text.extend(visible_tag_values(editorial, tag, language))
     return len(re.sub(r"\s+", "", " ".join(text)))
 
@@ -640,8 +650,21 @@ def check_article_page(page: str, language: str) -> None:
         panel = re.search(r'<nav\b[^>]*class="' + css_class + r'"[^>]*>(.*?)</nav>', source, re.S)
         if not panel or not re.search(r'<' + list_tag + r'\b', panel.group(1)) or '<li' not in panel.group(1):
             err(page, f'{css_class} must use the template {list_tag}/li structure')
-    if 'class="ek-diagram-card"' not in source or '<svg' not in source:
-        err(page, 'article must include an inline SVG visual diagram (.ek-diagram-card)')
+    diagram = re.search(
+        r'<figure class="ek-diagram-card" tabindex="0" aria-label="([^"]+)">\s*'
+        r'<figcaption class="ek-diagram-caption">([^<]+)</figcaption>\s*<svg\b([^>]*)>',
+        source,
+    )
+    if not diagram:
+        err(page, "use the template figure with a caption and an inline SVG")
+    else:
+        label, caption, attrs = diagram.groups()
+        width = attribute_value(attrs, "width") or ""
+        viewbox = (attribute_value(attrs, "viewBox") or "").split()
+        if html.unescape(label) != html.unescape(caption).strip():
+            err(page, "diagram aria-label must match its visible caption")
+        if width != str(DIAGRAM_WIDTH) or len(viewbox) != 4 or viewbox[2] != width:
+            err(page, f"diagram SVG width and viewBox width must be {DIAGRAM_WIDTH}; draw it with tools/build-article-diagram.py")
     if 'class="ek-callout"' not in source:
         err(page, 'article must include an executive callout box (.ek-callout)')
     takeaways = re.search(r'<aside class="ek-takeaways".*?</aside>', source, re.S)
@@ -650,12 +673,12 @@ def check_article_page(page: str, language: str) -> None:
     if 'class="ek-breadcrumb"' not in source:
         err(page, 'article hero must include the template breadcrumb')
     for detail in re.findall(r'<details\b.*?</details>', source, re.S):
-        if not re.search(r'<details\b[^>]*class="[^"]*\bp-5\b', detail) or not re.search(r'<summary\b[^>]*class="[^"]*cursor-pointer', detail):
-            err(page, 'FAQ items must retain the template card and summary styling')
+        if not re.fullmatch(r'<details>\s*<summary>.+?</summary>\s*<p class="ek-faq-answer">.+?</p>\s*</details>', detail, re.S):
+            err(page, 'FAQ items are <details><summary>…</summary><p class="ek-faq-answer">…</p></details>')
     cta = re.search(r'<section\b[^>]*class="[^"]*article-cta[^\"]*"[^>]*>(.*?)</section>', source, re.S)
     if cta:
         links = re.findall(r'<a\b([^>]*)>', cta.group(1))
-        if len(links) != 2 or any('inline-flex' not in attrs for attrs in links):
+        if len(links) != 2 or any('ek-btn' not in attrs for attrs in links):
             err(page, 'article CTA must contain two styled template buttons')
 
     visible_questions = [strip_tags(value) for value in visible_tag_values(source, "summary", language)]
@@ -676,12 +699,46 @@ def check_article_page(page: str, language: str) -> None:
         print(f"  article  {page}: {character_count} visible editorial characters, 5 FAQs")
 
 
-def check_article_pair() -> None:
-    if not ARGS.article:
+def check_article_pair(thai_page: str, english_page: str) -> None:
+    if not re.fullmatch(r"articles/[^/]+\.html", thai_page) or english_page != f"en/{thai_page}":
+        err("article validation", "expected articles/<slug>.html and en/articles/<same-slug>.html")
         return
-    thai_page, english_page = [os.path.normpath(page) for page in ARGS.article]
     check_article_page(thai_page, "th")
     check_article_page(english_page, "en")
+
+
+def check_new_articles() -> None:
+    if ARGS.article:
+        check_article_pair(*(os.path.normpath(page) for page in ARGS.article))
+        return
+    if not ARGS.base:
+        return
+
+    commands = (
+        ("rev-parse", "--verify", "--end-of-options", f"{ARGS.base}^{{commit}}"),
+        ("ls-files", "--others", "--exclude-standard", "-z", "--", "articles", "en/articles"),
+    )
+    try:
+        base, untracked = [
+            subprocess.check_output(["git", *command], cwd=ROOT, text=True)
+            for command in commands
+        ]
+        added = subprocess.check_output(
+            ["git", "diff", "--no-renames", "--diff-filter=A", "--name-only", "-z",
+             base.strip(), "--", "articles", "en/articles"],
+            cwd=ROOT,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        err("article validation", f"cannot compare new articles with Git ref {ARGS.base!r}")
+        return
+
+    pairs = {
+        page.removeprefix("en/") for page in (added + untracked).split("\0")
+        if re.fullmatch(r"(?:en/)?articles/[^/]+\.html", page)
+    }
+    for thai_page in sorted(pairs):
+        check_article_pair(thai_page, f"en/{thai_page}")
 
 
 def check_card_reading_buttons() -> None:
@@ -765,7 +822,7 @@ def check_card_reading_buttons() -> None:
             if re.sub(r'\s+', '', label) != expected_label:
                 err(page, f'article card {number}: reading label must be อ่านบทความ / Read article')
             classes = attrs.get('class', '').split()
-            if not label or 'hidden' in attrs or 'hidden' in classes or 'inline-flex' not in classes:
+            if not label or 'hidden' in attrs or 'hidden' in classes or classes != ['ek-btn']:
                 err(page, f'article card {number}: reading link needs visible standard button styling for {target}')
             expected_prefix = 'articles/'
             if not target or not target.startswith(expected_prefix):
@@ -1082,16 +1139,29 @@ SKIP_LINK = {
 }
 EMPTY_VALUE_ALLOWED = {"alt", "value"}
 H1_CLASS = {
-    "article": "text-4xl font-bold tracking-tight md:text-6xl",
-    "category": "mt-4 text-4xl font-bold md:text-6xl",
-    "service": "max-w-5xl text-4xl font-bold tracking-tight md:text-6xl",
-    "hub": "max-w-4xl text-4xl font-bold tracking-tight md:text-6xl",
-    "404": "mt-4 max-w-3xl text-4xl font-bold ek-text-ink md:text-6xl",
+    "article": None,
+    "category": None,
+    "service": None,
+    "hub": None,
+    "404": "ek-error-title",
     "home": None,
 }
 PRIORITY_IMAGE_REQUIRED = {"home", "service", "services"}
 CONTACT_LABEL = {"th": "ปรึกษาทีมงาน", "en": "Talk to our team"}
 MAX_ARTICLE_LINE = 1500
+SERVICE_LINK = {"th": "ดูบริการ ", "en": "Explore "}
+SERVICE_NAMES = {
+    "data-ai-consulting": "Data & AI Consulting",
+    "cybersecurity-consulting": "Cybersecurity Consulting",
+    "digital-transformation-consulting": "Digital Transformation Consulting",
+    "management-consulting": "Management Consulting",
+    "strategic-pmo-consulting": "Strategic PMO Consulting",
+}
+BUTTON_CLASSES = {
+    "ek-btn", "ek-btn ek-btn-secondary", "ek-btn ek-btn-outline",
+    "ek-btn ek-btn-lg", "ek-btn ek-btn-secondary ek-btn-lg", "ek-btn ek-align-start",
+}
+DIAGRAM_WIDTH = 656
 ARTICLE_LABELS = {
     "th": {"toc": "สารบัญบทความ", "takeaways": "สรุปสาระสำคัญ", "callout": "ประเด็นสำคัญสำหรับผู้บริหาร", "published": "เผยแพร่", "updated": "ปรับปรุง"},
     "en": {"toc": "On this page", "takeaways": "Key takeaways", "callout": "Key point for executives", "published": "Published", "updated": "Updated"},
@@ -1327,8 +1397,8 @@ def check_code_standards() -> None:
             err(page, "skip link must match the standard markup")
         if normalized_footer(src) != reference_footer[language]:
             err(page, f"footer differs from the standard footer in {'en/index.html' if language == 'en' else 'index.html'}")
-        if kind in H1_CLASS and H1_CLASS[kind] is not None and parsed.h1_class != H1_CLASS[kind]:
-            err(page, f'<h1> class for {kind} pages must be "{H1_CLASS[kind]}"')
+        if kind in H1_CLASS and (parsed.h1_class or None) != H1_CLASS[kind]:
+            err(page, f"<h1> on {kind} pages carries " + (f'class "{H1_CLASS[kind]}"' if H1_CLASS[kind] else "no class; .page-hero styles it"))
 
         # the one image that may load with high priority
         priority = [img for img in parsed.images if img.get("fetchpriority") == "high"]
@@ -1439,20 +1509,80 @@ def check_page_components() -> None:
         if any(len(line) > MAX_ARTICLE_LINE for line in re.sub(r"<svg\b.*?</svg>", "", main, flags=re.S).split("\n")):
             err(page, f"a line in <main> is over {MAX_ARTICLE_LINE} characters; write one block element per line")
         date = r"\d{1,2} \S+ \d{4}"
-        if not re.search(rf'<p class="mt-5 text-sm font-bold ek-hero-kicker">{words["published"]} <time datetime="[\d-]+">{date}</time>(?: · {words["updated"]} {date})?</p>', main):
-            err(page, f'article date line must read "{words["published"]} <day month year>" with class "mt-5 text-sm font-bold ek-hero-kicker"')
+        if not re.search(rf'<p class="ek-hero-kicker ek-article-date">{words["published"]} <time datetime="[\d-]+">{date}</time>(?: · {words["updated"]} {date})?</p>', main):
+            err(page, f'article date line must read "{words["published"]} <day month year>" with class "ek-hero-kicker ek-article-date"')
         if f'<aside class="ek-takeaways" aria-label="{words["takeaways"]}">' not in main or f'<p>{words["takeaways"]}</p>' not in main:
             err(page, f'the summary panel is titled {words["takeaways"]!r}')
         if not re.search(rf'<aside class="ek-callout" aria-label="{words["callout"]}">\s*<div class="ek-callout-title">{words["callout"]}</div>\s*<div class="ek-callout-body">', main):
             err(page, f'the executive callout is titled {words["callout"]!r} and uses ek-callout-title / ek-callout-body')
         if len(re.findall(r'<figure class="ek-diagram-card" tabindex="0" aria-label="[^"]+">\s*<figcaption class="ek-diagram-caption">[^<]+</figcaption>\s*<svg\b', main)) != 1:
             err(page, 'one step diagram: figure.ek-diagram-card with tabindex="0" and an aria-label equal to the caption, figcaption.ek-diagram-caption, then the SVG')
-        cta = re.search(r'<section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">.*?</section>', main, re.S)
-        if not cta or not re.fullmatch(r'<section[^>]*>\s*<h2[^>]*>[^<]+</h2>\s*(?:<p class="mt-4 ek-text-on-dark">[^<]+</p>\s*)?<a\b[^>]*>[^<]+</a>\s*<a\b[^>]*href="\.\./contact\.html"[^>]*>[^<]+</a>\s*</section>', cta[0]):
-            err(page, "article CTA: heading, optional ek-text-on-dark paragraph, service link, then the contact link")
+        cta = re.search(r'<section class="article-cta ek-dark" aria-labelledby="article-cta-heading">.*?</section>', main, re.S)
+        cta_parts = cta and re.fullmatch(
+            r'<section[^>]*>\s*<h2 id="article-cta-heading">[^<]+</h2>\s*(?:<p class="ek-text-on-dark">[^<]+</p>\s*)?'
+            r'<a class="ek-btn" href="\.\./([\w-]+-consulting)\.html">([^<]+)</a>\s*'
+            r'<a class="ek-btn ek-btn-secondary" href="\.\./contact\.html">[^<]+</a>\s*</section>', cta[0])
+        if not cta_parts:
+            err(page, "article CTA: heading, optional ek-text-on-dark paragraph, ek-btn service link, then the ek-btn ek-btn-secondary contact link")
+        else:
+            expected = SERVICE_LINK[language] + SERVICE_NAMES.get(cta_parts[1], "?")
+            if html.unescape(cta_parts[2]) != expected:
+                err(page, f"the service button links to {cta_parts[1]}.html, so it reads {expected!r}")
         for wrapper in re.findall(r'<div class="table-wrap"[^>]*>', main):
             if not re.search(r' tabindex="0" role="region" aria-label="[^"]+"', wrapper):
                 err(page, 'table-wrap needs tabindex="0" role="region" and an aria-label equal to the caption')
+
+
+def check_unified_standards() -> None:
+    """Rules added on 25 Dec 2026 so new pages cannot drift from the shared components."""
+    for page, src in SOURCES.items():
+        main = src[src.find("<main"):src.find("</main>")]
+        for value in sorted(set(re.findall(r'class="([^"]*\bek-btn\b[^"]*)"', src)) - BUTTON_CLASSES):
+            err(page, f'button class "{value}" is not standard; use one of the ek-btn combinations in BUTTON_CLASSES')
+        description = re.search(r'<meta name="description" content="([^"]*)">', src)
+        if description and len(html.unescape(description[1])) > 165:
+            err(page, f"meta description is {len(html.unescape(description[1]))} characters; keep it to 165 or fewer")
+        if re.search(r'<script type="application/ld\+json">[^\n]*</script>', src):
+            err(page, "write JSON-LD over several lines (2-space indent), not on one line")
+        if re.search(r"</article>[ \t]*<|[^\s][ \t]*<article\b", main):
+            err(page, "start each <article> on its own line")
+        if re.search(r"(?m)^<(?!/?html|!DOCTYPE|/?body|/?head)", src):
+            err(page, "indent the markup by two spaces per level, as in the article template")
+        for card in re.findall(r'<article class="article-card".*?</article>', main, re.S):
+            image = re.search(r"<img\b[^>]*>", card)
+            if not image or " srcset=" not in image[0] or ' sizes="(max-width' not in image[0]:
+                target = re.search(r'href="(articles/[^"]+)"', card)
+                err(page, f"card image needs srcset and sizes: {target[1] if target else '?'}")
+        if page_type(page) != "article":
+            continue
+        title = re.search(r"<title>(.*?)</title>", src)
+        for name in ('property="og:title"', 'name="twitter:title"'):
+            found = re.search(rf'<meta {name} content="([^"]*)">', src)
+            if title and (not found or html.unescape(found[1]) != html.unescape(title[1])):
+                err(page, f"{name} must equal <title>")
+        points = re.search(r'<aside class="ek-takeaways".*?</aside>', main, re.S)
+        if not points or points[0].count("<li") < 3:
+            err(page, "the summary panel needs three or more points")
+        if re.search(r'<(?:p|h2|h3|ul|ol) class="(?!ek-)', main[main.find('<div class="article-prose">'):]):
+            err(page, "paragraphs, headings and lists in the article body carry no class")
+        prose = re.search(r'<div class="article-prose">(.*?)<section class="ek-article-faq"', main, re.S)
+        if not prose or not re.search(r"\n {14}<figure class=\"ek-diagram-card\"", prose[1]):
+            err(page, "the step diagram is a direct child of article-prose")
+        diagram = re.search(r'<figure class="ek-diagram-card".*?</figure>', main, re.S)
+        if diagram:
+            if f'viewBox="0 0 {DIAGRAM_WIDTH} ' not in diagram[0] or f'width="{DIAGRAM_WIDTH}"' not in diagram[0]:
+                err(page, f"the step diagram is {DIAGRAM_WIDTH}px wide; draw it with tools/build-article-diagram.py")
+            if any(float(size) < 13 for size in re.findall(r'font-size="([\d.]+)', diagram[0])):
+                err(page, "diagram text must be 13px or larger")
+    for prefix in ("", "en/"):
+        insights = SOURCES[prefix + "insights.html"]
+        featured = insights[insights.find('aria-labelledby="featured-insight"'):insights.find('aria-labelledby="insight-categories"')]
+        if 'loading="eager" fetchpriority="high"' not in featured:
+            err(prefix + "insights.html", 'the featured image loads first: loading="eager" fetchpriority="high"')
+    result = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "update-home-insights.py"), "--check"],
+                            capture_output=True, text=True, check=False)
+    if result.returncode:
+        err("index.html", (result.stdout + result.stderr).strip().replace("\n", " | ") or "home articles are out of date")
 
 
 FONT_SIZE_EXCEPTIONS = {"inherit", "100%", "1.2em", "8rem", "12rem"}  # 404 numerals, icon glyph
@@ -1460,7 +1590,7 @@ ALLOWED_MEDIA_QUERIES = {
     "(min-width: 640px)", "(min-width: 768px)", "(min-width: 1024px)",
     "(max-width: 639.98px)", "(max-width: 767.98px)", "(max-width: 1023.98px)",
     "(min-width: 768px) and (max-width: 1023.98px)", "(min-width: 1024px) and (scripting: none)",
-    "(prefers-reduced-motion: reduce)",
+    "(prefers-reduced-motion: reduce)", "print",
 }
 
 
@@ -1511,6 +1641,13 @@ def check_css_standards() -> None:
         literal = re.search(r"rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b|:\s*(?:white|black)\b", line)
         if literal:
             err(page, f"colour {literal.group(0)} is written directly; define it in :root and use var(--ek-...)")
+    for prop, allowed in (("line-height", r"(?:0|1|inherit|var\(--ek-leading-\d{3}\))"), ("letter-spacing", r"(?:0|var\(--ek-tracking-(?:tight|wide|brand)\))")):
+        for value in sorted({v.strip() for v in re.findall(rf"(?<![\w-]){prop}\s*:\s*([^;}}]+)", rules)}):
+            if not re.fullmatch(allowed, value):
+                err(page, f"{prop} {value} is outside the scale in :root")
+    for value in sorted({v for d in re.findall(r"(?<![\w-])(?:margin|padding|gap)(?:-[a-z-]+)?\s*:\s*([^;}]+)", rules) for v in re.findall(r"-?[\d.]+(?:px|rem)", d)}):
+        if value not in {"1px", "-1px"} and (value.endswith("px") or float(value[:-3]) * 8 % 1):
+            err(page, f"spacing {value}: write margin, padding and gap in rem, in steps of 0.125rem")
     # Utilities mean what their names say: only their own :where(.ek-site) rule may style them.
     utilities = set()
     for selector in re.findall(r":where\(\.ek-site\)\s*(\.[^\s{,:>]+(?:\\:[^\s{,>]+)?)", css):
@@ -1542,9 +1679,9 @@ def main() -> int:
         check_classes, check_jsonld, check_paths, check_images,
         check_metadata, check_language_pairs, check_article_layout,
         check_article_metadata,
-        check_article_pair, check_card_reading_buttons,
+        check_new_articles, check_card_reading_buttons,
         check_llms_txt, check_og_image_dimensions, check_site_standards, check_sitemap,
-        check_code_standards, check_css_standards, check_page_components,
+        check_code_standards, check_css_standards, check_page_components, check_unified_standards,
     ):
         check()
 

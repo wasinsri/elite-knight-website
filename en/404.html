@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="/assets/site.css?v=20261225-standard-1">
     <link rel="alternate" hreflang="th" href="https://www.ek.co.th/404.html">
     <link rel="alternate" hreflang="en" href="https://www.ek.co.th/en/404.html">
     <link rel="alternate" hreflang="x-default" href="https://www.ek.co.th/404.html">
@@ -23,79 +23,79 @@
   </head>
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-        <a href="/en/index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home">
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="Main navigation">
+        <a href="/en/index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance home">
           <img class="brand-mark" src="/assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
           <span>
-            <span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span>
-            <span class="block text-xs text-slate-600">Data · AI · Governance</span>
+            <span class="ek-brand-name">Elite Knight</span>
+            <span class="ek-brand-tagline">Data · AI · Governance</span>
           </span>
         </a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="/en/index.html">Home</a>
-          <a class="nav-link text-sm font-semibold" href="/en/about.html">About</a>
-          <a class="nav-link text-sm font-semibold" href="/en/services.html">Services</a>
-          <a class="nav-link text-sm font-semibold" href="/en/insights.html">Insights</a>
-          <a class="nav-link text-sm font-semibold" href="/en/contact.html">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="/en/index.html">Home</a>
+          <a class="nav-link ek-nav-link" href="/en/about.html">About</a>
+          <a class="nav-link ek-nav-link" href="/en/services.html">Services</a>
+          <a class="nav-link ek-nav-link" href="/en/insights.html">Insights</a>
+          <a class="nav-link ek-nav-link" href="/en/contact.html">Contact</a>
+          <div class="ek-lang-switch" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="/en/index.html">Home</a>
-          <a class="nav-link font-semibold" href="/en/about.html">About</a>
-          <a class="nav-link font-semibold" href="/en/services.html">Services</a>
-          <a class="nav-link font-semibold" href="/en/insights.html">Insights</a>
-          <a class="nav-link font-semibold" href="/en/contact.html">Contact</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="/en/index.html">Home</a>
+          <a class="nav-link" href="/en/about.html">About</a>
+          <a class="nav-link" href="/en/services.html">Services</a>
+          <a class="nav-link" href="/en/insights.html">Insights</a>
+          <a class="nav-link" href="/en/contact.html">Contact</a>
           <a class="mobile-menu-cta" data-mobile-cta href="/en/contact.html">Talk to our team</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="/404.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="/en/404.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="data-mesh flex min-h-[68vh] items-center py-20" aria-labelledby="not-found-title">
-        <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+      <section class="data-mesh ek-error-band" aria-labelledby="not-found-title">
+        <div class="ek-container ek-split-error">
           <div aria-hidden="true">
-            <p class="text-[8rem] font-bold leading-none text-teal-700 md:text-[12rem]">404</p>
-            <div class="mt-5 h-2 w-32 bg-teal-500">
+            <p class="ek-error-code">404</p>
+            <div class="ek-error-rule">
             </div>
           </div>
           <div>
             <p class="section-kicker">Page not found</p>
-            <h1 id="not-found-title" class="mt-4 max-w-3xl text-4xl font-bold ek-text-ink md:text-6xl">The page you are looking for may have moved or does not exist</h1>
-            <p class="mt-6 max-w-2xl text-lg leading-8 ek-text-muted">Return to the home page, explore our insights, or contact us for further information.</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a class="rounded ek-btn px-6 py-3 font-bold text-white hover:bg-teal-800" href="/en/index.html">Back to Home</a>
-              <a class="rounded border border-slate-400 bg-white px-6 py-3 font-bold text-slate-800 hover:border-teal-700 hover:text-teal-800" href="/en/insights.html">Explore Insights</a>
-              <a class="rounded border border-slate-400 bg-white px-6 py-3 font-bold text-slate-800 hover:border-teal-700 hover:text-teal-800" href="/en/contact.html">Talk to our team</a>
+            <h1 id="not-found-title" class="ek-error-title">The page you are looking for may have moved or does not exist</h1>
+            <p class="ek-error-text ek-text-muted">Return to the home page, explore our insights, or contact us for further information.</p>
+            <div class="ek-error-actions">
+              <a class="ek-btn ek-btn-lg" href="/en/index.html">Back to Home</a>
+              <a class="ek-btn ek-btn-secondary ek-btn-lg" href="/en/insights.html">Explore Insights</a>
+              <a class="ek-btn ek-btn-secondary ek-btn-lg" href="/en/contact.html">Talk to our team</a>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="/assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">Elite Knight Co., Ltd.</p>
+            <p class="ek-footer-name">Elite Knight Co., Ltd.</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="/en/index.html">Home</a>
           <a href="/en/about.html">About</a>
           <a href="/en/services.html">Services</a>
@@ -104,7 +104,7 @@
           <a href="/en/cookie-policy.html">Cookie Policy</a>
           <a href="/en/privacy-policy.html">Privacy Policy</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
           <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -113,15 +113,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="Cookie notice" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="/en/cookie-policy.html">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
+      <div>
+        <p>This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="/en/cookie-policy.html">View Policy</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>Decline</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="/assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="/assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

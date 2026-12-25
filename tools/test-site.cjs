@@ -36,7 +36,7 @@ function element() {
   });
 }
 
-function openPage({ lang = "th", nodes = {}, choice, readyState = "complete", article = false, matchMedia, createElement = element } = {}) {
+function openPage({ lang = "th", nodes = {}, choice, readyState = "complete", article = false, matchMedia, createElement = element, onError } = {}) {
   const storage = new Map([[consentKey, choice]]);
   const requests = [];
   const window = new EventTarget();
@@ -58,6 +58,7 @@ function openPage({ lang = "th", nodes = {}, choice, readyState = "complete", ar
   });
   Object.assign(window, {
     window, document, URLSearchParams, URL, matchMedia,
+    console: { error: onError || ((label, error) => { throw error; }) },
     location: new URL("https://www.ek.co.th/"),
     history: { replaceState: (_, title, url) => { window.location = url; } },
     scrollTo() {},
@@ -135,12 +136,11 @@ test("blocked storage keeps analytics off", () => {
 });
 
 for (const lang of ["th", "en"]) {
-  test(lang + " insights order, search, show all and category filters", () => {
+  test(lang + " insights order, search, category filters and the All button", () => {
     const html = read(lang === "th" ? "insights.html" : "en/insights.html");
     const grid = element();
     const search = element();
     const results = element();
-    const showAll = element();
     const cards = Array.from(html.split("data-insights-grid")[1].matchAll(/<article class="article-card" data-categories="([^"]*)">(.*?)<\/article>/gs), ([, categories, block]) => {
       const [, slug, title] = block.match(/class="article-title-link" href="articles\/(.*?)\.html"[^>]*>(.*?)<\/a>/s);
       const card = element();
@@ -161,14 +161,12 @@ for (const lang of ["th", "en"]) {
     const { window } = openPage({ lang, nodes: {
       "[data-insights-grid]": grid, "[data-insight-search]": search,
       "[data-insight-results]": results, "[data-insight-filter]": filters,
-      "[data-insights-show-all]": showAll, "[data-insight-overview]": element()
+      "[data-insight-overview]": element()
     } });
     const visible = () => cards.filter(card => !card.hidden);
-    assert.equal(visible().length, 15);
+    assert.equal(visible().length, cards.length);
     assert.equal(visible()[0], cards[0]);
     assert.equal(html.slice(html.indexOf("featured-insight"), html.indexOf("data-insights-grid")).match(/href="articles\/(.*?)\.html"/)[1], cards[0].slug);
-    showAll.click();
-    assert.equal(visible().length, cards.length);
     search.value = cards.at(-1).querySelector(".article-title-link").textContent.toUpperCase();
     search.dispatchEvent(new Event("input"));
     assert.deepEqual(visible(), [cards.at(-1)]);
@@ -181,7 +179,16 @@ for (const lang of ["th", "en"]) {
       assert.equal(button["aria-pressed"], "true");
       assert.deepEqual(visible(), cards.filter(card => card.dataset.categories.split(" ").includes(category)));
       assert.ok(visible().length > 0);
+      assert.ok(visible().length < cards.length);
     }
+    // "All" brings back every article, whatever was selected or typed before.
+    search.value = "no such article";
+    search.dispatchEvent(new Event("input"));
+    assert.equal(visible().length, 0);
+    filters.find(button => button.dataset.insightFilter === "all").click();
+    assert.equal(search.value, "");
+    assert.equal(visible().length, cards.length);
+    assert.equal(window.location.searchParams.has("category"), false);
   });
 }
 
@@ -216,5 +223,14 @@ test("the script keeps its names out of the global scope", () => {
   for (const name of ["loadAnalytics", "hasAnalyticsConsent", "initializeInsights", "safeStorageGet", "analyticsLoaded"]) {
     assert.equal(name in window, false, name);
   }
+  assert.equal(typeof window.ekTrack, "function");
+});
+
+test("an error in one feature does not stop the others", () => {
+  const broken = element();
+  broken.closest = () => { throw new Error("broken logo row"); };
+  const reported = [];
+  const { window } = openPage({ nodes: { "[data-clients-track]": broken }, onError: (label) => reported.push(label) });
+  assert.deepEqual(reported, ["initializeClientLogos:"]);
   assert.equal(typeof window.ekTrack, "function");
 });

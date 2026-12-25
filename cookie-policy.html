@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -104,92 +104,92 @@
   </head>
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="services.html">บริการ</a><a class="nav-link text-sm font-semibold" href="insights.html">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cookie-policy.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/cookie-policy.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="about.html">เกี่ยวกับเรา</a><a class="nav-link ek-nav-link" href="services.html">บริการ</a><a class="nav-link ek-nav-link" href="insights.html">คลังความรู้</a><a class="nav-link ek-nav-link" href="contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cookie-policy.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/cookie-policy.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="services.html">บริการ</a>
-          <a class="nav-link font-semibold" href="insights.html">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="index.html">หน้าแรก</a>
+          <a class="nav-link" href="about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link" href="services.html">บริการ</a>
+          <a class="nav-link" href="insights.html">คลังความรู้</a>
+          <a class="nav-link" href="contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cookie-policy.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/cookie-policy.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cookie-policy.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="en/cookie-policy.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">นโยบายการใช้งานคุกกี้</p>
-          <h1 class="max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">การใช้คุกกี้บนเว็บไซต์ของเรา</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">หน้านี้อธิบายประเภทคุกกี้ที่เว็บไซต์ใช้ เหตุผลในการใช้งาน และทางเลือกของผู้ใช้งาน</p>
+        <div class="ek-container">
+          <p class="ek-hero-kicker ek-hero-kicker-top ek-text-body">นโยบายการใช้งานคุกกี้</p>
+          <h1>การใช้คุกกี้บนเว็บไซต์ของเรา</h1>
+          <p class="ek-hero-lead">หน้านี้อธิบายประเภทคุกกี้ที่เว็บไซต์ใช้ เหตุผลในการใช้งาน และทางเลือกของผู้ใช้งาน</p>
         </div>
       </section>
-      <section class="bg-white py-20">
-        <div class="mx-auto max-w-4xl px-5 lg:px-8">
-          <div class="space-y-8 ek-text-muted">
-            <p class="ek-text-body font-bold ek-text-muted">ปรับปรุงล่าสุด: 19 ธันวาคม 2569</p>
+      <div class="ek-band">
+        <div class="ek-container-narrow">
+          <div class="ek-policy-body ek-text-muted">
+            <p class="ek-policy-date ek-text-body ek-text-muted">ปรับปรุงล่าสุด: 19 ธันวาคม 2569</p>
             <section aria-labelledby="cookie-necessary">
-              <h2 id="cookie-necessary" class="text-2xl font-bold ek-text-ink">การจดจำการตั้งค่าที่จำเป็น</h2>
-              <p class="mt-3 leading-7">เว็บไซต์บันทึกตัวเลือกภาษาและตัวเลือกคุกกี้ของคุณไว้ในพื้นที่จัดเก็บของเบราว์เซอร์ (local storage) บนอุปกรณ์ของคุณ เพื่อไม่ต้องถามซ้ำทุกครั้งที่เปิดหน้าใหม่ ข้อมูลส่วนนี้ไม่ถูกส่งออกไปยังบริษัทหรือบุคคลอื่น</p>
+              <h2 id="cookie-necessary">การจดจำการตั้งค่าที่จำเป็น</h2>
+              <p class="ek-policy-text">เว็บไซต์บันทึกตัวเลือกภาษาและตัวเลือกคุกกี้ของคุณไว้ในพื้นที่จัดเก็บของเบราว์เซอร์ (local storage) บนอุปกรณ์ของคุณ เพื่อไม่ต้องถามซ้ำทุกครั้งที่เปิดหน้าใหม่ ข้อมูลส่วนนี้ไม่ถูกส่งออกไปยังบริษัทหรือบุคคลอื่น</p>
             </section>
             <section aria-labelledby="cookie-analytics">
-              <h2 id="cookie-analytics" class="text-2xl font-bold ek-text-ink">คุกกี้เพื่อการวิเคราะห์</h2>
-              <p class="mt-3 leading-7">เว็บไซต์ใช้ Google Analytics 4 เพื่อดูว่าผู้เข้าชมใช้งานหน้าใดและอย่างไร และนำข้อมูลไปปรับปรุงเนื้อหา เราจะโหลด Google Analytics และใช้คุกกี้วิเคราะห์ เช่น _ga เมื่อคุณกด “ยอมรับ” และเบราว์เซอร์บันทึกตัวเลือกได้เท่านั้น หากคุณปฏิเสธหรือปิดแถบแจ้งเตือน เราจะไม่เริ่มการวิเคราะห์ หากเคยยอมรับแล้ว คุณสามารถกดเปลี่ยนตัวเลือกด้านล่างเพื่อหยุดการวิเคราะห์ได้ทันที การวิเคราะห์จะเริ่มอีกครั้งเมื่อคุณยอมรับใหม่ คุณลบคุกกี้เดิมได้ในการตั้งค่าเบราว์เซอร์</p>
-              <p class="mt-3 leading-7">เมื่อเปิดใช้งาน Google Analytics จะบันทึกข้อมูล เช่น หน้าที่เข้าชม การคลิกลิงก์โทรศัพท์หรืออีเมล การแชร์บทความ และระยะการเลื่อนอ่านบทความ ซึ่งเราเห็นในรูปสถิติรวม</p>
+              <h2 id="cookie-analytics">คุกกี้เพื่อการวิเคราะห์</h2>
+              <p class="ek-policy-text">เว็บไซต์ใช้ Google Analytics 4 เพื่อดูว่าผู้เข้าชมใช้งานหน้าใดและอย่างไร และนำข้อมูลไปปรับปรุงเนื้อหา เราจะโหลด Google Analytics และใช้คุกกี้วิเคราะห์ เช่น _ga เมื่อคุณกด “ยอมรับ” และเบราว์เซอร์บันทึกตัวเลือกได้เท่านั้น หากคุณปฏิเสธหรือปิดแถบแจ้งเตือน เราจะไม่เริ่มการวิเคราะห์ หากเคยยอมรับแล้ว คุณสามารถกดเปลี่ยนตัวเลือกด้านล่างเพื่อหยุดการวิเคราะห์ได้ทันที การวิเคราะห์จะเริ่มอีกครั้งเมื่อคุณยอมรับใหม่ คุณลบคุกกี้เดิมได้ในการตั้งค่าเบราว์เซอร์</p>
+              <p class="ek-policy-text">เมื่อเปิดใช้งาน Google Analytics จะบันทึกข้อมูล เช่น หน้าที่เข้าชม การคลิกลิงก์โทรศัพท์หรืออีเมล การแชร์บทความ และระยะการเลื่อนอ่านบทความ ซึ่งเราเห็นในรูปสถิติรวม</p>
             </section>
             <section aria-labelledby="cookie-third-party">
-              <h2 id="cookie-third-party" class="text-2xl font-bold ek-text-ink">บริการจากบุคคลที่สาม</h2>
-              <p class="mt-3 leading-7">หน้าเว็บเรียกใช้บริการภายนอกต่อไปนี้ ซึ่งผู้ให้บริการจะได้รับหมายเลข IP ของคุณและอาจประมวลผลข้อมูลตามนโยบายของตนเอง</p>
-              <ul class="mt-3 list-disc space-y-2 pl-6 leading-7">
-                <li class="leading-7">Google Fonts สำหรับแสดงตัวอักษรบนเว็บไซต์</li>
-                <li class="leading-7">Unsplash สำหรับแสดงรูปประกอบ</li>
-                <li class="leading-7">Google Maps สำหรับแผนที่ในหน้าติดต่อเรา ซึ่งอาจวางคุกกี้ของ Google เมื่อแผนที่โหลด</li>
-                <li class="leading-7">LinkedIn, Facebook และ X เมื่อคุณคลิกลิงก์หรือปุ่มแชร์ไปยังแพลตฟอร์มเหล่านั้น</li>
+              <h2 id="cookie-third-party">บริการจากบุคคลที่สาม</h2>
+              <p class="ek-policy-text">หน้าเว็บเรียกใช้บริการภายนอกต่อไปนี้ ซึ่งผู้ให้บริการจะได้รับหมายเลข IP ของคุณและอาจประมวลผลข้อมูลตามนโยบายของตนเอง</p>
+              <ul class="ek-policy-list">
+                <li>Google Fonts สำหรับแสดงตัวอักษรบนเว็บไซต์</li>
+                <li>Unsplash สำหรับแสดงรูปประกอบ</li>
+                <li>Google Maps สำหรับแผนที่ในหน้าติดต่อเรา ซึ่งอาจวางคุกกี้ของ Google เมื่อแผนที่โหลด</li>
+                <li>LinkedIn, Facebook และ X เมื่อคุณคลิกลิงก์หรือปุ่มแชร์ไปยังแพลตฟอร์มเหล่านั้น</li>
               </ul>
             </section>
             <section aria-labelledby="cookie-choice">
-              <h2 id="cookie-choice" class="text-2xl font-bold ek-text-ink">การจัดการคุกกี้</h2>
-              <p class="mt-3 leading-7">คุณเปลี่ยนตัวเลือกคุกกี้ได้ทุกเมื่อด้วยปุ่มด้านล่าง ซึ่งจะแสดงแถบแจ้งเตือนคุกกี้อีกครั้ง นอกจากนี้คุณสามารถลบหรือปิดกั้นคุกกี้ได้จากการตั้งค่าเบราว์เซอร์ โดยเว็บไซต์ยังใช้งานได้ตามปกติ</p>
-              <p class="mt-6"><button type="button" data-cookie-reset class="rounded ek-btn px-5 py-3 font-bold text-white focus:outline-none focus:ring-2 focus:ring-teal-200">เปลี่ยนตัวเลือกคุกกี้</button></p>
+              <h2 id="cookie-choice">การจัดการคุกกี้</h2>
+              <p class="ek-policy-text">คุณเปลี่ยนตัวเลือกคุกกี้ได้ทุกเมื่อด้วยปุ่มด้านล่าง ซึ่งจะแสดงแถบแจ้งเตือนคุกกี้อีกครั้ง นอกจากนี้คุณสามารถลบหรือปิดกั้นคุกกี้ได้จากการตั้งค่าเบราว์เซอร์ โดยเว็บไซต์ยังใช้งานได้ตามปกติ</p>
+              <p class="ek-spaced-action"><button type="button" data-cookie-reset class="ek-btn ek-btn-lg">เปลี่ยนตัวเลือกคุกกี้</button></p>
             </section>
             <section aria-labelledby="cookie-contact">
-              <h2 id="cookie-contact" class="text-2xl font-bold ek-text-ink">ติดต่อเรา</h2>
-              <p class="mt-3 leading-7">ดูวิธีที่เราดูแลข้อมูลส่วนบุคคลได้ใน <a class="font-bold text-teal-700" href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a> หากมีคำถามเกี่ยวกับนโยบายการใช้งานคุกกี้ กรุณาติดต่อ <a class="font-bold text-teal-700" href="mailto:info@ek.co.th">info@ek.co.th</a> หรือ <a class="font-bold text-teal-700" href="tel:+66636641555">063-664-1555</a></p>
+              <h2 id="cookie-contact">ติดต่อเรา</h2>
+              <p class="ek-policy-text">ดูวิธีที่เราดูแลข้อมูลส่วนบุคคลได้ใน <a class="ek-link-strong" href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a> หากมีคำถามเกี่ยวกับนโยบายการใช้งานคุกกี้ กรุณาติดต่อ <a class="ek-link-strong" href="mailto:info@ek.co.th">info@ek.co.th</a> หรือ <a class="ek-link-strong" href="tel:+66636641555">063-664-1555</a></p>
             </section>
           </div>
         </div>
-      </section>
+      </div>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="index.html">หน้าแรก</a>
           <a href="about.html">เกี่ยวกับเรา</a>
           <a href="services.html">บริการ</a>
@@ -198,7 +198,7 @@
           <a href="cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -207,15 +207,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

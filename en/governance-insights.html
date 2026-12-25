@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -216,37 +216,37 @@
   </head>
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link text-sm font-semibold" href="about.html">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link active text-sm font-semibold" href="insights.html" aria-current="page">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="Main navigation">
+        <a href="index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="index.html">Home</a><a class="nav-link ek-nav-link" href="about.html">About</a><a class="nav-link ek-nav-link" href="services.html">Services</a><a class="nav-link active ek-nav-link" href="insights.html" aria-current="page">Insights</a><a class="nav-link ek-nav-link" href="contact.html">Contact</a>
+          <div class="ek-lang-switch" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html">Home</a>
-          <a class="nav-link font-semibold" href="about.html">About</a>
-          <a class="nav-link font-semibold" href="services.html">Services</a>
-          <a class="nav-link active font-semibold" href="insights.html" aria-current="page">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="services.html">Services</a>
+          <a class="nav-link active" href="insights.html" aria-current="page">Insights</a>
+          <a class="nav-link" href="contact.html">Contact</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Talk to our team</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../governance-insights.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="governance-insights.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-container">
           <nav class="ek-breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="index.html">Home</a></li>
@@ -255,393 +255,393 @@
             </ol>
           </nav>
           <p class="section-kicker ek-hero-kicker">Governance</p>
-          <h1 class="mt-4 text-4xl font-bold md:text-6xl">Governance Insights that Turn Principles into Practice</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">Frameworks for governing data, AI, risk, and accountability with confidence.</p>
+          <h1>Governance Insights that Turn Principles into Practice</h1>
+          <p class="ek-hero-lead">Frameworks for governing data, AI, risk, and accountability with confidence.</p>
         </div>
       </section>
-      <section class="bg-white py-16">
-        <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+      <section class="ek-band">
+        <div class="ek-container ek-split-even">
           <div>
             <p class="section-kicker">Practical focus</p>
-            <h2 class="mt-3 text-3xl font-bold ek-text-ink">Turn governance principles into controls teams can evidence</h2>
-            <p class="mt-5 max-w-3xl leading-8 ek-text-muted">For boards, risk leaders, data leaders, and AI owners who need clear decision rights, accountability, and evidence that governance is working in practice.</p>
-            <p class="mt-4 max-w-3xl leading-8 ek-text-muted">The articles connect policy to day-to-day work across Data Governance, AI Governance, ISO/IEC 42001, ISO/IEC 27001, and privacy. They focus on roles, controls, exceptions, and remediation so readers can adapt the approach to their organization’s structure and risk.</p>
+            <h2>Turn governance principles into controls teams can evidence</h2>
+            <p class="ek-section-lead ek-text-muted">For boards, risk leaders, data leaders, and AI owners who need clear decision rights, accountability, and evidence that governance is working in practice.</p>
+            <p class="ek-section-lead ek-text-muted">The articles connect policy to day-to-day work across Data Governance, AI Governance, ISO/IEC 42001, ISO/IEC 27001, and privacy. They focus on roles, controls, exceptions, and remediation so readers can adapt the approach to their organization’s structure and risk.</p>
           </div>
-          <aside class="rounded border border-slate-200 bg-white p-6">
-            <h3 class="text-lg font-bold ek-text-ink">What this category covers</h3>
-            <ul class="mt-4 space-y-3 text-sm leading-6 ek-text-muted">
-              <li class="flex gap-3"><span class="font-bold text-teal-700" aria-hidden="true">&#10003;</span><span>Set decision rights, accountable owners, and escalation paths</span></li>
-              <li class="flex gap-3"><span class="font-bold text-teal-700" aria-hidden="true">&#10003;</span><span>Translate policies and standards into controls and evidence</span></li>
-              <li class="flex gap-3"><span class="font-bold text-teal-700" aria-hidden="true">&#10003;</span><span>Monitor exceptions, effectiveness, and continuous improvement</span></li>
+          <aside class="ek-panel">
+            <h3>What this category covers</h3>
+            <ul class="ek-check-list ek-text-muted">
+              <li class="ek-check-item"><span class="ek-link-strong" aria-hidden="true">&#10003;</span><span>Set decision rights, accountable owners, and escalation paths</span></li>
+              <li class="ek-check-item"><span class="ek-link-strong" aria-hidden="true">&#10003;</span><span>Translate policies and standards into controls and evidence</span></li>
+              <li class="ek-check-item"><span class="ek-link-strong" aria-hidden="true">&#10003;</span><span>Monitor exceptions, effectiveness, and continuous improvement</span></li>
             </ul>
           </aside>
         </div>
       </section>
-      <section data-category-articles class="data-mesh py-16" aria-labelledby="category-articles">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <section data-category-articles class="ek-band data-mesh" aria-labelledby="category-articles">
+        <div class="ek-container">
           <p class="section-kicker">Explore practical guidance and perspectives from Elite Knight.</p>
-          <h2 id="category-articles" class="mt-3 text-3xl font-bold ek-text-ink">Articles in this category</h2>
-          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <h2 id="category-articles">Articles in this category</h2>
+          <div class="ek-card-grid ek-card-grid-spaced">
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A person typing on a laptop at a desk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A person typing on a laptop at a desk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-human-oversight-design.html">AI Governance: Design Human Oversight That Can Intervene</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.</p>
+                <h3><a class="article-title-link" href="articles/ai-human-oversight-design.html">AI Governance: Design Human Oversight That Can Intervene</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical AI Governance approach for Thai enterprises to define review points, intervention authority, evidence, and staffing for meaningful human oversight.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-human-oversight-design.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-human-oversight-design.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-human-oversight-design.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A hand writing a checklist in a notebook" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A hand writing a checklist in a notebook" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/business-glossary-metric-definitions.html">Data Governance: Agree Metric Definitions Before Dashboards and AI</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A Data Governance approach for Thai enterprises to align business terms, calculation rules, sources, owners, and versions before building dashboards or AI applications.</p>
+                <h3><a class="article-title-link" href="articles/business-glossary-metric-definitions.html">Data Governance: Agree Metric Definitions Before Dashboards and AI</a></h3>
+                <p class="ek-text-body ek-text-muted">A Data Governance approach for Thai enterprises to align business terms, calculation rules, sources, owners, and versions before building dashboards or AI applications.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fbusiness-glossary-metric-definitions.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/business-glossary-metric-definitions.html">Read article</a>
+                  <a class="ek-btn" href="articles/business-glossary-metric-definitions.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A team working in an office with a glass meeting room" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="A team working in an office with a glass meeting room" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Consulting</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-pilot-scale-decision.html">AI Pilots: Decide When to Scale</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
+                <h3><a class="article-title-link" href="articles/ai-pilot-scale-decision.html">AI Pilots: Decide When to Scale</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical framework for Thai enterprises to assess AI pilot quality, adoption, operating cost, and risk before deciding to scale, adapt, or stop.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-pilot-scale-decision.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-pilot-scale-decision.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-pilot-scale-decision.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Checking figures on paper using a phone calculator" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Checking figures on paper using a phone calculator" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-quality-issue-management.html">Data Quality Issues: Fix the Root Cause</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A Data Governance approach for Thai enterprises to assign data issue owners, prioritize business impact, and verify fixes before closure.</p>
+                <h3><a class="article-title-link" href="articles/data-quality-issue-management.html">Data Quality Issues: Fix the Root Cause</a></h3>
+                <p class="ek-text-body ek-text-muted">A Data Governance approach for Thai enterprises to assign data issue owners, prioritize business impact, and verify fixes before closure.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-quality-issue-management.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-quality-issue-management.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-quality-issue-management.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red and green candlesticks showing changes over time" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red and green candlesticks showing changes over time" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-governance-assurance-metrics.html">AI Governance Metrics: Executive Measures for Accountable AI</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical approach to govern model changes and monitor AI use over time.</p>
+                <h3><a class="article-title-link" href="articles/ai-governance-assurance-metrics.html">AI Governance Metrics: Executive Measures for Accountable AI</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical approach to govern model changes and monitor AI use over time.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-assurance-metrics.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-governance-assurance-metrics.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-governance-assurance-metrics.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Line chart on a screen showing ongoing performance monitoring" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Line chart on a screen showing ongoing performance monitoring" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-model-governance-monitoring.html">AI Model Governance: How to Govern Change and Ongoing Monitoring</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical approach to govern model changes and monitor AI use over time.</p>
+                <h3><a class="article-title-link" href="articles/ai-model-governance-monitoring.html">AI Model Governance: How to Govern Change and Ongoing Monitoring</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical approach to govern model changes and monitor AI use over time.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-model-governance-monitoring.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-model-governance-monitoring.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-model-governance-monitoring.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Signing an agreement document" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Signing an agreement document" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data &amp; AI</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-contracts-thailand.html">Data Contracts for Thai Enterprises: Align Teams on Trusted Data</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Align teams on data meaning, quality, service levels, and change management.</p>
+                <h3><a class="article-title-link" href="articles/data-contracts-thailand.html">Data Contracts for Thai Enterprises: Align Teams on Trusted Data</a></h3>
+                <p class="ek-text-body ek-text-muted">Align teams on data meaning, quality, service levels, and change management.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-contracts-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-contracts-thailand.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-contracts-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Working group meeting around a conference table to make decisions" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Working group meeting around a conference table to make decisions" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-governance-decision-rights.html">Data Governance Decision Rights: Who Decides About Data and How to Keep the Business Moving</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">How to design data decision rights so business owners, data teams, and governance leaders work together without creating unnecessary committee delay.</p>
+                <h3><a class="article-title-link" href="articles/data-governance-decision-rights.html">Data Governance Decision Rights: Who Decides About Data and How to Keep the Business Moving</a></h3>
+                <p class="ek-text-body ek-text-muted">How to design data decision rights so business owners, data teams, and governance leaders work together without creating unnecessary committee delay.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data%20Governance%20Decision%20Rights%3A%20Who%20Decides%20About%20Data%20and%20How%20to%20Keep%20the%20Business%20Moving&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-governance-decision-rights.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-governance-decision-rights.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing an AI vendor proposal" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing an AI vendor proposal" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data &amp; AI</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-vendor-due-diligence-thailand.html">AI Vendor Due Diligence: A Practical Guide for Thai Enterprises</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Seven questions procurement, business, data, and risk teams should answer together before adopting a third-party AI system.</p>
+                <h3><a class="article-title-link" href="articles/ai-vendor-due-diligence-thailand.html">AI Vendor Due Diligence: A Practical Guide for Thai Enterprises</a></h3>
+                <p class="ek-text-body ek-text-muted">Seven questions procurement, business, data, and risk teams should answer together before adopting a third-party AI system.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/ai-vendor-due-diligence-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-vendor-due-diligence-thailand.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-vendor-due-diligence-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing access and security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team reviewing access and security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Cybersecurity Consulting</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/identity-access-management-enterprise.html">Identity and Access Management: A Practical Roadmap for Thai Enterprises</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews.</p>
+                <h3><a class="article-title-link" href="articles/identity-access-management-enterprise.html">Identity and Access Management: A Practical Roadmap for Thai Enterprises</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical plan for identity lifecycle, least privilege, MFA, privileged accounts, and measurable access reviews.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/identity-access-management-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/identity-access-management-enterprise.html">Read article</a>
+                  <a class="ek-btn" href="articles/identity-access-management-enterprise.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team collaborating on data stewardship" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Business team collaborating on data stewardship" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-stewardship-operating-model.html">Data Stewardship Operating Model: Clear Ownership for Reliable Enterprise Data</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical Data Stewardship Operating Model for Thai enterprises, covering Data Owner and Data Steward roles, decision rights, workflows, measures, and a 90-day launch.</p>
+                <h3><a class="article-title-link" href="articles/data-stewardship-operating-model.html">Data Stewardship Operating Model: Clear Ownership for Reliable Enterprise Data</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical Data Stewardship Operating Model for Thai enterprises, covering Data Owner and Data Steward roles, decision rights, workflows, measures, and a 90-day launch.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?url=https://www.ek.co.th/en/articles/data-stewardship-operating-model.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-stewardship-operating-model.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-stewardship-operating-model.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Consultant presenting a plan to a business team at a whiteboard" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Consultant presenting a plan to a business team at a whiteboard" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Consulting</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-consultant-business-outcomes.html">AI Consultant: Turning Enterprise AI Experiments into Business Outcomes</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">How to select use cases, build data foundations, govern risk, and measure AI value before enterprise scale-up.</p>
+                <h3><a class="article-title-link" href="articles/ai-consultant-business-outcomes.html">AI Consultant: Turning Enterprise AI Experiments into Business Outcomes</a></h3>
+                <p class="ek-text-body ek-text-muted">How to select use cases, build data foundations, govern risk, and measure AI value before enterprise scale-up.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=How%20an%20AI%20Consultant%20Turns%20Enterprise%20Experiments%20into%20Business%20Outcomes&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-consultant-business-outcomes.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-consultant-business-outcomes.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-consultant-business-outcomes.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Cross-functional workshop designing an AI operating model" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Cross-functional workshop designing an AI operating model" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Consulting</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-operating-model-thailand.html">AI Operating Model: How Thai Organizations Turn AI into Results</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical way to define roles, decision rights, and delivery cadence so AI pilots become scalable outcomes.</p>
+                <h3><a class="article-title-link" href="articles/ai-operating-model-thailand.html">AI Operating Model: How Thai Organizations Turn AI into Results</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical way to define roles, decision rights, and delivery cadence so AI pilots become scalable outcomes.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Operating+Model&amp;url=https://www.ek.co.th/en/articles/ai-operating-model-thailand.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-operating-model-thailand.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-operating-model-thailand.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data quality dashboard used to prepare enterprise data for AI" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data quality dashboard used to prepare enterprise data for AI" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-quality-ai-readiness-90-day-plan.html">Data Quality for AI: A 90-Day Readiness Plan</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A 90-day plan to prioritize critical data, define ownership and quality rules, and connect data improvements to AI outcomes.</p>
+                <h3><a class="article-title-link" href="articles/data-quality-ai-readiness-90-day-plan.html">Data Quality for AI: A 90-Day Readiness Plan</a></h3>
+                <p class="ek-text-body ek-text-muted">A 90-day plan to prioritize critical data, define ownership and quality rules, and connect data improvements to AI outcomes.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data+Quality+for+AI&amp;url=https://www.ek.co.th/en/articles/data-quality-ai-readiness-90-day-plan.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-quality-ai-readiness-90-day-plan.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-quality-ai-readiness-90-day-plan.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red padlock on a keyboard, representing protection of critical systems" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Red padlock on a keyboard, representing protection of critical systems" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Cybersecurity Consulting</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html">Cybersecurity Consulting: Executive Priorities for the First 90 Days</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction</p>
+                <h3><a class="article-title-link" href="articles/cybersecurity-consulting-executive-priorities.html">Cybersecurity Consulting: Executive Priorities for the First 90 Days</a></h3>
+                <p class="ek-text-body ek-text-muted">An executive 90-day plan to prioritize critical services, assign risk ownership, test safeguards, and track evidence of risk reduction</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity%20Consulting%3A%2090-Day%20Executive%20Priorities%20for%20Thai%20Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/cybersecurity-consulting-executive-priorities.html">Read article</a>
+                  <a class="ek-btn" href="articles/cybersecurity-consulting-executive-priorities.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Printed analysis chart with a pen, ready for assessment" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Printed analysis chart with a pen, ready for assessment" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-risk-assessment-use-case.html">What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">How to tier AI use cases and set proportionate governance controls.</p>
+                <h3><a class="article-title-link" href="articles/ai-risk-assessment-use-case.html">What Is an AI Risk Assessment? Evaluate Use Cases Before Deployment</a></h3>
+                <p class="ek-text-body ek-text-muted">How to tier AI use cases and set proportionate governance controls.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=What%20Is%20an%20AI%20Risk%20Assessment%3F%20Evaluate%20Use%20Cases%20Before%20Deployment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-risk-assessment-use-case.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-risk-assessment-use-case.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-risk-assessment-use-case.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Secure enterprise data and artificial intelligence" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Secure enterprise data and artificial intelligence" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/pdpa-generative-ai-enterprise.html">PDPA and Generative AI: Using Enterprise Data Responsibly</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A framework for using generative AI while protecting personal data, security, and accountability.</p>
+                <h3><a class="article-title-link" href="articles/pdpa-generative-ai-enterprise.html">PDPA and Generative AI: Using Enterprise Data Responsibly</a></h3>
+                <p class="ek-text-body ek-text-muted">A framework for using generative AI while protecting personal data, security, and accountability.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=PDPA%20and%20Generative%20AI%3A%20Using%20Enterprise%20Data%20Responsibly&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fpdpa-generative-ai-enterprise.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/pdpa-generative-ai-enterprise.html">Read article</a>
+                  <a class="ek-btn" href="articles/pdpa-generative-ai-enterprise.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Checklist on a clipboard beside a laptop" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Checklist on a clipboard beside a laptop" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Generative AI</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/generative-ai-enterprise-safety-checklist.html">Generative AI in Thai Organizations: A Safety Checklist for Copilots, Chatbots, and Knowledge Assistants</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Check data, security, and governance readiness before using copilots, chatbots, and knowledge assistants.</p>
+                <h3><a class="article-title-link" href="articles/generative-ai-enterprise-safety-checklist.html">Generative AI in Thai Organizations: A Safety Checklist for Copilots, Chatbots, and Knowledge Assistants</a></h3>
+                <p class="ek-text-body ek-text-muted">Check data, security, and governance readiness before using copilots, chatbots, and knowledge assistants.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Generative+AI+Enterprise+Safety+Checklist&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/generative-ai-enterprise-safety-checklist.html">Read article</a>
+                  <a class="ek-btn" href="articles/generative-ai-enterprise-safety-checklist.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Combination padlock on a keyboard, representing information security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Combination padlock on a keyboard, representing information security controls" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Cybersecurity</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.</p>
+                <h3><a class="article-title-link" href="articles/iso-27001-gap-assessment.html">ISO/IEC 27001 Gap Assessment: How Should Your Organization Prepare?</a></h3>
+                <p class="ek-text-body ek-text-muted">Assess readiness, prioritize gaps by risk, and build a practical roadmap toward an effective ISMS.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+27001+Gap+Assessment&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-27001-gap-assessment.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/iso-27001-gap-assessment.html">Read article</a>
+                  <a class="ek-btn" href="articles/iso-27001-gap-assessment.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Leadership team discussing AI governance and enterprise risk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Leadership team discussing AI governance and enterprise risk" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/ai-governance-thailand-getting-started.html">What Is AI Governance and How Should Thai Organizations Get Started?</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">A practical 90-day plan covering AI inventory, risk tiers, roles, policies, and monitoring.</p>
+                <h3><a class="article-title-link" href="articles/ai-governance-thailand-getting-started.html">What Is AI Governance and How Should Thai Organizations Get Started?</a></h3>
+                <p class="ek-text-body ek-text-muted">A practical 90-day plan covering AI inventory, risk tiers, roles, policies, and monitoring.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=AI+Governance+for+Thai+Organizations&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fai-governance-thailand-getting-started.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/ai-governance-thailand-getting-started.html">Read article</a>
+                  <a class="ek-btn" href="articles/ai-governance-thailand-getting-started.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Digital governance and artificial intelligence network visual" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Digital governance and artificial intelligence network visual" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">AI Governance</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: A new standard for trustworthy enterprise AI</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">An AI management system standard for organizations seeking safe, transparent, and auditable use of AI.</p>
+                <h3><a class="article-title-link" href="articles/iso-iec-42001-ai-management-system.html">ISO/IEC 42001: A new standard for trustworthy enterprise AI</a></h3>
+                <p class="ek-text-body ek-text-muted">An AI management system standard for organizations seeking safe, transparent, and auditable use of AI.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=ISO%2FIEC+42001+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fiso-iec-42001-ai-management-system.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/iso-iec-42001-ai-management-system.html">Read article</a>
+                  <a class="ek-btn" href="articles/iso-iec-42001-ai-management-system.html">Read article</a>
                 </div>
               </div>
             </article>
             <article class="article-card">
-              <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data dashboard on screen" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
-              <div class="p-6">
+              <img class="ek-card-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80" width="900" height="506" alt="Data dashboard on screen" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=80 400w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=80 640w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=80 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1264px) calc(33.33vw - 37px), 384px">
+              <div class="ek-card-body">
                 <p class="article-meta">Data &amp; AI</p>
-                <h3 class="mt-3 text-xl font-bold ek-text-ink"><a class="article-title-link" href="articles/data-governance-ai.html">Good Data Governance Is the Starting Point for Trustworthy AI</a></h3>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Data Governance extends beyond IT: it is a foundation for trustworthy AI.</p>
+                <h3><a class="article-title-link" href="articles/data-governance-ai.html">Good Data Governance Is the Starting Point for Trustworthy AI</a></h3>
+                <p class="ek-text-body ek-text-muted">Data Governance extends beyond IT: it is a foundation for trustworthy AI.</p>
                 <div class="article-card-actions">
                   <div role="group" aria-label="Share this article">
                     <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">Facebook</a>
                     <a class="share-button" href="https://x.com/intent/post?text=Data+Governance+for+Trustworthy+AI&amp;url=https%3A%2F%2Fwww.ek.co.th%2Fen%2Farticles%2Fdata-governance-ai.html" target="_blank" rel="noopener noreferrer">X</a>
                   </div>
-                  <a class="inline-flex" href="articles/data-governance-ai.html">Read article</a>
+                  <a class="ek-btn" href="articles/data-governance-ai.html">Read article</a>
                 </div>
               </div>
             </article>
           </div>
-          <div class="mt-12 flex justify-center border-t border-slate-200 pt-10">
-            <a class="inline-flex items-center gap-2 rounded ek-btn px-6 py-3.5 font-bold text-white shadow-sm transition hover:bg-teal-800" href="insights.html?category=governance">View all matching articles in the knowledge hub →</a>
+          <div class="ek-page-end">
+            <a class="ek-btn ek-btn-lg" href="insights.html?category=governance">View all matching articles in the knowledge hub →</a>
           </div>
         </div>
       </section>
       <section class="ek-contact-band">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-container">
           <div class="ek-contact-band-inner">
             <div>
               <p class="ek-eyebrow">ADVISORY SERVICES</p>
@@ -649,27 +649,27 @@
               <p>Translate standards such as ISO/IEC 42001 and PDPA into clear decision rights and operational controls.</p>
             </div>
             <div class="ek-inline-cta-actions">
-              <a class="ek-button" href="data-ai-consulting.html"><span>Explore Data &amp; AI Governance</span><span aria-hidden="true">↗</span></a>
+              <a class="ek-btn ek-btn-lg" href="data-ai-consulting.html"><span>Explore Data &amp; AI Governance</span><span aria-hidden="true">↗</span></a>
               <a class="ek-secondary" href="contact.html"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">Elite Knight Co., Ltd.</p>
+            <p class="ek-footer-name">Elite Knight Co., Ltd.</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -678,7 +678,7 @@
           <a href="cookie-policy.html">Cookie Policy</a>
           <a href="privacy-policy.html">Privacy Policy</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
           <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -687,15 +687,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="Cookie notice" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
+      <div>
+        <p>This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="cookie-policy.html">View Policy</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>Decline</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

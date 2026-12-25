@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -104,57 +104,57 @@
   </head>
   <body class="ek-site ek-inner">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="index.html">Home</a><a class="nav-link active text-sm font-semibold" href="about.html" aria-current="page">About</a><a class="nav-link text-sm font-semibold" href="services.html">Services</a><a class="nav-link text-sm font-semibold" href="insights.html">Insights</a><a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="Main navigation">
+        <a href="index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance home"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="index.html">Home</a><a class="nav-link active ek-nav-link" href="about.html" aria-current="page">About</a><a class="nav-link ek-nav-link" href="services.html">Services</a><a class="nav-link ek-nav-link" href="insights.html">Insights</a><a class="nav-link ek-nav-link" href="contact.html">Contact</a>
+          <div class="ek-lang-switch" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="index.html">Home</a>
-          <a class="nav-link active font-semibold" href="about.html" aria-current="page">About</a>
-          <a class="nav-link font-semibold" href="services.html">Services</a>
-          <a class="nav-link font-semibold" href="insights.html">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link active" href="about.html" aria-current="page">About</a>
+          <a class="nav-link" href="services.html">Services</a>
+          <a class="nav-link" href="insights.html">Insights</a>
+          <a class="nav-link" href="contact.html">Contact</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Talk to our team</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../about.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="about.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="page-hero">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <p class="mb-4 ek-text-body font-bold uppercase tracking-[0.25em] ek-hero-kicker">About</p>
-          <h1 class="max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">Enterprise expertise in AI, Data, and Digital Transformation</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 ek-hero-lead">Elite Knight Co., Ltd. is built on more than 10 years of technology experience spanning information system design and development, technology planning, governance, assessment, and advisory work for public agencies and enterprises.</p>
+        <div class="ek-container">
+          <p class="ek-hero-kicker ek-hero-kicker-top ek-text-body">About</p>
+          <h1>Enterprise expertise in AI, Data, and Digital Transformation</h1>
+          <p class="ek-hero-lead">Elite Knight Co., Ltd. is built on more than 10 years of technology experience spanning information system design and development, technology planning, governance, assessment, and advisory work for public agencies and enterprises.</p>
         </div>
       </section>
-      <section class="bg-white py-20" aria-labelledby="mission-heading">
-        <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+      <section class="ek-band" aria-labelledby="mission-heading">
+        <div class="ek-container ek-split-about">
           <div>
             <p class="section-kicker">Our Mission</p>
-            <h2 id="mission-heading" class="mt-4 text-3xl font-bold tracking-tight ek-text-ink">Delivering high-quality technology expertise</h2>
+            <h2 id="mission-heading">Delivering high-quality technology expertise</h2>
           </div>
-          <div class="space-y-6 text-base leading-8 ek-text-muted">
+          <div class="ek-story ek-text-muted">
             <p>Elite Knight Co., Ltd. is committed to delivering high-quality technology expertise through hands-on experience and a deep understanding of emerging technology, helping clients grow with effective, responsible, and professional services.</p>
             <p>From early work in software design, computer systems, and technology advisory, the company has evolved into an integrated consulting partner connecting strategy, data, security, and project delivery.</p>
           </div>
         </div>
       </section>
       <section class="ek-sectors" aria-labelledby="sectors-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8 ek-sectors-inner">
-          <p id="sectors-heading" class="ek-sectors-label">Who we work with</p>
+        <div class="ek-container ek-sectors-inner">
+          <h2 id="sectors-heading" class="ek-sectors-label">Who we work with</h2>
           <ul class="ek-sectors-list">
             <li>Government &amp; state enterprises</li>
             <li>Financial services &amp; insurance</li>
@@ -163,7 +163,7 @@
             <li>Manufacturing &amp; energy</li>
           </ul>
         </div>
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-container">
           <div class="ek-clients">
             <div class="ek-clients-head">
               <p class="ek-clients-label">Organizations we have worked with</p>
@@ -203,136 +203,136 @@
           </div>
         </div>
       </section>
-      <section class="data-mesh py-20" aria-labelledby="standards-heading">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
-          <div class="max-w-3xl">
+      <section class="ek-band data-mesh" aria-labelledby="standards-heading">
+        <div class="ek-container">
+          <div class="ek-measure">
             <p class="section-kicker">Standards and Frameworks Expertise</p>
-            <h2 id="standards-heading" class="mt-4 text-3xl font-bold tracking-tight ek-text-ink md:text-5xl">Turning global standards into practical management systems</h2>
+            <h2 id="standards-heading">Turning global standards into practical management systems</h2>
           </div>
           <div class="ek-standard-group">
             <h3>Data &amp; AI</h3>
             <div>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 42001</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Artificial intelligence management systems, AI governance, risk, transparency, and responsible AI adoption.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 42001</h4>
+                <p class="ek-text-body ek-text-muted">Artificial intelligence management systems, AI governance, risk, transparency, and responsible AI adoption.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">DAMA-DMBOK</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Data management body of knowledge covering data governance, data quality, metadata, master data, and data architecture.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">DAMA-DMBOK</h4>
+                <p class="ek-text-body ek-text-muted">Data management body of knowledge covering data governance, data quality, metadata, master data, and data architecture.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
             <h3>Security &amp; continuity</h3>
             <div>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 27001</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Information security management systems, risk assessment, and certification readiness.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 27001</h4>
+                <p class="ek-text-body ek-text-muted">Information security management systems, risk assessment, and certification readiness.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 27002</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Information security controls and practices tailored to the enterprise environment.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 27002</h4>
+                <p class="ek-text-body ek-text-muted">Information security controls and practices tailored to the enterprise environment.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO 22301</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Business continuity management systems, disruption readiness, and recovery of critical services.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO 22301</h4>
+                <p class="ek-text-body ek-text-muted">Business continuity management systems, disruption readiness, and recovery of critical services.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
             <h3>Governance &amp; management</h3>
             <div>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 38500</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Governance of IT for the organization, including board roles, executive accountability, and IT decision mechanisms.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 38500</h4>
+                <p class="ek-text-body ek-text-muted">Governance of IT for the organization, including board roles, executive accountability, and IT decision mechanisms.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">COBIT 2019</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Enterprise governance and management of information and technology.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">COBIT 2019</h4>
+                <p class="ek-text-body ek-text-muted">Enterprise governance and management of information and technology.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">COSO Frameworks</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Internal control, enterprise risk management, and risk-to-strategy alignment.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">COSO Frameworks</h4>
+                <p class="ek-text-body ek-text-muted">Internal control, enterprise risk management, and risk-to-strategy alignment.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO 9001</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Quality management systems, process control, quality assurance, and performance improvement.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO 9001</h4>
+                <p class="ek-text-body ek-text-muted">Quality management systems, process control, quality assurance, and performance improvement.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">PMQA 4.0</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Public-sector management quality framework for digital-ready organizations.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">PMQA 4.0</h4>
+                <p class="ek-text-body ek-text-muted">Public-sector management quality framework for digital-ready organizations.</p>
               </article>
             </div>
           </div>
           <div class="ek-standard-group">
             <h3>IT services &amp; delivery</h3>
             <div>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 29110</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Software process and project management guidance for small organizations and delivery teams.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 29110</h4>
+                <p class="ek-text-body ek-text-muted">Software process and project management guidance for small organizations and delivery teams.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ISO/IEC 20000-1</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">IT service management systems, service quality governance, and continual improvement.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ISO/IEC 20000-1</h4>
+                <p class="ek-text-body ek-text-muted">IT service management systems, service quality governance, and continual improvement.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">ITIL 4</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">IT service management, service value, and digital operations processes.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">ITIL 4</h4>
+                <p class="ek-text-body ek-text-muted">IT service management, service value, and digital operations processes.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">The TOGAF Standard</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Enterprise architecture across business, data, application, and technology domains.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">The TOGAF Standard</h4>
+                <p class="ek-text-body ek-text-muted">Enterprise architecture across business, data, application, and technology domains.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">PMP</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Professional project management practice for stakeholder, risk, delivery, and business outcome management.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">PMP</h4>
+                <p class="ek-text-body ek-text-muted">Professional project management practice for stakeholder, risk, delivery, and business outcome management.</p>
               </article>
-              <article class="mint-card rounded p-6">
-                <h4 class="text-xl font-bold ek-text-ink">PMBOK Guide</h4>
-                <p class="mt-3 ek-text-body leading-6 ek-text-muted">Project management body of knowledge for project, program, portfolio, delivery practices, and value realization.</p>
+              <article class="mint-card ek-card-body">
+                <h4 class="ek-standard-title">PMBOK Guide</h4>
+                <p class="ek-text-body ek-text-muted">Project management body of knowledge for project, program, portfolio, delivery practices, and value realization.</p>
               </article>
             </div>
           </div>
         </div>
       </section>
-      <section id="ek-admin" class="bg-white py-20" aria-labelledby="editorial-team-heading">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+      <section id="ek-admin" class="ek-band" aria-labelledby="editorial-team-heading">
+        <div class="ek-container ek-split-story">
           <div>
             <p class="section-kicker">Editorial &amp; Advisory Team</p>
-            <h2 id="editorial-team-heading" class="mt-4 text-3xl font-bold tracking-tight ek-text-ink">The team behind our articles</h2>
+            <h2 id="editorial-team-heading">The team behind our articles</h2>
           </div>
-          <div class="space-y-4 text-base leading-8 ek-text-muted">
+          <div class="ek-story-compact ek-text-muted">
             <p>Insights and practical playbooks on the Elite Knight website are authored and reviewed by our consulting and editorial team (EK Admin), translating enterprise experience across Data, AI Governance, Cybersecurity, Digital Transformation, Management Consulting, and Strategic PMO into actionable guidance for organizations in Thailand.</p>
           </div>
         </div>
       </section>
       <section class="ek-contact-band">
-        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="ek-container">
           <div class="ek-contact-band-inner">
             <div>
               <p class="ek-eyebrow">LET’S MOVE FORWARD</p>
               <h2>Start with your business priority</h2>
               <p>Shape a practical roadmap aligned with your organization’s goals and context.</p>
             </div>
-            <a href="contact.html" class="ek-button"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
+            <a href="contact.html" class="ek-btn ek-btn-lg"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">Elite Knight Co., Ltd.</p>
+            <p class="ek-footer-name">Elite Knight Co., Ltd.</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -341,7 +341,7 @@
           <a href="cookie-policy.html">Cookie Policy</a>
           <a href="privacy-policy.html">Privacy Policy</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
           <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -350,15 +350,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="Cookie notice" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
+      <div>
+        <p>This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="cookie-policy.html">View Policy</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>Decline</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     expected_rules = (
-        ".ek-site .article-cta > a:first-of-type { background: var(--ek-teal-400); border: 1px solid var(--ek-teal-300); color: var(--ek-teal-ink); }",
-        ".ek-site .article-cta > a:first-of-type:hover { background: var(--ek-teal-300); color: var(--ek-teal-ink); }",
-        ".ek-site .article-cta > a:last-of-type { background: var(--ek-white); border: 1px solid var(--ek-white); color: var(--ek-teal-ink); }",
-        ".ek-site .article-cta > a:last-of-type:hover { background: var(--ek-teal-100); border-color: var(--ek-teal-100); color: var(--ek-teal-ink); }",
+        ".ek-site .ek-dark .ek-btn { background: var(--ek-teal-400); border-color: var(--ek-teal-300); color: var(--ek-teal-ink); }",
+        ".ek-site .ek-dark .ek-btn:hover { background: var(--ek-teal-300); }",
+        ".ek-site .ek-dark .ek-btn-secondary { background: var(--ek-white); border-color: var(--ek-white); }",
+        ".ek-site .ek-dark .ek-btn-secondary:hover { background: var(--ek-teal-100); border-color: var(--ek-teal-100); }",
         ".ek-site main .article-cta p { color: var(--ek-line); }",
         ".ek-site .ek-nav .mobile-menu-cta { color: var(--ek-white); }",
     )

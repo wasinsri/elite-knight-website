@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -242,39 +242,39 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="th_TH">
   </head>
-  <body class="ek-site ek-home">
+  <body class="ek-site">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance home">
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="Main navigation">
+        <a href="index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance home">
           <img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async">
-          <span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span>
+          <span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span>
         </a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link active text-sm font-semibold" href="index.html" aria-current="page">Home</a>
-          <a class="nav-link text-sm font-semibold" href="about.html">About</a>
-          <a class="nav-link text-sm font-semibold" href="services.html">Services</a>
-          <a class="nav-link text-sm font-semibold" href="insights.html">Insights</a>
-          <a class="nav-link text-sm font-semibold" href="contact.html">Contact</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Main menu">Menu</button>
+        <div class="ek-nav-links">
+          <a class="nav-link active ek-nav-link" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link ek-nav-link" href="about.html">About</a>
+          <a class="nav-link ek-nav-link" href="services.html">Services</a>
+          <a class="nav-link ek-nav-link" href="insights.html">Insights</a>
+          <a class="nav-link ek-nav-link" href="contact.html">Contact</a>
+          <div class="ek-lang-switch" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link active font-semibold" href="index.html" aria-current="page">Home</a>
-          <a class="nav-link font-semibold" href="about.html">About</a>
-          <a class="nav-link font-semibold" href="services.html">Services</a>
-          <a class="nav-link font-semibold" href="insights.html">Insights</a>
-          <a class="nav-link font-semibold" href="contact.html">Contact</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="services.html">Services</a>
+          <a class="nav-link" href="insights.html">Insights</a>
+          <a class="nav-link" href="contact.html">Contact</a>
           <a class="mobile-menu-cta" data-mobile-cta href="contact.html">Talk to our team</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">Call 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="Language selector">
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="Language selector">
+            <a class="ek-lang-link lang-inactive" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="../index.html" hreflang="th" lang="th">TH</a>
+            <a class="ek-lang-link lang-active" data-lang-button="en" aria-label="EN Read this page in English" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
           </div>
         </div>
       </div>
@@ -287,7 +287,7 @@
             <h1>AI, Data &amp; Digital<br>Transformation Consulting<br><em>for organizations in Thailand</em></h1>
             <p class="ek-hero-description">Elite Knight helps organizations shape Data, AI, cybersecurity, and digital transformation strategies that deliver measurable progress.</p>
             <div class="ek-actions">
-              <a href="contact.html" class="ek-button"><span>Talk to our team</span><span aria-hidden="true">↗</span></a><a href="#preview-services" class="ek-secondary"><span>View consulting services</span><span aria-hidden="true">↗</span></a>
+              <a href="contact.html" class="ek-btn ek-btn-lg"><span>Talk to our team</span><span aria-hidden="true">↗</span></a><a href="#preview-services" class="ek-secondary"><span>View consulting services</span><span aria-hidden="true">↗</span></a>
             </div>
             <div class="ek-hero-note">
               <span class="ek-note-rule"></span><span>Business understanding · Global standards · Disciplined delivery</span>
@@ -296,14 +296,14 @@
           <figure class="ek-hero-figure">
             <picture>
               <source type="image/webp" srcset="../assets/img/hero-home-480.webp 480w, ../assets/img/hero-home-768.webp 768w, ../assets/img/hero-home-960.webp 960w" sizes="(max-width: 767.98px) min(420px, calc(100vw - 40px)), (max-width: 1023.98px) calc(45vw - 42px), min(513px, calc(45vw - 56px))">
-              <img class="rounded" src="../assets/img/hero-home.jpg" width="960" height="720" alt="Team planning digital strategy together in an office meeting" loading="eager" fetchpriority="high" decoding="async">
+              <img class="ek-image-rounded" src="../assets/img/hero-home.jpg" width="960" height="720" alt="Team planning digital strategy together in an office meeting" loading="eager" fetchpriority="high" decoding="async">
             </picture>
           </figure>
         </div>
       </section>
       <section class="ek-sectors" aria-labelledby="sectors-heading">
         <div class="ek-wrap ek-sectors-inner">
-          <p id="sectors-heading" class="ek-sectors-label">Who we work with</p>
+          <h2 id="sectors-heading" class="ek-sectors-label">Who we work with</h2>
           <ul class="ek-sectors-list">
             <li>Government &amp; state enterprises</li>
             <li>Financial services &amp; insurance</li>
@@ -476,16 +476,27 @@
             <a href="insights.html" class="ek-text-link"><span>All insights</span><span aria-hidden="true">↗</span></a>
           </div>
           <div class="ek-insights-grid ek-insights-grid-3">
-            <a class="ek-insight ek-insight-card" href="articles/identity-access-management-enterprise.html"><span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" alt="Business team reviewing access and security controls" width="640" height="360" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span><span class="ek-eyebrow">Cybersecurity</span>
-              <h3>Identity &amp; Access Management:<br>a practical roadmap</h3>
-              <p>Govern accounts and access for staff, partners, and critical systems from onboarding to offboarding.</p>
-              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span></a><a class="ek-insight ek-insight-card" href="articles/data-stewardship-operating-model.html"><span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" alt="Business team collaborating on data stewardship" width="640" height="360" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span><span class="ek-eyebrow">Data Governance</span>
-              <h3>Data Stewardship:<br>clear ownership for reliable data</h3>
-              <p>Define accountable data roles, practical workflows, and a measurable starting plan.</p>
-              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span></a><a class="ek-insight ek-insight-card" href="articles/ai-consultant-business-outcomes.html"><span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" alt="Consultant presenting a plan to a business team at a whiteboard" width="640" height="360" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span><span class="ek-eyebrow">Data &amp; AI</span>
-              <h3>AI Consulting:<br>from experiments to business outcomes</h3>
-              <p>How to select use cases, build data foundations, govern risk, and measure AI value before scaling.</p>
-              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span></a>
+            <a class="ek-insight ek-insight-card" href="articles/strategic-pmo-scope-change-control.html">
+              <span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" width="640" height="360" alt="A team reviewing work plans together" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span>
+              <span class="ek-eyebrow">Strategic PMO</span>
+              <h3>Strategic PMO: Make Scope Changes an Explicit Portfolio Decision</h3>
+              <p>A Strategic PMO approach for Thai enterprises to assess scope changes against delivery, shared resources, and business benefits before approving additional work.</p>
+              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="ek-insight ek-insight-card" href="articles/management-consulting-rework-root-cause.html">
+              <span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" width="640" height="360" alt="A team listening to a presentation" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span>
+              <span class="ek-eyebrow">Management Consulting</span>
+              <h3>Management Consulting: Reduce Rework with Evidence-Based Cause Analysis</h3>
+              <p>A practical management consulting approach for Thai enterprises to define rework, test suspected causes, trial process changes, and verify sustained improvement.</p>
+              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="ek-insight ek-insight-card" href="articles/digital-transformation-automation-readiness.html">
+              <span class="ek-insight-thumb"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72" width="640" height="360" alt="A corridor and work areas inside an office" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=400&amp;h=225&amp;q=72 400w, https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=72 640w, https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=72 900w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 47vw, 385px"></span>
+              <span class="ek-eyebrow">Digital Excellence</span>
+              <h3>Digital Transformation: Assess Process Readiness Before Automation</h3>
+              <p>Assess process readiness before automation in Thai enterprises: clarify rules, data quality, exceptions, and operating effort before selecting a practical pilot.</p>
+              <span class="ek-read"><span>Read article</span> <span aria-hidden="true">↗</span></span>
+            </a>
           </div>
         </div>
       </section>
@@ -496,24 +507,24 @@
             <h2>Let’s start with your challenge</h2>
             <p>Find an approach that fits your goals and your organization.</p>
           </div>
-          <a href="contact.html" class="ek-button"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
+          <a href="contact.html" class="ek-btn ek-btn-lg"><span>Talk to our team</span><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">Elite Knight Co., Ltd.</p>
+            <p class="ek-footer-name">Elite Knight Co., Ltd.</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on LinkedIn">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Elite Knight on Facebook">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -522,7 +533,7 @@
           <a href="cookie-policy.html">Cookie Policy</a>
           <a href="privacy-policy.html">Privacy Policy</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>1/128 Imm Amphon Village, Soi Thawi Watthana 20, Thawi Watthana Road, Sala Thammasop, Thawi Watthana, Bangkok 10170</p>
           <p>Office hours: Monday - Friday, 9:00 AM - 5:30 PM</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -531,15 +542,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="Cookie notice" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="cookie-policy.html">View Policy</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>Decline</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>Accept</button>
+      <div>
+        <p>This website uses necessary cookies and cookies that improve your experience. You can learn more in our Cookie Policy.</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="cookie-policy.html">View Policy</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>Decline</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>Accept</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

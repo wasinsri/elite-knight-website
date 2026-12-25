@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -246,30 +246,30 @@
   </head>
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-consulting-executive-priorities.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/cybersecurity-consulting-executive-priorities.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="../index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="../index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link ek-nav-link" href="../services.html">บริการ</a><a class="nav-link active ek-nav-link" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link ek-nav-link" href="../contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-consulting-executive-priorities.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/cybersecurity-consulting-executive-priorities.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="../index.html">หน้าแรก</a>
+          <a class="nav-link" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link" href="../services.html">บริการ</a>
+          <a class="nav-link active" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link" href="../contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-consulting-executive-priorities.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/cybersecurity-consulting-executive-priorities.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="cybersecurity-consulting-executive-priorities.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/cybersecurity-consulting-executive-priorities.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
@@ -277,7 +277,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+          <div class="ek-container-narrow">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -286,20 +286,20 @@
                 <li><span aria-current="page">Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Cybersecurity Consulting</p>
-            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก</h1>
-            <p class="mt-6 text-lg leading-8 ek-hero-lead">จัดลำดับความเสี่ยงจากผลกระทบต่อบริการธุรกิจ แล้วกำหนดเจ้าของและหลักฐานการลดความเสี่ยงก่อนเลือกลงทุนในเครื่องมือ</p>
-            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-09-21">21 กันยายน 2569</time> · ปรับปรุง 18 ตุลาคม 2569</p>
+            <p class="ek-hero-kicker ek-hero-kicker-top">Cybersecurity Consulting</p>
+            <h1>Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก</h1>
+            <p class="ek-hero-lead">จัดลำดับความเสี่ยงจากผลกระทบต่อบริการธุรกิจ แล้วกำหนดเจ้าของและหลักฐานการลดความเสี่ยงก่อนเลือกลงทุนในเครื่องมือ</p>
+            <p class="ek-hero-kicker ek-article-date">เผยแพร่ <time datetime="2026-09-21">21 กันยายน 2569</time> · ปรับปรุง 18 ตุลาคม 2569</p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+        <div class="ek-article-shell ek-article-has-sidebar">
           <div class="ek-article-main">
-            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+            <div class="ek-share-row" role="group" aria-label="แชร์บทความนี้">
               <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">Facebook</a>
               <a class="share-button" href="https://x.com/intent/post?text=Cybersecurity%20Consulting%3A%20%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B9%83%E0%B8%99%2090%20%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fcybersecurity-consulting-executive-priorities.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <div class="article-prose space-y-6">
+            <div class="article-prose">
               <p>เมื่อองค์กรมีทรัพยากรจำกัด ผู้บริหารไม่สามารถแก้ทุกความเสี่ยงพร้อมกันได้ แผน Cybersecurity Consulting 90 วันจึงควรตอบให้ได้ว่าบริการใดต้องทำงานต่อ เหตุการณ์ใดกระทบธุรกิจมากที่สุด ใครตัดสินใจ และหลักฐานใดแสดงว่าความเสี่ยงลดลง บทความนี้วางลำดับการตัดสินใจระดับองค์กร</p>
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
@@ -327,7 +327,32 @@
               <p>ให้เจ้าของบริการกำหนดระยะเวลาหยุดที่ยอมรับได้ ข้อมูลที่ต้องกู้คืน และเหตุการณ์ที่ต้องยกระดับถึงผู้บริหาร จากนั้นจัดลำดับสถานการณ์ เช่น บัญชีผู้ดูแลระบบถูกยึด การโจมตีเรียกค่าไถ่ หรือบริการออนไลน์ใช้งานไม่ได้ วิธีนี้ช่วยเลือกงานแก้ไขตามผลกระทบจริง แทนการซื้อเครื่องมือเพิ่มเพราะมีรายการความสามารถที่ยังขาด</p>
               <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Cybersecurity Consulting: ผู้บริหารควรทำอะไรใน 90 วันแรก"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ใครตัดสินใจและยอมรับความเสี่ยง</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">สร้าง baseline ที่ใช้ตัดสินใจได้</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แผน 90 วันสำหรับผู้บริหาร</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">รายงานอะไรต่อผู้บริหาร</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เมื่อใดต้องเจาะลึกความเสี่ยงคู่ค้า</div></foreignObject></svg>
+                <svg viewBox="0 0 656 101" width="656" height="101" role="img" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน): ใครตัดสินใจและยอมรับความเสี่ยง สร้าง baseline ที่ใช้ตัดสินใจได้ แผน 90 วันสำหรับผู้บริหาร รายงานอะไรต่อผู้บริหาร เมื่อใดต้องเจาะลึกความเสี่ยงคู่ค้า">
+                  <rect x="2" y="2" width="119.2" height="97" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="21" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="21" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">1</text>
+                  <foreignObject x="9" y="44" width="105.2" height="41"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ใครตัดสินใจและยอมรับความเสี่ยง</div></foreignObject>
+                  <path d="M 123.2 50.5 H 133.2 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="135.2" y="2" width="119.2" height="97" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="154.2" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="154.2" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">2</text>
+                  <foreignObject x="142.2" y="44" width="105.2" height="41"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">สร้าง baseline ที่ใช้ตัดสินใจได้</div></foreignObject>
+                  <path d="M 256.4 50.5 H 266.4 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="268.4" y="2" width="119.2" height="97" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="287.4" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="287.4" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">3</text>
+                  <foreignObject x="275.4" y="44" width="105.2" height="41"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แผน 90 วันสำหรับผู้บริหาร</div></foreignObject>
+                  <path d="M 389.6 50.5 H 399.6 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="401.6" y="2" width="119.2" height="97" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="420.6" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="420.6" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">4</text>
+                  <foreignObject x="408.6" y="44" width="105.2" height="41"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">รายงานอะไรต่อผู้บริหาร</div></foreignObject>
+                  <path d="M 522.8 50.5 H 532.8 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="534.8" y="2" width="119.2" height="97" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/>
+                  <circle cx="553.8" cy="24" r="12" fill="var(--ek-teal-500)"/>
+                  <text x="553.8" y="28.5" text-anchor="middle" fill="var(--ek-slate-900)" font-size="13" font-weight="700">5</text>
+                  <foreignObject x="541.8" y="44" width="105.2" height="41"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เมื่อใดต้องเจาะลึกความเสี่ยงคู่ค้า</div></foreignObject>
+                </svg>
               </figure>
               <h2 id="governance">ใครตัดสินใจและยอมรับความเสี่ยง</h2>
               <p>ภายใน 30 วันแรก ควรกำหนดผู้บริหารเจ้าของความเสี่ยงของแต่ละบริการ บทบาทของทีมความปลอดภัย IT กฎหมาย และเจ้าของข้อมูล รวมถึงผู้อนุมัติเมื่อจำเป็นต้องเลื่อนการแก้ไข จุดที่ต้องชัดที่สุดคือใครมีอำนาจหยุดบริการ แยกระบบ หรือแจ้งลูกค้าเมื่อเกิดเหตุ การไม่มีคำตอบล่วงหน้ามักทำให้เวลาเสียไปกับการหาเจ้าภาพในช่วงที่ต้องตัดสินใจเร็ว</p>
@@ -357,32 +382,32 @@
               </aside>
               <h2 id="conclusion-decide-from-service-risk">สรุป: ตัดสินใจจากความเสี่ยงต่อบริการ</h2>
               <p>Cybersecurity Consulting ที่มีคุณค่าช่วยให้ผู้บริหารเห็นความเสี่ยงต่อบริการธุรกิจ กำหนดเจ้าของและเกณฑ์ตัดสินใจ ทดสอบมาตรการที่สำคัญ และติดตามหลักฐานการลดความเสี่ยงในรอบ 90 วัน ผลลัพธ์คือแผนลงทุนที่เชื่อมกับความต่อเนื่องของบริการและความเชื่อมั่นของลูกค้า ไม่ใช่รายการเครื่องมือที่ยาวขึ้น</p>
-              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">วางแผน Cybersecurity ที่ผู้บริหารใช้ตัดสินใจได้</h2>
-                <a href="../cybersecurity-consulting.html" class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">ดูบริการที่ปรึกษา Cybersecurity</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
+              <section class="article-cta ek-dark" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading">วางแผน Cybersecurity ที่ผู้บริหารใช้ตัดสินใจได้</h2>
+                <a class="ek-btn" href="../cybersecurity-consulting.html">ดูบริการ Cybersecurity Consulting</a> <a class="ek-btn ek-btn-secondary" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="mt-6 grid gap-4">
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ผู้บริหารควรเริ่ม Cybersecurity Consulting ตรงไหน</summary>
-                    <p class="mt-3 leading-7 text-slate-700">เริ่มจากบริการธุรกิจที่สำคัญที่สุด ระบุเจ้าของ ผลกระทบเมื่อหยุด และระบบหรือข้อมูลที่พึ่งพา จากนั้นเลือกความเสี่ยงไม่กี่เรื่องที่ต้องตัดสินใจใน 90 วันแรก</p>
+                <div class="ek-faq-list">
+                  <details>
+                    <summary>ผู้บริหารควรเริ่ม Cybersecurity Consulting ตรงไหน</summary>
+                    <p class="ek-faq-answer">เริ่มจากบริการธุรกิจที่สำคัญที่สุด ระบุเจ้าของ ผลกระทบเมื่อหยุด และระบบหรือข้อมูลที่พึ่งพา จากนั้นเลือกความเสี่ยงไม่กี่เรื่องที่ต้องตัดสินใจใน 90 วันแรก</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ต้องซื้อเครื่องมือใหม่ก่อนหรือไม่</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น ตรวจการใช้เครื่องมือและข้อมูลที่มีอยู่ก่อน แล้วลงทุนเพิ่มเมื่อมีหลักฐานว่าช่องว่างใดกระทบบริการสำคัญและมาตรการเดิมไม่เพียงพอ</p>
+                  <details>
+                    <summary>ต้องซื้อเครื่องมือใหม่ก่อนหรือไม่</summary>
+                    <p class="ek-faq-answer">ไม่จำเป็น ตรวจการใช้เครื่องมือและข้อมูลที่มีอยู่ก่อน แล้วลงทุนเพิ่มเมื่อมีหลักฐานว่าช่องว่างใดกระทบบริการสำคัญและมาตรการเดิมไม่เพียงพอ</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ภายใน 90 วันควรได้ผลลัพธ์อะไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ควรได้แผนที่บริการสำคัญ risk register ที่มีเจ้าของ ผลการทดสอบมาตรการหลัก แผนแก้ไขตามลำดับ และรายงานความเสี่ยงคงค้างที่ผู้บริหารใช้ตัดสินใจได้</p>
+                  <details>
+                    <summary>ภายใน 90 วันควรได้ผลลัพธ์อะไร</summary>
+                    <p class="ek-faq-answer">ควรได้แผนที่บริการสำคัญ risk register ที่มีเจ้าของ ผลการทดสอบมาตรการหลัก แผนแก้ไขตามลำดับ และรายงานความเสี่ยงคงค้างที่ผู้บริหารใช้ตัดสินใจได้</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ใครควรยอมรับความเสี่ยงที่ยังแก้ไม่ได้</summary>
-                    <p class="mt-3 leading-7 text-slate-700">เจ้าของความเสี่ยงระดับธุรกิจที่มีอำนาจและเข้าใจผลกระทบควรอนุมัติเป็นลายลักษณ์อักษร พร้อมเหตุผล มาตรการชั่วคราว และวันทบทวน ทีมเทคนิคไม่ควรรับความเสี่ยงแทนธุรกิจโดยลำพัง</p>
+                  <details>
+                    <summary>ใครควรยอมรับความเสี่ยงที่ยังแก้ไม่ได้</summary>
+                    <p class="ek-faq-answer">เจ้าของความเสี่ยงระดับธุรกิจที่มีอำนาจและเข้าใจผลกระทบควรอนุมัติเป็นลายลักษณ์อักษร พร้อมเหตุผล มาตรการชั่วคราว และวันทบทวน ทีมเทคนิคไม่ควรรับความเสี่ยงแทนธุรกิจโดยลำพัง</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">บทความนี้ต่างจากแผน Third-Party Cyber Risk อย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">บทความนี้จัดลำดับความเสี่ยงและการตัดสินใจด้านความมั่นคงปลอดภัยทั้งองค์กร ส่วนแผน Third-Party Cyber Risk เจาะการจัดระดับ ประเมินหลักฐาน และติดตามการแก้ไขของผู้ให้บริการภายนอก</p>
+                  <details>
+                    <summary>บทความนี้ต่างจากแผน Third-Party Cyber Risk อย่างไร</summary>
+                    <p class="ek-faq-answer">บทความนี้จัดลำดับความเสี่ยงและการตัดสินใจด้านความมั่นคงปลอดภัยทั้งองค์กร ส่วนแผน Third-Party Cyber Risk เจาะการจัดระดับ ประเมินหลักฐาน และติดตามการแก้ไขของผู้ให้บริการภายนอก</p>
                   </details>
                 </div>
               </section>
@@ -400,20 +425,20 @@
         </div>
       </article>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="../index.html">หน้าแรก</a>
           <a href="../about.html">เกี่ยวกับเรา</a>
           <a href="../services.html">บริการ</a>
@@ -422,7 +447,7 @@
           <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -431,15 +456,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

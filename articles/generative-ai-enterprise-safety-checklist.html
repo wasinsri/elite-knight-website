@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -247,30 +247,30 @@
   </head>
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="generative-ai-enterprise-safety-checklist.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/generative-ai-enterprise-safety-checklist.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="../index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="../index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link ek-nav-link" href="../services.html">บริการ</a><a class="nav-link active ek-nav-link" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link ek-nav-link" href="../contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="generative-ai-enterprise-safety-checklist.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/generative-ai-enterprise-safety-checklist.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="../index.html">หน้าแรก</a>
+          <a class="nav-link" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link" href="../services.html">บริการ</a>
+          <a class="nav-link active" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link" href="../contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="generative-ai-enterprise-safety-checklist.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/generative-ai-enterprise-safety-checklist.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="generative-ai-enterprise-safety-checklist.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/generative-ai-enterprise-safety-checklist.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
@@ -278,7 +278,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+          <div class="ek-container-narrow">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -287,20 +287,20 @@
                 <li><span aria-current="page">Generative AI ในองค์กรไทย: Checklist ก่อนเริ่มใช้ Copilot, Chatbot และ Knowledge Assistant อย่างปลอดภัย</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Generative AI</p>
-            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Generative AI ในองค์กรไทย: Checklist ก่อนเริ่มใช้ Copilot, Chatbot และ Knowledge Assistant อย่างปลอดภัย</h1>
-            <p class="mt-6 text-lg leading-8 ek-hero-lead">เช็กความพร้อมก่อนเปลี่ยน AI จากเครื่องมือทดลองให้เป็นความสามารถขององค์กรที่สร้างคุณค่าและควบคุมความเสี่ยงได้</p>
-            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-09-11">11 กันยายน 2569</time></p>
+            <p class="ek-hero-kicker ek-hero-kicker-top">Generative AI</p>
+            <h1>Generative AI ในองค์กรไทย: Checklist ก่อนเริ่มใช้ Copilot, Chatbot และ Knowledge Assistant อย่างปลอดภัย</h1>
+            <p class="ek-hero-lead">เช็กความพร้อมก่อนเปลี่ยน AI จากเครื่องมือทดลองให้เป็นความสามารถขององค์กรที่สร้างคุณค่าและควบคุมความเสี่ยงได้</p>
+            <p class="ek-hero-kicker ek-article-date">เผยแพร่ <time datetime="2026-09-11">11 กันยายน 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+        <div class="ek-article-shell ek-article-has-sidebar">
           <div class="ek-article-main">
-            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+            <div class="ek-share-row" role="group" aria-label="แชร์บทความนี้">
               <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">Facebook</a>
               <a class="share-button" href="https://x.com/intent/post?text=Generative%20AI%20Enterprise%20Safety%20Checklist&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fgenerative-ai-enterprise-safety-checklist.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <div class="article-prose space-y-6">
+            <div class="article-prose">
               <p>Copilot, chatbot และ knowledge assistant ทำให้องค์กรเห็นโอกาสลดเวลางานซ้ำ เพิ่มคุณภาพการบริการ และค้นหาความรู้ได้เร็วขึ้น แต่การเริ่มใช้โดยไม่มีกรอบที่ชัดเจนอาจทำให้ข้อมูลสำคัญรั่วไหล คำตอบคลาดเคลื่อน หรือเกิดการใช้เครื่องมือที่ฝ่าย IT และความเสี่ยงมองไม่เห็น</p>
               <p>บทความนี้เป็น checklist สำหรับผู้บริหาร เจ้าของกระบวนการ ฝ่ายข้อมูล และฝ่ายความปลอดภัย เพื่อเลือก use case ที่เหมาะสม ตั้งกติกาขั้นต่ำ และทดลองใช้ Generative AI อย่างรับผิดชอบ ไม่ใช่เพื่อหยุดนวัตกรรม แต่เพื่อทำให้การขยายผลเกิดขึ้นได้อย่างมั่นใจ</p>
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
@@ -325,30 +325,51 @@
                   <li><a href="#conclusion-clearer-boundaries-enable-faster-ai-adoption">สรุป: ใช้ AI ให้เร็วขึ้นได้ เมื่อขอบเขตชัดเจนขึ้น</a></li>
                 </ol>
               </nav>
+              <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
+                <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
+                <svg viewBox="0 0 656 121" width="656" height="121" role="img" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน): Checklist 1: ความชัดเจนของ use case ขอบเขตความปลอดภัยแรกคืออะไร? คือข้อมูล Checklist 2: ข้อมูลและสิทธิ์เข้าถึง มีความเสี่ยงอะไรบ้างที่ต้องมีมาตรการรองรับ? ควรเลือกผู้ให้บริการ AI อย่างไร?">
+                  <rect x="2" y="2" width="119.2" height="117" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="21" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="21" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">1</text>
+                  <foreignObject x="9" y="44" width="105.2" height="61"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Checklist 1: ความชัดเจนของ use case</div></foreignObject>
+                  <path d="M 123.2 60.5 H 133.2 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="135.2" y="2" width="119.2" height="117" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="154.2" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="154.2" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">2</text>
+                  <foreignObject x="142.2" y="44" width="105.2" height="61"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ขอบเขตความปลอดภัยแรกคืออะไร? คือข้อมูล</div></foreignObject>
+                  <path d="M 256.4 60.5 H 266.4 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="268.4" y="2" width="119.2" height="117" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="287.4" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="287.4" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">3</text>
+                  <foreignObject x="275.4" y="44" width="105.2" height="61"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Checklist 2: ข้อมูลและสิทธิ์เข้าถึง</div></foreignObject>
+                  <path d="M 389.6 60.5 H 399.6 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="401.6" y="2" width="119.2" height="117" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="420.6" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="420.6" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">4</text>
+                  <foreignObject x="408.6" y="44" width="105.2" height="61"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">มีความเสี่ยงอะไรบ้างที่ต้องมีมาตรการรองรับ?</div></foreignObject>
+                  <path d="M 522.8 60.5 H 532.8 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="534.8" y="2" width="119.2" height="117" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/>
+                  <circle cx="553.8" cy="24" r="12" fill="var(--ek-teal-500)"/>
+                  <text x="553.8" y="28.5" text-anchor="middle" fill="var(--ek-slate-900)" font-size="13" font-weight="700">5</text>
+                  <foreignObject x="541.8" y="44" width="105.2" height="61"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ควรเลือกผู้ให้บริการ AI อย่างไร?</div></foreignObject>
+                </svg>
+              </figure>
               <h2 id="start-with-a-work-problem-not-a-tool">ควรเริ่มจากอะไร? เริ่มจากปัญหางาน ไม่ใช่เครื่องมือ</h2>
               <p>คำถามแรกไม่ใช่ “จะใช้โมเดลอะไร” แต่คือ “งานใดมีปริมาณมาก มีกติกาชัดเจน และหากทำดีขึ้นจะสร้างผลลัพธ์อะไร” งานสรุปเอกสาร ค้นหานโยบายภายใน ร่างคำตอบลูกค้า หรือช่วยพนักงานค้นหาความรู้ อาจเป็นจุดเริ่มที่ดีเมื่อมีเจ้าของงานและตัวชี้วัดชัดเจน</p>
-              <div class="rounded border border-teal-200 bg-teal-50 p-6">
-                <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
-                  <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                  <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Generative AI ในองค์กรไทย: Checklist ก่อนเริ่มใช้ Copilot, Chatbot และ Knowledge Assistant อย่างปลอดภัย"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Checklist 1: ความชัดเจนของ use case</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ขอบเขตความปลอดภัยแรกคืออะไร? คือข้อมูล</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">Checklist 2: ข้อมูลและสิทธิ์เข้าถึง</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">มีความเสี่ยงอะไรบ้างที่ต้องมีมาตรการรองรับ?</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">ควรเลือกผู้ให้บริการ AI อย่างไร?</div></foreignObject></svg>
-                </figure>
-                <h2 id="checklist-1-use-case-clarity" class="mt-0">Checklist 1: ความชัดเจนของ use case</h2>
-                <ul>
-                  <li>ระบุปัญหาธุรกิจ ผู้ใช้เป้าหมาย และผลลัพธ์ที่วัดได้ เช่น เวลาที่ลดลง คุณภาพคำตอบ หรืออัตราการส่งต่องาน</li>
-                  <li>กำหนดเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ ไม่ใช่ให้เป็นโครงการของเทคโนโลยีเพียงฝ่ายเดียว</li>
-                  <li>ระบุกรณีที่ AI ต้องส่งต่อให้มนุษย์ตัดสินใจ โดยเฉพาะงานที่กระทบลูกค้า สิทธิ หรือการเงิน</li>
-                </ul>
-              </div>
+              <h2 id="checklist-1-use-case-clarity">Checklist 1: ความชัดเจนของ use case</h2>
+              <ul>
+                <li>ระบุปัญหาธุรกิจ ผู้ใช้เป้าหมาย และผลลัพธ์ที่วัดได้ เช่น เวลาที่ลดลง คุณภาพคำตอบ หรืออัตราการส่งต่องาน</li>
+                <li>กำหนดเจ้าของกระบวนการที่รับผิดชอบผลลัพธ์ ไม่ใช่ให้เป็นโครงการของเทคโนโลยีเพียงฝ่ายเดียว</li>
+                <li>ระบุกรณีที่ AI ต้องส่งต่อให้มนุษย์ตัดสินใจ โดยเฉพาะงานที่กระทบลูกค้า สิทธิ หรือการเงิน</li>
+              </ul>
               <h2 id="data-is-the-first-safety-boundary">ขอบเขตความปลอดภัยแรกคืออะไร? คือข้อมูล</h2>
               <p>Generative AI จะมีประโยชน์ได้เท่ากับข้อมูลและบริบทที่ได้รับ แต่ไม่ได้หมายความว่าทุกข้อมูลควรถูกป้อนเข้าเครื่องมือเดียวกัน องค์กรควรจัดชั้นข้อมูลและกำหนดอย่างชัดเจนว่าอะไรเป็นข้อมูลสาธารณะ ข้อมูลภายใน ข้อมูลลับ หรือข้อมูลส่วนบุคคล รวมถึงจะใช้ข้อมูลเหล่านั้นกับบริการประเภทใดได้บ้าง</p>
-              <div class="rounded border border-slate-200 bg-white p-6">
-                <h2 id="checklist-2-data-and-access" class="mt-0">Checklist 2: ข้อมูลและสิทธิ์เข้าถึง</h2>
-                <ul>
-                  <li>จัดชั้นข้อมูลและประกาศข้อมูลที่ห้ามป้อนลงเครื่องมือสาธารณะอย่างชัดเจน</li>
-                  <li>ใช้สิทธิ์เข้าถึงตามบทบาท และตรวจว่าผู้ช่วย AI ไม่เปิดเผยเอกสารเกินสิทธิ์เดิมของผู้ใช้</li>
-                  <li>กำหนดแหล่งความรู้ที่ผ่านการอนุมัติ เวอร์ชันเอกสาร และเจ้าของเนื้อหา</li>
-                </ul>
-              </div>
+              <h2 id="checklist-2-data-and-access">Checklist 2: ข้อมูลและสิทธิ์เข้าถึง</h2>
+              <ul>
+                <li>จัดชั้นข้อมูลและประกาศข้อมูลที่ห้ามป้อนลงเครื่องมือสาธารณะอย่างชัดเจน</li>
+                <li>ใช้สิทธิ์เข้าถึงตามบทบาท และตรวจว่าผู้ช่วย AI ไม่เปิดเผยเอกสารเกินสิทธิ์เดิมของผู้ใช้</li>
+                <li>กำหนดแหล่งความรู้ที่ผ่านการอนุมัติ เวอร์ชันเอกสาร และเจ้าของเนื้อหา</li>
+              </ul>
               <h2 id="do-not-overlook-seven-risks-that-need-controls">มีความเสี่ยงอะไรบ้างที่ต้องมีมาตรการรองรับ?</h2>
               <ol>
                 <li>ข้อมูลรั่วไหลจาก prompt, ไฟล์แนบ หรือประวัติการสนทนา</li>
@@ -416,32 +437,32 @@
               <h2 id="conclusion-clearer-boundaries-enable-faster-ai-adoption">สรุป: ใช้ AI ให้เร็วขึ้นได้ เมื่อขอบเขตชัดเจนขึ้น</h2>
               <p>องค์กรที่ใช้ Generative AI ได้อย่างยั่งยืนไม่จำเป็นต้องเริ่มด้วยระบบที่ซับซ้อนที่สุด แต่เริ่มด้วย use case ที่มีคุณค่า ข้อมูลที่จัดการได้ ผู้รับผิดชอบที่ชัดเจน และมาตรการที่เหมาะกับความเสี่ยง เมื่อรากฐานนี้พร้อม Copilot, chatbot และ knowledge assistant จะช่วยขยายศักยภาพคนทำงานได้โดยไม่ลดทอนความน่าเชื่อถือขององค์กร</p>
               <p>ก่อนอนุมัติการขยายผล ควรบันทึกสิ่งที่ได้ผล สิ่งที่ต้องปรับ และผู้รับผิดชอบของมาตรการแต่ละข้อไว้เป็นหลักฐานการตัดสินใจร่วมกัน วิธีนี้ช่วยให้ทีมสามารถนำบทเรียนไปใช้กับ use case ถัดไปได้อย่างรวดเร็ว โดยไม่ต้องเริ่มต้นกำหนดกติกาใหม่ทุกครั้ง</p>
-              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">วาง use case และกรอบ Generative AI สำหรับองค์กรของคุณ</h2>
-                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">ดูบริการ Data &amp; Generative AI</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
+              <section class="article-cta ek-dark" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading">วาง use case และกรอบ Generative AI สำหรับองค์กรของคุณ</h2>
+                <a class="ek-btn" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a> <a class="ek-btn ek-btn-secondary" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="mt-6 grid gap-4">
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ก่อนใช้ Generative AI กับข้อมูลองค์กร ต้องตรวจสอบอะไรบ้าง</summary>
-                    <p class="mt-3 leading-7 text-slate-700">จัดชั้นข้อมูล กำหนดข้อมูลที่ห้ามป้อน ตรวจสิทธิ์เข้าถึงและการเก็บรักษาข้อมูลของผู้ให้บริการ พร้อมกำหนดผู้รับผิดชอบและวิธีตรวจทานผลลัพธ์ก่อนใช้งานจริง</p>
+                <div class="ek-faq-list">
+                  <details>
+                    <summary>ก่อนใช้ Generative AI กับข้อมูลองค์กร ต้องตรวจสอบอะไรบ้าง</summary>
+                    <p class="ek-faq-answer">จัดชั้นข้อมูล กำหนดข้อมูลที่ห้ามป้อน ตรวจสิทธิ์เข้าถึงและการเก็บรักษาข้อมูลของผู้ให้บริการ พร้อมกำหนดผู้รับผิดชอบและวิธีตรวจทานผลลัพธ์ก่อนใช้งานจริง</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">Copilot หรือ chatbot องค์กรต้องมี AI Governance หรือไม่</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ควรมี governance ตามระดับความเสี่ยง แม้ use case ภายในที่มีความเสี่ยงต่ำอาจใช้กระบวนการแบบเบาได้ แต่ต้องมีนโยบายข้อมูล เจ้าของระบบ และการติดตามเหตุการณ์ที่ชัดเจน</p>
+                  <details>
+                    <summary>Copilot หรือ chatbot องค์กรต้องมี AI Governance หรือไม่</summary>
+                    <p class="ek-faq-answer">ควรมี governance ตามระดับความเสี่ยง แม้ use case ภายในที่มีความเสี่ยงต่ำอาจใช้กระบวนการแบบเบาได้ แต่ต้องมีนโยบายข้อมูล เจ้าของระบบ และการติดตามเหตุการณ์ที่ชัดเจน</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">จะเริ่มทดลอง Generative AI ในองค์กรอย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">เริ่มจาก use case ที่มีผลลัพธ์วัดได้ ข้อมูลควบคุมได้ และผลกระทบต่ำ กำหนดตัวชี้วัด เจ้าของงาน มาตรการความปลอดภัย และจุดตัดสินใจเพื่อขยายหรือหยุดโครงการ</p>
+                  <details>
+                    <summary>จะเริ่มทดลอง Generative AI ในองค์กรอย่างไร</summary>
+                    <p class="ek-faq-answer">เริ่มจาก use case ที่มีผลลัพธ์วัดได้ ข้อมูลควบคุมได้ และผลกระทบต่ำ กำหนดตัวชี้วัด เจ้าของงาน มาตรการความปลอดภัย และจุดตัดสินใจเพื่อขยายหรือหยุดโครงการ</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ควรเริ่มด้วยผู้ใช้กี่คนในช่วงทดลอง</summary>
-                    <p class="mt-3 leading-7 text-slate-700">กลุ่ม 20 ถึง 50 คนจากทีมเดียวมักเพียงพอที่จะเห็นรูปแบบการใช้งานจริงและปัญหาคุณภาพ โดยยังควบคุมการสนับสนุนได้ กลุ่มที่เล็กกว่า 10 คนมักได้ข้อมูลไม่พอสำหรับตัดสินใจ ส่วนการเปิดให้ทั้งองค์กรตั้งแต่ต้นทำให้แยกไม่ออกว่าปัญหามาจากเครื่องมือหรือจากวิธีใช้งาน</p>
+                  <details>
+                    <summary>ควรเริ่มด้วยผู้ใช้กี่คนในช่วงทดลอง</summary>
+                    <p class="ek-faq-answer">กลุ่ม 20 ถึง 50 คนจากทีมเดียวมักเพียงพอที่จะเห็นรูปแบบการใช้งานจริงและปัญหาคุณภาพ โดยยังควบคุมการสนับสนุนได้ กลุ่มที่เล็กกว่า 10 คนมักได้ข้อมูลไม่พอสำหรับตัดสินใจ ส่วนการเปิดให้ทั้งองค์กรตั้งแต่ต้นทำให้แยกไม่ออกว่าปัญหามาจากเครื่องมือหรือจากวิธีใช้งาน</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ควรวัดผลด้วยตัวชี้วัดใด</summary>
-                    <p class="mt-3 leading-7 text-slate-700">วัดสามด้านคู่กัน ได้แก่ เวลาที่ประหยัดได้ต่องานหนึ่งชิ้นเทียบกับ baseline ก่อนใช้ อัตราการแก้ไขคำตอบโดยผู้ทบทวนซึ่งสะท้อนคุณภาพ และจำนวนเหตุการณ์ด้านข้อมูลหรือความปลอดภัยที่เกิดขึ้น หากวัดเพียงความพึงพอใจของผู้ใช้ จะตัดสินใจขยายผลได้ยาก</p>
+                  <details>
+                    <summary>ควรวัดผลด้วยตัวชี้วัดใด</summary>
+                    <p class="ek-faq-answer">วัดสามด้านคู่กัน ได้แก่ เวลาที่ประหยัดได้ต่องานหนึ่งชิ้นเทียบกับ baseline ก่อนใช้ อัตราการแก้ไขคำตอบโดยผู้ทบทวนซึ่งสะท้อนคุณภาพ และจำนวนเหตุการณ์ด้านข้อมูลหรือความปลอดภัยที่เกิดขึ้น หากวัดเพียงความพึงพอใจของผู้ใช้ จะตัดสินใจขยายผลได้ยาก</p>
                   </details>
                 </div>
               </section>
@@ -459,20 +480,20 @@
         </div>
       </article>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="../index.html">หน้าแรก</a>
           <a href="../about.html">เกี่ยวกับเรา</a>
           <a href="../services.html">บริการ</a>
@@ -481,7 +502,7 @@
           <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -490,15 +511,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>

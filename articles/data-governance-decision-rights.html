@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222-layout-1">
+    <link rel="stylesheet" href="../assets/site.css?v=20261225-standard-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -211,30 +211,30 @@
   </head>
   <body class="ek-site ek-article">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
-    <header class="glass-nav ek-nav sticky top-0 z-50">
-      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="เมนูหลัก">
-        <a href="../index.html" class="flex items-center gap-3" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="block text-sm font-bold uppercase tracking-[0.18em] text-slate-900">Elite Knight</span> <span class="block text-xs text-slate-600">Data · AI · Governance</span></span></a>
-        <button class="rounded border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 lg:hidden" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
-        <div class="hidden items-center gap-7 lg:flex">
-          <a class="nav-link text-sm font-semibold" href="../index.html">หน้าแรก</a><a class="nav-link text-sm font-semibold" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link text-sm font-semibold" href="../services.html">บริการ</a><a class="nav-link active text-sm font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link text-sm font-semibold" href="../contact.html">ติดต่อเรา</a>
-          <div class="flex rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-governance-decision-rights.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-governance-decision-rights.html" hreflang="en" lang="en">EN</a>
+    <header class="glass-nav ek-nav ek-nav-sticky">
+      <nav class="ek-nav-row" aria-label="เมนูหลัก">
+        <a href="../index.html" class="ek-brand" aria-label="Elite Knight Data · AI · Governance หน้าแรก"><img class="brand-mark" src="../assets/logo-192.jpg" alt="Elite Knight Co., Ltd. logo" width="42" height="42" decoding="async"><span><span class="ek-brand-name">Elite Knight</span> <span class="ek-brand-tagline">Data · AI · Governance</span></span></a>
+        <button class="ek-menu-button" type="button" data-mobile-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="เมนูหลัก">เมนู</button>
+        <div class="ek-nav-links">
+          <a class="nav-link ek-nav-link" href="../index.html">หน้าแรก</a><a class="nav-link ek-nav-link" href="../about.html">เกี่ยวกับเรา</a><a class="nav-link ek-nav-link" href="../services.html">บริการ</a><a class="nav-link active ek-nav-link" href="../insights.html" aria-current="page">คลังความรู้</a><a class="nav-link ek-nav-link" href="../contact.html">ติดต่อเรา</a>
+          <div class="ek-lang-switch" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-governance-decision-rights.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-governance-decision-rights.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" data-mobile-menu hidden>
-        <div class="grid gap-3">
-          <a class="nav-link font-semibold" href="../index.html">หน้าแรก</a>
-          <a class="nav-link font-semibold" href="../about.html">เกี่ยวกับเรา</a>
-          <a class="nav-link font-semibold" href="../services.html">บริการ</a>
-          <a class="nav-link active font-semibold" href="../insights.html" aria-current="page">คลังความรู้</a>
-          <a class="nav-link font-semibold" href="../contact.html">ติดต่อเรา</a>
+      <div id="mobile-menu" class="ek-mobile-menu" data-mobile-menu hidden>
+        <div class="ek-mobile-links">
+          <a class="nav-link" href="../index.html">หน้าแรก</a>
+          <a class="nav-link" href="../about.html">เกี่ยวกับเรา</a>
+          <a class="nav-link" href="../services.html">บริการ</a>
+          <a class="nav-link active" href="../insights.html" aria-current="page">คลังความรู้</a>
+          <a class="nav-link" href="../contact.html">ติดต่อเรา</a>
           <a class="mobile-menu-cta" data-mobile-cta href="../contact.html">ปรึกษาทีมงาน</a>
           <a class="mobile-menu-tel" href="tel:+66636641555">โทร 063-664-1555</a>
-          <div class="mt-2 flex w-fit rounded border border-slate-300 bg-white p-1 text-xs font-bold" role="group" aria-label="เลือกภาษา">
-            <a class="rounded px-3 py-1.5 lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-governance-decision-rights.html" hreflang="th" lang="th" aria-current="page">TH</a>
-            <a class="rounded px-3 py-1.5 lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-governance-decision-rights.html" hreflang="en" lang="en">EN</a>
+          <div class="ek-lang-switch-mobile" role="group" aria-label="เลือกภาษา">
+            <a class="ek-lang-link lang-active" data-lang-button="th" aria-label="TH อ่านหน้านี้เป็นภาษาไทย" href="data-governance-decision-rights.html" hreflang="th" lang="th" aria-current="page">TH</a>
+            <a class="ek-lang-link lang-inactive" data-lang-button="en" aria-label="EN Read this page in English" href="../en/articles/data-governance-decision-rights.html" hreflang="en" lang="en">EN</a>
           </div>
         </div>
       </div>
@@ -242,7 +242,7 @@
     <main id="main-content" tabindex="-1">
       <article>
         <header class="page-hero">
-          <div class="mx-auto max-w-4xl px-5 lg:px-8">
+          <div class="ek-container-narrow">
             <nav class="ek-breadcrumb" aria-label="เส้นทางนำทาง">
               <ol>
                 <li><a href="../index.html">หน้าแรก</a></li>
@@ -251,20 +251,20 @@
                 <li><span aria-current="page">Data Governance Decision Rights: ใครตัดสินใจเรื่องข้อมูล และตัดสินใจอย่างไรให้ธุรกิจเดินหน้า</span></li>
               </ol>
             </nav>
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] ek-hero-kicker">Data Governance</p>
-            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Data Governance Decision Rights: ใครตัดสินใจเรื่องข้อมูล และตัดสินใจอย่างไรให้ธุรกิจเดินหน้า</h1>
-            <p class="mt-6 text-lg leading-8 ek-hero-lead">กรอบ Data Governance Decision Rights สำหรับองค์กรไทย เพื่อกำหนดสิทธิ์ตัดสินใจ ความรับผิดชอบ และจังหวะการยกระดับประเด็นข้อมูลให้สร้างผลลัพธ์ธุรกิจได้จริง</p>
-            <p class="mt-5 text-sm font-bold ek-hero-kicker">เผยแพร่ <time datetime="2026-10-30">30 ตุลาคม 2569</time></p>
+            <p class="ek-hero-kicker ek-hero-kicker-top">Data Governance</p>
+            <h1>Data Governance Decision Rights: ใครตัดสินใจเรื่องข้อมูล และตัดสินใจอย่างไรให้ธุรกิจเดินหน้า</h1>
+            <p class="ek-hero-lead">กรอบ Data Governance Decision Rights สำหรับองค์กรไทย เพื่อกำหนดสิทธิ์ตัดสินใจ ความรับผิดชอบ และจังหวะการยกระดับประเด็นข้อมูลให้สร้างผลลัพธ์ธุรกิจได้จริง</p>
+            <p class="ek-hero-kicker ek-article-date">เผยแพร่ <time datetime="2026-10-30">30 ตุลาคม 2569</time></p>
           </div>
         </header>
-        <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 ek-article-has-sidebar">
+        <div class="ek-article-shell ek-article-has-sidebar">
           <div class="ek-article-main">
-            <div class="mb-10 flex flex-wrap gap-3" role="group" aria-label="แชร์บทความนี้">
+            <div class="ek-share-row" role="group" aria-label="แชร์บทความนี้">
               <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">Facebook</a>
               <a class="share-button" href="https://x.com/intent/post?text=Data%20Governance%20Decision%20Rights%3A%20%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%20%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%84%E0%B8%A3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2&amp;url=https%3A%2F%2Fwww.ek.co.th%2Farticles%2Fdata-governance-decision-rights.html" target="_blank" rel="noopener noreferrer">X</a>
             </div>
-            <div class="article-prose space-y-6">
+            <div class="article-prose">
               <aside class="ek-takeaways" aria-label="สรุปสาระสำคัญ">
                 <p>สรุปสาระสำคัญ</p>
                 <ul>
@@ -290,7 +290,32 @@
               <p>Decision rights คือข้อตกลงเชิงปฏิบัติว่าใครเสนอ ใครเห็นชอบ ใครอนุมัติ ใครต้องได้รับข้อมูล และเมื่อใดต้องยกระดับ ไม่ใช่การรวมอำนาจไว้ที่คณะกรรมการเพียงชุดเดียว หากออกแบบดี จะทำให้เรื่องที่ย้อนกลับได้และมีผลกระทบต่ำตัดสินใจใกล้จุดทำงาน ส่วนเรื่องที่กระทบลูกค้า กฎระเบียบ รายได้ หรือความเสี่ยงสำคัญจะมีเส้นทางที่ชัดเจนไปยังผู้รับผิดชอบที่เหมาะสม</p>
               <figure class="ek-diagram-card" tabindex="0" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)">
                 <figcaption class="ek-diagram-caption">ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน)</figcaption>
-                <svg viewBox="0 0 820 150" width="820" height="150" role="img" aria-label="Data Governance Decision Rights: ใครตัดสินใจเรื่องข้อมูล และตัดสินใจอย่างไรให้ธุรกิจเดินหน้า"><defs><marker id="ek-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ek-accent)"/></marker></defs><line x1="150" y1="75" x2="166" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="316" y1="75" x2="332" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="482" y1="75" x2="498" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><line x1="648" y1="75" x2="664" y2="75" stroke="var(--ek-accent)" stroke-width="1.8" marker-end="url(#ek-flow-arrow)"/><rect x="4" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="26" cy="36" r="11" fill="var(--ek-accent)"/><text x="26" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">1</text><foreignObject x="14" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เริ่มจาก “การตัดสินใจ” ที่ส่งผลต่อคุณค่า ไม่ใช่เริ่มจากรายชื่อระบบ</div></foreignObject><rect x="170" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="192" cy="36" r="11" fill="var(--ek-accent)"/><text x="192" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">2</text><foreignObject x="180" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แยกบทบาทให้ชัด: Accountable ไม่เท่ากับผู้ดูแลข้อมูลทุกวัน</div></foreignObject><rect x="336" y="14" width="146" height="122" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.8"/><circle cx="358" cy="36" r="11" fill="var(--ek-accent)"/><text x="358" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">3</text><foreignObject x="346" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบเกณฑ์ยกระดับตามผลกระทบและความย้อนกลับได้</div></foreignObject><rect x="502" y="14" width="146" height="122" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/><circle cx="524" cy="36" r="11" fill="var(--ek-accent)"/><text x="524" y="40" text-anchor="middle" fill="var(--ek-white)" font-size="11" font-weight="700">4</text><foreignObject x="512" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">สร้าง Evidence Pack ที่พอสำหรับตัดสินใจ ไม่ใช่รายงานที่ยาวที่สุด</div></foreignObject><rect x="668" y="14" width="146" height="122" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/><circle cx="690" cy="36" r="11" fill="var(--ek-teal-500)"/><text x="690" y="40" text-anchor="middle" fill="var(--ek-slate-900)" font-size="11" font-weight="700">5</text><foreignObject x="678" y="54" width="126" height="74"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เชื่อม Decision Rights กับ Data Quality, Access และ AI</div></foreignObject></svg>
+                <svg viewBox="0 0 656 140" width="656" height="140" role="img" aria-label="ภาพรวมลำดับขั้นตอนสำคัญ (5 ขั้นตอน): เริ่มจาก “การตัดสินใจ” ที่ส่งผลต่อคุณค่า ไม่ใช่เริ่มจากรายชื่อระบบ แยกบทบาทให้ชัด: Accountable ไม่เท่ากับผู้ดูแลข้อมูลทุกวัน ออกแบบเกณฑ์ยกระดับตามผลกระทบและความย้อนกลับได้ สร้าง Evidence Pack ที่พอสำหรับตัดสินใจ ไม่ใช่รายงานที่ยาวที่สุด เชื่อม Decision Rights กับ Data Quality, Access และ AI">
+                  <rect x="2" y="2" width="119.2" height="136" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="21" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="21" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">1</text>
+                  <foreignObject x="9" y="44" width="105.2" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">เริ่มจาก “การตัดสินใจ” ที่ส่งผลต่อคุณค่า ไม่ใช่เริ่มจากรายชื่อระบบ</div></foreignObject>
+                  <path d="M 123.2 70 H 133.2 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="135.2" y="2" width="119.2" height="136" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="154.2" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="154.2" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">2</text>
+                  <foreignObject x="142.2" y="44" width="105.2" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">แยกบทบาทให้ชัด: Accountable ไม่เท่ากับผู้ดูแลข้อมูลทุกวัน</div></foreignObject>
+                  <path d="M 256.4 70 H 266.4 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="268.4" y="2" width="119.2" height="136" rx="8" fill="var(--ek-teal-50)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="287.4" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="287.4" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">3</text>
+                  <foreignObject x="275.4" y="44" width="105.2" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">ออกแบบเกณฑ์ยกระดับตามผลกระทบและความย้อนกลับได้</div></foreignObject>
+                  <path d="M 389.6 70 H 399.6 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="401.6" y="2" width="119.2" height="136" rx="8" fill="var(--ek-white)" stroke="var(--ek-accent)" stroke-width="1.4"/>
+                  <circle cx="420.6" cy="24" r="12" fill="var(--ek-accent)"/>
+                  <text x="420.6" y="28.5" text-anchor="middle" fill="var(--ek-white)" font-size="13" font-weight="700">4</text>
+                  <foreignObject x="408.6" y="44" width="105.2" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node">สร้าง Evidence Pack ที่พอสำหรับตัดสินใจ ไม่ใช่รายงานที่ยาวที่สุด</div></foreignObject>
+                  <path d="M 522.8 70 H 532.8 m -4 -4 l 4 4 l -4 4" fill="none" stroke="var(--ek-accent)" stroke-width="1.5"/>
+                  <rect x="534.8" y="2" width="119.2" height="136" rx="8" fill="var(--ek-slate-900)" stroke="var(--ek-slate-900)" stroke-width="1.4"/>
+                  <circle cx="553.8" cy="24" r="12" fill="var(--ek-teal-500)"/>
+                  <text x="553.8" y="28.5" text-anchor="middle" fill="var(--ek-slate-900)" font-size="13" font-weight="700">5</text>
+                  <foreignObject x="541.8" y="44" width="105.2" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="ek-diagram-node ek-diagram-node--dark">เชื่อม Decision Rights กับ Data Quality, Access และ AI</div></foreignObject>
+                </svg>
               </figure>
               <h2 id="start-with-value-affecting-decisions-not-a-systems-inventory">เริ่มจาก “การตัดสินใจ” ที่ส่งผลต่อคุณค่า ไม่ใช่เริ่มจากรายชื่อระบบ</h2>
               <p>จุดเริ่มต้นที่มีประโยชน์คือเลือก 5–10 การตัดสินใจที่ทำให้ธุรกิจช้าหรือเสี่ยงจริง เช่น ใครอนุมัติการเปลี่ยน Customer Master, จะรวมข้อมูลผลิตภัณฑ์จากการควบรวมอย่างไร, รายงานใดถือเป็นตัวเลขทางการ, ข้อมูลใดส่งให้คู่ค้าได้ และเมื่อโมเดล AI พบข้อมูลคุณภาพต่ำ ใครตัดสินใจว่าจะหยุด แก้ หรือใช้ต่อ การตั้งต้นด้วยสถานการณ์เหล่านี้ทำให้ทีมเห็นผลลัพธ์ที่ต้องการทันที</p>
@@ -314,33 +339,33 @@
               <h2 id="measure-whether-governance-is-actually-helping-the-business">วัดว่า governance ช่วยธุรกิจได้จริงอย่างไร</h2>
               <p>อย่าวัดความสำเร็จจากจำนวนประชุม จำนวนนโยบาย หรือจำนวน Data Steward เพียงอย่างเดียว ให้ติดตาม decision lead time, สัดส่วนคำขอที่จบในระดับทีม, อายุของ issue สำคัญ, จำนวนครั้งที่รายงานหลักถูกโต้แย้ง, และผลกระทบของข้อมูลต่อ KPI สำคัญ หากใช้ AI ให้เพิ่มอัตราการอนุมัติ dataset, จำนวน exception ที่หมดอายุ และเวลาจากพบ drift ถึงการตัดสินใจตอบสนอง</p>
               <p>เริ่ม pilot 90 วันกับหนึ่งโดเมนที่มีธุรกิจเจ้าของชัดและมี pain point จริง ตั้ง baseline ก่อนเปลี่ยนกติกา ทำ weekly review สั้นสำหรับเรื่องค้าง และ monthly review สำหรับการตัดสินใจที่มีผลข้ามทีม เมื่อเห็นว่าความเร็วและคุณภาพดีขึ้น ค่อยขยายไปโดเมนต่อไป เป้าหมายไม่ใช่สร้าง bureaucracy แต่สร้างความเชื่อมั่นว่าข้อมูลที่ใช้ตัดสินใจมีเจ้าของและเส้นทางรับผิดชอบที่ชัดเจน</p>
-              <section class="article-cta mt-12 rounded ek-dark p-8 text-white" aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading" class="text-2xl font-bold text-white">ยกระดับ Data Governance ให้ตัดสินใจได้เร็วและตรวจสอบได้</h2>
-                <p class="mt-4 ek-text-on-dark">Elite Knight ช่วยออกแบบ operating model, decision rights และ roadmap ที่เชื่อมข้อมูลกับผลลัพธ์ทางธุรกิจ</p>
-                <a class="mt-6 inline-flex rounded bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a> <a class="mt-6 inline-flex rounded border border-white/60 px-5 py-3 text-sm font-bold text-white" href="../contact.html">ปรึกษาทีมงาน</a>
+              <section class="article-cta ek-dark" aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading">ยกระดับ Data Governance ให้ตัดสินใจได้เร็วและตรวจสอบได้</h2>
+                <p class="ek-text-on-dark">Elite Knight ช่วยออกแบบ operating model, decision rights และ roadmap ที่เชื่อมข้อมูลกับผลลัพธ์ทางธุรกิจ</p>
+                <a class="ek-btn" href="../data-ai-consulting.html">ดูบริการ Data &amp; AI Consulting</a> <a class="ek-btn ek-btn-secondary" href="../contact.html">ปรึกษาทีมงาน</a>
               </section>
-              <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="article-faq-heading">
+              <section class="ek-article-faq" aria-labelledby="article-faq-heading">
                 <h2 id="article-faq-heading">คำถามที่พบบ่อย</h2>
-                <div class="mt-6 grid gap-4">
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">Data Owner ต่างจาก Data Steward อย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">Data Owner รับผิดชอบผลลัพธ์ทางธุรกิจของข้อมูลและยอมรับเกณฑ์หรือข้อยกเว้นสำคัญ ส่วน Data Steward ดูแลการปฏิบัติประจำวัน เช่น นิยาม กติกา issue log และการประสานงาน ทั้งสองบทบาทต้องทำงานร่วมกัน แต่ไม่ควรใช้แทนกัน</p>
+                <div class="ek-faq-list">
+                  <details>
+                    <summary>Data Owner ต่างจาก Data Steward อย่างไร</summary>
+                    <p class="ek-faq-answer">Data Owner รับผิดชอบผลลัพธ์ทางธุรกิจของข้อมูลและยอมรับเกณฑ์หรือข้อยกเว้นสำคัญ ส่วน Data Steward ดูแลการปฏิบัติประจำวัน เช่น นิยาม กติกา issue log และการประสานงาน ทั้งสองบทบาทต้องทำงานร่วมกัน แต่ไม่ควรใช้แทนกัน</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">ควรตั้ง Data Governance Council ตั้งแต่วันแรกหรือไม่</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ไม่จำเป็น เริ่มจากการตัดสินใจที่มี pain point ชัด ระบุเจ้าของและเกณฑ์ยกระดับก่อน แล้วตั้ง council เมื่อมีเรื่องข้ามโดเมนหรือความเสี่ยงที่ต้องการเวทีตัดสินใจร่วม การมี council โดยไม่มี backlog หรือ mandate ที่ชัดมักทำให้ประชุมโดยไม่เกิดผลลัพธ์</p>
+                  <details>
+                    <summary>ควรตั้ง Data Governance Council ตั้งแต่วันแรกหรือไม่</summary>
+                    <p class="ek-faq-answer">ไม่จำเป็น เริ่มจากการตัดสินใจที่มี pain point ชัด ระบุเจ้าของและเกณฑ์ยกระดับก่อน แล้วตั้ง council เมื่อมีเรื่องข้ามโดเมนหรือความเสี่ยงที่ต้องการเวทีตัดสินใจร่วม การมี council โดยไม่มี backlog หรือ mandate ที่ชัดมักทำให้ประชุมโดยไม่เกิดผลลัพธ์</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">เรื่องใดควรยกระดับไปยังผู้บริหาร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">ยกระดับเมื่อคำตัดสินใจมีผลต่อกฎหมาย ลูกค้าจำนวนมาก รายได้หรือ KPI หลัก งบลงทุน ความเสี่ยงสูง หรือหลาย Data Domain และไม่มีผู้มีอำนาจชี้ขาดในระดับปฏิบัติการ ใช้เกณฑ์ผลกระทบและความย้อนกลับได้ ไม่ใช่ตำแหน่งของผู้ร้องขอ</p>
+                  <details>
+                    <summary>เรื่องใดควรยกระดับไปยังผู้บริหาร</summary>
+                    <p class="ek-faq-answer">ยกระดับเมื่อคำตัดสินใจมีผลต่อกฎหมาย ลูกค้าจำนวนมาก รายได้หรือ KPI หลัก งบลงทุน ความเสี่ยงสูง หรือหลาย Data Domain และไม่มีผู้มีอำนาจชี้ขาดในระดับปฏิบัติการ ใช้เกณฑ์ผลกระทบและความย้อนกลับได้ ไม่ใช่ตำแหน่งของผู้ร้องขอ</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">Decision Log ควรเก็บข้อมูลอะไรบ้าง</summary>
-                    <p class="mt-3 leading-7 text-slate-700">บันทึกเรื่องที่ต้องตัดสินใจ ทางเลือก หลักฐานและข้อจำกัด ผลลัพธ์ เหตุผล ผู้อนุมัติ เงื่อนไข เจ้าของการดำเนินการ วันที่ทบทวน และตัวชี้วัดติดตามผล ข้อมูลนี้ช่วยตรวจย้อนกลับและทำให้การตัดสินใจครั้งต่อไปเร็วขึ้น</p>
+                  <details>
+                    <summary>Decision Log ควรเก็บข้อมูลอะไรบ้าง</summary>
+                    <p class="ek-faq-answer">บันทึกเรื่องที่ต้องตัดสินใจ ทางเลือก หลักฐานและข้อจำกัด ผลลัพธ์ เหตุผล ผู้อนุมัติ เงื่อนไข เจ้าของการดำเนินการ วันที่ทบทวน และตัวชี้วัดติดตามผล ข้อมูลนี้ช่วยตรวจย้อนกลับและทำให้การตัดสินใจครั้งต่อไปเร็วขึ้น</p>
                   </details>
-                  <details class="rounded border border-slate-200 bg-white p-5">
-                    <summary class="cursor-pointer font-bold text-slate-950">จะเริ่มต้นภายใน 90 วันอย่างไร</summary>
-                    <p class="mt-3 leading-7 text-slate-700">เลือก Data Domain หนึ่งโดเมนและ 5–10 การตัดสินใจที่ทำให้ธุรกิจติดขัด กำหนด Owner, Steward, เกณฑ์ยกระดับและ service level ทดลองใช้ Decision Log และ Evidence Pack วัดเวลาและคุณภาพก่อน–หลัง แล้วจึงปรับและขยายจากหลักฐานของ pilot</p>
+                  <details>
+                    <summary>จะเริ่มต้นภายใน 90 วันอย่างไร</summary>
+                    <p class="ek-faq-answer">เลือก Data Domain หนึ่งโดเมนและ 5–10 การตัดสินใจที่ทำให้ธุรกิจติดขัด กำหนด Owner, Steward, เกณฑ์ยกระดับและ service level ทดลองใช้ Decision Log และ Evidence Pack วัดเวลาและคุณภาพก่อน–หลัง แล้วจึงปรับและขยายจากหลักฐานของ pilot</p>
                   </details>
                 </div>
               </section>
@@ -358,20 +383,20 @@
         </div>
       </article>
     </main>
-    <footer class="text-slate-300">
-      <div class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">
+    <footer class="ek-footer">
+      <div class="ek-footer-grid">
         <div>
-          <div class="flex items-center gap-3">
+          <div class="ek-brand">
             <img class="footer-mark" src="../assets/logo-badge.png" alt="Elite Knight Co., Ltd. logo" width="44" height="37" loading="lazy" decoding="async">
-            <p class="text-lg font-medium text-white">บริษัท เอลีท ไนท์ จำกัด</p>
+            <p class="ek-footer-name">บริษัท เอลีท ไนท์ จำกัด</p>
           </div>
-          <p class="mt-3 text-sm leading-6">Engineering the Future with Data and AI</p>
-          <div class="mt-2 flex gap-3">
+          <p class="ek-footer-tagline">Engineering the Future with Data and AI</p>
+          <div class="ek-footer-social">
             <a class="social-icon" href="https://www.linkedin.com/company/elite-knight/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ของ Elite Knight">in</a>
             <a class="social-icon" href="https://www.facebook.com/ek.co.th" target="_blank" rel="noopener noreferrer" aria-label="Facebook ของ Elite Knight">f</a>
           </div>
         </div>
-        <div class="grid gap-2 text-sm">
+        <div class="ek-footer-links">
           <a href="../index.html">หน้าแรก</a>
           <a href="../about.html">เกี่ยวกับเรา</a>
           <a href="../services.html">บริการ</a>
@@ -380,7 +405,7 @@
           <a href="../cookie-policy.html">นโยบายการใช้งานคุกกี้</a>
           <a href="../privacy-policy.html">นโยบายความเป็นส่วนตัว</a>
         </div>
-        <div class="text-sm leading-7">
+        <div class="ek-footer-contact">
           <p>เลขที่ 1/128 หมู่บ้านอิ่มอัมพร ซอยทวีวัฒนา 20 ถนนทวีวัฒนา แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170</p>
           <p>เปิดบริการ: จันทร์ - ศุกร์ 9.00 - 17.30 น.</p>
           <p><a href="tel:+66636641555">Mobile: 063-664-1555</a></p>
@@ -389,15 +414,15 @@
       </div>
     </footer>
     <section class="cookie-banner" data-cookie-banner aria-label="แจ้งเตือนการใช้งานคุกกี้" hidden>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-sm leading-6">เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
-        <div class="flex shrink-0 gap-3">
-          <a class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" href="../cookie-policy.html">ดูนโยบาย</a>
-          <button class="rounded border border-slate-500 px-4 py-2 text-sm font-bold text-white" type="button" data-cookie-decline>ปฏิเสธ</button>
-          <button class="rounded bg-teal-500 px-4 py-2 text-sm font-bold text-slate-950" type="button" data-cookie-accept>ยอมรับ</button>
+      <div>
+        <p>เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้เพื่อปรับปรุงประสบการณ์การใช้งาน คุณสามารถอ่านรายละเอียดเพิ่มเติมได้ในนโยบายการใช้งานคุกกี้</p>
+        <div class="ek-cookie-actions">
+          <a class="ek-cookie-btn" href="../cookie-policy.html">ดูนโยบาย</a>
+          <button class="ek-cookie-btn" type="button" data-cookie-decline>ปฏิเสธ</button>
+          <button class="ek-cookie-btn-accept" type="button" data-cookie-accept>ยอมรับ</button>
         </div>
       </div>
     </section>
-    <script src="../assets/site.js?v=20261222-layout-1" defer></script>
+    <script src="../assets/site.js?v=20261225-standard-1" defer></script>
   </body>
 </html>
